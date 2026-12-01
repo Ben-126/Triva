@@ -68,6 +68,10 @@ final class CloudSyncController {
     private var remoteObserver: RemoteChangeObserver?
     private var started = false
 
+    isolated deinit {
+        if let accountObserver { center.removeObserver(accountObserver) }
+    }
+
     init(
         storage: TrivaStorage,
         deduplicator: (any DuplicateRemoving)?,

@@ -308,8 +308,14 @@ final class FavoritesStore {
     /// `ChatHistoryStore.deleteAll()`). N'affecte en rien l'historique.
     func deleteAll() throws {
         let context = try readyContext()
+        // Sources arrivées d'iCloud sans leur favori (relations livrées dans le désordre) : effacées aussi, sinon elles
+        // resteraient dans iCloud malgré « Tout effacer partout » (revue W11-RK). Relevées avant la suppression des favoris.
+        let orphanSources = try context.fetch(FetchDescriptor<StoredFavoriteSource>()).filter { $0.favorite == nil }
         for favorite in try favorites() {
             context.delete(favorite)
+        }
+        for source in orphanSources {
+            context.delete(source)
         }
         try save(operation: "effacement des favoris")
     }

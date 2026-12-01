@@ -474,10 +474,25 @@ final class ChatHistoryStore {
     /// test de cascade couvre déjà — au lieu de deux dont un seul est
     /// réellement exercé. Les volumes (centaines de conversations) rendent la
     /// différence de coût sans objet.
+    ///
+    /// Les orphelins partent aussi (revue W11-RK, chantier 2.3) : avec la synchronisation iCloud, CloudKit livre les
+    /// relations dans le désordre, un message peut être là sans sa conversation, une source sans son message. La
+    /// cascade ne les atteint pas ; les laisser garderait du texte privé en base, donc dans iCloud et sur les autres
+    /// appareils, malgré « Tout effacer partout ». Synchro éteinte, aucun chemin de l'app n'en crée : rien ne change.
+    /// Les orphelins sont relevés AVANT de supprimer les conversations, pour ne pas confondre avec les enfants que la
+    /// cascade détache.
     func deleteAll() throws {
         let context = try readyContext()
+        let orphanMessages = try context.fetch(FetchDescriptor<StoredMessage>()).filter { $0.conversation == nil }
+        let orphanSources = try context.fetch(FetchDescriptor<StoredSource>()).filter { $0.message == nil }
         for conversation in try conversations() {
             context.delete(conversation)
+        }
+        for message in orphanMessages {
+            context.delete(message)
+        }
+        for source in orphanSources {
+            context.delete(source)
         }
         try save(operation: "effacement de l'historique")
     }

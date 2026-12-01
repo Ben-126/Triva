@@ -145,6 +145,8 @@ extension ChatViewModelTests {
 
         viewModel.stop()
         await waitUntil("partiel de A enregistré") { (try? self.storedAnswers(stores, idA)) == ["Début A, suite."] }
+        // L'arrêt se termine de façon asynchrone : attendre au lieu de lire l'entre-deux (échec intermittent du 01/12).
+        await waitUntil("génération de A arrêtée") { !viewModel.isGenerating }
         #expect(!viewModel.isGenerating)
         #expect(viewModel.backgroundConversationIDs == [idB])
 

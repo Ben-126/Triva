@@ -55,7 +55,7 @@ struct FileAttachmentVaultControllerTests {
             let source = try write("notes.txt", "Le ciel est bleu.", in: origin)
             let controller = makeController(vaultRoot: vaultRoot)
             controller.enqueue([source])
-            #expect(await waitFor { controller.attachments.count == 1 })
+            #expect(await waitFor { controller.attachments.count == 1 && controller.pendingAttachments.isEmpty })
             let attachment = try #require(controller.attachments.first)
             let preview = try #require(controller.previewURL(for: attachment.id))
             #expect(preview != source)
@@ -70,7 +70,7 @@ struct FileAttachmentVaultControllerTests {
         try await withSandbox { origin, vaultRoot in
             let controller = makeController(vaultRoot: vaultRoot)
             controller.enqueue([try write("a.txt", "un", in: origin), try write("b.txt", "deux", in: origin)])
-            #expect(await waitFor { controller.attachments.count == 2 })
+            #expect(await waitFor { controller.attachments.count == 2 && controller.pendingAttachments.isEmpty })
             let first = try #require(controller.attachments.first)
             let second = try #require(controller.attachments.last)
             let firstCopy = try #require(controller.previewURL(for: first.id))
@@ -87,7 +87,7 @@ struct FileAttachmentVaultControllerTests {
         try await withSandbox { origin, vaultRoot in
             let controller = makeController(vaultRoot: vaultRoot)
             controller.enqueue([try write("a.txt", "un", in: origin)])
-            #expect(await waitFor { controller.attachments.count == 1 })
+            #expect(await waitFor { controller.attachments.count == 1 && controller.pendingAttachments.isEmpty })
             let attachment = try #require(controller.attachments.first)
             let copy = try #require(controller.previewURL(for: attachment.id))
             controller.removeAll()
@@ -128,7 +128,7 @@ struct FileAttachmentVaultControllerTests {
             let controller = makeController(vaultRoot: vaultRoot)
             let first = try AttachmentFileVault.stageDeposit(of: try write("a.txt", "un", in: origin), rootDirectory: vaultRoot)
             controller.enqueue([first], areDeposits: true)
-            #expect(await waitFor { controller.attachments.count == 1 })
+            #expect(await waitFor { controller.attachments.count == 1 && controller.pendingAttachments.isEmpty })
             #expect(!exists(first))
             let attachment = try #require(controller.attachments.first)
             #expect(try String(contentsOf: try #require(controller.previewURL(for: attachment.id)), encoding: .utf8) == "un")
@@ -152,7 +152,7 @@ struct FileAttachmentVaultControllerTests {
             let extra = try AttachmentFileVault.stageDeposit(of: try write("b.txt", "deux", in: origin), rootDirectory: vaultRoot)
             controller.enqueue([kept, extra], areDeposits: true)
             #expect(!exists(extra))
-            #expect(await waitFor { controller.attachments.count == 1 })
+            #expect(await waitFor { controller.attachments.count == 1 && controller.pendingAttachments.isEmpty })
         }
     }
 
@@ -223,7 +223,7 @@ struct FileAttachmentVaultControllerTests {
         try await withSandbox { origin, vaultRoot in
             let controller = makeController(vaultRoot: vaultRoot)
             controller.enqueue([try write("a.txt", "un", in: origin)])
-            #expect(await waitFor { controller.attachments.count == 1 })
+            #expect(await waitFor { controller.attachments.count == 1 && controller.pendingAttachments.isEmpty })
             let attachment = try #require(controller.attachments.first)
             let copy = try #require(controller.previewURL(for: attachment.id))
             try FileManager.default.removeItem(at: copy)
@@ -268,7 +268,7 @@ struct DropOnWindowTests {
 
         coordinator.receiveDrop([.attachment(deposit)])
         let controller = try #require(coordinator.session.chatViewModel?.attachmentController)
-        #expect(await waitFor { controller.attachments.count == 1 })
+        #expect(await waitFor { controller.attachments.count == 1 && controller.pendingAttachments.isEmpty })
         let attachment = try #require(controller.attachments.first)
         #expect(controller.previewURL(for: attachment.id) != nil)
         #expect(!exists(deposit))

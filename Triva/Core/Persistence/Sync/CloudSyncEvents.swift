@@ -128,7 +128,7 @@ final class CloudSyncEventMonitor: CloudExportWaiting {
         let deadline = ContinuousClock.now + timeout
         while true {
             if completedExports.contains(where: { $0 >= startedAfter }) { return true }
-            if ContinuousClock.now >= deadline { return false }
+            if ContinuousClock.now >= deadline || Task.isCancelled { return false }
             try? await Task.sleep(for: .milliseconds(50))
         }
     }
