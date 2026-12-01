@@ -40,23 +40,27 @@ struct LocalDataEraseSection: View {
             .disabled(phase == .erasing)
             .accessibilityIdentifier("settings.eraseAll")
             .confirmationDialog(
-                "Tout effacer ?",
+                Self.confirmationTitle(everywhere: everywhere),
                 isPresented: $isConfirming,
                 titleVisibility: .visible
             ) {
-                Button("Tout effacer", role: .destructive) {
+                Button(Self.confirmButtonTitle(everywhere: everywhere), role: .destructive) {
                     Task { await erase() }
                 }
                 Button("Annuler", role: .cancel) {}
             } message: {
-                Text(Self.confirmationMessage)
+                Text(Self.confirmationText(everywhere: everywhere))
             }
         } header: {
             Text("Données")
         } footer: {
-            Text(footerText)
+            Text(Self.footerMessage(phase: phase, everywhere: everywhere))
         }
     }
+
+    /// Synchronisation iCloud allumée : « Tout effacer » efface PARTOUT (chantier 2.3, décision de Ben du
+    /// 2026-11-26). Lu à chaque affichage : `TrivaStorage` est observable.
+    private var everywhere: Bool { eraser.erasesEverywhere }
 
     /// Exposé pour les tests : la promesse faite avant l'effacement.
     static let confirmationMessage =
@@ -67,16 +71,42 @@ struct LocalDataEraseSection: View {
     static let idleFooterMessage =
         "Supprime les conversations, les favoris et les caches, ainsi que ce que Triva montre dans le widget et dans Spotlight. Les clés API, les modèles locaux téléchargés et le moteur choisi sont conservés."
 
-    private var footerText: String {
+    // MARK: Portée « partout » (chantier 2.3, K3 : textes à valider par Ben)
+
+    static func confirmationTitle(everywhere: Bool) -> String {
+        everywhere ? "Tout effacer sur tous tes appareils ?" : "Tout effacer ?"
+    }
+
+    static func confirmButtonTitle(everywhere: Bool) -> String {
+        everywhere ? "Tout effacer partout" : "Tout effacer"
+    }
+
+    /// Dit où ça part ET ce qui reste, comme la version locale : les clés, les modèles et le moteur ne changent pas.
+    static func confirmationText(everywhere: Bool) -> String {
+        guard everywhere else { return confirmationMessage }
+        return "Tes conversations et tes favoris seront supprimés ici, dans ton iCloud et sur tes autres appareils, "
+            + "sans retour possible. Les caches de recherche, le widget et Spotlight sont vidés aussi. "
+            + "Tes clés API, tes modèles locaux téléchargés et le choix de ton moteur IA ne changent pas."
+    }
+
+    static func idleFooter(everywhere: Bool) -> String {
+        guard everywhere else { return idleFooterMessage }
+        return "Supprime les conversations et les favoris sur tous tes appareils et dans ton iCloud, ainsi que les caches et ce que Triva montre dans le widget et dans Spotlight. Les clés API, les modèles locaux téléchargés et le moteur choisi sont conservés."
+    }
+
+    /// Exposé pour les tests : le pied de section de chaque phase.
+    static func footerMessage(phase: Phase, everywhere: Bool) -> String {
         switch phase {
         case .idle:
-            Self.idleFooterMessage
+            idleFooter(everywhere: everywhere)
         case .erasing:
-            "Effacement en cours…"
+            everywhere
+                ? "Effacement en cours… iCloud peut mettre quelques secondes à confirmer."
+                : "Effacement en cours…"
         case .done:
-            "Tout a été effacé."
+            everywhere ? "Tout a été effacé, ici et dans ton iCloud." : "Tout a été effacé."
         case .incomplete(let failedSteps):
-            Self.incompleteMessage(failedSteps: failedSteps)
+            incompleteMessage(failedSteps: failedSteps)
         }
     }
 
@@ -94,6 +124,9 @@ struct LocalDataEraseSection: View {
         }
         if failedSteps.contains(.systemIntegrations) {
             outside.append("Ce que Triva avait partagé avec le widget ou Spotlight n'a pas pu être entièrement retiré.")
+        }
+        if failedSteps.contains(.iCloud) {
+            outside.append("L'effacement a bien eu lieu sur cet appareil, mais iCloud ne l'a pas encore reçu. Il partira dès que la connexion revient.")
         }
         if failedSteps.contains(.attachmentCopies) {
             outside.append("Les copies temporaires de tes fichiers joints n'ont pas pu être toutes effacées.")

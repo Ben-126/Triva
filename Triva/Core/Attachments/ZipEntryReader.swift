@@ -97,7 +97,7 @@ nonisolated final class ZipEntryReader {
         let data: Data
         do { data = try source.read(at: inputPosition, length: wanted) } catch { throw ZipArchiveError.malformed }
         guard data.count == wanted else { throw ZipArchiveError.malformed }
-        data.copyBytes(to: UnsafeMutableBufferPointer(start: buffer, count: wanted))
+        guard data.copyBytes(to: UnsafeMutableBufferPointer(start: buffer, count: wanted)) == wanted else { throw ZipArchiveError.malformed }
         inputPosition += UInt64(wanted)
         return wanted
     }
@@ -136,7 +136,7 @@ nonisolated final class ZipEntryReader {
         let data: Data
         do { data = try source.read(at: inputPosition, length: wanted) } catch { throw ZipArchiveError.malformed }
         guard data.count == wanted else { throw ZipArchiveError.malformed }
-        data.copyBytes(to: UnsafeMutableBufferPointer(start: inputBuffer, count: wanted))
+        guard data.copyBytes(to: UnsafeMutableBufferPointer(start: inputBuffer, count: wanted)) == wanted else { throw ZipArchiveError.malformed }
         inputPosition += UInt64(wanted)
         stream.pointee.src_ptr = UnsafePointer(inputBuffer)
         stream.pointee.src_size = wanted

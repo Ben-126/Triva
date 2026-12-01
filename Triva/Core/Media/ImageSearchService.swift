@@ -90,14 +90,18 @@ struct ImageSearchService: Sendable {
             options: SearXNGSearchOptions(categories: ["images"], engines: ["bing images", "google images"])
         )
 
-        return Self.filterAndMap(response.results, maxResults: maxResults)
+        return Self.filterAndMap(response.results, maxResults: maxResults, relevantTo: reformulatedQuery)
     }
 
     /// Fonction pure et testable séparément du réseau : c'est elle qui porte
     /// la logique de la version web d'origine (`forEach` + `push` conditionnel +
     /// `.slice(0, 10)`), traduite en `compactMap` + `prefix`.
-    static func filterAndMap(_ results: [SearXNGSearchResult], maxResults: Int) -> [ImageSearchResult] {
-        let mapped = results.compactMap { result -> ImageSearchResult? in
+    ///
+    /// `query` (mission EF) : quand elle est donnée, les résultats sans rapport avec elle sont écartés et le reste classé
+    /// AVANT la borne `maxResults` (`MediaRelevance`). Sans elle, rien ne change.
+    static func filterAndMap(_ results: [SearXNGSearchResult], maxResults: Int, relevantTo query: String? = nil) -> [ImageSearchResult] {
+        let candidates = query.map { MediaRelevance.ranked(results, for: $0) } ?? results
+        let mapped = candidates.compactMap { result -> ImageSearchResult? in
             let trimmedTitle = result.title.trimmingCharacters(in: .whitespacesAndNewlines)
             guard
                 !trimmedTitle.isEmpty,

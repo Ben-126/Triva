@@ -11,8 +11,13 @@
 //  H1 s'arrêteraient. NON VÉRIFIÉ sur appareil réel : si SwiftUI réinstalle son délégué, les flux ne sont jamais proposés
 //  et le receveur se replie sur le texte (H1) au bout du délai.
 //
+//  Mission HF (01/12) : chaque étape est journalisée (`HandoffLog`), en particulier l'arrivée des flux chez l'envoyeur
+//  (`userActivity(_:didReceive:outputStream:)`), l'inconnue n° 1 de l'essai réel : si ce message n'apparaît jamais dans le
+//  journal de l'appareil d'origine, c'est que le système ne nous a pas rappelés (délégué remplacé, app suspendue).
+//
 
 import Foundation
+import os
 #if os(iOS)
 import UIKit
 #endif
@@ -34,11 +39,16 @@ nonisolated final class HandoffStreamProvider: NSObject, NSUserActivityDelegate,
 
     /// Propose les flux de continuation sur cette activité, en gardant le délégué qui y était. Sans effet répété.
     func install(on activity: NSUserActivity) {
+        let previous = activity.delegate
         lock.withLock {
-            if let current = activity.delegate, current !== self { original = current }
+            if let previous, previous !== self { original = previous }
         }
         activity.supportsContinuationStreams = true
         activity.delegate = self
+        if previous !== self {
+            let previousClass = previous.map { String(describing: type(of: $0)) } ?? "aucun"
+            HandoffLog.logger.info("Envoyeur : flux proposés sur l'activité (délégué précédent : \(previousClass, privacy: .public))")
+        }
     }
 
     /// Ne propose plus les flux et rend le délégué d'origine.
@@ -59,10 +69,12 @@ nonisolated final class HandoffStreamProvider: NSObject, NSUserActivityDelegate,
     }
 
     func userActivity(_ userActivity: NSUserActivity, didReceive inputStream: InputStream, outputStream: OutputStream) {
+        HandoffLog.logger.notice("Envoyeur : l'autre appareil demande la discussion, flux reçus du système")
         let pair = HandoffStreamPair(input: inputStream, output: outputStream)
         // L'identifiant lu est celui que CETTE activité a annoncé, pas celui de la fenêtre aujourd'hui.
         let advertised = (userActivity.userInfo?[HandoffPayload.Key.conversationID] as? String).flatMap { UUID(uuidString: $0) }
         guard let advertised else {
+            HandoffLog.logger.error("Envoyeur : activité sans identifiant de discussion, refus")
             Self.refuse(pair)
             return
         }
@@ -73,17 +85,18 @@ nonisolated final class HandoffStreamProvider: NSObject, NSUserActivityDelegate,
             do {
                 try await HandoffStreamTransfer.serve(over: pair) { provider(advertised) }
             } catch {
-                Self.refuse(pair)
+                // Le canal a déjà fermé les flux : l'autre côté voit une fin franche.
+                HandoffLog.logger.error("Envoyeur : échec du service (\(HandoffLog.describe(error), privacy: .public))")
             }
         }
     }
 
-    /// Ouvre puis ferme : l'autre côté voit une fin de flux franche, pas un silence jusqu'au délai.
+    /// Refus franc SANS appel bloquant : le canal ouvre les flux sur son propre fil puis les ferme ; l'autre côté voit une
+    /// fin de flux, pas un silence jusqu'au délai.
     private static func refuse(_ pair: HandoffStreamPair) {
-        pair.input.open()
-        pair.output.open()
-        pair.input.close()
-        pair.output.close()
+        let channel = HandoffStreamChannel(pair: pair, role: .originator)
+        channel.start()
+        channel.close()
     }
 }
 

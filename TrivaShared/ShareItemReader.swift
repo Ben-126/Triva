@@ -193,26 +193,30 @@ nonisolated enum ShareItemReader {
         return .page(title: ExternalQuerySanitizer.sanitize(title), url: url)
     }
 
-    /// Le résultat du script de prétraitement Safari : un petit plist (titre, adresse). Safari le fournit sous forme
-    /// d'objet (`loadItem`, déprécié mais seul chemin qui rend un dictionnaire ; un avertissement de compilation, rien
-    /// de plus) ; à défaut, on décode les octets du plist (quelques centaines d'octets, plafonnés à 64 Ko).
+    /// Le résultat du script de prétraitement Safari : un petit plist (titre, adresse), plafonné à 64 Ko. Lu par
+    /// `loadObject(ofClass:)` (mission EF : `loadItem(forTypeIdentifier:options:)` est déprécié depuis iOS et macOS 27,
+    /// la doc Apple renvoie à `loadObject`) : le système remet des octets, qu'on décode ensuite. Safari fournit un
+    /// `NSDictionary` (`NSSecureCoding`) : le système le remet ARCHIVÉ (`NSKeyedArchiver`, vérifié par essai) ; à défaut,
+    /// un plist ordinaire.
     @MainActor
     private static func preprocessingResults(of provider: NSItemProvider) async -> [String: Any]? {
-        let identifier = UTType.propertyList.identifier
-        if let item = try? await provider.loadItem(forTypeIdentifier: identifier) as? NSDictionary,
-           let results = item[NSExtensionJavaScriptPreprocessingResultsKey] as? [String: Any] {
-            return results
-        }
-        let data: Data? = await withCheckedContinuation { continuation in
-            _ = provider.loadDataRepresentation(forTypeIdentifier: identifier) { data, _ in
-                continuation.resume(returning: data)
+        let payload: PreprocessingResultsPayload? = await withCheckedContinuation { continuation in
+            _ = provider.loadObject(ofClass: PreprocessingResultsPayload.self) { object, _ in
+                continuation.resume(returning: object as? PreprocessingResultsPayload)
             }
         }
-        guard let data, data.count <= 64 * 1_024,
-              let root = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any] else {
-            return nil
-        }
+        guard let data = payload?.data, data.count <= 64 * 1_024, let root = decodedDictionary(from: data) else { return nil }
         return root[NSExtensionJavaScriptPreprocessingResultsKey] as? [String: Any]
+    }
+
+    /// Un dictionnaire de textes et de nombres, décodé SANS faire confiance aux octets : classes permises limitées
+    /// (décodage sûr), puis le plist ordinaire si ce n'est pas une archive.
+    private static func decodedDictionary(from data: Data) -> [String: Any]? {
+        let allowed: [AnyClass] = [NSDictionary.self, NSArray.self, NSString.self, NSNumber.self, NSNull.self]
+        if let archived = try? NSKeyedUnarchiver.unarchivedObject(ofClasses: allowed, from: data) as? [String: Any] {
+            return archived
+        }
+        return try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any]
     }
 
     @MainActor
@@ -253,5 +257,20 @@ nonisolated enum ShareItemReader {
                 continuation.resume(returning: (object as? NSString).map { $0 as String })
             }
         }
+    }
+}
+
+/// Les octets du plist de prétraitement Safari, tels que le système les remet à `loadObject(ofClass:)`.
+nonisolated final class PreprocessingResultsPayload: NSObject, NSItemProviderReading, @unchecked Sendable {
+    let data: Data
+
+    init(data: Data) {
+        self.data = data
+    }
+
+    static var readableTypeIdentifiersForItemProvider: [String] { [UTType.propertyList.identifier] }
+
+    static func object(withItemProviderData data: Data, typeIdentifier: String) throws -> Self {
+        Self(data: data)
     }
 }

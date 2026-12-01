@@ -12,6 +12,7 @@
 //
 
 import Foundation
+import os
 
 /// Les flux de continuation, tels que le système les donne (ou non).
 protocol HandoffStreamSource: Sendable {
@@ -29,17 +30,35 @@ protocol HandoffConversationImporting {
 }
 
 /// Récupère la discussion par les flux d'une source (le système, ou des tuyaux factices dans les tests).
+///
+/// Mission HF : l'attente des flux est bornée (`streamsTimeout`) ; le système peut ne jamais rappeler.
 struct HandoffStreamFetcher: HandoffConversationFetching {
-    let source: any HandoffStreamSource
-    var timeout: Duration = HandoffStreamTransfer.defaultTimeout
+    /// Le système rend d'ordinaire les flux en moins d'une seconde ; au-delà, l'autre appareil ne répondra pas.
+    nonisolated static let defaultStreamsTimeout: Duration = .seconds(4)
 
-    init(source: any HandoffStreamSource, timeout: Duration = HandoffStreamTransfer.defaultTimeout) {
+    let source: any HandoffStreamSource
+    let timeout: Duration
+    let streamsTimeout: Duration
+
+    init(
+        source: any HandoffStreamSource,
+        timeout: Duration = HandoffStreamTransfer.defaultTimeout,
+        streamsTimeout: Duration = HandoffStreamFetcher.defaultStreamsTimeout
+    ) {
         self.source = source
         self.timeout = timeout
+        self.streamsTimeout = streamsTimeout
     }
 
     func fetch(expectedID: UUID) async throws -> HandoffConversationSnapshot {
-        let streams = try await source.streams()
+        let source = source
+        let streams: HandoffStreamPair
+        do {
+            streams = try await HandoffDeadline.race(timeout: streamsTimeout) { try await source.streams() }
+        } catch HandoffTransferError.timedOut {
+            HandoffLog.logger.error("Receveur : le système n'a pas livré les flux à temps")
+            throw HandoffTransferError.noStreams
+        }
         return try await HandoffStreamTransfer.fetchSnapshot(over: streams, expectedID: expectedID, timeout: timeout)
     }
 }
@@ -60,16 +79,48 @@ enum HandoffReceiver {
     /// « À valider par Ben ».
     static let fallbackNotice = "La discussion n'a pas pu arriver depuis l'autre appareil. Seul le texte de ta question a été repris."
 
+    /// Délai DUR de toute la réception (flux, transfert, enregistrement) : au-delà, le texte seul est repris. Mission HF :
+    /// l'essai réel n'affichait RIEN parce qu'aucun délai ne tenait quand un flux restait bloqué.
+    nonisolated static let hardDeadline: Duration = .seconds(10)
+
     static func receive(
         payload: HandoffPayload,
         fetcher: (any HandoffConversationFetching)?,
         importer: any HandoffConversationImporting,
-        isHeldByAWindow: (UUID) -> Bool
+        isHeldByAWindow: @escaping (UUID) -> Bool,
+        deadline: Duration = HandoffReceiver.hardDeadline
     ) async -> HandoffReceiveResult {
         guard let announcedID = payload.conversationID, let fetcher else { return .draft(payload.draft) }
+        let attempt = Task { @MainActor in
+            await receiveConversation(
+                payload: payload, announcedID: announcedID, fetcher: fetcher, importer: importer, isHeldByAWindow: isHeldByAWindow
+            )
+        }
+        do {
+            return try await HandoffDeadline.race(timeout: deadline) { await attempt.value }
+        } catch HandoffTransferError.timedOut {
+            // L'essai continue peut-être (flux bloqué) : il est annulé, et rien ne sera enregistré après coup.
+            attempt.cancel()
+            HandoffLog.logger.error("Receveur : délai dur atteint, repli sur le texte")
+            return .fellBack(draft: payload.draft)
+        } catch {
+            attempt.cancel()
+            return .cancelled
+        }
+    }
+
+    private static func receiveConversation(
+        payload: HandoffPayload,
+        announcedID: UUID,
+        fetcher: any HandoffConversationFetching,
+        importer: any HandoffConversationImporting,
+        isHeldByAWindow: (UUID) -> Bool
+    ) async -> HandoffReceiveResult {
         do {
             let snapshot = try await fetcher.fetch(expectedID: announcedID)
             guard snapshot.id == announcedID else { return .fellBack(draft: payload.draft) }
+            // Délai dépassé pendant le transfert : la réception a déjà été rendue (repli), on n'enregistre plus rien.
+            try Task.checkCancellation()
             let imported = try importer.importHandoff(snapshot, isHeldByAWindow: isHeldByAWindow(announcedID))
             return .conversation(id: imported.conversationID, draft: payload.draftIsTyped ? payload.draft : nil)
         } catch is CancellationError {
@@ -77,6 +128,7 @@ enum HandoffReceiver {
         } catch HandoffTransferError.cancelled {
             return .cancelled
         } catch {
+            HandoffLog.logger.error("Receveur : la discussion n'est pas arrivée (\(HandoffLog.describe(error), privacy: .public)), repli sur le texte")
             return .fellBack(draft: payload.draft)
         }
     }

@@ -158,8 +158,15 @@ nonisolated final class StoredConversation {
     /// Messages triés par `order` croissant : l'ordre réel de la conversation.
     /// Propriété calculée, donc jamais persistée (la macro `@Model` ne
     /// transforme que les propriétés stockées).
+    ///
+    /// À `order` égal (deux appareils ont posé une question hors ligne, chantier 2.3), le plus ancien
+    /// (`createdAt`) d'abord, puis l'identifiant : un tri total, donc le même sur tous les appareils.
     var orderedMessages: [StoredMessage] {
-        messageList.sorted { $0.order < $1.order }
+        messageList.sorted { lhs, rhs in
+            if lhs.order != rhs.order { return lhs.order < rhs.order }
+            if lhs.createdAt != rhs.createdAt { return lhs.createdAt < rhs.createdAt }
+            return lhs.id.uuidString < rhs.id.uuidString
+        }
     }
 }
 

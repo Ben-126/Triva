@@ -9,6 +9,7 @@
 //
 
 import Foundation
+import os
 
 @MainActor
 final class HandoffInbound {
@@ -23,8 +24,16 @@ final class HandoffInbound {
     init() {}
 
     func receive(_ activity: NSUserActivity, store: ChatHistoryStore) {
-        guard let payload = HandoffRoute.payload(forActivityType: activity.activityType, userInfo: activity.userInfo) else { return }
-        guard duplicateGuard.shouldHandle(key: "\(payload.conversationID?.uuidString ?? "-")|\(payload.draft)", now: Date()) else { return }
+        HandoffLog.logger.notice("Receveur : activité reçue (type reconnu=\(activity.activityType == HandoffPayload.activityType, privacy: .public), \(activity.userInfo?.count ?? 0, privacy: .public) clés)")
+        guard let payload = HandoffRoute.payload(forActivityType: activity.activityType, userInfo: activity.userInfo) else {
+            HandoffLog.logger.error("Receveur : en-tête refusé (version, type ou texte illisible)")
+            return
+        }
+        guard duplicateGuard.shouldHandle(key: "\(payload.conversationID?.uuidString ?? "-")|\(payload.draft)", now: Date()) else {
+            HandoffLog.logger.info("Receveur : même activité reçue deux fois, la seconde est ignorée")
+            return
+        }
+        HandoffLog.logger.notice("Receveur : en-tête lu (discussion annoncée=\(payload.conversationID != nil, privacy: .public), texte tapé=\(payload.draftIsTyped, privacy: .public), \(payload.draft.count, privacy: .public) caractères)")
         // Les flux se demandent ICI, de façon synchrone, avant tout `await` (voir `HandoffActivityStreams`).
         let fetcher = payload.conversationID == nil
             ? nil
@@ -43,17 +52,32 @@ final class HandoffInbound {
 
     private func place(_ result: HandoffReceiveResult) async {
         let routes = HandoffReceiver.routes(for: result)
+        HandoffLog.logger.notice("Receveur : résultat \(Self.describe(result), privacy: .public), \(routes.count, privacy: .public) route(s)")
         guard !routes.isEmpty else { return }
         #if os(macOS)
-        if !HandoffWindowPlacement.shared.placeInForegroundEmptyWindow(routes) {
+        if HandoffWindowPlacement.shared.placeInForegroundEmptyWindow(routes) {
+            HandoffLog.logger.notice("Receveur Mac : posé dans la fenêtre au premier plan (vide)")
+        } else {
+            HandoffLog.logger.notice("Receveur Mac : aucune fenêtre au premier plan vide, nouvelle fenêtre demandée")
             HandoffReceiver.routesForNewWindow(routes).forEach { SystemRouteCenter.shared.submit($0) }
         }
         #else
         routes.forEach { SystemRouteCenter.shared.submit($0) }
+        HandoffLog.logger.notice("Receveur : routes déposées dans la file du système")
         #endif
         if case .fellBack = result {
             try? await Task.sleep(for: Self.noticeDelay)
             HandoffNoticeCenter.shared.post(HandoffReceiver.fallbackNotice)
+        }
+    }
+
+    /// Le cas du résultat, sans son texte.
+    private static func describe(_ result: HandoffReceiveResult) -> String {
+        switch result {
+        case .conversation(_, let draft): draft == nil ? "conversation" : "conversation+texte"
+        case .draft: "texte seul"
+        case .fellBack: "repli sur le texte"
+        case .cancelled: "annulé"
         }
     }
 }

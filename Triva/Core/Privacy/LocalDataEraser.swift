@@ -19,6 +19,9 @@ nonisolated enum LocalDataEraseStep: String, Sendable, Equatable, CaseIterable {
     case systemIntegrations
     /// Une copie temporaire de document joint est restée sur le disque (`AttachmentFileVault.purgeAll`).
     case attachmentCopies
+    /// Synchronisation iCloud allumée (chantier 2.3) : les suppressions n'ont pas été confirmées par iCloud dans le
+    /// délai. Les données sont effacées sur cet appareil ; le fichier local est gardé pour que l'envoi se termine.
+    case iCloud
 }
 
 /// Échec d'au moins une étape de suppression en base. Les autres étapes ont
@@ -84,6 +87,14 @@ extension FavoritesStore: AllDeleting {}
 /// arrêtée AVANT (`beforeErase`), pour qu'elle n'écrive pas dans la base
 /// pendant ou après l'effacement.
 ///
+/// ## Synchronisation iCloud allumée : effacer PARTOUT (décision de Ben, 2026-11-26)
+/// `deleteAllData()` détruit le fichier local SANS envoyer de suppression : iCloud rechargerait tout au lancement
+/// suivant. Quand `storage.syncMode` est iCloud, l'effacement passe donc d'abord par la suppression objet par objet
+/// (qui, elle, se propage à iCloud et aux autres appareils), attend la confirmation de l'envoi (`exportWaiter`, au
+/// plus `exportTimeout`), et SEULEMENT ENSUITE efface le fichier local. Sans confirmation à temps, le fichier local
+/// est gardé (l'envoi se terminera au retour de la connexion) et l'étape `.iCloud` est déclarée en échec. Une
+/// suppression en base qui échoue arrête tout avant l'attente. Synchronisation éteinte : rien ne change.
+///
 /// ## Repli : suppression objet par objet
 /// Si `deleteAllData()` échoue, ou si le stockage ne sait pas se rouvrir
 /// (conteneur injecté : tests, aperçus), chaque store efface ses objets et
@@ -117,12 +128,16 @@ struct LocalDataEraser {
     private let previewDismissDelay: Duration
     private let vaultPurgeCenter: NotificationCenter
     private let systemIntegrations: (any SystemIntegrationsErasing)?
+    private let exportWaiter: (any CloudExportWaiting)?
+    private let exportTimeout: Duration
 
     /// - Parameters:
     ///   - storage: stockage à effacer d'un coup (`deleteAllData()` puis
     ///     conteneur neuf). `nil` : suppression objet par objet seulement.
     ///   - beforeErase: appelée avant tout effacement ; l'app y arrête la
     ///     génération en cours et attend sa fin.
+    ///   - exportWaiter: confirmation de l'envoi des suppressions à iCloud (synchronisation allumée seulement).
+    ///     `nil` avec la synchronisation allumée : l'effacement est déclaré incomplet, jamais « partout ».
     ///   - attachmentVaultRoot: dossier des copies temporaires de pièces jointes
     ///     (Coup d'œil, glisser-déposer), vidé en entier. `nil` : rien n'est
     ///     touché (tests : ne jamais effacer le vrai coffre de la machine).
@@ -137,7 +152,9 @@ struct LocalDataEraser {
         attachmentVaultRoot: URL? = nil,
         previewDismissDelay: Duration = .milliseconds(250),
         vaultPurgeCenter: NotificationCenter = .default,
-        systemIntegrations: (any SystemIntegrationsErasing)? = nil
+        systemIntegrations: (any SystemIntegrationsErasing)? = nil,
+        exportWaiter: (any CloudExportWaiting)? = CloudSyncEventMonitor.shared,
+        exportTimeout: Duration = CloudSyncConfiguration.exportTimeout
     ) {
         self.chatHistory = chatHistory
         self.favorites = favorites
@@ -150,14 +167,20 @@ struct LocalDataEraser {
         self.previewDismissDelay = previewDismissDelay
         self.vaultPurgeCenter = vaultPurgeCenter
         self.systemIntegrations = systemIntegrations
+        self.exportWaiter = exportWaiter
+        self.exportTimeout = exportTimeout
     }
+
+    /// « Tout effacer » efface-t-il PARTOUT (ici, iCloud, autres appareils) ? Vrai seulement quand la synchronisation
+    /// iCloud est allumée. Sert à la confirmation des Réglages (chantier 2.3, K3).
+    var erasesEverywhere: Bool { storage?.syncMode.isICloud ?? false }
 
     /// Joue toutes les étapes puis lève `LocalDataEraseError.incomplete` si une
     /// suppression en base a échoué (jamais d'erreur avalée).
     func eraseAll() async throws(LocalDataEraseError) {
         await beforeErase?()
         await announceVaultPurge()
-        var failed = eraseDatabase()
+        var failed = await eraseDatabase()
         await Self.clearCaches(urlCache: urlCache, discoverCache: discoverCache)
         // Ce que l'app avait publié hors d'elle à partir de l'historique (chantier 2.1) : instantané du widget, boîte
         // de partage, index Spotlight, activités en direct. Après la base : tout en vient.
@@ -197,7 +220,10 @@ struct LocalDataEraser {
 
     /// Efface la base : d'un coup si le stockage le permet, sinon (ou si cela
     /// échoue) objet par objet. Renvoie les étapes restées en échec.
-    private func eraseDatabase() -> [LocalDataEraseStep] {
+    private func eraseDatabase() async -> [LocalDataEraseStep] {
+        if let storage, storage.syncMode.isICloud {
+            return await eraseEverywhere(storage)
+        }
         if let storage {
             do {
                 try storage.eraseAllData()
@@ -209,6 +235,25 @@ struct LocalDataEraser {
             }
         }
         return eraseObjectByObject()
+    }
+
+    /// Synchronisation allumée : suppression objet par objet, attente de l'export, puis fichier local.
+    private func eraseEverywhere(_ storage: TrivaStorage) async -> [LocalDataEraseStep] {
+        let failed = eraseObjectByObject()
+        guard failed.isEmpty else { return failed }
+        // Pris APRÈS la sauvegarde des suppressions : seul un export démarré ensuite les contient.
+        let deletedAt = Date.now
+        guard let exportWaiter, await exportWaiter.waitForExport(startedAfter: deletedAt, timeout: exportTimeout) else {
+            return [.iCloud]
+        }
+        do {
+            try storage.eraseAllData()
+        } catch {
+            // Les objets sont déjà supprimés et l'envoi est confirmé : un fichier qui garde des pages libres n'est
+            // pas un échec de l'effacement, on le journalise seulement.
+            Self.logger.error("Effacement du fichier local impossible après l'envoi : \(String(describing: error), privacy: .private)")
+        }
+        return []
     }
 
     private func eraseObjectByObject() -> [LocalDataEraseStep] {

@@ -12,6 +12,8 @@
 //  - Dynamic Island étendue : le symbole est plus grand et écarté du bord par les marges prévues par l'API
 //    (`contentMargins`), et le texte est aligné à gauche dans une seule région (plus de région centrale, qui se place
 //    SOUS la caméra et centre son contenu) ;
+//  Mission EF (essai de Ben, 01/12) : marges de l'île déployée portées à 24 pt (côtés et bas) : la première lettre de
+//  la question n'est plus coupée par le coin arrondi (`SearchActivityLayout`, testé).
 //  - la question vient de l'ÉTAT de l'activité (`state.question`) : absente quand le réglage « Afficher la question »
 //    est éteint, et alors rien ne la remplace.
 //
@@ -37,16 +39,19 @@ struct SearchLiveActivity: Widget {
                     TrivaActivitySymbol(size: SearchActivityMetrics.expandedSymbol)
                         .accessibilityHidden(true)
                 }
-                .contentMargins([.leading, .top], SearchActivityMetrics.expandedMargin)
+                .contentMargins(.leading, SearchActivityMetrics.expandedSideMargin)
+                .contentMargins(.top, SearchActivityMetrics.expandedTopMargin)
                 DynamicIslandExpandedRegion(.trailing) {
                     SearchActivityStatusGlyph(state: state)
                         .font(.title2)
                 }
-                .contentMargins([.trailing, .top], SearchActivityMetrics.expandedMargin)
+                .contentMargins(.trailing, SearchActivityMetrics.expandedSideMargin)
+                .contentMargins(.top, SearchActivityMetrics.expandedTopMargin)
                 DynamicIslandExpandedRegion(.bottom) {
                     SearchActivityTextBlock(state: state, questionFont: .callout)
                 }
-                .contentMargins([.leading, .trailing, .bottom], SearchActivityMetrics.expandedMargin)
+                .contentMargins([.leading, .trailing], SearchActivityMetrics.expandedSideMargin)
+                .contentMargins(.bottom, SearchActivityMetrics.expandedBottomMargin)
             } compactLeading: {
                 TrivaActivitySymbol(size: SearchActivityMetrics.compactSymbol)
                     .accessibilityLabel(state.statusText)
@@ -67,8 +72,12 @@ private enum SearchActivityMetrics {
     static let compactSymbol: CGFloat = 24
     static let minimalSymbol: CGFloat = 24
     static let lockScreenSymbol: CGFloat = 24
-    /// Marge égale entre le contenu et le bord arrondi de l'île (HIG : marges concentriques, rien ne touche l'arrondi).
-    static let expandedMargin: CGFloat = 16
+    /// Marges du contenu de l'île déployée (`SearchActivityLayout`, testées). Mission EF (essai de Ben, 01/12) : à 16 pt
+    /// à gauche et en bas, le coin du texte tombait sur le bord arrondi de l'île, qui coupait la première lettre de la
+    /// question (« Salut » devenait « 'alut »). 24 pt : le coin du texte reste à l'intérieur du quart de cercle.
+    static let expandedSideMargin = CGFloat(SearchActivityLayout.expandedSideMargin)
+    static let expandedTopMargin = CGFloat(SearchActivityLayout.expandedTopMargin)
+    static let expandedBottomMargin = CGFloat(SearchActivityLayout.expandedBottomMargin)
 }
 
 /// Le symbole de Triva (asset `TrivaSymbol`, rendu en modèle : il prend la teinte). Taille fixe, jamais rognée.

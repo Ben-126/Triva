@@ -111,7 +111,8 @@ nonisolated protocol MediaSearching: Sendable {
 /// Recherche média du pipeline : SearXNG interrogé avec la reformulation du
 /// classifieur (`SearchOrchestrator.effectiveQuery`), puis le filtrage des
 /// services de 1.6 (`filterAndMap` : `https` strict, titre non vide, 10
-/// résultats).
+/// résultats), après écartement des résultats sans rapport avec la requête
+/// (`MediaRelevance`, mission EF).
 ///
 /// Pourquoi pas `ImageSearchService.search` / `VideoSearchService.search` :
 /// chacun commence par un appel LLM de reformulation
@@ -140,11 +141,11 @@ nonisolated struct SearXNGMediaSearcher: MediaSearching {
 
     func searchImages(query: String) async throws -> [ImageSearchResult] {
         let response = try await failoverManager.search(query: query, options: Self.imageSearchOptions)
-        return await ImageSearchService.filterAndMap(response.results, maxResults: maxResults)
+        return await ImageSearchService.filterAndMap(response.results, maxResults: maxResults, relevantTo: query)
     }
 
     func searchVideos(query: String) async throws -> [VideoSearchResult] {
         let response = try await failoverManager.search(query: query, options: Self.videoSearchOptions)
-        return await VideoSearchService.filterAndMap(response.results, maxResults: maxResults)
+        return await VideoSearchService.filterAndMap(response.results, maxResults: maxResults, relevantTo: query)
     }
 }

@@ -56,10 +56,11 @@ nonisolated enum TrivaModelContainerError: Error, Sendable, Equatable {
 /// À l'inverse, les modèles (`StoredConversation` & co.) sont `nonisolated` :
 /// justification complète en tête de `ChatHistoryModels.swift`.
 ///
-/// ## Stockage 100 % local, sans iCloud
+/// ## Stockage local par défaut, iCloud prêt à brancher (chantier 2.3)
 /// `cloudKitDatabase: .none` est explicite et non un défaut subi : la
-/// synchronisation iCloud privée n'est envisagée qu'en V2, et seulement en
-/// opt-in (décision de Ben, plan 1.9). De même `groupContainer: .none` :
+/// synchronisation iCloud privée est un opt-in (décision de Ben, plan 1.9), et
+/// `.private(id)` n'est utilisé que si `CloudSyncMode` le décide, donc jamais tant que
+/// `CloudSyncConfiguration.containerIdentifier` est `nil`. De même `groupContainer: .none` :
 /// aucune extension ni widget système ne partage cette base aujourd'hui, et un
 /// app group demanderait un entitlement supplémentaire pour rien.
 @MainActor
@@ -105,11 +106,20 @@ enum TrivaModelContainer {
     /// `.unavailable`, la Bibliothèque et les Favoris affichent une erreur avec
     /// « Réessayer », et rien n'est écrit dans le vide. L'app reste utilisable
     /// pour la recherche. Le fichier sur disque n'est jamais touché.
-    static let sharedStorage = TrivaStorage(opener: { try makeOnDisk() })
+    ///
+    /// Mode de synchronisation au lancement (chantier 2.3) : `.localOnly` tant que
+    /// `CloudSyncConfiguration.containerIdentifier` est `nil`, quelle que soit la préférence.
+    static let sharedStorage = TrivaStorage(
+        modeOpener: { try makeOnDisk(mode: $0) },
+        initialMode: CloudSyncMode.launchMode(
+            containerID: CloudSyncConfiguration.containerIdentifier,
+            userWantsSync: CloudSyncPreference().isEnabled
+        )
+    )
 
     /// Conteneur persistant sur disque, celui de l'utilisateur.
-    static func makeOnDisk() throws -> ModelContainer {
-        try make(isStoredInMemoryOnly: false)
+    static func makeOnDisk(mode: CloudSyncMode = .localOnly) throws -> ModelContainer {
+        try make(isStoredInMemoryOnly: false, mode: mode)
     }
 
     /// Conteneur **en mémoire**, à utiliser par TOUS les tests.
@@ -125,16 +135,31 @@ enum TrivaModelContainer {
         try make(isStoredInMemoryOnly: true)
     }
 
-    private static func make(isStoredInMemoryOnly: Bool) throws -> ModelContainer {
-        let schema = Schema(models)
-        let configuration = ModelConfiguration(
+    /// Base CloudKit correspondant au mode : `.none` en local, `.private(id)` en synchronisation (chantier 2.3).
+    /// **Même fichier, même `configurationName`** dans les deux cas : changer de mode ne déplace rien.
+    static func cloudKitDatabase(for mode: CloudSyncMode) -> ModelConfiguration.CloudKitDatabase {
+        switch mode {
+        case .localOnly: .none
+        case .iCloud(let containerID): .private(containerID)
+        }
+    }
+
+    /// Configuration du conteneur. Interne pour que les tests vérifient le choix de la base SANS ouvrir de conteneur
+    /// iCloud (impossible sans entitlement).
+    static func configuration(mode: CloudSyncMode, isStoredInMemoryOnly: Bool) -> ModelConfiguration {
+        ModelConfiguration(
             configurationName,
-            schema: schema,
+            schema: Schema(models),
             isStoredInMemoryOnly: isStoredInMemoryOnly,
             allowsSave: true,
             groupContainer: .none,
-            cloudKitDatabase: .none
+            cloudKitDatabase: cloudKitDatabase(for: mode)
         )
+    }
+
+    private static func make(isStoredInMemoryOnly: Bool, mode: CloudSyncMode = .localOnly) throws -> ModelContainer {
+        let schema = Schema(models)
+        let configuration = configuration(mode: mode, isStoredInMemoryOnly: isStoredInMemoryOnly)
 
         do {
             return try ModelContainer(for: schema, configurations: configuration)

@@ -82,7 +82,7 @@ struct VideoSearchService: Sendable {
             options: SearXNGSearchOptions(categories: ["videos"], engines: ["youtube"])
         )
 
-        return Self.filterAndMap(response.results, maxResults: maxResults)
+        return Self.filterAndMap(response.results, maxResults: maxResults, relevantTo: reformulatedQuery)
     }
 
     /// Fonction pure et testable séparément du réseau. Port de la boucle
@@ -96,8 +96,11 @@ struct VideoSearchService: Sendable {
     /// certains engines). Rester fidèle au champ exact évite de récupérer une
     /// vignette absente sur des résultats YouTube où seul `thumbnail` est
     /// rempli.
-    static func filterAndMap(_ results: [SearXNGSearchResult], maxResults: Int) -> [VideoSearchResult] {
-        let mapped = results.compactMap { result -> VideoSearchResult? in
+    ///
+    /// `query` (mission EF) : voir `ImageSearchService.filterAndMap`.
+    static func filterAndMap(_ results: [SearXNGSearchResult], maxResults: Int, relevantTo query: String? = nil) -> [VideoSearchResult] {
+        let candidates = query.map { MediaRelevance.ranked(results, for: $0) } ?? results
+        let mapped = candidates.compactMap { result -> VideoSearchResult? in
             let trimmedTitle = result.title.trimmingCharacters(in: .whitespacesAndNewlines)
             guard
                 !trimmedTitle.isEmpty,

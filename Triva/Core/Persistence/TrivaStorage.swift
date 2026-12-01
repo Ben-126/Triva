@@ -45,6 +45,12 @@ final class TrivaStorage {
     enum State: Equatable, Sendable {
         case ready
         case unavailable(reason: String)
+
+        /// Raison technique de l'indisponibilité (vide si prêt).
+        var unavailableReason: String {
+            if case .unavailable(let reason) = self { return reason }
+            return ""
+        }
     }
 
     /// Titre de l'écran d'erreur. Validé par Ben le 2026-11-18.
@@ -82,8 +88,15 @@ final class TrivaStorage {
     /// fenêtres.
     private(set) var generation = 0
 
+    /// Mode de synchronisation de la base ouverte (chantier 2.3). `.localOnly` tant que l'app n'a pas de conteneur
+    /// iCloud (`CloudSyncConfiguration.containerIdentifier == nil`).
+    private(set) var syncMode: CloudSyncMode
+
+    /// Incrémenté à chaque changement venu d'iCloud (`noteRemoteChange()`) : les stores l'ajoutent à leur `revision`.
+    private(set) var remoteChangeCount = 0
+
     private var opened: ModelContainer?
-    private let opener: (@MainActor () throws -> ModelContainer)?
+    private let opener: (@MainActor (CloudSyncMode) throws -> ModelContainer)?
     private let retryDelaysMilliseconds: [Int]
     private let pause: @MainActor (Int) -> Void
     private let dataDeleter: @MainActor (ModelContainer) throws -> Void
@@ -92,6 +105,7 @@ final class TrivaStorage {
     /// stores. Ne peut pas être indisponible, donc `retry()` n'a rien à faire.
     init(container: ModelContainer) {
         self.state = .ready
+        self.syncMode = .localOnly
         self.opener = nil
         self.retryDelaysMilliseconds = []
         self.pause = { _ in }
@@ -99,7 +113,7 @@ final class TrivaStorage {
         adopt(container)
     }
 
-    /// Stockage ouvert par `opener`, avec des tentatives automatiques :
+    /// Stockage ouvert par `opener` (toujours en mode local), avec des tentatives automatiques :
     /// `retryDelaysMilliseconds.count + 1` essais, séparés par ces pauses.
     /// Les pauses bloquent le fil appelant ; elles n'ont lieu que si l'ouverture
     /// échoue, donc jamais sur le chemin normal.
@@ -109,13 +123,33 @@ final class TrivaStorage {
     ///     que les tests n'attendent rien.
     ///   - dataDeleter: effacement complet du conteneur ; `deleteAllData()` en
     ///     production, remplaçable par les tests pour simuler son échec.
-    init(
+    convenience init(
         opener: @escaping @MainActor () throws -> ModelContainer,
         retryDelaysMilliseconds: [Int] = TrivaStorage.defaultRetryDelaysMilliseconds,
         pause: @escaping @MainActor (Int) -> Void = { Thread.sleep(forTimeInterval: Double($0) / 1000) },
         dataDeleter: @escaping @MainActor (ModelContainer) throws -> Void = { $0.deleteAllData() }
     ) {
-        self.opener = opener
+        self.init(
+            modeOpener: { _ in try opener() },
+            initialMode: .localOnly,
+            retryDelaysMilliseconds: retryDelaysMilliseconds,
+            pause: pause,
+            dataDeleter: dataDeleter
+        )
+    }
+
+    /// Comme `init(opener:)`, mais l'ouvreur reçoit le mode de synchronisation à utiliser (chantier 2.3) : il rend un
+    /// conteneur `cloudKitDatabase: .none` pour `.localOnly`, `.private(id)` pour `.iCloud`. `initialMode` est le mode
+    /// du lancement ; `applySyncMode(_:)` le change ensuite en rouvrant la base.
+    init(
+        modeOpener: @escaping @MainActor (CloudSyncMode) throws -> ModelContainer,
+        initialMode: CloudSyncMode = .localOnly,
+        retryDelaysMilliseconds: [Int] = TrivaStorage.defaultRetryDelaysMilliseconds,
+        pause: @escaping @MainActor (Int) -> Void = { Thread.sleep(forTimeInterval: Double($0) / 1000) },
+        dataDeleter: @escaping @MainActor (ModelContainer) throws -> Void = { $0.deleteAllData() }
+    ) {
+        self.opener = modeOpener
+        self.syncMode = initialMode
         self.dataDeleter = dataDeleter
         self.retryDelaysMilliseconds = retryDelaysMilliseconds
         self.pause = pause
@@ -212,10 +246,53 @@ final class TrivaStorage {
         if let deletionError { throw .deleteFailed(deletionError) }
     }
 
+    // MARK: - Mode de synchronisation (chantier 2.3)
+
+    /// Pourquoi le mode de synchronisation n'a pas pu changer.
+    enum SyncModeError: Error, Equatable, Sendable {
+        /// Conteneur injecté (tests, aperçus) : pas d'ouvreur pour rouvrir la base.
+        case reopeningNotSupported
+        /// Base indisponible : on ne change rien tant qu'elle n'est pas ouverte.
+        case storageUnavailable
+        /// La base n'a pas pu être rouverte dans le nouveau mode ; l'ancien mode est rétabli.
+        case reopenFailed(String)
+    }
+
+    /// Rouvre la base dans un autre mode de synchronisation. **Même fichier, même nom de configuration** : allumer la
+    /// synchronisation ne déplace ni ne copie rien. Jamais deux conteneurs sur le même fichier : l'ancien est relâché
+    /// avant l'ouverture du neuf (même chemin que `eraseAllData()`).
+    ///
+    /// Si l'ouverture dans le nouveau mode échoue, l'ancien mode est rouvert (les données locales ne sont jamais
+    /// touchées) et `reopenFailed` est levée. Mode déjà actif : rien n'est rouvert.
+    func applySyncMode(_ mode: CloudSyncMode) throws(SyncModeError) {
+        guard syncMode != mode else { return }
+        guard opener != nil else { throw .reopeningNotSupported }
+        guard opened != nil else { throw .storageUnavailable }
+        let previous = syncMode
+        opened = nil
+        syncMode = mode
+        state = .unavailable(reason: "réouverture pour changer de mode de synchronisation")
+        openWithRetries()
+        if isAvailable {
+            generation += 1
+            return
+        }
+        let reason = state.unavailableReason
+        syncMode = previous
+        openWithRetries()
+        generation += 1
+        throw .reopenFailed(reason)
+    }
+
+    /// Des données d'un autre appareil sont arrivées : les stores incrémentent leur `revision`.
+    func noteRemoteChange() {
+        remoteChangeCount += 1
+    }
+
     private func attemptOpening() -> Bool {
         guard let opener else { return false }
         do {
-            adopt(try opener())
+            adopt(try opener(syncMode))
             return true
         } catch {
             let reason = (error as? TrivaModelContainerError)?.diagnosticDescription ?? String(describing: error)

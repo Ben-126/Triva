@@ -95,6 +95,20 @@ struct SearchActivityStageTests {
         #expect(SearchActivityStage.next(state(.thinking, 4), event: .writing) == state(.writing, 4))
     }
 
+    @Test("Une salutation (« Salut, ça va »), sans recherche ni source : réflexion jusqu'au premier mot, puis rédaction, puis prête")
+    func greetingWithoutSearch() {
+        var current = SearchActivityStage.next(.initial, event: .started(question: "Salut, ça va", conversationID: nil))
+        #expect(current.stage == .thinking)
+        // Aucune recherche annoncée, zéro source : l'étape reste « Réflexion » (jusqu'à ce que le modèle écrive).
+        current = SearchActivityStage.next(current, event: .sources(count: 0))
+        #expect(current.stage == .thinking)
+        current = SearchActivityStage.next(current, event: .writing)
+        #expect(current.stage == .writing)
+        #expect(current.statusText == "Rédaction…")
+        current = SearchActivityStage.next(current, event: .completed)
+        #expect(current.stage == .ready)
+    }
+
     @Test("La réflexion du modèle suit la lecture des sources : « Réflexion », le nombre de sources reste")
     func modelReasoning() {
         #expect(SearchActivityStage.next(state(.reading, 4), event: .reasoning) == state(.thinking, 4))

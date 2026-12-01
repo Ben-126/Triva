@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import os
 #if os(macOS)
 import AppKit
 #elseif os(iOS)
@@ -46,7 +47,14 @@ final class WindowFocusHandle {
         #if os(macOS)
         guard let window else { return false }
         if window.isMiniaturized { window.deminiaturize(nil) }
-        window.makeKeyAndOrderFront(nil)
+        // Mission HF : `makeKeyWindow` sur une fenêtre qui ne peut pas devenir clé (fenêtre d'effet de verre d'AppKit, constaté
+        // dans la console de Ben) est refusé par AppKit avec un avertissement : on se contente alors de la ramener devant.
+        if window.canBecomeKey {
+            window.makeKeyAndOrderFront(nil)
+        } else {
+            HandoffLog.logger.info("Fenêtre \(String(describing: type(of: window)), privacy: .public) ne peut pas devenir clé : ramenée devant seulement")
+            window.orderFront(nil)
+        }
         NSApp.activate()
         return true
         #elseif os(iOS)
@@ -76,7 +84,17 @@ private struct WindowFocusAnchor: NSViewRepresentable {
 
     func updateNSView(_ nsView: AnchorView, context: Context) {
         nsView.handle = handle
-        nsView.handle.window = nsView.window
+        nsView.handle.window = Self.hostWindow(of: nsView.window)
+    }
+
+    /// La fenêtre qui porte vraiment la coquille : une fenêtre d'AppKit qui ne peut pas devenir clé (effet de verre, fenêtre
+    /// enfant) renvoie à sa fenêtre parente, celle que l'utilisateur voit.
+    static func hostWindow(of window: NSWindow?) -> NSWindow? {
+        var candidate = window
+        while let current = candidate, !current.canBecomeKey, let parent = current.parent ?? current.sheetParent {
+            candidate = parent
+        }
+        return candidate
     }
 
     final class AnchorView: NSView {
@@ -92,7 +110,7 @@ private struct WindowFocusAnchor: NSViewRepresentable {
 
         override func viewDidMoveToWindow() {
             super.viewDidMoveToWindow()
-            handle.window = window
+            handle.window = WindowFocusAnchor.hostWindow(of: window)
         }
     }
 }

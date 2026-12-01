@@ -128,6 +128,10 @@ struct SettingsView: View {
                 storageSection
                 // Recherche de l'appareil, widget, activité en direct, Raccourcis (chantier 2.1).
                 SystemIntegrationsSection()
+                // Synchronisation iCloud (chantier 2.3, K3) : cachée tant qu'il n'y a pas de conteneur CloudKit.
+                if CloudSyncSectionPresentation.isVisible(containerIdentifier: CloudSyncConfiguration.containerIdentifier) {
+                    CloudSyncSection()
+                }
                 #if os(macOS)
                 MacSettingsSection()
                 #endif

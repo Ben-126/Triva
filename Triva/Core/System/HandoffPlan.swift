@@ -32,6 +32,13 @@ nonisolated enum HandoffPlan {
             ?? HandoffPayload(draft: lastQuestion, conversationID: sharedID, draftIsTyped: false)
     }
 
+    /// Mission HF (essai réel du 01/12) : l'icône Handoff restait proposée sur le Mac après avoir quitté Triva sur l'iPhone.
+    /// On n'annonce donc que pendant que la fenêtre est au premier plan (scène `active`) ; dès qu'elle passe en arrière-plan
+    /// (ou que la conversation est fermée et la barre vide : plus de contenu), l'activité n'est plus annoncée.
+    static func shouldAdvertise(hasPayload: Bool, isSceneActive: Bool) -> Bool {
+        hasPayload && isSceneActive
+    }
+
     /// Vrai si une activité doit être annoncée au système.
     static func isActive(isEnabled: Bool, draft: String?, lastQuestion: String?) -> Bool {
         payload(isEnabled: isEnabled, draft: draft, lastQuestion: lastQuestion, conversationID: nil) != nil

@@ -166,7 +166,7 @@ final class ChatHistoryStore {
     /// après un échec. Voir « Signal de changement » ci-dessus. Calculé :
     /// personne d'autre que le store et le stockage ne décide qu'un changement
     /// a eu lieu.
-    var revision: Int { writeCount + storage.generation }
+    var revision: Int { writeCount + storage.generation + storage.remoteChangeCount }
 
     private var writeCount = 0
 

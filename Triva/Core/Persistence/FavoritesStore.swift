@@ -120,7 +120,7 @@ final class FavoritesStore {
 
     /// Compteur d'écritures réussies et d'ouvertures réussies du stockage,
     /// signal de rafraîchissement des vues.
-    var revision: Int { writeCount + storage.generation }
+    var revision: Int { writeCount + storage.generation + storage.remoteChangeCount }
 
     private var writeCount = 0
 
@@ -139,7 +139,8 @@ final class FavoritesStore {
 
     /// Contexte unique de l'app, ou `storageUnavailable` : toute lecture et
     /// toute écriture passent par ici.
-    private func readyContext() throws -> ModelContext {
+    /// Interne (et non `private`) pour `FavoritesStore+Deduplication.swift`.
+    func readyContext() throws -> ModelContext {
         guard let context = storage.context else { throw FavoritesStoreError.storageUnavailable }
         return context
     }
@@ -427,7 +428,8 @@ final class FavoritesStore {
 
     // MARK: - Sauvegarde
 
-    private func save(operation: String) throws {
+    /// Interne (et non `private`) pour `FavoritesStore+Deduplication.swift`.
+    func save(operation: String) throws {
         let context = try readyContext()
         do {
             try context.save()

@@ -7,11 +7,15 @@
 //  arrière-plan de la coquille : elle lit le brouillon, qui change à chaque frappe, et la coquille entière n'a pas à être
 //  réévaluée pour autant.
 //
+//  Mission HF (01/12) : on n'annonce que pendant que la fenêtre est au premier plan (scène `active`, `HandoffPlan.shouldAdvertise`) :
+//  l'essai réel montrait l'icône encore proposée sur le Mac après avoir quitté Triva sur l'iPhone. Chaque bascule est journalisée.
+//
 //  Portée : la fenêtre (scène) qui porte la vue. Plusieurs fenêtres (iPad, Mac) : seule la fenêtre active est proposée
 //  aux autres appareils, c'est le comportement documenté de `userActivity(_:isActive:_:)`.
 //
 
 import SwiftUI
+import os
 
 /// Ce que la fenêtre sait dire de sa question en cours.
 struct HandoffAdvertiser: View {
@@ -45,10 +49,14 @@ struct HandoffAdvertiser: View {
             lastQuestion: chat?.messages.last(where: { $0.role == .user })?.text,
             conversationID: chat?.currentConversationID
         )
+        let isAdvertising = HandoffPlan.shouldAdvertise(hasPayload: payload != nil, isSceneActive: scenePhase == .active)
         Color.clear
             .frame(width: 0, height: 0)
             .accessibilityHidden(true)
-            .advertisesHandoff(payload, provider: provider)
+            .advertisesHandoff(isAdvertising ? payload : nil, provider: provider)
+            .onChange(of: isAdvertising, initial: true) { _, advertising in
+                HandoffLog.logger.notice("Annonce : \(advertising ? "active" : "arrêtée", privacy: .public) (contenu=\(payload != nil, privacy: .public), réglage=\(isEnabled, privacy: .public), scène=\(String(describing: scenePhase), privacy: .public), discussion proposée=\(payload?.conversationID != nil, privacy: .public))")
+            }
             .onAppear { showPendingNotice() }
             .onChange(of: HandoffNoticeCenter.shared.revision) { showPendingNotice() }
             .onChange(of: scenePhase) { showPendingNotice() }
