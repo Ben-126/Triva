@@ -28,11 +28,18 @@ struct LicensesView: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             case .failed:
                 // Validé par Ben le 2026-11-18 (texte légal)
-                ContentUnavailableView(
-                    "Licences indisponibles",
-                    systemImage: "doc.text",
-                    description: Text("Impossible de lire la liste des licences. Elle est aussi publiée sur la page Licences du site de Triva.")
-                )
+                ContentUnavailableView {
+                    Label {
+                        Text("Licences indisponibles", comment: "LÉGAL — Titre affiché quand la liste des licences ne peut pas être lue.")
+                    } icon: {
+                        Image(systemName: "doc.text")
+                    }
+                } description: {
+                    Text(
+                        "Impossible de lire la liste des licences. Elle est aussi publiée sur la page Licences du site de Triva.",
+                        comment: "LÉGAL — Explication affichée quand la liste des licences ne peut pas être lue : elle existe aussi sur le site web de Triva, page « Licences »."
+                    )
+                }
             case .loaded(let catalog):
                 list(catalog)
             }
@@ -77,7 +84,7 @@ struct LicensesView: View {
                 }
             }
         }
-        .searchable(text: $query, prompt: "Rechercher")
+        .searchable(text: $query, prompt: Text("Rechercher", comment: "Texte indicatif du champ de recherche de la liste des licences."))
         .overlay {
             if sections.isEmpty {
                 ContentUnavailableView.search(text: query)
@@ -122,10 +129,16 @@ struct LicenseDetailView: View {
                 }
 
                 if let notice = entry.notice {
-                    block(title: "Avis (NOTICE)", text: notice)
+                    block(
+                        title: String(localized: "Avis (NOTICE)", comment: "LÉGAL — Titre du bloc qui reproduit le fichier NOTICE d'une bibliothèque (obligation de la licence Apache 2.0). « NOTICE » est le nom du fichier : le garder."),
+                        text: notice
+                    )
                 }
                 if let text = entry.licenseText {
-                    block(title: "Texte de la licence", text: text)
+                    block(
+                        title: String(localized: "Texte de la licence", comment: "LÉGAL — Titre du bloc qui reproduit le texte intégral d'une licence (en anglais, tel que publié par les auteurs)."),
+                        text: text
+                    )
                 }
             }
             .padding(20)

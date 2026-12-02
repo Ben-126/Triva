@@ -33,7 +33,9 @@ struct AdvancedSettingsView: View {
                 NavigationLink(value: SettingsRoute.searxngInstances) {
                     LabeledContent(
                         "Instances SearXNG",
-                        value: instanceStore.isCustomized ? "Personnalisées" : "Par défaut"
+                        value: instanceStore.isCustomized
+                            ? String(localized: "Personnalisées", comment: "Valeur de la ligne « Instances SearXNG » quand l'utilisateur a modifié la liste des instances de recherche.")
+                            : String(localized: "Par défaut", comment: "Valeur de la ligne « Instances SearXNG » quand la liste des instances de recherche n'a pas été modifiée.")
                     )
                 }
                 .accessibilityIdentifier("settings.searxngInstances")
@@ -45,15 +47,17 @@ struct AdvancedSettingsView: View {
             }
 
             Section {
-                Toggle("Filtrer les contenus pour adultes", isOn: $safeSearchEnabled)
+                Toggle(isOn: $safeSearchEnabled) {
+                    Text("Filtrer les contenus pour adultes", comment: "Interrupteur des réglages avancés : masque les contenus pour adultes dans les recherches web (filtre « SafeSearch »).")
+                }
                     .accessibilityIdentifier("settings.safeSearch")
             } footer: {
                 // Validé par Ben le 2026-11-18 (texte légal)
-                Text("Masque les résultats et images pour adultes dans les recherches.")
+                Text("Masque les résultats et images pour adultes dans les recherches.", comment: "LÉGAL — Explication sous l'interrupteur du filtre pour adultes : ce que le filtre fait.")
             }
         }
         .formStyle(.grouped)
-        .navigationTitle("Avancé")
+        .navigationTitle(Text("Avancé", comment: "Titre de la page des réglages avancés de la recherche (instances SearXNG, filtre pour adultes). « Réglages » = les Réglages de Triva."))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif

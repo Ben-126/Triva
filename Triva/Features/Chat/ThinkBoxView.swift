@@ -83,11 +83,11 @@ nonisolated enum ThinkBoxPresentation {
 
     /// Ce que VoiceOver annonce en premier, quel que soit l'état : la valeur
     /// (`accessibilityValue`) dit ensuite « replié » ou « déplié ».
-    static let accessibilityLabel = "Raisonnement"
+    static let accessibilityLabel = String(localized: "Raisonnement", comment: "Nom du bloc dépliable qui montre le raisonnement de l'IA (comment elle a réfléchi avant de répondre) : titre de son en-tête quand la durée est inconnue, et libellé VoiceOver (nom, pas un verbe).")
 
     /// Libellé d'un raisonnement terminé dont on ne connaît pas la durée
     /// (historique, bloc arrivé d'un coup) : sobre, sans chiffre inventé.
-    static let unknownDurationTitle = "Raisonnement"
+    static let unknownDurationTitle = String(localized: "Raisonnement", comment: "Nom du bloc dépliable qui montre le raisonnement de l'IA (comment elle a réfléchi avant de répondre) : titre de son en-tête quand la durée est inconnue, et libellé VoiceOver (nom, pas un verbe).")
 
     /// Nombre maximum de caractères examinés, en partant de la FIN, pour
     /// l'aperçu d'une ligne. Une phrase de raisonnement fait en général 100 à
@@ -99,7 +99,9 @@ nonisolated enum ThinkBoxPresentation {
 
     /// Espace insécable entre un nombre et son unité (typographie française,
     /// même choix que `WeatherWidgetPresentation`) : « 12 » et « s » ne se
-    /// retrouvent jamais sur deux lignes.
+    /// retrouvent jamais sur deux lignes. Les clés de `durationText` portent
+    /// cette même espace, écrite en dur (une clé localisée est un littéral) ;
+    /// la constante reste la référence des tests.
     static let numberUnitSeparator = "\u{00A0}"
 
     private static let sentenceTerminators: Set<Character> = [".", "!", "?", "…"]
@@ -132,26 +134,44 @@ nonisolated enum ThinkBoxPresentation {
         let total = max(0, seconds)
         let minutes = total / 60
         let remainder = total % 60
-        guard minutes > 0 else { return "\(remainder)\(numberUnitSeparator)s" }
-        guard remainder > 0 else { return "\(minutes)\(numberUnitSeparator)min" }
-        return "\(minutes)\(numberUnitSeparator)min \(remainder)\(numberUnitSeparator)s"
+        guard minutes > 0 else {
+            return String(localized: "\(remainder)\u{00A0}s", comment: "Durée de réflexion de l'IA en secondes, avec une espace insécable avant l'unité ; %lld = nombre de secondes (par exemple « 12 s »).")
+        }
+        guard remainder > 0 else {
+            return String(localized: "\(minutes)\u{00A0}min", comment: "Durée de réflexion de l'IA en minutes pleines, avec une espace insécable avant l'unité ; %lld = nombre de minutes (par exemple « 2 min »).")
+        }
+        return String(localized: "\(minutes)\u{00A0}min \(remainder)\u{00A0}s", comment: "Durée de réflexion de l'IA en minutes et secondes, avec des espaces insécables avant les unités ; le premier %lld = minutes, le second = secondes (par exemple « 1 min 5 s »).")
     }
 
     /// « 12 secondes », « 1 minute 5 secondes » : en toutes lettres pour
     /// VoiceOver, qui lirait « s » comme une lettre. Singulier sous 2
     /// (« 1 seconde »), règle française.
-    static func spokenDuration(seconds: Int) -> String {
+    ///
+    /// `locale` : la langue de l'interface, qui décide du singulier. En français, 0 et 1 sont
+    /// singuliers (« 0 seconde ») ; ailleurs seul 1 l'est (« 0 seconds »).
+    static func spokenDuration(seconds: Int, locale: Locale = interfaceLanguage) -> String {
         let total = max(0, seconds)
         let minutes = total / 60
         let remainder = total % 60
-        let secondsText = spokenQuantity(remainder, singular: "seconde", plural: "secondes")
+        let secondsText = isSingular(remainder, locale: locale)
+            ? String(localized: "\(remainder) seconde", comment: "Durée lue à voix haute par VoiceOver, au singulier ; %lld = nombre de secondes (par exemple « 1 seconde »).")
+            : String(localized: "\(remainder) secondes", comment: "Durée lue à voix haute par VoiceOver, au pluriel ; %lld = nombre de secondes (par exemple « 12 secondes »).")
         guard minutes > 0 else { return secondsText }
-        let minutesText = spokenQuantity(minutes, singular: "minute", plural: "minutes")
-        return remainder > 0 ? "\(minutesText) \(secondsText)" : minutesText
+        let minutesText = isSingular(minutes, locale: locale)
+            ? String(localized: "\(minutes) minute", comment: "Durée lue à voix haute par VoiceOver, au singulier ; %lld = nombre de minutes (par exemple « 1 minute »).")
+            : String(localized: "\(minutes) minutes", comment: "Durée lue à voix haute par VoiceOver, au pluriel ; %lld = nombre de minutes (par exemple « 2 minutes »).")
+        guard remainder > 0 else { return minutesText }
+        return String(localized: "\(minutesText) \(secondsText)", comment: "Durée lue à voix haute par VoiceOver : minutes puis secondes ; %@ = les minutes (« 1 minute »), puis les secondes (« 5 secondes »).")
     }
 
-    private static func spokenQuantity(_ value: Int, singular: String, plural: String) -> String {
-        "\(value) \(value < 2 ? singular : plural)"
+    /// Le français range 0 parmi les singuliers, pas l'anglais ni l'espagnol.
+    private static func isSingular(_ value: Int, locale: Locale) -> Bool {
+        locale.language.languageCode == .french ? value < 2 : value == 1
+    }
+
+    /// La langue dans laquelle les textes de l'app sont cherchés (celle du bundle, pas forcément celle de la région).
+    static var interfaceLanguage: Locale {
+        Locale(identifier: Bundle.main.preferredLocalizations.first ?? "fr")
     }
 
     // MARK: Libellés
@@ -168,13 +188,15 @@ nonisolated enum ThinkBoxPresentation {
         case .absent:
             return ""
         case .inProgress:
-            guard let elapsed, let seconds = wholeSeconds(elapsed), seconds >= 1 else { return "Réflexion…" }
-            return "Réflexion… \(durationText(seconds: seconds))"
+            guard let elapsed, let seconds = wholeSeconds(elapsed), seconds >= 1 else {
+                return String(localized: "Réflexion…", comment: "En-tête du bloc de raisonnement pendant que l'IA réfléchit, avant la première seconde.")
+            }
+            return String(localized: "Réflexion… \(durationText(seconds: seconds))", comment: "En-tête du bloc de raisonnement pendant que l'IA réfléchit ; %@ = temps écoulé (par exemple « Réflexion… 12 s »).")
         case .completed:
             guard let duration, let seconds = wholeSeconds(duration) else { return unknownDurationTitle }
-            return "A réfléchi pendant \(durationText(seconds: max(1, seconds)))"
+            return String(localized: "A réfléchi pendant \(durationText(seconds: max(1, seconds)))", comment: "En-tête du bloc de raisonnement une fois terminé ; %@ = durée de la réflexion (par exemple « A réfléchi pendant 12 s »). Sujet : l'IA.")
         case .interrupted:
-            return "Réflexion interrompue"
+            return String(localized: "Réflexion interrompue", comment: "En-tête du bloc de raisonnement quand la réflexion de l'IA a été interrompue avant la fin.")
         }
     }
 
@@ -183,22 +205,26 @@ nonisolated enum ThinkBoxPresentation {
     /// Pas de compteur qui défile ici : la valeur ne suit pas les secondes,
     /// sinon VoiceOver pourrait la relire en boucle.
     static func accessibilityValue(phase: ReasoningPhase, isExpanded: Bool, duration: TimeInterval?) -> String {
-        let state = isExpanded ? "déplié" : "replié"
+        let state = isExpanded
+            ? String(localized: "déplié", comment: "État VoiceOver du bloc de raisonnement : il est ouvert (minuscules, adjectif).")
+            : String(localized: "replié", comment: "État VoiceOver du bloc de raisonnement : il est fermé (minuscules, adjectif ; le contraire de « déplié »).")
         switch phase {
         case .absent:
             return state
         case .inProgress:
-            return "\(state), réflexion en cours"
+            return String(localized: "\(state), réflexion en cours", comment: "Valeur VoiceOver du bloc de raisonnement pendant la réflexion de l'IA ; %@ = état du bloc (« replié » ou « déplié »).")
         case .completed:
             guard let duration, let seconds = wholeSeconds(duration) else { return state }
-            return "\(state), a réfléchi pendant \(spokenDuration(seconds: max(1, seconds)))"
+            return String(localized: "\(state), a réfléchi pendant \(spokenDuration(seconds: max(1, seconds)))", comment: "Valeur VoiceOver du bloc de raisonnement terminé ; le premier %@ = état du bloc (« replié » ou « déplié »), le second = durée lue en toutes lettres (« 12 secondes »).")
         case .interrupted:
-            return "\(state), réflexion interrompue"
+            return String(localized: "\(state), réflexion interrompue", comment: "Valeur VoiceOver du bloc de raisonnement dont la réflexion a été interrompue ; %@ = état du bloc (« replié » ou « déplié »).")
         }
     }
 
     static func accessibilityHint(isExpanded: Bool) -> String {
-        isExpanded ? "Masque le raisonnement" : "Affiche le raisonnement complet"
+        isExpanded
+            ? String(localized: "Masque le raisonnement", comment: "Indication VoiceOver du bloc de raisonnement ouvert : toucher le referme.")
+            : String(localized: "Affiche le raisonnement complet", comment: "Indication VoiceOver du bloc de raisonnement fermé : toucher l'ouvre et montre tout le raisonnement de l'IA.")
     }
 
     // MARK: Aperçu d'une ligne

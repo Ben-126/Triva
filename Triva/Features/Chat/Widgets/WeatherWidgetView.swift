@@ -56,7 +56,7 @@ nonisolated enum WeatherWidgetPresentation {
 
     /// Ce que VoiceOver lit à la place de `unavailableValue`, qu'il
     /// prononcerait « tiret cadratin ».
-    static let unavailableSpokenValue = "valeur indisponible"
+    static let unavailableSpokenValue = String(localized: "valeur indisponible", comment: "Lu par VoiceOver à la place d'une valeur météo absente ou aberrante (affichée « — »). Minuscule : la phrase continue ou la valeur est lue seule.")
 
     /// Espace insécable entre un nombre et son unité (typographie française).
     /// Elle empêche aussi « 12 » et « km/h » de se retrouver sur deux lignes
@@ -133,13 +133,13 @@ nonisolated enum WeatherWidgetPresentation {
         windSpeedKmh: Double
     ) -> [WeatherWidgetDetail] {
         let range = WeatherWidgetDetail(
-            label: "Min. / max.",
+            label: String(localized: "Min. / max.", comment: "Libellé court d'une ligne de la carte météo : températures minimale puis maximale du jour (abréviations)."),
             value: temperatureRangeText(minimumCelsius: minimumCelsius, maximumCelsius: maximumCelsius)
         )
         let apparent = showsApparentTemperature(currentCelsius: currentCelsius, apparentCelsius: apparentCelsius)
-            ? [WeatherWidgetDetail(label: "Ressenti", value: temperatureText(apparentCelsius))]
+            ? [WeatherWidgetDetail(label: String(localized: "Ressenti", comment: "Libellé court d'une ligne de la carte météo : température ressentie (comme « feels like »), pas la température mesurée."), value: temperatureText(apparentCelsius))]
             : []
-        let wind = WeatherWidgetDetail(label: "Vent", value: windSpeedText(windSpeedKmh))
+        let wind = WeatherWidgetDetail(label: String(localized: "Vent", comment: "Libellé court d'une ligne de la carte météo : vitesse du vent."), value: windSpeedText(windSpeedKmh))
         return [range] + apparent + [wind]
     }
 
@@ -148,25 +148,45 @@ nonisolated enum WeatherWidgetPresentation {
     /// « 18 degrés », « moins 1 degré ».
     static func spokenTemperature(_ celsius: Double) -> String {
         guard let degrees = roundedInteger(celsius) else { return unavailableSpokenValue }
-        return spokenQuantity(degrees, singular: "degré", plural: "degrés")
+        return spokenQuantity(
+            degrees,
+            singular: String(localized: "degré", comment: "Unité de température lue par VoiceOver, au singulier : « 1 degré » (Celsius)."),
+            plural: String(localized: "degrés", comment: "Unité de température lue par VoiceOver, au pluriel : « 18 degrés » (Celsius).")
+        )
     }
 
     /// « 12 kilomètres-heure » : écrit en toutes lettres, parce que la
     /// synthèse vocale peut épeler « km/h » ou lire la barre oblique.
     static func spokenWindSpeed(_ kmh: Double) -> String {
         guard let speed = roundedInteger(kmh) else { return unavailableSpokenValue }
-        return spokenQuantity(speed, singular: "kilomètre-heure", plural: "kilomètres-heure")
+        return spokenQuantity(
+            speed,
+            singular: String(localized: "kilomètre-heure", comment: "Unité de vitesse du vent lue par VoiceOver, au singulier : « 1 kilomètre-heure » (km/h)."),
+            plural: String(localized: "kilomètres-heure", comment: "Unité de vitesse du vent lue par VoiceOver, au pluriel : « 12 kilomètres-heure » (km/h).")
+        )
     }
 
-    /// Accord français : singulier sous 2 en valeur absolue (« 0 degré »,
-    /// « 1 degré », « moins 1 degré »), pluriel au-delà. Le signe est écrit en
-    /// toutes lettres plutôt que laissé au trait d'union, que la synthèse peut
-    /// lire « tiret ». `magnitude` plutôt que `abs` : `abs(Int.min)` fait
-    /// planter, `magnitude` jamais.
-    static func spokenQuantity(_ value: Int, singular: String, plural: String) -> String {
-        let unit = value.magnitude < 2 ? singular : plural
-        let sign = value < 0 ? "moins " : ""
-        return "\(sign)\(value.magnitude) \(unit)"
+    /// Accord : en français, singulier sous 2 en valeur absolue (« 0 degré »,
+    /// « 1 degré », « moins 1 degré »), pluriel au-delà ; en anglais et en espagnol, singulier
+    /// seulement pour 1 (« 0 degrees »). Le signe est écrit en toutes lettres plutôt que laissé au
+    /// trait d'union, que la synthèse peut lire « tiret ». `magnitude` plutôt que `abs` :
+    /// `abs(Int.min)` fait planter, `magnitude` jamais. `locale` : la langue de l'app, celle des mots
+    /// `singular` et `plural` qu'on passe.
+    static func spokenQuantity(
+        _ value: Int,
+        singular: String,
+        plural: String,
+        locale: Locale = appLanguage
+    ) -> String {
+        let isSingular = locale.language.languageCode == .french ? value.magnitude < 2 : value.magnitude == 1
+        let amount = "\(value.magnitude) \(isSingular ? singular : plural)"
+        guard value < 0 else { return amount }
+        return String(localized: "moins \(amount)", comment: "Lu par VoiceOver devant une quantité négative de la carte météo ; %@ = nombre et unité, p. ex. « moins 3 degrés ».")
+    }
+
+    /// La langue dans laquelle les textes de l'app sont cherchés (celle du bundle, pas forcément celle de la région).
+    static var appLanguage: Locale {
+        Locale(identifier: Bundle.main.preferredLocalizations.first ?? "fr")
     }
 
     /// Libellé unique de la carte pour VoiceOver : les mêmes informations que
@@ -183,16 +203,18 @@ nonisolated enum WeatherWidgetPresentation {
         windSpeedKmh: Double
     ) -> String {
         let trimmedLocation = locationName.trimmingCharacters(in: .whitespacesAndNewlines)
-        let heading = trimmedLocation.isEmpty ? "Météo." : "Météo à \(trimmedLocation)."
+        let heading = trimmedLocation.isEmpty
+            ? String(localized: "Météo.", comment: "Début du libellé VoiceOver de la carte météo quand le lieu est inconnu.")
+            : String(localized: "Météo à \(trimmedLocation).", comment: "Début du libellé VoiceOver de la carte météo ; %@ = nom du lieu (ville, région, pays).")
         let apparent = showsApparentTemperature(currentCelsius: currentCelsius, apparentCelsius: apparentCelsius)
-            ? ["Ressenti \(spokenTemperature(apparentCelsius))."]
+            ? [String(localized: "Ressenti \(spokenTemperature(apparentCelsius)).", comment: "Phrase du libellé VoiceOver de la carte météo : température ressentie ; %@ = température lue en toutes lettres.")]
             : []
         let sentences = [
             heading,
             "\(spokenTemperature(currentCelsius)).",
             "\(conditionLabel).",
-            "Minimum \(spokenTemperature(minimumCelsius)), maximum \(spokenTemperature(maximumCelsius)).",
-        ] + apparent + ["Vent \(spokenWindSpeed(windSpeedKmh))."]
+            String(localized: "Minimum \(spokenTemperature(minimumCelsius)), maximum \(spokenTemperature(maximumCelsius)).", comment: "Phrase du libellé VoiceOver de la carte météo ; %1$@ = température minimale, %2$@ = température maximale, lues en toutes lettres."),
+        ] + apparent + [String(localized: "Vent \(spokenWindSpeed(windSpeedKmh)).", comment: "Phrase du libellé VoiceOver de la carte météo : vent ; %@ = vitesse lue en toutes lettres.")]
         return sentences.joined(separator: " ")
     }
 }
@@ -470,7 +492,7 @@ private extension WeatherWidgetData {
 /// CC BY 4.0 (https://open-meteo.com/en/licence, lu le 2026-11-14) : « You must include a link next to
 /// any location Open-Meteo data are displayed ». Texte de `textes/ecrans.md` G.1, validé par Ben le 2026-11-18.
 nonisolated enum WeatherAttribution {
-    static let plainText = "Données météo : Open-Meteo.com (CC BY 4.0)"
+    static let plainText = String(localized: "Données météo : Open-Meteo.com (CC BY 4.0)", comment: "LÉGAL — Attribution obligatoire de la licence CC BY 4.0 des données météo Open-Meteo, texte validé par Ben le 2026-11-18. Garder « Open-Meteo.com » et « CC BY 4.0 » tels quels : l'app y attache les liens.")
     static let siteName = "Open-Meteo.com"
     static let siteURL = URL(string: "https://open-meteo.com/")!
     static let licenseName = "CC BY 4.0"

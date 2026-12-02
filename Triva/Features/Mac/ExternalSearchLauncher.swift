@@ -25,7 +25,7 @@ final class ExternalSearchLauncher {
     static let shared = ExternalSearchLauncher()
 
     /// Message du Service quand la sélection est vide ou illisible (affiché par le système).
-    static let noTextMessage = "Aucun texte sélectionné."
+    static let noTextMessage = String(localized: "Aucun texte sélectionné.", comment: "Erreur affichée par le système (menu Services du Mac) quand l'utilisateur lance « Rechercher avec Triva » sans texte sélectionné.")
 
     /// Cibles en attente au plus : si personne ne les ouvre, la file ne grossit pas.
     static let maxPending = 8

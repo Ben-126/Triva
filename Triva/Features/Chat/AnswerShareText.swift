@@ -39,9 +39,12 @@ nonisolated enum AnswerShareText {
     }
 
     // Validé par Ben le 2026-11-18 (texte légal) : libellés VoiceOver et infobulles.
-    static let copyTitle = "Copier la réponse"
-    static let copiedTitle = "Réponse copiée"
-    static let shareTitle = "Partager la réponse"
+    static let copyTitle = String(localized: "Copier la réponse",
+                                  comment: "Libellé VoiceOver et infobulle du bouton qui copie la réponse de l'IA dans le presse-papiers.")
+    static let copiedTitle = String(localized: "Réponse copiée",
+                                    comment: "Libellé VoiceOver du bouton Copier juste après la copie de la réponse.")
+    static let shareTitle = String(localized: "Partager la réponse",
+                                   comment: "Libellé VoiceOver et titre du bouton qui ouvre la feuille de partage pour la réponse de l'IA.")
 }
 
 /// Marquage lisible par une machine (règlement (UE) 2024/1689, art. 50(2)) déposé avec le texte au

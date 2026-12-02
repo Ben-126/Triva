@@ -76,7 +76,7 @@ struct ProviderAPIKeyEntryView: View {
     /// aucun moyen de savoir que la validation vient d'échouer tant qu'il ne
     /// réexplore pas l'écran.
     private func announce(error description: String) {
-        AccessibilityNotification.Announcement("Erreur : \(description)").post()
+        AccessibilityNotification.Announcement(String(localized: "Erreur : \(description)", comment: "Annonce VoiceOver d'un échec de validation de clé API ; %@ = explication de l'échec, déjà traduite.")).post()
     }
 
     /// Accord d'envoi à ce fournisseur et son retrait (textes A.2 de `ecrans.md`).
@@ -117,14 +117,16 @@ struct ProviderAPIKeyEntryView: View {
     }
 
     private var header: some View {
-        Text("Envoyée directement à \(providerDisplayName) — jamais à un serveur Triva.")
+        Text("Envoyée directement à \(providerDisplayName) — jamais à un serveur Triva.", comment: "Phrase sous le titre de l'écran de saisie d'une clé API ; %@ = nom du fournisseur d'IA (par exemple OpenAI). « Envoyée » se rapporte à la clé API ; Triva n'a aucun serveur.")
             .font(.subheadline)
             .foregroundStyle(.secondary)
     }
 
     private var entryField: some View {
         VStack(alignment: .leading, spacing: 12) {
-            SecureField("Clé API \(providerDisplayName)", text: $rawKey)
+            SecureField(text: $rawKey) {
+                Text("Clé API \(providerDisplayName)", comment: "Libellé VoiceOver et texte indicatif du champ où l'utilisateur colle sa clé API ; %@ = nom du fournisseur d'IA (par exemple OpenAI).")
+            }
                 .padding(16)
                 .glassEffect(.regular, in: .rect(cornerRadius: 20))
 
@@ -134,9 +136,9 @@ struct ProviderAPIKeyEntryView: View {
                 Group {
                     if viewModel.state == .validating {
                         ProgressView()
-                            .accessibilityLabel("Validation de la clé en cours")
+                            .accessibilityLabel(Text("Validation de la clé en cours", comment: "Libellé VoiceOver de l'indicateur de progression pendant que la clé API est vérifiée auprès du fournisseur d'IA."))
                     } else {
-                        Text("Enregistrer")
+                        Text("Enregistrer", comment: "Bouton qui valide la clé API saisie auprès du fournisseur d'IA, puis l'enregistre dans le Trousseau.")
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -149,14 +151,14 @@ struct ProviderAPIKeyEntryView: View {
     private var storedKeyCard: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Clé enregistrée")
+                Text("Clé enregistrée", comment: "Indique qu'une clé API est déjà enregistrée pour ce fournisseur d'IA. La clé n'est jamais réaffichée.")
                     .font(.headline)
-                Text("Stockée uniquement sur cet appareil (Keychain).")
+                Text("Stockée uniquement sur cet appareil (Keychain).", comment: "Précision sous « Clé enregistrée » : la clé API reste dans le Trousseau de l'appareil (Keychain, nom officiel d'Apple pour le Trousseau d'accès).")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }
             Spacer()
-            Button("Supprimer", role: .destructive) {
+            Button(String(localized: "Supprimer", comment: "Bouton qui supprime la clé API enregistrée pour ce fournisseur d'IA."), role: .destructive) {
                 viewModel.deleteStoredKey()
                 rawKey = ""
             }

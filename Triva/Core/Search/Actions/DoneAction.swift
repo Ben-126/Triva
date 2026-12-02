@@ -23,6 +23,7 @@ import Foundation
 /// la version web d'origine est justement de ne JAMAIS l'exécuter.
 struct DoneAction: SearchAction {
     let name = "done"
+    // i18n: consigne IA, ne pas traduire
     let descriptionForPlanner = "Signale que la recherche est terminée — arrête la boucle sans lancer de nouvelle action."
 
     func execute(

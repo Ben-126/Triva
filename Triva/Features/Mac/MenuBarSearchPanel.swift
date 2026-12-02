@@ -26,14 +26,16 @@ struct MenuBarSearchPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            TextField("Pose ta question", text: $question)
+            TextField(text: $question) {
+                Text("Pose ta question", comment: "Texte indicatif et libellé VoiceOver du champ de question du panneau de la barre des menus (Mac).")
+            }
                 .textFieldStyle(.roundedBorder)
                 .onSubmit(submit)
                 .accessibilityIdentifier("menuBar.question")
 
             if !recent.isEmpty {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Récentes")
+                    Text("Récentes", comment: "Titre de la liste des dernières conversations dans le panneau de la barre des menus (Mac).")
                         .font(.caption)
                         .foregroundStyle(MessageBubbleView.legendStyle)
                     ForEach(recent) { conversation in
@@ -53,7 +55,7 @@ struct MenuBarSearchPanel: View {
 
             Divider()
 
-            Button("Ouvrir Triva", action: openTriva)
+            Button(String(localized: "Ouvrir Triva", comment: "Bouton du panneau de la barre des menus (Mac) : ouvre l'app Triva et la met au premier plan."), action: openTriva)
                 .accessibilityIdentifier("menuBar.open")
         }
         .padding(16)

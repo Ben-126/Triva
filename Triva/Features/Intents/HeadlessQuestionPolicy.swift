@@ -65,14 +65,26 @@ nonisolated enum HeadlessDecision: Sendable, Equatable {
 
 nonisolated enum HeadlessQuestionPolicy {
     /// Nom cité quand le contexte ne sait pas dire quel fournisseur (ne devrait pas arriver).
-    static let unknownProviderName = "ton fournisseur d'IA"
+    static let unknownProviderName = String(
+        localized: "ton fournisseur d'IA",
+        comment: "Nom générique d'un fournisseur d'IA cloud, inséré à la fin de « Ouvre Triva pour autoriser l'envoi à … » quand le vrai nom est inconnu. Minuscule : le texte continue une phrase."
+    )
 
-    static let engineChoiceDialog = "Ouvre Triva pour choisir ton moteur d'IA."
+    static let engineChoiceDialog = String(
+        localized: "Ouvre Triva pour choisir ton moteur d'IA.",
+        comment: "Phrase lue par Siri : aucun moteur d'IA n'est choisi. « Moteur » = moteur d'IA (Apple Intelligence, modèle local ou fournisseur cloud). Tutoiement."
+    )
     /// Texte « à valider par Ben ».
-    static let aiNoticeDialog = "Ouvre Triva pour lire l'information sur l'IA, avant ta première question."
+    static let aiNoticeDialog = String(
+        localized: "Ouvre Triva pour lire l'information sur l'IA, avant ta première question.",
+        comment: "Phrase lue par Siri : l'écran d'information « Triva répond avec une IA » n'a pas encore été lu. Tutoiement."
+    )
 
     static func consentDialog(providerName: String) -> String {
-        "Ouvre Triva pour autoriser l'envoi à \(providerName)."
+        String(
+            localized: "Ouvre Triva pour autoriser l'envoi à \(providerName).",
+            comment: "Phrase lue par Siri : la question n'est pas envoyée sans l'accord de l'utilisateur. %@ est le nom du fournisseur d'IA cloud (par exemple OpenAI). Tutoiement."
+        )
     }
 
     static func decide(_ context: HeadlessQuestionContext) -> HeadlessDecision {

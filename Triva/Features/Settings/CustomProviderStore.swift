@@ -18,7 +18,10 @@ nonisolated enum CustomProviderStoreError: Error, Sendable, Equatable {
     var userFacingMessage: String {
         switch self {
         case .keyNotDeleted:
-            "La clé n'a pas pu être supprimée du Trousseau, le fournisseur est conservé. Réessaie."
+            String(
+                localized: "La clé n'a pas pu être supprimée du Trousseau, le fournisseur est conservé. Réessaie.",
+                comment: "Erreur : la clé API d'un fournisseur d'IA personnalisé n'a pas pu être supprimée du Trousseau (Keychain d'Apple), donc le fournisseur reste dans la liste. Tutoiement voulu."
+            )
         }
     }
 }

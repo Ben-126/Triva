@@ -16,7 +16,10 @@ extension View {
 
 nonisolated enum SearchDropPresentation {
     /// Texte du survol (à valider par Ben).
-    static let hint = "Dépose pour ajouter à ta question"
+    static let hint = String(
+        localized: "Dépose pour ajouter à ta question",
+        comment: "Étiquette affichée au-dessus de la fenêtre pendant qu'on glisse un fichier, une image ou un lien dessus. Tutoiement."
+    )
 
     /// Phases où un élément survole la fenêtre.
     static func isTargeted(_ phase: DropSession.Phase) -> Bool {

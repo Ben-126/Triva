@@ -25,7 +25,10 @@ nonisolated struct HeadlessAnswer: Sendable, Equatable {
     var questionWasTruncated: Bool = false
 
     /// Texte « à valider par Ben ».
-    static let truncationNotice = "Ta question a été coupée aux 2 000 premiers caractères."
+    static let truncationNotice = String(
+        localized: "Ta question a été coupée aux 2 000 premiers caractères.",
+        comment: "Phrase lue par Siri avant la réponse : la question dépassait la limite et a été raccourcie. Tutoiement."
+    )
 }
 
 nonisolated enum HeadlessQuestionOutcome: Sendable, Equatable {
@@ -37,11 +40,20 @@ nonisolated enum HeadlessQuestionOutcome: Sendable, Equatable {
     case interrupted
 
     /// Texte quand la recherche s'arrête avant sa fin sans cause plus précise (à valider par Ben).
-    static let interruptedMessage = "La recherche a été interrompue."
+    static let interruptedMessage = String(
+        localized: "La recherche a été interrompue.",
+        comment: "Message d'erreur de Siri et Raccourcis : la recherche s'est arrêtée avant la fin."
+    )
     /// Texte quand la question est vide ou illisible (à valider par Ben).
-    static let unreadableQuestionMessage = "Triva n'a pas compris ta question. Réessaie."
+    static let unreadableQuestionMessage = String(
+        localized: "Triva n'a pas compris ta question. Réessaie.",
+        comment: "Message d'erreur de Siri et Raccourcis : la question est vide ou illisible. Tutoiement."
+    )
     /// Texte quand l'échec n'a laissé aucun message (à valider par Ben).
-    static let unknownFailureMessage = "La recherche n'a pas abouti. Réessaie."
+    static let unknownFailureMessage = String(
+        localized: "La recherche n'a pas abouti. Réessaie.",
+        comment: "Message d'erreur de Siri et Raccourcis : la recherche a échoué sans cause précise. Tutoiement."
+    )
 }
 
 /// Étape annoncée au système pendant la recherche.
@@ -64,9 +76,14 @@ nonisolated enum HeadlessProgressStage: Sendable, Equatable {
 
     var description: String {
         switch self {
-        case .searching: "Recherche…"
-        case .reading(let count): count == 1 ? "Lecture d'une source" : "Lecture de \(count) sources"
-        case .writing: "Rédaction…"
+        case .searching:
+            String(localized: "Recherche…", comment: "Étape de progression affichée par le système pendant que Triva cherche sur le web (Siri, Raccourcis).")
+        case .reading(let count):
+            count == 1
+                ? String(localized: "Lecture d'une source", comment: "Étape de progression : Triva lit une seule page web.")
+                : String(localized: "Lecture de \(count) sources", comment: "Étape de progression : Triva lit plusieurs pages web. %lld est le nombre de sources (au moins 2).")
+        case .writing:
+            String(localized: "Rédaction…", comment: "Étape de progression : Triva rédige la réponse.")
         }
     }
 

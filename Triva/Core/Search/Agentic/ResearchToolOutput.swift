@@ -16,6 +16,7 @@ nonisolated enum ResearchToolOutput {
     /// Longueur maximale du passage rendu après une lecture.
     static let maxPassageCharacters = 300
 
+    // i18n: consigne IA, ne pas traduire
     static let duplicateSearch = "Requête déjà faite : aucun résultat nouveau. Change les mots de la requête."
     static let emptyQuery = "Requête vide. Donne 3 à 12 mots."
     static let noResults = "Aucun résultat. Essaie d'autres mots."
@@ -24,6 +25,7 @@ nonisolated enum ResearchToolOutput {
     // MARK: - Recherche
 
     /// « [k] titre — domaine », une ligne par résultat (5 au plus : le registre n'en rend pas davantage).
+    // i18n: consigne IA, ne pas traduire
     static func searchOutput(_ entries: [ResearchEntry]) -> String {
         guard !entries.isEmpty else { return noResults }
         return entries
@@ -33,16 +35,19 @@ nonisolated enum ResearchToolOutput {
 
     // MARK: - Lecture
 
+    // i18n: consigne IA, ne pas traduire
     static func unknownNumber(_ number: Int) -> String {
         "Numéro \(number) inconnu : choisis un numéro de la liste des résultats."
     }
 
+    // i18n: consigne IA, ne pas traduire
     static func alreadyRead(_ number: Int) -> String {
         "[\(number)] déjà lue."
     }
 
     /// Accusé de lecture : « [k] lue, N caractères. » puis le passage le plus proche de la question,
     /// ou « [k] refusée par le site. » / « [k] illisible. » quand la page n'a rien donné.
+    // i18n: consigne IA, ne pas traduire
     static func readOutput(number: Int, page: ScrapedPage, query: String) -> String {
         if page.refusedBySite { return "[\(number)] refusée par le site." }
         guard page.succeeded, !page.content.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {

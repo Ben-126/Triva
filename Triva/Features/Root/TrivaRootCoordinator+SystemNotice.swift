@@ -10,13 +10,22 @@ import Foundation
 
 /// Textes des informations du partage (« à valider par Ben »).
 nonisolated enum SystemNoticeMessages {
-    static let fileNotCopied = "Le fichier partagé n'a pas pu être copié dans Triva (place insuffisante ?). Partage-le de nouveau."
+    static let fileNotCopied = String(
+        localized: "Le fichier partagé n'a pas pu être copié dans Triva (place insuffisante ?). Partage-le de nouveau.",
+        comment: "Information sous la barre de saisie : un fichier partagé depuis une autre app n'a pas pu être enregistré dans Triva. Tutoiement."
+    )
 
     /// F3 : la boîte de partage garde 10 partages ; les plus anciens ont été retirés (« à valider par Ben »).
     static func sharesDropped(count: Int) -> String {
         count == 1
-            ? "1 partage plus ancien n'a pas pu être gardé."
-            : "\(count) partages plus anciens n'ont pas pu être gardés."
+            ? String(
+                localized: "1 partage plus ancien n'a pas pu être gardé.",
+                comment: "Information : la boîte de partage garde 10 partages au plus ; un seul partage plus ancien a été retiré."
+            )
+            : String(
+                localized: "\(count) partages plus anciens n'ont pas pu être gardés.",
+                comment: "Information : la boîte de partage garde 10 partages au plus ; %lld partages plus anciens (au moins 2) ont été retirés."
+            )
     }
 }
 

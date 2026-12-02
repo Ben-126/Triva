@@ -42,7 +42,7 @@ struct OfflineNoticeView: View {
 
     @ViewBuilder
     private var actionButtons: some View {
-        Button("Relancer ma question", systemImage: "arrow.clockwise") {
+        Button(String(localized: "Relancer ma question", comment: "Bouton du bandeau hors connexion : renvoie la même question normalement, dès que la connexion est revenue."), systemImage: "arrow.clockwise") {
             onRelaunch(false)
         }
         .buttonStyle(.glassProminent)
@@ -50,7 +50,7 @@ struct OfflineNoticeView: View {
         .accessibilityIdentifier("chat.offlineRelaunch")
 
         if reason.offersQuickModeAnswer {
-            Button("Répondre sans source", systemImage: ResponseMode.quick.systemImage) {
+            Button(String(localized: "Répondre sans source", comment: "Bouton du bandeau hors connexion (mode Fiable) : le modèle local répond de mémoire, sans recherche web, en mode Rapide."), systemImage: ResponseMode.quick.systemImage) {
                 onRelaunch(true)
             }
             .buttonStyle(.glass)
@@ -79,7 +79,7 @@ struct OfflineNoticeView: View {
             }
 
             if !canRelaunch {
-                Text("Le bouton s'active au retour de la connexion.")
+                Text("Le bouton s'active au retour de la connexion.", comment: "Précision sous le bouton « Relancer ma question » quand il est grisé : l'appareil est encore hors connexion.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

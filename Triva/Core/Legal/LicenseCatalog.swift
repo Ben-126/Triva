@@ -29,18 +29,24 @@ nonisolated struct LicenseCatalog: Sendable, Equatable {
         var title: String {
             switch self {
             case .app: "Triva"
-            case .dependency: "Logiciels libres utilisés"
-            case .model: "Modèles d'IA"
-            case .dataSource: "Sources de données"
-            case .discoverFeed: "Flux de Découvrir"
+            case .dependency:
+                String(localized: "Logiciels libres utilisés", comment: "LÉGAL — Titre d'une section de l'écran des licences : bibliothèques open source utilisées par l'app.")
+            case .model:
+                String(localized: "Modèles d'IA", comment: "LÉGAL — Titre d'une section de l'écran des licences : modèles d'intelligence artificielle (IA) téléchargeables.")
+            case .dataSource:
+                String(localized: "Sources de données", comment: "LÉGAL — Titre d'une section de l'écran des licences : services de données publiques utilisés (météo, etc.).")
+            case .discoverFeed:
+                String(localized: "Flux de Découvrir", comment: "LÉGAL — Titre d'une section de l'écran des licences : flux d'articles de l'onglet « Découvrir » (nom d'onglet, à traduire comme l'onglet).")
             }
         }
 
         /// Phrase sous la liste (facultative).
         var footer: String? {
             switch self {
-            case .model: "Téléchargés à la demande, jamais livrés avec l'app."
-            case .discoverFeed: "Les articles appartiennent à leurs auteurs."
+            case .model:
+                String(localized: "Téléchargés à la demande, jamais livrés avec l'app.", comment: "LÉGAL — Phrase sous la liste des modèles d'IA de l'écran des licences.")
+            case .discoverFeed:
+                String(localized: "Les articles appartiennent à leurs auteurs.", comment: "LÉGAL — Phrase sous la liste des flux de l'onglet « Découvrir » dans l'écran des licences.")
             default: nil
             }
         }
@@ -190,16 +196,16 @@ private nonisolated struct RawCatalog: Decodable {
         add(.app, [
             .init(
                 id: "app", kind: .app, name: app.name,
-                summary: "Licence \(app.license)", copyright: app.copyright, licenseText: nil, notice: nil,
+                summary: String(localized: "Licence \(app.license)", comment: "LÉGAL — Résumé de la licence de l'app dans l'écran des licences. L'espace réservé est le nom de la licence (ex. MIT)."), copyright: app.copyright, licenseText: nil, notice: nil,
                 // Titulaire du droit d'auteur : le même que dans LICENSE (validé par Ben le 2026-11-18).
-                notes: ["Triva est un logiciel libre, publié sous licence \(app.license)."],
+                notes: [String(localized: "Triva est un logiciel libre, publié sous licence \(app.license).", comment: "LÉGAL — Note de l'écran des licences. L'espace réservé est le nom de la licence (ex. MIT).")],
                 links: []
             ),
         ])
 
         add(.dependency, dependencies.filter { $0.embedded != false }.map { dependency in
             var notes: [String] = []
-            if let via = dependency.includedVia { notes.append("Inclus par : \(via).") }
+            if let via = dependency.includedVia { notes.append(String(localized: "Inclus par : \(via).", comment: "LÉGAL — Note d'une bibliothèque dans l'écran des licences : elle est apportée par une autre. L'espace réservé est le nom de cette autre bibliothèque.")) }
             if let note = dependency.note { notes.append(note) }
             return LicenseCatalog.Entry(
                 id: dependency.id, kind: .dependency, name: dependency.name,
@@ -207,7 +213,7 @@ private nonisolated struct RawCatalog: Decodable {
                 copyright: dependency.copyright,
                 licenseText: resolveText(dependency.licenseText, license: dependency.license),
                 notice: dependency.notice, notes: notes,
-                links: Self.links([("Dépôt", dependency.url)])
+                links: Self.links([(LicenseLinkLabel.repository, dependency.url)])
             )
         })
 
@@ -219,28 +225,28 @@ private nonisolated struct RawCatalog: Decodable {
                 summary: model.license, copyright: model.copyright,
                 licenseText: resolveText(model.licenseText, license: model.license),
                 notice: nil, notes: notes,
-                links: Self.links([("Modèle d'origine", model.origin), ("Conversion MLX", model.conversion)])
+                links: Self.links([(LicenseLinkLabel.originalModel, model.origin), (LicenseLinkLabel.mlxConversion, model.conversion)])
             )
         })
 
         add(.dataSource, dataSources.map { source in
             var notes: [String] = []
             if let attribution = source.attribution { notes.append(attribution) }
-            if let use = source.use { notes.append("Utilisé pour : \(use).") }
+            if let use = source.use { notes.append(String(localized: "Utilisé pour : \(use).", comment: "LÉGAL — Note d'une source de données dans l'écran des licences. L'espace réservé décrit l'usage (ex. la météo).")) }
             if let note = source.note { notes.append(note) }
             return LicenseCatalog.Entry(
                 id: source.id, kind: .dataSource, name: source.name,
                 summary: source.license, copyright: nil, licenseText: nil, notice: nil, notes: notes,
-                links: Self.links([("Site", source.url), ("Licence", source.licenseUrl), ("Conditions", source.terms)])
+                links: Self.links([(LicenseLinkLabel.website, source.url), (LicenseLinkLabel.license, source.licenseUrl), (LicenseLinkLabel.terms, source.terms)])
             )
         })
 
         add(.discoverFeed, discoverFeeds.map { feed in
             LicenseCatalog.Entry(
                 id: feed.id, kind: .discoverFeed, name: feed.name,
-                summary: feed.license ?? "Flux publics", copyright: nil, licenseText: nil, notice: nil,
+                summary: feed.license ?? String(localized: "Flux publics", comment: "LÉGAL — Résumé de licence d'un flux d'articles sans licence précise : flux publics (RSS). Écran des licences."), copyright: nil, licenseText: nil, notice: nil,
                 notes: [feed.rule].compactMap { $0 },
-                links: Self.links([("Conditions", feed.terms)])
+                links: Self.links([(LicenseLinkLabel.terms, feed.terms)])
             )
         })
 
@@ -268,4 +274,14 @@ private nonisolated struct RawCatalog: Decodable {
             return LicenseCatalog.Link(label: label, url: url)
         }
     }
+}
+
+/// Libellés des liens du détail d'une licence (l'adresse est lue dans le JSON ; seul le libellé est localisé).
+private nonisolated enum LicenseLinkLabel {
+    static let repository = String(localized: "Dépôt", comment: "LÉGAL — Libellé d'un lien vers le dépôt de code source d'une bibliothèque (GitHub), dans le détail d'une licence.")
+    static let originalModel = String(localized: "Modèle d'origine", comment: "LÉGAL — Libellé d'un lien vers le modèle d'IA d'origine, avant sa conversion pour MLX, dans le détail d'une licence.")
+    static let mlxConversion = String(localized: "Conversion MLX", comment: "LÉGAL — Libellé d'un lien vers la version du modèle d'IA convertie pour MLX (framework Apple), dans le détail d'une licence. « MLX » ne se traduit pas.")
+    static let website = String(localized: "Site", comment: "LÉGAL — Libellé d'un lien vers le site web d'une source de données, dans le détail d'une licence.")
+    static let license = String(localized: "Licence", comment: "LÉGAL — Libellé d'un lien vers le texte de la licence d'une source de données, dans le détail d'une licence.")
+    static let terms = String(localized: "Conditions", comment: "LÉGAL — Libellé d'un lien vers les conditions d'utilisation d'une source de données ou d'un flux, dans le détail d'une licence.")
 }

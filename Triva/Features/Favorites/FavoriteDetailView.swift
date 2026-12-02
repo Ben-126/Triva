@@ -59,7 +59,7 @@ struct FavoriteDetailScreen: View {
     private func titled(_ view: some View) -> some View {
         if showsNavigationTitle {
             view
-                .navigationTitle("Favori")
+                .navigationTitle(Text("Favori", comment: "Titre de l'écran de détail d'une réponse mise en favori (nom)."))
                 #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
                 #endif
@@ -81,12 +81,16 @@ struct FavoriteDetailScreen: View {
                 onOpenConversation: canOpenConversation ? openConversationAction(for: detail) : nil
             )
         case .missing:
-            ContentUnavailableView("Favori introuvable", systemImage: "star.slash", description: Text("Il a été retiré des favoris."))
+            ContentUnavailableView {
+                Label(String(localized: "Favori introuvable", comment: "Titre du détail d'un favori qui n'existe plus."), systemImage: "star.slash")
+            } description: {
+                Text("Il a été retiré des favoris.", comment: "Précision sous « Favori introuvable » : « Il » = le favori.")
+            }
         case .failed(let message):
             ContentUnavailableView {
                 Label(message, systemImage: "exclamationmark.triangle")
             } actions: {
-                Button("Réessayer") { retryCount += 1 }
+                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori.")) { retryCount += 1 }
                     .buttonStyle(.glassProminent)
             }
         }
@@ -111,7 +115,7 @@ struct FavoriteDetailScreen: View {
             let detail = FavoritePresentation.detailContent(copying: favorite)
             phase = .loaded(detail, canOpenConversation: conversationStillExists(detail.conversationID))
         } catch {
-            phase = .failed(message: (error as? FavoritesStoreError)?.userFacingMessage ?? "Impossible de lire les favoris.")
+            phase = .failed(message: (error as? FavoritesStoreError)?.userFacingMessage ?? String(localized: "Impossible de lire les favoris.", comment: "Message d'erreur des Favoris : la liste n'a pas pu être lue."))
         }
     }
 
@@ -137,13 +141,13 @@ struct FavoriteDetailScreen: View {
     /// `.primaryAction` et non `.topBarTrailing` (propre à iOS). Confirmation
     /// attachée au bouton : sur iPad et Mac, elle s'ouvre depuis lui.
     private func removeButton(messageID: UUID) -> some View {
-        Button("Retirer des favoris", systemImage: "star.slash") {
+        Button(String(localized: "Retirer des favoris", comment: "Action qui retire une réponse des favoris : bouton étoile sous une réponse, menu d'une ligne des Favoris et bouton du détail d'un favori (info-bulle et libellé VoiceOver compris)."), systemImage: "star.slash") {
             isConfirmingRemoval = true
         }
         .accessibilityIdentifier("favorites.detail.remove")
         .confirmationDialog(FavoritePresentation.removalTitle, isPresented: $isConfirmingRemoval, titleVisibility: .visible) {
-            Button("Retirer", role: .destructive) { onRemove(messageID) }
-            Button("Annuler", role: .cancel) {}
+            Button(String(localized: "Retirer", comment: "Action courte qui retire une réponse des favoris : balayage d'une ligne des Favoris et bouton rouge de la confirmation."), role: .destructive) { onRemove(messageID) }
+            Button(String(localized: "Annuler", comment: "Bouton qui abandonne une action en attente de confirmation : suppression d'une conversation, retrait d'un favori."), role: .cancel) {}
         } message: {
             Text(FavoritePresentation.removalMessage)
         }
@@ -204,7 +208,7 @@ struct FavoriteDetailContentView: View {
                 }
                 if !content.sources.isEmpty {
                     VStack(alignment: .leading, spacing: 12) {
-                        HistorySectionHeader(title: "Sources")
+                        HistorySectionHeader(title: String(localized: "Sources", comment: "En-tête de la liste des pages web (sources) qui appuient une réponse ; affiché en majuscules."))
                         SourcesListView(sources: content.sources, unreadNumbers: content.uncitableSourceNumbers)
                         OffTopicSourcesNote(answer: answer)
                     }
@@ -212,7 +216,7 @@ struct FavoriteDetailContentView: View {
                 // Seul élément de verre de l'écran, donc sans conteneur ;
                 // `.glass` : action secondaire, la lecture reste l'essentiel.
                 if let onOpenConversation {
-                    Button("Ouvrir la conversation", systemImage: "bubble.left.and.bubble.right", action: onOpenConversation)
+                    Button(String(localized: "Ouvrir la conversation", comment: "Bouton du détail d'un favori : ouvre la conversation d'où vient la réponse."), systemImage: "bubble.left.and.bubble.right", action: onOpenConversation)
                         .buttonStyle(.glass)
                         .contextMenu {
                             if let openInNewWindow, let conversationID = content.conversationID {
@@ -239,7 +243,7 @@ struct FavoriteDetailContentView: View {
             Text(verbatim: question ?? FavoritePresentation.missingQuestionTitle)
                 .font(.title3.weight(.semibold))
                 .foregroundStyle(question == nil ? HierarchicalShapeStyle.tertiary : .primary)
-            Text(verbatim: "Enregistrée le \(RelativeDateLabel.longDate(content.savedAt, calendar: calendar))")
+            Text(verbatim: String(localized: "Enregistrée le \(RelativeDateLabel.longDate(content.savedAt, calendar: calendar))", comment: "Sous la question d'un favori ; %@ = date d'enregistrement en toutes lettres (par exemple « 14 novembre 2026 »). « Enregistrée » s'accorde avec la réponse (féminin)."))
                 .font(.footnote)
                 .foregroundStyle(.tertiary)
         }

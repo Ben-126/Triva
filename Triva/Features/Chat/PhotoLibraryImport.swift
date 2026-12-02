@@ -23,7 +23,7 @@ extension FileAttachmentController {
                 loaded.append(.refused(.unreadable))
             }
         }
-        receivePasted(PasteImport.uniquelyNamed(loaded, imagePrefix: "Photo"))
+        receivePasted(PasteImport.uniquelyNamed(loaded, imagePrefix: String(localized: "Photo", comment: "Début du nom donné à une photo choisie dans la photothèque (suivi d'une date), p. ex. « Photo 2026-11-18 14.32.05.jpg »; nom commun, pas un verbe.")))
     }
 }
 #endif

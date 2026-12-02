@@ -46,7 +46,9 @@ struct CloudSyncSection: View {
                 Button(CloudSyncSectionPresentation.stopButton) {
                     Task { await model.setEnabled(false) }
                 }
-                Button("Annuler", role: .cancel) {}
+                Button(role: .cancel) {} label: {
+                    Text("Annuler", comment: "Bouton qui annule l'action en cours sans rien modifier.")
+                }
             } message: {
                 Text(CloudSyncSectionPresentation.stopConfirmationMessage)
             }

@@ -21,7 +21,7 @@ struct SetResponseModeIntent: AppIntent {
     /// Un réglage de l'app ne se change pas depuis un téléphone verrouillé (mission X1, S1).
     static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
 
-    @Parameter(title: "Mode")
+    @Parameter(title: LocalizedStringResource("Mode", comment: "Nom du paramètre de l'action « Choisir le mode de réponse » : le mode à activer (Rapide, Approfondie ou Fiable)."))
     var mode: ResponseModeAppEnum
 
     init() {}
@@ -36,7 +36,10 @@ struct SetResponseModeIntent: AppIntent {
 
     /// Phrase lue après le changement.
     static func dialog(for mode: ResponseMode) -> String {
-        "Mode de réponse : \(mode.title)."
+        String(
+            localized: "Mode de réponse : \(mode.title).",
+            comment: "Phrase lue par Siri après le changement du mode de réponse. %@ est le nom du mode (Rapide, Approfondie ou Fiable)."
+        )
     }
 
     /// Écrit le mode dans `store` et rend la phrase à lire.

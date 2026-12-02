@@ -22,6 +22,7 @@ import Foundation
 /// SearXNG de la chaîne.
 struct SocialSearchAction: WebSearchingAction {
     let name = "socialSearch"
+    // i18n: consigne IA, ne pas traduire
     let descriptionForPlanner = "Recherche communautaire : à utiliser pour des avis, discussions ou expériences partagées par des utilisateurs (Reddit)."
     let webSearchCategory: WebSearchCategory = .discussion
     let webSearchChain: WebSearchChain?

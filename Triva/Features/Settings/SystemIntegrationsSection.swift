@@ -17,31 +17,25 @@ import AppIntents
 import SwiftUI
 
 nonisolated enum SystemIntegrationsText {
-    static let header = "Intégrations"
+    static let header = String(localized: "Intégrations", comment: "Titre de la section des Réglages sur ce que Triva montre en dehors de l'app (Spotlight, widget, activité en direct, Handoff, Raccourcis).")
 
-    static let spotlightTitle = "Historique dans Spotlight"
-    static let spotlightDetail =
-        "Le titre et la date de tes conversations se retrouvent dans Spotlight. Jamais le texte des réponses."
+    static let spotlightTitle = String(localized: "Historique dans Spotlight", comment: "Interrupteur des Réglages : publie les conversations dans la recherche Spotlight du système. Spotlight est le nom d'Apple.")
+    static let spotlightDetail = String(localized: "Le titre et la date de tes conversations se retrouvent dans Spotlight. Jamais le texte des réponses.", comment: "Explication sous l'interrupteur Spotlight : seuls le titre et la date sont publiés, jamais les réponses.")
 
-    static let widgetTitle = "Dernière question dans le widget"
-    static let widgetDetail =
-        "Le widget affiche le titre de ta dernière conversation. Éteint, rien de ta question n'est partagé avec lui."
+    static let widgetTitle = String(localized: "Dernière question dans le widget", comment: "Interrupteur des Réglages : le widget de l'écran d'accueil affiche le titre de la dernière conversation.")
+    static let widgetDetail = String(localized: "Le widget affiche le titre de ta dernière conversation. Éteint, rien de ta question n'est partagé avec lui.", comment: "Explication sous l'interrupteur du widget. « Éteint » = interrupteur désactivé.")
 
-    static let liveActivityTitle = "Activité en direct pendant une recherche"
-    static let liveActivityDetail =
-        "Montre l'avancement de la recherche (réflexion, sources, rédaction) sur l'écran verrouillé, dans la Dynamic Island et, selon tes appareils, sur une montre, un Mac ou un écran CarPlay associés."
+    static let liveActivityTitle = String(localized: "Activité en direct pendant une recherche", comment: "Interrupteur des Réglages : affiche la progression de la recherche dans une Live Activity (écran verrouillé, Dynamic Island). « Activité en direct » = Live Activity d'Apple.")
+    static let liveActivityDetail = String(localized: "Montre l'avancement de la recherche (réflexion, sources, rédaction) sur l'écran verrouillé, dans la Dynamic Island et, selon tes appareils, sur une montre, un Mac ou un écran CarPlay associés.", comment: "Explication sous l'interrupteur de l'activité en direct. Dynamic Island et CarPlay sont des noms d'Apple.")
 
-    static let questionTitle = "Afficher la question"
-    static let questionDetail =
-        "Allumé, ta question se lit dans l'activité sans déverrouiller l'appareil. Éteint, seule l'étape de la recherche s'affiche : aucune trace de ta question."
+    static let questionTitle = String(localized: "Afficher la question", comment: "Interrupteur des Réglages : montre le texte de la question dans l'activité en direct (Live Activity) de la recherche.")
+    static let questionDetail = String(localized: "Allumé, ta question se lit dans l'activité sans déverrouiller l'appareil. Éteint, seule l'étape de la recherche s'affiche : aucune trace de ta question.", comment: "Explication sous l'interrupteur « Afficher la question ». « Allumé » / « Éteint » = interrupteur activé / désactivé ; « l'activité » = l'activité en direct (Live Activity).")
 
     // Chantier 2.3 (H1) : textes de la spec §4, « à valider par Ben ».
-    static let handoffTitle = "Continuer sur mes autres appareils"
-    static let handoffDetail =
-        "Ta conversation en cours (questions, réponses et sources) peut être reprise sur ton Mac, ton iPhone ou ton iPad connectés au même compte iCloud (Handoff), ainsi que le texte que tu tapes. Rien n'est envoyé à Triva."
+    static let handoffTitle = String(localized: "Continuer sur mes autres appareils", comment: "Interrupteur des Réglages : active Handoff (continuité d'Apple) pour reprendre la conversation sur un autre appareil de l'utilisateur.")
+    static let handoffDetail = String(localized: "Ta conversation en cours (questions, réponses et sources) peut être reprise sur ton Mac, ton iPhone ou ton iPad connectés au même compte iCloud (Handoff), ainsi que le texte que tu tapes. Rien n'est envoyé à Triva.", comment: "Explication sous l'interrupteur Handoff. Mac, iPhone, iPad, iCloud et Handoff sont des noms d'Apple ; Triva n'a aucun serveur.")
 
-    static let footer =
-        "Éteindre Spotlight ou la dernière question du widget retire tout de suite ce que Triva avait publié. « Tout effacer » vide aussi le widget et Spotlight."
+    static let footer = String(localized: "Éteindre Spotlight ou la dernière question du widget retire tout de suite ce que Triva avait publié. « Tout effacer » vide aussi le widget et Spotlight.", comment: "Pied de la section Intégrations des Réglages. « Tout effacer » = le bouton de la section Données (même traduction que ce bouton).")
 }
 
 struct SystemIntegrationsSection: View {

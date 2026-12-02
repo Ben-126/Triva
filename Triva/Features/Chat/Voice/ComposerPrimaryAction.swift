@@ -42,10 +42,10 @@ nonisolated enum ComposerPrimaryAction: Equatable, CaseIterable, Sendable {
     /// Textes visibles : « à valider par Ben ».
     var accessibilityLabel: String {
         switch self {
-        case .send: "Envoyer"
-        case .stop: "Arrêter la génération"
-        case .dictate: "Dicter la question"
-        case .stopDictation: "Arrêter la dictée"
+        case .send: String(localized: "Envoyer", comment: "Libellé VoiceOver du bouton principal de la barre de saisie : envoie la question. Verbe.")
+        case .stop: String(localized: "Arrêter la génération", comment: "Libellé VoiceOver du bouton principal pendant que l'IA rédige : interrompt la réponse.")
+        case .dictate: String(localized: "Dicter la question", comment: "Libellé VoiceOver du bouton principal de la barre de saisie quand le champ est vide, et raccourci clavier invisible (Maj-Commande-D) : lance ou arrête la dictée vocale de la question.")
+        case .stopDictation: String(localized: "Arrêter la dictée", comment: "Libellé VoiceOver du bouton principal pendant la dictée : arrête l'écoute.")
         }
     }
 

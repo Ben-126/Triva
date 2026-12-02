@@ -82,6 +82,7 @@ struct SuggestionsService: Sendable {
     /// (même constat documenté dans `QueryClassifier` pour sa variante
     /// `.concise`), donc ici il n'existe qu'une seule variante, déjà
     /// minimale.
+    // i18n: consigne IA, ne pas traduire
     static func buildPrompt(chatHistory: [ClassifierChatMessage], maxHistoryMessages: Int) -> String {
         // `suffix(_:)` trappe sur un argument négatif ; se protéger ici
         // plutôt que faire confiance à l'appelant, même remarque que
@@ -326,6 +327,7 @@ struct SuggestionsService: Sendable {
     /// façon les deux formes, ainsi que le texte brut, donc un modèle qui
     /// dévie de la consigne n'entraîne jamais un résultat vide par excès de
     /// rigueur du parsing.
+    // i18n: consigne IA, ne pas traduire
     private static let systemPrompt: String = """
     Propose entre 3 et 5 questions de suivi courtes et pertinentes que l'utilisateur pourrait poser après la conversation ci-dessous.
     Réponds STRICTEMENT avec ce format JSON, sans aucun texte, explication ou phrase autour :

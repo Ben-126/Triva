@@ -98,13 +98,19 @@ struct TrivaCommands: Commands {
                 coordinator?.copyLastAnswer()
             }
         }
-        CommandMenu("Aller") {
+        CommandMenu(LocalizedStringResource(
+            "Aller",
+            comment: "Titre d'un menu de la barre de menus (Mac, iPad) qui regroupe les commandes pour changer de destination : Recherche, Découvrir, Bibliothèque, Favoris. Verbe à l'impératif (comme « Go » sur Mac)."
+        )) {
             go(TrivaCommandID.goSearch, .search)
             go(TrivaCommandID.goDiscover, .discover)
             go(TrivaCommandID.goLibrary, .library)
             go(TrivaCommandID.goFavorites, .favorites)
         }
-        CommandMenu("Conversation") {
+        CommandMenu(LocalizedStringResource(
+            "Conversation",
+            comment: "Titre d'un menu de la barre de menus (Mac, iPad) qui regroupe les commandes de la conversation en cours (arrêter la réponse). Nom commun."
+        )) {
             item(TrivaCommandID.stop, enabled: coordinator?.canStopGeneration ?? false) { coordinator?.stopGeneration() }
         }
         #if os(iOS)

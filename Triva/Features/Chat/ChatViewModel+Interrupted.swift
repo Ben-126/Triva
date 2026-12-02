@@ -14,8 +14,10 @@ import Foundation
 
 extension ChatViewModel {
     /// Textes « à valider par Ben ».
-    static let interruptedAnswerMessage = "Réponse interrompue"
-    static let retryInterruptedTitle = "Réessayer"
+    static let interruptedAnswerMessage = String(localized: "Réponse interrompue",
+                                                 comment: "Note affichée à la place d'une réponse que l'IA n'a pas pu terminer (app fermée ou question restée sans réponse).")
+    static let retryInterruptedTitle = String(localized: "Réessayer",
+                                              comment: "Bouton qui relance une question restée sans réponse.")
 
     /// Le fil relu, avec une réponse interrompue (vide) après chaque question restée sans réponse. `isAnswerComing` : on
     /// est en train de répondre à la dernière (autre fenêtre, Siri), elle n'est donc pas interrompue.

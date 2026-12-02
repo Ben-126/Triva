@@ -94,14 +94,16 @@ struct BYOKProvidersView: View {
                 }
             }
             .formStyle(.grouped)
-            .navigationTitle("Clés API")
-            .macSheetTitleBar("Clés API")
+            .navigationTitle(Text("Clés API", comment: "Titre de l'écran qui liste les fournisseurs d'IA en ligne dont l'utilisateur peut enregistrer une clé API personnelle."))
+            .macSheetTitleBar(String(localized: "Clés API", comment: "Titre de l'écran qui liste les fournisseurs d'IA en ligne dont l'utilisateur peut enregistrer une clé API personnelle."))
             .toolbar {
                 if let onClose {
                     ToolbarItem(placement: .cancellationAction) {
                         // Explicite : le libellé du système sortirait en anglais. Échap ferme sur Mac.
-                        Button("Fermer", action: onClose)
-                            .keyboardShortcut(.cancelAction)
+                        Button(action: onClose) {
+                            Text("Fermer", comment: "Bouton qui ferme l'écran des clés API.")
+                        }
+                        .keyboardShortcut(.cancelAction)
                             .accessibilityIdentifier("apiKeys.close")
                     }
                 }
@@ -115,20 +117,26 @@ struct BYOKProvidersView: View {
                 titleVisibility: .visible,
                 presenting: pendingDeletion
             ) { preset in
-                Button("Supprimer", role: .destructive) { confirmDeletion(of: preset) }
+                Button(role: .destructive) { confirmDeletion(of: preset) } label: {
+                    Text("Supprimer", comment: "Bouton qui supprime un fournisseur d'IA personnalisé et sa clé API.")
+                }
                 // Explicite : celui que le système ajouterait sortirait en anglais.
-                Button("Annuler", role: .cancel) {}
+                Button(role: .cancel) {} label: {
+                    Text("Annuler", comment: "Bouton qui annule l'action en cours sans rien modifier.")
+                }
             } message: { preset in
                 Text(Self.deletionMessage(isActive: Self.isActive(preset, selection: selectionStore.selection)))
             }
             .alert(
-                "Suppression impossible",
+                Text("Suppression impossible", comment: "Titre d'une alerte : le fournisseur personnalisé n'a pas pu être supprimé (clé API toujours dans le Trousseau)."),
                 isPresented: Binding(
                     get: { deletionErrorMessage != nil },
                     set: { if !$0 { deletionErrorMessage = nil } }
                 )
             ) {
-                Button("OK", role: .cancel) {}
+                Button(role: .cancel) {} label: {
+                    Text("OK", comment: "Bouton qui ferme une alerte d'erreur.")
+                }
             } message: {
                 Text(deletionErrorMessage ?? "")
             }
@@ -199,7 +207,7 @@ struct BYOKProvidersView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Chaque clé reste dans le Trousseau de cet appareil, envoyée uniquement à son fournisseur.")
+            Text("Chaque clé reste dans le Trousseau de cet appareil, envoyée uniquement à son fournisseur.", comment: "LÉGAL — Information sur les clés API : stockées dans le Trousseau (Keychain d'Apple) de l'appareil, envoyées seulement au fournisseur d'IA choisi. « clé » = clé API personnelle.")
             // Même texte, même constante que l'accueil (`PaidKeyNotice`).
             Text(PaidKeyNotice.text)
                 .accessibilityIdentifier("legal.paidKeyNotice")
@@ -210,7 +218,11 @@ struct BYOKProvidersView: View {
         Button {
             isAddingCustomProvider = true
         } label: {
-            Label("Fournisseur personnalisé", systemImage: "plus")
+            Label {
+                Text("Fournisseur personnalisé", comment: "Bouton qui ouvre le formulaire d'ajout d'un fournisseur d'IA qui n'est pas dans la liste : « personnalisé » = ajouté par l'utilisateur.")
+            } icon: {
+                Image(systemName: "plus")
+            }
         }
         .accessibilityIdentifier("apiKeys.addCustomProvider")
     }
@@ -240,7 +252,11 @@ struct BYOKProvidersView: View {
         Button(role: .destructive) {
             pendingDeletion = preset
         } label: {
-            Label("Supprimer", systemImage: "trash")
+            Label {
+                Text("Supprimer", comment: "Bouton qui supprime un fournisseur d'IA personnalisé et sa clé API.")
+            } icon: {
+                Image(systemName: "trash")
+            }
         }
         .accessibilityIdentifier("apiKeys.customDelete")
     }
@@ -285,13 +301,29 @@ struct BYOKProvidersView: View {
     }
 
     static func deletionTitle(for preset: CloudProviderPreset?) -> String {
-        "Supprimer \(preset?.displayName ?? "ce fournisseur")\u{00A0}?"
+        guard let name = preset?.displayName else {
+            return String(
+                localized: "Supprimer ce fournisseur\u{00A0}?",
+                comment: "Titre de la confirmation de suppression d'un fournisseur d'IA personnalisé, quand son nom est inconnu."
+            )
+        }
+        return String(
+            localized: "Supprimer \(name)\u{00A0}?",
+            comment: "Titre de la confirmation de suppression d'un fournisseur d'IA personnalisé. L'espace réservé est le nom du fournisseur."
+        )
     }
 
     static func deletionMessage(isActive: Bool) -> String {
-        let base = "Le fournisseur et sa clé API seront effacés de cet appareil."
-        guard isActive else { return base }
-        return base + " Il est utilisé en ce moment : tu devras en choisir un autre."
+        guard isActive else {
+            return String(
+                localized: "Le fournisseur et sa clé API seront effacés de cet appareil.",
+                comment: "Message de la confirmation de suppression d'un fournisseur d'IA personnalisé. « clé API » = clé personnelle chez le fournisseur."
+            )
+        }
+        return String(
+            localized: "Le fournisseur et sa clé API seront effacés de cet appareil. Il est utilisé en ce moment : tu devras en choisir un autre.",
+            comment: "Message de la confirmation de suppression d'un fournisseur d'IA personnalisé qui est actuellement choisi. « clé API » = clé personnelle chez le fournisseur. Tutoiement voulu."
+        )
     }
 
     private func row(providerID: String, displayName: String, viewModel: APIKeysViewModel) -> some View {
@@ -303,12 +335,21 @@ struct BYOKProvidersView: View {
                 consentStore: consentStore
             )
         } label: {
-            LabeledContent(displayName, value: viewModel.hasStoredKey ? "Configuré" : "")
+            LabeledContent(displayName, value: configuredStatus(for: viewModel))
         }
         // Sans cela, le bouton de la ligne n'avait aucun libellé propre (audit d'accessibilité, mission V3) :
         // VoiceOver lit « Claude, Configuré ».
         .accessibilityLabel(displayName)
-        .accessibilityValue(viewModel.hasStoredKey ? "Configuré" : "")
+        .accessibilityValue(configuredStatus(for: viewModel))
+    }
+
+    /// « Configuré » quand une clé est enregistrée pour ce fournisseur, rien sinon.
+    private func configuredStatus(for viewModel: APIKeysViewModel) -> String {
+        guard viewModel.hasStoredKey else { return "" }
+        return String(
+            localized: "Configuré",
+            comment: "Valeur de la ligne d'un fournisseur d'IA : une clé API est déjà enregistrée pour lui."
+        )
     }
 }
 

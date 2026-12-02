@@ -61,6 +61,7 @@ nonisolated enum ResearchHistoryCompactor {
     }
 
     /// « Résultats : [6] a.fr ; [7] b.org » à partir des lignes « [k] titre — domaine ». `nil` si aucune ligne n'a ce format.
+    // i18n: consigne IA, ne pas traduire
     private static func searchListing(_ lines: [String]) -> String? {
         let items: [String] = lines.compactMap { line in
             guard line.hasPrefix("["), let close = line.firstIndex(of: "]"),

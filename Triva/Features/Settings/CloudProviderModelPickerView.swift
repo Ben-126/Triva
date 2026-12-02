@@ -84,7 +84,10 @@ struct CloudProviderModelPickerView: View {
     /// Le titre est celui de la barre de navigation (`CloudModelPickerScreen`) : ici, seulement la
     /// phrase qui explique la liste.
     private var header: some View {
-        Text("Seuls les fournisseurs dont la clé est enregistrée apparaissent ici.")
+        Text(
+            "Seuls les fournisseurs dont la clé est enregistrée apparaissent ici.",
+            comment: "Phrase d'introduction de l'écran de choix du fournisseur d'IA. « clé » = clé API personnelle."
+        )
             .font(.subheadline)
             .foregroundStyle(.secondary)
     }
@@ -94,12 +97,17 @@ struct CloudProviderModelPickerView: View {
     /// describe its location »).
     private var emptyState: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Configure au moins une clé API pour choisir un fournisseur.")
+            Text(
+                "Configure au moins une clé API pour choisir un fournisseur.",
+                comment: "Message affiché quand aucune clé API n'est enregistrée. « clé API » = clé personnelle chez un fournisseur d'IA. Tutoiement voulu."
+            )
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
             if let onOpenAPIKeys {
-                Button("Ajouter une clé API", action: onOpenAPIKeys)
-                    .buttonStyle(.glassProminent)
+                Button(action: onOpenAPIKeys) {
+                    Text("Ajouter une clé API", comment: "Bouton qui ouvre l'écran des clés API. « clé API » = clé personnelle chez un fournisseur d'IA.")
+                }
+                .buttonStyle(.glassProminent)
                     .accessibilityIdentifier("cloudPicker.addKey")
             }
         }
@@ -136,7 +144,7 @@ struct CloudProviderModelPickerView: View {
     @ViewBuilder
     private func modelSection(for providerID: String) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("MODÈLE")
+            Text("MODÈLE", comment: "Intitulé de section en majuscules, au-dessus du choix du modèle d'IA du fournisseur. Garder les majuscules.")
                 .font(.system(size: 11, weight: .medium))
                 .tracking(1.5)
                 .foregroundStyle(.tertiary)
@@ -160,7 +168,6 @@ struct CloudProviderModelPickerView: View {
     /// Menu natif de tous les modèles récupérés chez le fournisseur.
     private var modelMenu: some View {
         Picker(
-            "Modèle",
             selection: Binding(
                 get: { viewModel.selectedModel ?? "" },
                 set: { viewModel.updateModel(to: $0) }
@@ -170,6 +177,8 @@ struct CloudProviderModelPickerView: View {
                 Text(option.displayName)
                     .tag(option.id)
             }
+        } label: {
+            Text("Modèle", comment: "Libellé du menu qui liste les modèles d'IA d'un fournisseur (ex. GPT, Claude).")
         }
         .pickerStyle(.menu)
         .padding(16)
@@ -186,20 +195,25 @@ struct CloudProviderModelPickerView: View {
             HStack(spacing: 8) {
                 ProgressView()
                     .controlSize(.small)
-                Text("Chargement des modèles…")
+                Text("Chargement des modèles…", comment: "Message pendant le chargement de la liste des modèles d'IA d'un fournisseur.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
             .accessibilityElement(children: .combine)
         case .noKey:
-            statusText("Aucune clé lisible pour ce fournisseur : la liste des modèles ne peut pas être chargée. Saisis le nom exact du modèle.")
+            statusText(String(
+                localized: "Aucune clé lisible pour ce fournisseur : la liste des modèles ne peut pas être chargée. Saisis le nom exact du modèle.",
+                comment: "Message quand la clé API du fournisseur ne peut pas être lue : la liste des modèles d'IA est indisponible. Tutoiement voulu."
+            ))
         case .unavailable(let message):
             statusText(message)
         case .failed(let message):
             VStack(alignment: .leading, spacing: 8) {
                 statusText(message)
-                Button("Réessayer") {
+                Button {
                     Task { await viewModel.loadModels(forceRefresh: true) }
+                } label: {
+                    Text("Réessayer", comment: "Bouton qui relance le chargement de la liste des modèles d'IA après une erreur.")
                 }
                 .buttonStyle(.glass)
             }

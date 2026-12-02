@@ -59,15 +59,19 @@ struct AddCustomProviderView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 24)
             }
-            .navigationTitle("Fournisseur personnalisé")
-            .macSheetTitleBar("Fournisseur personnalisé")
+            .navigationTitle(Text("Fournisseur personnalisé", comment: "Titre de la feuille d'ajout d'un fournisseur d'IA qui n'est pas dans la liste : « personnalisé » = ajouté par l'utilisateur."))
+            .macSheetTitleBar(String(localized: "Fournisseur personnalisé", comment: "Titre de la feuille d'ajout d'un fournisseur d'IA qui n'est pas dans la liste : « personnalisé » = ajouté par l'utilisateur."))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Annuler") { dismiss() }
+                    Button { dismiss() } label: {
+                        Text("Annuler", comment: "Bouton qui ferme la feuille sans enregistrer.")
+                    }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Ajouter") { save() }
-                        .disabled(!isValid)
+                    Button { save() } label: {
+                        Text("Ajouter", comment: "Bouton qui enregistre le nouveau fournisseur d'IA personnalisé.")
+                    }
+                    .disabled(!isValid)
                 }
             }
         }
@@ -75,7 +79,10 @@ struct AddCustomProviderView: View {
 
     private func save() {
         guard let url = URL(string: baseURLText), url.scheme == "https" else {
-            errorMessage = "URL invalide. Utilisez une adresse https://."
+            errorMessage = String(
+                localized: "URL invalide. Utilisez une adresse https://.",
+                comment: "Erreur du formulaire d'ajout d'un fournisseur : l'adresse saisie n'est pas une URL https. « https:// » ne se traduit pas."
+            )
             announce(error: errorMessage!)
             return
         }
@@ -92,7 +99,12 @@ struct AddCustomProviderView: View {
     /// tant qu'il ne réexplore pas l'écran (même pattern que
     /// ProviderAPIKeyEntryView.announce(error:)).
     private func announce(error description: String) {
-        AccessibilityNotification.Announcement("Erreur : \(description)").post()
+        AccessibilityNotification.Announcement(
+            String(
+                localized: "Erreur : \(description)",
+                comment: "Annonce VoiceOver d'une erreur de validation. L'espace réservé est le message d'erreur déjà traduit."
+            )
+        ).post()
     }
 }
 

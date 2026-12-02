@@ -32,10 +32,13 @@ struct AskTrivaIntent: LongRunningIntent, CancellableIntent {
     static var supportedModes: IntentModes { [.background, .foreground(.dynamic)] }
     static var allowedExecutionTargets: IntentExecutionTargets { .main }
 
-    @Parameter(title: "Question", requestValueDialog: "Quelle est ta question ?")
+    @Parameter(
+        title: LocalizedStringResource("Question", comment: "Nom du paramètre de l'action « Poser une question à Triva » : le texte de la question. Nom commun."),
+        requestValueDialog: IntentDialog(LocalizedStringResource("Quelle est ta question ?", comment: "Question posée par Siri pour demander le texte de la question à poser à Triva. Tutoiement."))
+    )
     var question: String
 
-    @Parameter(title: "Mode de réponse")
+    @Parameter(title: LocalizedStringResource("Mode de réponse", comment: "Nom du paramètre qui choisit la manière dont Triva répond : Rapide, Approfondie ou Fiable."))
     var mode: ResponseModeAppEnum?
 
     @Dependency var services: TrivaAppServices

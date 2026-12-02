@@ -24,6 +24,7 @@ import Foundation
 /// qu'un appelant réel l'invoque aujourd'hui.
 struct PlanAction: SearchAction {
     let name = "plan"
+    // i18n: consigne IA, ne pas traduire
     let descriptionForPlanner = "Expose un raisonnement libre avant de choisir une action réelle — n'effectue aucune recherche, aucun effet de bord."
 
     /// `query` porte ici le texte de raisonnement à renvoyer tel quel (seul

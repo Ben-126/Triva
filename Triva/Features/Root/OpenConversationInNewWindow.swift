@@ -41,6 +41,9 @@ extension EnvironmentValues {
 
 /// Libellé commun des deux endroits qui proposent l'action (menu contextuel).
 enum NewWindowMenuLabel {
-    static let title = "Ouvrir dans une nouvelle fenêtre"
+    static let title = String(
+        localized: "Ouvrir dans une nouvelle fenêtre",
+        comment: "Entrée du menu contextuel d'une conversation (Mac, iPad) : l'ouvre dans une fenêtre séparée."
+    )
     static let systemImage = "macwindow.badge.plus"
 }

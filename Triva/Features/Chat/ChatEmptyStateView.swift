@@ -37,16 +37,22 @@ struct ChatEmptyStateView: View {
     /// Exemples AVEC une clé de recherche : l'actualité, le cinéma, les nouveautés d'iOS 27 et une
     /// comparaison, des questions qui exigent le web du jour.
     static let examplesWithSearchKey = [
-        "Qu'est-ce qui fait l'actualité aujourd'hui ?",
-        "Quels films sortent au cinéma cette semaine ?",
-        "Quelles sont les nouveautés d'iOS 27 ?",
-        "Compare les voitures électriques les plus vendues en France",
+        String(localized: "Qu'est-ce qui fait l'actualité aujourd'hui ?",
+               comment: "Exemple de question sur l'écran vide ; touchée, elle est envoyée telle quelle comme question de l'utilisateur."),
+        String(localized: "Quels films sortent au cinéma cette semaine ?",
+               comment: "Exemple de question sur l'écran vide ; touchée, elle est envoyée telle quelle comme question de l'utilisateur."),
+        String(localized: "Quelles sont les nouveautés d'iOS 27 ?",
+               comment: "Exemple de question sur l'écran vide ; touchée, elle est envoyée telle quelle comme question de l'utilisateur."),
+        String(localized: "Compare les voitures électriques les plus vendues en France",
+               comment: "Exemple de question sur l'écran vide ; touchée, elle est envoyée telle quelle comme question de l'utilisateur. Garder le pays (France) ou l'adapter à la langue."),
     ]
 
     /// Exemples SANS clé : des questions de culture générale, que Wikipédia suffit à sourcer.
     static let examplesWithoutSearchKey = [
-        "Pourquoi la tour Eiffel a-t-elle été construite ?",
-        "Comment se forme un trou noir ?",
+        String(localized: "Pourquoi la tour Eiffel a-t-elle été construite ?",
+               comment: "Exemple de question de culture générale sur l'écran vide ; touchée, elle est envoyée telle quelle comme question de l'utilisateur."),
+        String(localized: "Comment se forme un trou noir ?",
+               comment: "Exemple de question de culture générale sur l'écran vide ; touchée, elle est envoyée telle quelle comme question de l'utilisateur."),
     ]
 
     /// Le choix de la liste, pur et testable.
@@ -56,12 +62,12 @@ struct ChatEmptyStateView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            Text("Que veux-tu savoir ?")
+            Text("Que veux-tu savoir ?", comment: "Titre de l'écran vide de la recherche ; tutoiement voulu.")
                 .font(.title2.weight(.semibold))
                 .accessibilityAddTraits(.isHeader)
 
             VStack(alignment: .leading, spacing: 12) {
-                HistorySectionHeader(title: "Essaie")
+                HistorySectionHeader(title: String(localized: "Essaie", comment: "Titre de section au-dessus des exemples de questions ; verbe à l'impératif (tutoiement), affiché en majuscules."))
 
                 GlassEffectContainer(spacing: 8) {
                     VStack(alignment: .leading, spacing: 8) {

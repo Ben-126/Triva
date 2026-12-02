@@ -14,16 +14,16 @@ nonisolated enum ResponseModeAppEnum: String, AppEnum {
     case reliable
 
     static var typeDisplayRepresentation: TypeDisplayRepresentation {
-        TypeDisplayRepresentation(name: "Mode de réponse")
+        TypeDisplayRepresentation(name: LocalizedStringResource("Mode de réponse", comment: "Nom du type de choix « mode de réponse » dans Raccourcis : Rapide, Approfondie ou Fiable."))
     }
 
     /// Dictionnaire LITTÉRAL (l'outil de métadonnées d'App Intents refuse tout calcul) : les libellés sont ceux du
     /// sélecteur de l'app (`ResponseMode.title`), un test les compare.
     static var caseDisplayRepresentations: [ResponseModeAppEnum: DisplayRepresentation] {
         [
-            .quick: DisplayRepresentation(title: "Rapide"),
-            .deep: DisplayRepresentation(title: "Approfondie"),
-            .reliable: DisplayRepresentation(title: "Fiable"),
+            .quick: DisplayRepresentation(title: LocalizedStringResource("Rapide", comment: "Mode de réponse : réponse courte et rapide. Adjectif.")),
+            .deep: DisplayRepresentation(title: LocalizedStringResource("Approfondie", comment: "Mode de réponse : recherche plus longue et plus complète. Adjectif féminin, accordé avec « réponse ».")),
+            .reliable: DisplayRepresentation(title: LocalizedStringResource("Fiable", comment: "Mode de réponse : réponse appuyée sur des sources vérifiées. Adjectif.")),
         ]
     }
 

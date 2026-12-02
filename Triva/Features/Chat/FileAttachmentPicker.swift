@@ -204,7 +204,7 @@ private struct FileCapsule: View {
     private var accessibilityLabel: String {
         isAttached
             ? FileAttachmentPresentation.attachedAccessibilityLabel(fileName: fileName, note: note)
-            : FileAttachmentPresentation.pendingAccessibilityLabel(fileName: fileName) + (note.map { ". \($0.detail)" } ?? "")
+            : FileAttachmentPresentation.appendingNote(note, to: FileAttachmentPresentation.pendingAccessibilityLabel(fileName: fileName))
     }
 
     private var removeAccessibilityLabel: String {

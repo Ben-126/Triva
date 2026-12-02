@@ -23,7 +23,7 @@ import SwiftUI
 enum ResponseModeSelectorPresentation {
 
     /// Nom du contrôle pour VoiceOver, et titre de la liste des options.
-    static let controlTitle = "Mode de réponse"
+    static let controlTitle = String(localized: "Mode de réponse", comment: "Nom du sélecteur (barre de saisie) qui choisit comment l'IA répond : Rapide, Approfondie ou Fiable ; titre de sa liste et libellé VoiceOver.")
 
     /// Le titre du mode s'affiche-t-il à côté de son icône ?
     ///
@@ -40,7 +40,7 @@ enum ResponseModeSelectorPresentation {
     /// Infobulle macOS : le mode actif et ce qu'il fait, avant même d'ouvrir
     /// le choix (le popover montre ensuite l'explication de chaque mode).
     static func helpText(for mode: ResponseMode) -> String {
-        "\(controlTitle) : \(mode.title). \(mode.explanation)"
+        String(localized: "\(controlTitle) : \(mode.title). \(mode.explanation)", comment: "Info-bulle Mac du sélecteur de mode de réponse ; %@ = nom du sélecteur, nom du mode actif, puis explication du mode (par exemple « Mode de réponse : Rapide. … »).")
     }
 }
 

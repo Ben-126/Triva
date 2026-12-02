@@ -107,7 +107,10 @@ nonisolated enum AttachmentStoreError: Error, Sendable, Equatable {
     var userFacingMessage: String {
         switch self {
         case .characterBudgetExhausted:
-            return "Tu as atteint la limite de texte joint pour cette conversation. Retire une pièce jointe pour en ajouter une autre."
+            return String(
+                localized: "Tu as atteint la limite de texte joint pour cette conversation. Retire une pièce jointe pour en ajouter une autre.",
+                comment: "Message d'erreur quand le total du texte des pièces jointes d'une conversation atteint la limite. Tutoiement voulu."
+            )
         }
     }
 }

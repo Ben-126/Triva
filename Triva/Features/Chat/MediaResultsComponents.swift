@@ -151,7 +151,7 @@ nonisolated enum MediaResultsPresentation {
     /// AVANT de former `0..<count`, qui planterait sur un `count` négatif.
     static func positionText(index: Int, count: Int) -> String? {
         guard count > 1, (0..<count).contains(index) else { return nil }
-        return "\(index + 1) sur \(count)"
+        return String(localized: "\(index + 1) sur \(count)", comment: "Titre de la visionneuse d'images : position de l'image affichée ; le premier nombre est la position, le second le total (par exemple « 3 sur 10 »).")
     }
 
     /// Index voisin pour les boutons précédent / suivant de la visionneuse
@@ -172,7 +172,7 @@ nonisolated enum MediaResultsPresentation {
     static func accessibilityLabel(title: String, domain: String?) -> String {
         let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let domain, !domain.isEmpty else { return trimmedTitle }
-        return trimmedTitle.isEmpty ? domain : "\(trimmedTitle), \(domain)"
+        return trimmedTitle.isEmpty ? domain : String(localized: "\(trimmedTitle), \(domain)", comment: "Libellé VoiceOver d'un résultat image ou vidéo ; le premier %@ est le titre, le second le domaine du site source (par exemple « Chat roux, lemonde.fr »).")
     }
 }
 
@@ -188,8 +188,8 @@ nonisolated enum MediaResultsKind: Sendable {
 
     var sectionTitle: String {
         switch self {
-        case .images: "Images"
-        case .videos: "Vidéos"
+        case .images: String(localized: "Images", comment: "Titre de la section des images dans une réponse (affiché en majuscules).")
+        case .videos: String(localized: "Vidéos", comment: "Titre de la section des vidéos dans une réponse (affiché en majuscules).")
         }
     }
 
@@ -204,36 +204,36 @@ nonisolated enum MediaResultsKind: Sendable {
 
     var searchButtonTitle: String {
         switch self {
-        case .images: "Rechercher des images"
-        case .videos: "Rechercher des vidéos"
+        case .images: String(localized: "Rechercher des images", comment: "Bouton sous une réponse : lance une recherche d'images sur la question.")
+        case .videos: String(localized: "Rechercher des vidéos", comment: "Bouton sous une réponse : lance une recherche de vidéos sur la question.")
         }
     }
 
     var loadingText: String {
         switch self {
-        case .images: "Recherche d'images…"
-        case .videos: "Recherche de vidéos…"
+        case .images: String(localized: "Recherche d'images…", comment: "État de chargement pendant la recherche d'images.")
+        case .videos: String(localized: "Recherche de vidéos…", comment: "État de chargement pendant la recherche de vidéos.")
         }
     }
 
     var emptyText: String {
         switch self {
-        case .images: "Aucune image trouvée"
-        case .videos: "Aucune vidéo trouvée"
+        case .images: String(localized: "Aucune image trouvée", comment: "État vide : la recherche d'images n'a rien donné.")
+        case .videos: String(localized: "Aucune vidéo trouvée", comment: "État vide : la recherche de vidéos n'a rien donné.")
         }
     }
 
     var failureText: String {
         switch self {
-        case .images: "La recherche d'images a échoué"
-        case .videos: "La recherche de vidéos a échoué"
+        case .images: String(localized: "La recherche d'images a échoué", comment: "Message d'erreur : la recherche d'images n'a pas abouti.")
+        case .videos: String(localized: "La recherche de vidéos a échoué", comment: "Message d'erreur : la recherche de vidéos n'a pas abouti.")
         }
     }
 
     var thumbnailFailureText: String {
         switch self {
-        case .images: "Image indisponible"
-        case .videos: "Vignette indisponible"
+        case .images: String(localized: "Image indisponible", comment: "Texte affiché à la place d'une image de résultat qui n'a pas pu être chargée.")
+        case .videos: String(localized: "Vignette indisponible", comment: "Texte affiché à la place de la vignette d'une vidéo qui n'a pas pu être chargée.")
         }
     }
 
@@ -247,10 +247,17 @@ nonisolated enum MediaResultsKind: Sendable {
     /// Annonce VoiceOver de fin de recherche : « 1 image trouvée »,
     /// « 8 vidéos trouvées », ou le texte de l'état vide.
     func resultsAnnouncement(count: Int) -> String {
-        switch count {
-        case ...0: emptyText
-        case 1: "1 \(singularNoun) trouvée"
-        default: "\(count) \(pluralNoun) trouvées"
+        switch (self, count) {
+        case (_, ...0):
+            return emptyText
+        case (.images, 1):
+            return String(localized: "1 image trouvée", comment: "Annonce VoiceOver à la fin d'une recherche d'images : un seul résultat.")
+        case (.images, _):
+            return String(localized: "\(count) images trouvées", comment: "Annonce VoiceOver à la fin d'une recherche d'images ; %lld = nombre d'images (2 ou plus).")
+        case (.videos, 1):
+            return String(localized: "1 vidéo trouvée", comment: "Annonce VoiceOver à la fin d'une recherche de vidéos : un seul résultat.")
+        case (.videos, _):
+            return String(localized: "\(count) vidéos trouvées", comment: "Annonce VoiceOver à la fin d'une recherche de vidéos ; %lld = nombre de vidéos (2 ou plus).")
         }
     }
 
@@ -258,21 +265,19 @@ nonisolated enum MediaResultsKind: Sendable {
     /// que « +7 » : VoiceOver doit entendre ce que fait le bouton, pas un
     /// symbole.
     func showMoreLabel(hiddenCount: Int) -> String {
-        switch hiddenCount {
-        case ...0: "Tout afficher"
-        case 1: "Afficher 1 autre \(singularNoun)"
-        default: "Afficher les \(hiddenCount) autres \(pluralNoun)"
+        switch (self, hiddenCount) {
+        case (_, ...0):
+            return String(localized: "Tout afficher", comment: "Bouton qui déplie toute la liste de résultats (images ou vidéos), quand il ne reste rien de caché à compter.")
+        case (.images, 1):
+            return String(localized: "Afficher 1 autre image", comment: "Bouton qui déplie la grille d'images : il reste une seule image cachée.")
+        case (.images, _):
+            return String(localized: "Afficher les \(hiddenCount) autres images", comment: "Bouton qui déplie la grille d'images ; %lld = nombre d'images cachées (2 ou plus).")
+        case (.videos, 1):
+            return String(localized: "Afficher 1 autre vidéo", comment: "Bouton qui déplie la liste de vidéos : il reste une seule vidéo cachée.")
+        case (.videos, _):
+            return String(localized: "Afficher les \(hiddenCount) autres vidéos", comment: "Bouton qui déplie la liste de vidéos ; %lld = nombre de vidéos cachées (2 ou plus).")
         }
     }
-
-    private var singularNoun: String {
-        switch self {
-        case .images: "image"
-        case .videos: "vidéo"
-        }
-    }
-
-    private var pluralNoun: String { "\(singularNoun)s" }
 }
 
 /// Les états d'une section média autres que « résultats affichés ».
@@ -354,7 +359,7 @@ struct MediaResultsStatusView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 Button(action: onSearch) {
-                    Label("Réessayer", systemImage: "arrow.clockwise")
+                    Label(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori."), systemImage: "arrow.clockwise")
                 }
                 .font(.subheadline)
                 .buttonStyle(.glass)

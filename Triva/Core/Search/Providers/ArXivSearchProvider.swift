@@ -93,6 +93,7 @@ nonisolated struct ArXivSearchProvider: WebSearchProviding {
 
     /// Mots vides français et anglais courants, minuscules. Volontairement courts : l'objectif
     /// est d'éviter qu'un « what are the » ne noie les vrais termes, pas de faire du TAL.
+    // i18n: mots d'analyse (comparaison, jamais affichés) : ne pas traduire
     private static let stopWords: Set<String> = [
         "the", "and", "for", "with", "what", "which", "who", "whom", "whose", "how", "why",
         "are", "was", "were", "is", "of", "in", "on", "to", "a", "an", "about", "from", "that",

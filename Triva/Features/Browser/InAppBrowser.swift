@@ -110,6 +110,12 @@ private struct OpensLinksInAppModifier: ViewModifier {
 struct MacBrowserWindowContent: View {
     let url: URL
 
+    /// Libellé et info-bulle du bouton qui ouvre la page dans le navigateur par défaut du Mac.
+    private static let openExternallyTitle = LocalizedStringResource(
+        "Ouvrir dans le navigateur",
+        comment: "Bouton du navigateur intégré (Mac) : ouvre la page dans le navigateur par défaut du Mac (Safari, par exemple). Sert de libellé et d'info-bulle."
+    )
+
     @State private var page: WebPage
 
     init(url: URL) {
@@ -135,14 +141,20 @@ struct MacBrowserWindowContent: View {
             Button {
                 if let item = page.backForwardList.backList.last { _ = page.load(item) }
             } label: {
-                Label("Précédent", systemImage: "chevron.backward")
+                Label(
+                    LocalizedStringResource("Précédent", comment: "Bouton du navigateur intégré (Mac) : revient à la page précédente de l'historique de navigation. Adjectif."),
+                    systemImage: "chevron.backward"
+                )
             }
             .disabled(page.backForwardList.backList.isEmpty)
             .accessibilityIdentifier("browser.back")
             Button {
                 if let item = page.backForwardList.forwardList.first { _ = page.load(item) }
             } label: {
-                Label("Suivant", systemImage: "chevron.forward")
+                Label(
+                    LocalizedStringResource("Suivant", comment: "Bouton du navigateur intégré (Mac) : avance à la page suivante de l'historique de navigation (après un retour en arrière). Adjectif."),
+                    systemImage: "chevron.forward"
+                )
             }
             .disabled(page.backForwardList.forwardList.isEmpty)
             .accessibilityIdentifier("browser.forward")
@@ -156,9 +168,9 @@ struct MacBrowserWindowContent: View {
             Button {
                 NSWorkspace.shared.open(page.url ?? url)
             } label: {
-                Label("Ouvrir dans le navigateur", systemImage: "safari")
+                Label(Self.openExternallyTitle, systemImage: "safari")
             }
-            .help("Ouvrir dans le navigateur")
+            .help(Self.openExternallyTitle)
             .accessibilityIdentifier("browser.openExternally")
         }
     }

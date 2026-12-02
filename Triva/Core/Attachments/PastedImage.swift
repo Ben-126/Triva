@@ -37,7 +37,7 @@ nonisolated enum PastedImageNaming {
     /// - Parameter index: rang de l'image dans le collage, à partir de 0.
     /// - Parameter prefix: « Image collée » (presse-papiers) ou « Photo » (photothèque).
     static func fileName(
-        prefix: String = "Image collée",
+        prefix: String = String(localized: "Image collée", comment: "Début du nom d'un fichier créé quand on colle une image depuis le presse-papiers. Suivi de la date et de l'heure. Pas de deux-points ni de barre oblique."),
         date: Date,
         index: Int,
         fileExtension: String,

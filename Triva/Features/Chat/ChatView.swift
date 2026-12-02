@@ -158,7 +158,7 @@ struct ChatView: View {
             // Bibliothèque. Raccourci ⇧⌘O (menu Fichier) plutôt que ⌘N,
             // qui ouvre une nouvelle fenêtre sur Mac et iPad.
             ToolbarItem(placement: .primaryAction) {
-                Button("Nouvelle conversation", systemImage: "square.and.pencil") {
+                Button(String(localized: "Nouvelle conversation", comment: "Bouton de la barre d'outils qui démarre une nouvelle conversation vide."), systemImage: "square.and.pencil") {
                     viewModel.startNewConversationFromUser()
                 }
                 .disabled(viewModel.messages.isEmpty)
@@ -166,7 +166,7 @@ struct ChatView: View {
                 // déclarations du même raccourci se disputaient la touche.
                 .accessibilityIdentifier("chat.newConversation")
                 #if os(macOS)
-                .help("Nouvelle conversation")
+                .help(String(localized: "Nouvelle conversation", comment: "Bouton de la barre d'outils qui démarre une nouvelle conversation vide."))
                 #endif
             }
         }
@@ -247,7 +247,7 @@ struct ChatView: View {
                     }
 
                     if let errorDescription = viewModel.errorDescription {
-                        Label("Erreur : \(errorDescription)", systemImage: "exclamationmark.triangle")
+                        Label(String(localized: "Erreur : \(errorDescription)", comment: "Bandeau d'erreur sous la conversation ; %@ = message d'erreur déjà traduit, qui explique ce qui s'est passé."), systemImage: "exclamationmark.triangle")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .accessibilityElement(children: .combine)
@@ -378,7 +378,7 @@ struct ChatView: View {
             .onChange(of: viewModel.errorDescription) { _, newValue in
                 scrollToBottom(proxy: proxy)
                 if let newValue {
-                    announce("Erreur : \(newValue)")
+                    announce(String(localized: "Erreur : \(newValue)", comment: "Bandeau d'erreur sous la conversation ; %@ = message d'erreur déjà traduit, qui explique ce qui s'est passé."))
                 }
             }
             .onChange(of: viewModel.persistenceErrorDescription) { _, newValue in

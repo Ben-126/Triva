@@ -38,6 +38,7 @@ import Foundation
 /// reste ici qu'une mise en forme bornée (≤ 10 fragments).
 struct UploadsSearchAction: SearchAction {
     let name = "uploadsSearch"
+    // i18n: consigne IA, ne pas traduire
     let descriptionForPlanner = "Recherche dans les fichiers joints par l'utilisateur : à utiliser dès que la question porte sur le contenu de ses documents. Ne cherche jamais sur le web."
 
     private let searchIndex: AttachmentSearchIndex

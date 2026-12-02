@@ -248,7 +248,7 @@ struct EngineStatusView: View {
             Divider()
             HStack {
                 Spacer()
-                Button("Fermer") {
+                Button(String(localized: "Fermer", comment: "Bouton qui ferme la feuille de choix du modèle local (Mac).")) {
                     session.isChoosingMLXModel = false
                 }
                 .keyboardShortcut(.cancelAction)
@@ -302,7 +302,7 @@ struct EngineStatusView: View {
                 }
 
                 if engine == .mlxLocal, session.validatedMLXModel == nil {
-                    Button("Choisir un modèle MLX") {
+                    Button(String(localized: "Choisir un modèle MLX", comment: "Bouton qui ouvre la liste des modèles d'IA locaux (MLX) à télécharger et à utiliser.")) {
                         session.isChoosingMLXModel = true
                     }
                     .buttonStyle(.glassProminent)
@@ -315,7 +315,7 @@ struct EngineStatusView: View {
                 // place et même style. Mène aux Réglages de cette fenêtre, où
                 // vivent « Gérer les clés API » et « Fournisseur et modèle ».
                 if session.setupRequirement == .cloudProvider {
-                    Button("Configurer une clé API", action: onOpenSettings)
+                    Button(String(localized: "Configurer une clé API", comment: "Bouton qui ouvre les Réglages de Triva pour enregistrer une clé API (clé personnelle d'un fournisseur d'IA)."), action: onOpenSettings)
                         .buttonStyle(.glassProminent)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("search.configureAPIKey")
@@ -323,11 +323,11 @@ struct EngineStatusView: View {
 
                 if !isHeaderCollapsed, engine == .mlxLocal, let validatedMLXModel = session.validatedMLXModel {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Modèle actif : \(validatedMLXModel.displayName)")
+                        Text("Modèle actif : \(validatedMLXModel.displayName)", comment: "Carte sous le badge du moteur ; %@ = nom du modèle d'IA local (MLX) en cours d'utilisation.")
                             .padding(16)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .glassEffect(.regular, in: .rect(cornerRadius: 20))
-                        Button("Changer de modèle MLX") {
+                        Button(String(localized: "Changer de modèle MLX", comment: "Bouton qui rouvre la liste des modèles d'IA locaux (MLX) pour en choisir un autre.")) {
                             session.isChoosingMLXModel = true
                         }
                         .buttonStyle(.glass)
@@ -335,7 +335,7 @@ struct EngineStatusView: View {
                 }
 
                 if !isHeaderCollapsed {
-                    Button("Changer de moteur", action: onChangeEngine)
+                    Button(String(localized: "Changer de moteur", comment: "Info-bulle et libellé VoiceOver du bouton qui permet de changer de moteur d'IA (Apple Intelligence, modèle local ou clé API)."), action: onChangeEngine)
                         .buttonStyle(.glass)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("search.changeEngine")
@@ -358,12 +358,12 @@ struct EngineStatusView: View {
         HStack(alignment: .center, spacing: 12) {
             EngineBadge(badge: badge, showsCaption: false, badgeIdentifier: "search.engineBadge", iconOnly: isBadgeIconOnly)
             Spacer(minLength: 0)
-            Button("Changer de moteur", systemImage: "arrow.triangle.2.circlepath", action: onChangeEngine)
+            Button(String(localized: "Changer de moteur", comment: "Info-bulle et libellé VoiceOver du bouton qui permet de changer de moteur d'IA (Apple Intelligence, modèle local ou clé API)."), systemImage: "arrow.triangle.2.circlepath", action: onChangeEngine)
                 .labelStyle(.iconOnly)
                 .buttonStyle(.glass)
                 .accessibilityIdentifier("search.changeEngine")
                 #if os(macOS)
-                .help("Changer de moteur")
+                .help(String(localized: "Changer de moteur", comment: "Info-bulle et libellé VoiceOver du bouton qui permet de changer de moteur d'IA (Apple Intelligence, modèle local ou clé API)."))
                 #endif
         }
     }

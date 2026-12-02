@@ -28,11 +28,11 @@ nonisolated enum ResponseMode: String, Sendable, Codable, CaseIterable, Equatabl
     var title: String {
         switch self {
         case .quick:
-            return "Rapide"
+            return String(localized: "Rapide", comment: "Nom d'un mode de réponse (sélecteur de mode) : réponse rapide. Cité aussi dans le texte du bandeau hors connexion : garder la même traduction.")
         case .deep:
-            return "Approfondie"
+            return String(localized: "Approfondie", comment: "Nom d'un mode de réponse (sélecteur de mode) : recherche approfondie, réponse structurée.")
         case .reliable:
-            return "Fiable"
+            return String(localized: "Fiable", comment: "Nom d'un mode de réponse (sélecteur de mode) : réponse limitée aux sources les plus vérifiables. Cité aussi dans le texte du bandeau hors connexion : garder la même traduction.")
         }
     }
 
@@ -44,11 +44,11 @@ nonisolated enum ResponseMode: String, Sendable, Codable, CaseIterable, Equatabl
     var explanation: String {
         switch self {
         case .quick:
-            return "Réponse directe, sans détour, pour une question simple."
+            return String(localized: "Réponse directe, sans détour, pour une question simple.", comment: "Explication d'une ligne du mode de réponse Rapide, sous le sélecteur de mode.")
         case .deep:
-            return "Recherche plus large et réponse structurée en plusieurs parties."
+            return String(localized: "Recherche plus large et réponse structurée en plusieurs parties.", comment: "Explication d'une ligne du mode de réponse Approfondie, sous le sélecteur de mode.")
         case .reliable:
-            return "Se limite aux sources les plus vérifiables disponibles."
+            return String(localized: "Se limite aux sources les plus vérifiables disponibles.", comment: "Explication d'une ligne du mode de réponse Fiable, sous le sélecteur de mode.")
         }
     }
 

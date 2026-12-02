@@ -34,7 +34,7 @@ struct AnswerSourcesSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             // Même label que le détail d'un favori (FavoritesView, finding 32) : même contenu, même présentation.
-            HistorySectionHeader(title: "Sources")
+            HistorySectionHeader(title: String(localized: "Sources", comment: "En-tête de la liste des pages web (sources) qui appuient une réponse ; affiché en majuscules."))
             SourcesListView(sources: message.sources, unreadNumbers: message.uncitableSourceNumbers)
 
             OffTopicSourcesNote(answer: answer)
@@ -89,7 +89,9 @@ struct SearchSourcesPane: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                 }
             } else {
-                Text(shown == nil ? "Les sources de la réponse s'affichent ici." : "Cette réponse n'a pas de source.")
+                Text(shown == nil
+                     ? String(localized: "Les sources de la réponse s'affichent ici.", comment: "Volet des sources (iPhone Duo déplié) quand il n'y a encore aucune réponse.")
+                     : String(localized: "Cette réponse n'a pas de source.", comment: "Volet des sources (iPhone Duo déplié) : la réponse montrée n'a cité aucune page web."))
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

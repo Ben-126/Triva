@@ -10,10 +10,14 @@
 import SwiftUI
 
 nonisolated enum PaidKeyNotice {
-    static let text =
-        "Avec ta propre clé, chaque question est payée chez le fournisseur (OpenAI, Anthropic…), "
-        + "ou décomptée de ton quota gratuit s'il en offre un, sur ton compte chez lui. Triva est gratuite et ne reçoit jamais d'argent. "
-        + "Apple Intelligence et les modèles sur l'appareil sont gratuits."
+    static let text = String(
+        localized: """
+            Avec ta propre clé, chaque question est payée chez le fournisseur (OpenAI, Anthropic…), \
+            ou décomptée de ton quota gratuit s'il en offre un, sur ton compte chez lui. Triva est gratuite et ne reçoit jamais d'argent. \
+            Apple Intelligence et les modèles sur l'appareil sont gratuits.
+            """,
+        comment: "LÉGAL — Mention affichée au choix du moteur et dans les écrans de clés API : une clé API personnelle est payée chez le fournisseur. « clé » = clé API. Tutoiement voulu. « Apple Intelligence » ne se traduit pas."
+    )
 }
 
 /// La mention en texte secondaire : lisible, sans icône ni couleur d'alerte (DESIGN.md). Suit

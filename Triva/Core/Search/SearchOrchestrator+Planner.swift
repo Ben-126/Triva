@@ -71,6 +71,7 @@ extension SearchOrchestrator {
     /// son champ `queries` n'apparaissent qu'avec des fichiers joints pas
     /// encore consultés. Avec `["scrapeURL", "done"]`, le texte est celui
     /// d'avant 1.11.
+    // i18n: consigne IA, ne pas traduire
     nonisolated static func plannerPrompt(
         query: String,
         displayedSources: [SearXNGSearchResult],
@@ -120,6 +121,7 @@ extension SearchOrchestrator {
     }
 
     /// Une ligne par action proposée, `done` toujours en dernier.
+    // i18n: consigne IA, ne pas traduire
     private nonisolated static func plannerActionDescriptions(_ actionNames: [String], maxURLsPerIteration: Int) -> String {
         let scrape = actionNames.contains(scrapeActionName)
             ? ["- \"scrapeURL\" : récupère le contenu complet de sources de la liste ci-dessus dont la page n'a pas encore été récupérée (au plus \(max(1, maxURLsPerIteration)) à la fois), pour approfondir la réponse. Fournis \"urls\" avec leurs URLs exactes."]
@@ -136,6 +138,7 @@ extension SearchOrchestrator {
     /// remplit volontiers un champ qu'on lui montre, même inutile. Sans action
     /// à paramètre (la boucle n'appelle alors jamais le planner), `urls`
     /// reste, comme avant 1.11.
+    // i18n: consigne IA, ne pas traduire
     private nonisolated static func plannerJSONFields(_ actionNames: [String]) -> String {
         let urls = actionNames.contains(scrapeActionName) ? ["\"urls\": [\"url1\", \"url2\"]"] : []
         let queries = actionNames.contains(uploadsSearchActionName) ? ["\"queries\": [\"requête 1\"]"] : []

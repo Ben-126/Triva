@@ -13,8 +13,10 @@ struct MacSettingsSection: View {
     @AppStorage(MenuBarItemPreference.defaultsKey) private var showsMenuBarItem = MenuBarItemPreference.defaultValue
 
     var body: some View {
-        Section("Mac") {
-            Toggle("Afficher Triva dans la barre des menus", isOn: $showsMenuBarItem)
+        Section(String(localized: "Mac", comment: "Titre de la section des Réglages propre à l'app Mac. « Mac » est le nom de l'ordinateur d'Apple : ne pas traduire.")) {
+            Toggle(isOn: $showsMenuBarItem) {
+                Text("Afficher Triva dans la barre des menus", comment: "Interrupteur des Réglages sur Mac : montre l'icône de Triva dans la barre des menus (en haut de l'écran du Mac).")
+            }
                 .accessibilityIdentifier("settings.menuBarItem")
         }
     }

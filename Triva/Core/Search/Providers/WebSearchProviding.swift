@@ -51,8 +51,8 @@ nonisolated enum WebSearchSourceKind: String, Sendable, Equatable, CaseIterable,
         case .braveSearch: "Brave Search"
         case .tavily: "Tavily"
         case .searxng: "SearXNG"
-        case .cloudProviderWebSearch: "Recherche du fournisseur IA"
-        case .wikipedia: "Wikipédia"
+        case .cloudProviderWebSearch: String(localized: "Recherche du fournisseur IA", comment: "Nom de la source de recherche web proposée par le fournisseur d'IA en ligne de l'utilisateur (affiché comme origine des sources).")
+        case .wikipedia: String(localized: "Wikipédia", comment: "Nom de la source Wikipédia (encyclopédie en ligne), dans la langue de l'interface.")
         case .openAlex: "OpenAlex"
         case .arXiv: "arXiv"
         case .marginalia: "Marginalia"
@@ -104,14 +104,22 @@ nonisolated enum WebSearchError: Error, Sendable, Equatable {
 
     var userFacingMessage: String {
         switch self {
-        case .missingKey: "Aucune clé de recherche n'est enregistrée pour ce service."
-        case .unauthorized: "La clé de recherche a été refusée."
-        case .rateLimited: "La limite de recherches de ce service est atteinte pour le moment."
-        case .unavailable: "Ce service de recherche ne répond pas."
-        case .noConnection: "Pas de connexion à internet."
-        case .invalidResponse: "La réponse du service de recherche est illisible."
-        case .timeout: "Le service de recherche a mis trop de temps à répondre."
-        case .unsupportedCategory: "Ce service ne couvre pas ce type de recherche."
+        case .missingKey:
+            String(localized: "Aucune clé de recherche n'est enregistrée pour ce service.", comment: "Erreur d'un service de recherche : aucune clé API n'est enregistrée pour lui.")
+        case .unauthorized:
+            String(localized: "La clé de recherche a été refusée.", comment: "Erreur d'un service de recherche : le service a refusé la clé API.")
+        case .rateLimited:
+            String(localized: "La limite de recherches de ce service est atteinte pour le moment.", comment: "Erreur d'un service de recherche : limite de requêtes atteinte.")
+        case .unavailable:
+            String(localized: "Ce service de recherche ne répond pas.", comment: "Erreur d'un service de recherche : le service ne répond pas.")
+        case .noConnection:
+            String(localized: "Pas de connexion à internet.", comment: "Erreur d'un service de recherche : l'appareil n'a pas de connexion à Internet.")
+        case .invalidResponse:
+            String(localized: "La réponse du service de recherche est illisible.", comment: "Erreur d'un service de recherche : réponse illisible ou au format inattendu.")
+        case .timeout:
+            String(localized: "Le service de recherche a mis trop de temps à répondre.", comment: "Erreur d'un service de recherche : délai dépassé.")
+        case .unsupportedCategory:
+            String(localized: "Ce service ne couvre pas ce type de recherche.", comment: "Erreur d'un service de recherche : il ne traite pas cette catégorie de recherche (ex. articles scientifiques).")
         }
     }
 }

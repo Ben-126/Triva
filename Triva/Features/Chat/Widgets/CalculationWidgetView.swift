@@ -107,17 +107,25 @@ nonisolated enum CalculationWidgetPresentation {
     /// Le trait d'union-moins n'apparaît plus dans une expression affichée (il
     /// est devenu `minusSign`) : il est là pour le signe d'un RÉSULTAT négatif.
     private static let spokenWords: [Substitution] = [
-        Substitution(source: "\u{00D7}", target: " fois "),
-        Substitution(source: "\u{00F7}", target: " divisé par "),
-        Substitution(source: "+", target: " plus "),
-        Substitution(source: minusSign, target: " moins "),
-        Substitution(source: "-", target: " moins "),
-        Substitution(source: "^", target: " puissance "),
-        Substitution(source: "\u{221A}", target: " racine carrée de "),
-        Substitution(source: "%", target: " pour cent "),
-        Substitution(source: "(", target: " parenthèse ouvrante "),
-        Substitution(source: ")", target: " parenthèse fermante "),
+        Substitution(source: "\u{00D7}", target: spaced(timesWord)),
+        Substitution(source: "\u{00F7}", target: spaced(String(localized: "divisé par", comment: "Mot lu par VoiceOver à la place du symbole ÷ dans une expression de calcul : « 6 divisé par 3 »."))),
+        Substitution(source: "+", target: spaced(String(localized: "plus", comment: "Mot lu par VoiceOver à la place du symbole + dans une expression de calcul : « 2 plus 3 »."))),
+        Substitution(source: minusSign, target: spaced(minusWord)),
+        Substitution(source: "-", target: spaced(minusWord)),
+        Substitution(source: "^", target: spaced(String(localized: "puissance", comment: "Mot lu par VoiceOver à la place du symbole ^ dans une expression de calcul : « 2 puissance 10 » (2 à la puissance 10)."))),
+        Substitution(source: "\u{221A}", target: spaced(rootWord)),
+        Substitution(source: "%", target: spaced(String(localized: "pour cent", comment: "Mot lu par VoiceOver à la place du symbole % dans une expression de calcul : « 15 pour cent »."))),
+        Substitution(source: "(", target: spaced(String(localized: "parenthèse ouvrante", comment: "Mot lu par VoiceOver à la place de la parenthèse « ( » dans une expression de calcul."))),
+        Substitution(source: ")", target: spaced(String(localized: "parenthèse fermante", comment: "Mot lu par VoiceOver à la place de la parenthèse « ) » dans une expression de calcul."))),
     ]
+
+    private static let timesWord = String(localized: "fois", comment: "Mot lu par VoiceOver à la place du symbole × dans une expression de calcul : « 2 fois 3 » (multiplication).")
+    private static let minusWord = String(localized: "moins", comment: "Mot lu par VoiceOver à la place du signe − dans une expression de calcul : « 5 moins 2 ».")
+    private static let rootWord = String(localized: "racine carrée de", comment: "Mots lus par VoiceOver à la place du symbole √ dans une expression de calcul : « racine carrée de 16 ». Doit se lire avec le nombre qui suit.")
+
+    /// Un mot lu entouré d'espaces, pour qu'il ne se colle pas aux nombres voisins. Les espaces sont posées ici,
+    /// hors de la chaîne traduite (une clé qui commence ou finit par une espace se perd à la traduction).
+    private static func spaced(_ word: String) -> String { " \(word) " }
 
     // MARK: Affichage
 
@@ -177,12 +185,12 @@ nonisolated enum CalculationWidgetPresentation {
     static func spokenText(_ text: String) -> String {
         let withRoots = text.replacingOccurrences(
             of: #"\x{221A}\(([0-9]+(?:,[0-9]+)?)\)(?!\s*[%^])"#,
-            with: "racine carrée de $1",
+            with: "\(rootWord) $1",
             options: .regularExpression
         )
         let withExponents = withRoots.replacingOccurrences(
             of: #"(?<=[0-9,])[eE]\+?(?=[\x{2212}\-]?[0-9])"#,
-            with: " fois 10 puissance ",
+            with: spaced(String(localized: "fois 10 puissance", comment: "Mots lus par VoiceOver pour l'exposant d'une notation scientifique : « 1,5e3 » se lit « 1,5 fois 10 puissance 3 ».")),
             options: .regularExpression
         )
         let words = spokenWords.reduce(withExponents) { text, substitution in
@@ -209,8 +217,8 @@ nonisolated enum CalculationWidgetPresentation {
     static func accessibilityLabel(expression: String, formattedResult: String) -> String {
         let spokenCalculation = Self.spokenExpression(expression)
         let spokenValue = Self.spokenResult(formattedResult)
-        guard !spokenCalculation.isEmpty else { return "Calcul. Résultat \(spokenValue)." }
-        return "Calcul. \(spokenCalculation) égale \(spokenValue)."
+        guard !spokenCalculation.isEmpty else { return String(localized: "Calcul. Résultat \(spokenValue).", comment: "Libellé VoiceOver de la carte calculatrice quand l'expression est vide ; %@ = résultat lu en toutes lettres.") }
+        return String(localized: "Calcul. \(spokenCalculation) égale \(spokenValue).", comment: "Libellé VoiceOver de la carte calculatrice ; %1$@ = expression lue en toutes lettres, %2$@ = résultat lu en toutes lettres. « égale » = est égal à.")
     }
 }
 
@@ -307,7 +315,7 @@ private struct CalculationWidgetPreview: View {
         if let data = CalculationWidgetService.makeResult(forExpression: expression)?.data {
             CalculationWidgetView(data: data)
         } else {
-            Text("Expression refusée par l'évaluateur : \(expression)")
+            Text(verbatim: "Expression refusée par l'évaluateur : \(expression)")
                 .foregroundStyle(.secondary)
         }
     }

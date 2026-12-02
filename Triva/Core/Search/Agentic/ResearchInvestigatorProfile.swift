@@ -68,6 +68,7 @@ nonisolated struct ResearchInvestigatorProfile: LanguageModelSession.DynamicProf
 /// prompts. Fonctions pures, testées.
 nonisolated enum ResearchInvestigatorPrompt {
     /// Contenu statique, en tête du profil.
+    // i18n: consigne IA, ne pas traduire
     static let instructions = """
     Tu es un enquêteur. Ta mission : trouver des sources fiables pour répondre à la question de l'utilisateur, \
     sans rédiger la réponse. Utilise webSearch pour chercher (3 à 12 mots) et readPage pour lire un résultat \
@@ -76,9 +77,11 @@ nonisolated enum ResearchInvestigatorPrompt {
     suffisent, appelle finish. N'invente rien : si les résultats ne contiennent pas la réponse, cherche autrement.
     """
 
+    // i18n: consigne IA, ne pas traduire
     static let exhaustedInstructions = "Budget atteint : appelle finish."
 
     /// Budget restant, en FIN de corps (instructions dynamiques).
+    // i18n: consigne IA, ne pas traduire
     static func remainingBudget(_ snapshot: ResearchLedger.Snapshot, budget: ResearchBudget) -> String {
         let searches = max(0, budget.maxSearches - snapshot.searchCount)
         let reads = max(0, budget.maxReads - snapshot.readCount)
@@ -87,6 +90,7 @@ nonisolated enum ResearchInvestigatorPrompt {
 
     /// Prompt de l'enquête : question, reformulation, date, résultats de départ numérotés (5 au plus,
     /// numéros du registre : `readPage` les accepte tels quels).
+    // i18n: consigne IA, ne pas traduire
     static func prompt(question: String, searchQuery: String, seeded: [ResearchEntry], today: Date) -> String {
         var lines = [
             "Question : \(question)",

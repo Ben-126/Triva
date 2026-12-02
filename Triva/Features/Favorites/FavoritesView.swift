@@ -120,7 +120,7 @@ struct FavoritesView: View {
         // Sur la pile entière, pas sur la liste : un retrait demandé depuis le
         // détail doit pouvoir afficher son échec quand la liste est recouverte.
         .alert(removalErrorMessage ?? "", isPresented: isShowingRemovalError) {
-            Button("OK", role: .cancel) {}
+            Button(String(localized: "OK", comment: "Bouton qui ferme un message d'erreur."), role: .cancel) {}
         }
     }
 
@@ -173,7 +173,7 @@ struct FavoritesView: View {
                 detailScreen(messageID: messageID, showsNavigationTitle: false)
                     .id(messageID)
             } else {
-                Text("Choisis un favori dans la liste.")
+                Text("Choisis un favori dans la liste.", comment: "Volet de droite vide (iPhone Duo déplié, Mac) tant qu'aucun favori n'est ouvert ; tutoiement.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -228,12 +228,12 @@ struct FavoritesView: View {
     /// la liste seule, ou autour des deux volets).
     private func listChrome<Content: View>(_ content: Content) -> some View {
         content
-            .navigationTitle("Favoris")
+            .navigationTitle(Text("Favoris", comment: "Titre de l'écran qui liste les réponses que l'utilisateur a marquées d'une étoile ; aussi le nom de l'onglet."))
             // Titre en ligne, comme Bibliothèque et Découvrir (finding Q3 n°30).
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
-            .searchable(text: $query, prompt: Text("Rechercher dans les favoris"))
+            .searchable(text: $query, prompt: Text("Rechercher dans les favoris", comment: "Texte indicatif du champ de recherche des Favoris."))
             .task(id: FavoritesLoadKey(query: query, revision: store.revision, retry: retryCount)) {
                 await reload()
             }
@@ -241,10 +241,10 @@ struct FavoritesView: View {
                 FavoritePresentation.removalTitle, isPresented: isConfirmingRemoval,
                 titleVisibility: .visible, presenting: pendingRemoval
             ) { favorite in
-                Button("Retirer", role: .destructive) { removeFavorite(messageID: favorite.messageID) }
+                Button(String(localized: "Retirer", comment: "Action courte qui retire une réponse des favoris : balayage d'une ligne des Favoris et bouton rouge de la confirmation."), role: .destructive) { removeFavorite(messageID: favorite.messageID) }
                 // Explicite : celui du système sortirait en anglais (aucune
                 // localisation fr dans le projet).
-                Button("Annuler", role: .cancel) {}
+                Button(String(localized: "Annuler", comment: "Bouton qui abandonne une action en attente de confirmation : suppression d'une conversation, retrait d'un favori."), role: .cancel) {}
             } message: { _ in
                 Text(FavoritePresentation.removalMessage)
             }
@@ -280,7 +280,7 @@ struct FavoritesView: View {
         } catch FavoritesStoreError.storageUnavailable {
             phase = .failed(message: TrivaStorage.unavailableTitle, detail: TrivaStorage.unavailableDetail)
         } catch {
-            phase = .failed(message: (error as? FavoritesStoreError)?.userFacingMessage ?? "Impossible de lire les favoris.")
+            phase = .failed(message: (error as? FavoritesStoreError)?.userFacingMessage ?? String(localized: "Impossible de lire les favoris.", comment: "Message d'erreur des Favoris : la liste n'a pas pu être lue."))
         }
     }
 
@@ -309,7 +309,7 @@ struct FavoritesView: View {
             try store.unmark(messageID: messageID)
         } catch {
             removalErrorMessage = (error as? FavoritesStoreError)?.userFacingMessage
-                ?? "Impossible de modifier les favoris."
+                ?? String(localized: "Impossible de modifier les favoris.", comment: "Message d'erreur affiché quand le retrait d'un favori a échoué.")
             return
         }
         // Retrait immédiat, sans attendre le rechargement déclenché par

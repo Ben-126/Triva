@@ -14,7 +14,8 @@ import QuickLook
 import SwiftUI
 
 nonisolated enum AttachmentQuickLookPresentation {
-    static let menuTitle = "Coup d'œil"
+    static let menuTitle = String(localized: "Coup d'œil",
+                                  comment: "Entrée de menu : aperçu rapide (Quick Look) d'un fichier joint ou d'une source web.")
     static let menuSystemImage = "eye"
 }
 

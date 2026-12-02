@@ -23,28 +23,31 @@ nonisolated struct FileAttachmentTruncationNote: Sendable, Equatable {
 /// copie ET l'extraction pour l'accessibilité est refusé avec `PDFCopyPolicy.refusalMessage`
 /// (décision de Ben, 2026-11-17) ; les autres PDF à copie interdite sont lus sans message.
 nonisolated enum FileAttachmentPresentation {
-    static let pickerAccessibilityLabel = "Joindre un fichier"
-    static let pickerAccessibilityHint = "PDF, Word, image, texte, Markdown, CSV ou JSON."
-    static let pickerHelpText = "Joindre un fichier : PDF, Word, image, texte, Markdown, CSV ou JSON"
-    static let dialogConfirmationLabel = "Joindre"
-    static let trayAccessibilityLabel = "Pièces jointes"
-    static let dismissNoticeLabel = "Masquer ce message"
-    static let pickerFailureMessage = "Impossible d'ouvrir les fichiers choisis. Réessaie."
-    static let unexpectedFailureMessage = "Impossible de lire ce fichier."
-    static let alreadyAttachedMessage = "Déjà joint à cette conversation."
-    static let untitledFileName = "Document sans nom"
+    static let pickerAccessibilityLabel = String(localized: "Joindre un fichier", comment: "Libellé VoiceOver du bouton trombone qui permet de joindre un fichier à la question.")
+    static let pickerAccessibilityHint = String(localized: "PDF, Word, image, texte, Markdown, CSV ou JSON.", comment: "Indication VoiceOver du bouton trombone : liste des types de fichiers acceptés. PDF, Word, Markdown, CSV et JSON sont des noms de formats.")
+    static let pickerHelpText = String(localized: "Joindre un fichier : PDF, Word, image, texte, Markdown, CSV ou JSON", comment: "Infobulle (Mac) du bouton trombone : action puis liste des types de fichiers acceptés. PDF, Word, Markdown, CSV et JSON sont des noms de formats.")
+    static let dialogConfirmationLabel = String(localized: "Joindre", comment: "Verbe. Bouton de confirmation du panneau d'ouverture de fichiers (Mac) et libellé VoiceOver du menu trombone : joindre un fichier, une photo ou un contenu copié à la question.")
+    static let trayAccessibilityLabel = String(localized: "Pièces jointes", comment: "Libellé VoiceOver de la rangée qui liste les fichiers joints à la question.")
+    static let dismissNoticeLabel = String(localized: "Masquer ce message", comment: "Libellé VoiceOver du bouton qui ferme le message d'erreur ou d'information sous les pièces jointes.")
+    static let pickerFailureMessage = String(localized: "Impossible d'ouvrir les fichiers choisis. Réessaie.", comment: "Message d'erreur quand le sélecteur de fichiers échoue.")
+    static let unexpectedFailureMessage = String(localized: "Impossible de lire ce fichier.", comment: "Message d'erreur quand un fichier joint, déposé ou collé ne peut pas être lu.")
+    static let alreadyAttachedMessage = String(localized: "Déjà joint à cette conversation.", comment: "Message affiché quand le même fichier est déjà joint à la conversation.")
+    static let untitledFileName = String(localized: "Document sans nom", comment: "Nom affiché pour un fichier joint dont le nom est vide.")
     /// Menu du trombone (iPhone, iPad, iPhone Duo) : une entrée par provenance (textes à valider par Ben).
-    static let attachMenuFilesTitle = "Fichiers…"
-    static let attachMenuPhotosTitle = "Photothèque…"
-    static let attachMenuPasteTitle = "Coller"
-    static let attachMenuAccessibilityLabel = "Joindre"
-    static let attachMenuAccessibilityHint = "Fichiers, photos ou contenu copié."
-    static let photosAccessibilityHint = "Le texte de l'image est lu sur l'appareil ; l'image n'est jamais envoyée."
+    static let attachMenuFilesTitle = String(localized: "Fichiers…", comment: "Entrée du menu trombone (iPhone, iPad) : choisir un fichier dans l'app Fichiers.")
+    static let attachMenuPhotosTitle = String(localized: "Photothèque…", comment: "Entrée du menu trombone (iPhone, iPad) : choisir une photo dans la photothèque (app Photos).")
+    static let attachMenuPasteTitle = String(localized: "Coller", comment: "Entrée du menu trombone (iPhone, iPad) : coller le contenu du presse-papiers comme pièce jointe. Verbe.")
+    static let attachMenuAccessibilityLabel = String(localized: "Joindre", comment: "Verbe. Bouton de confirmation du panneau d'ouverture de fichiers (Mac) et libellé VoiceOver du menu trombone : joindre un fichier, une photo ou un contenu copié à la question.")
+    static let attachMenuAccessibilityHint = String(localized: "Fichiers, photos ou contenu copié.", comment: "Indication VoiceOver du menu trombone : ce qu'on peut joindre.")
+    static let photosAccessibilityHint = String(localized: "Le texte de l'image est lu sur l'appareil ; l'image n'est jamais envoyée.", comment: "Indication VoiceOver de l'entrée Photothèque : la reconnaissance du texte de l'image se fait localement sur l'appareil et l'image n'est jamais envoyée.")
     /// Presse-papiers vide ou sans rien que Triva sache lire (à valider par Ben).
-    static let nothingToPasteMessage = "Rien à coller : le presse-papiers est vide."
+    static let nothingToPasteMessage = String(localized: "Rien à coller : le presse-papiers est vide.", comment: "Message affiché quand on colle alors que le presse-papiers est vide ou ne contient rien que Triva sache lire.")
     /// Texte externe (Services, dépôt) coupé à la limite : information discrète (à valider par Ben).
     static func truncatedTextMessage(limit: Int) -> String {
-        "Texte coupé aux \(limit) premiers caractères."
+        // `String(limit)` et non `limit` : un entier interpolé dans une chaîne localisée reçoit le séparateur de
+        // milliers de la langue (« 2 000 » en français), alors que le message a toujours écrit « 2000 ».
+        let digits = String(limit)
+        return String(localized: "Texte coupé aux \(digits) premiers caractères.", comment: "Information discrète quand un texte collé ou reçu est trop long ; %@ = nombre maximal de caractères gardés, déjà écrit en chiffres (par exemple 2000).")
     }
 
     /// Nom de capsule borné en caractères plutôt que par `.frame(maxWidth:)` :
@@ -59,17 +62,20 @@ nonisolated enum FileAttachmentPresentation {
     /// Message du panneau d'ouverture (affiché par macOS, ignoré ailleurs).
     static func dialogMessage(remainingSlots: Int) -> String {
         let slots = max(1, remainingSlots)
-        let count = slots == 1 ? "un document" : "jusqu'à \(slots) documents"
-        return "Choisis \(count) : PDF, Word, image, texte, Markdown, CSV ou JSON."
+        // Deux phrases entières plutôt qu'un morceau interpolé : l'ordre des mots change d'une langue à l'autre.
+        if slots == 1 {
+            return String(localized: "Choisis un document : PDF, Word, image, texte, Markdown, CSV ou JSON.", comment: "Message du panneau d'ouverture de fichiers (Mac) quand on peut encore joindre un seul document. PDF, Word, Markdown, CSV et JSON sont des noms de formats.")
+        }
+        return String(localized: "Choisis jusqu'à \(slots) documents : PDF, Word, image, texte, Markdown, CSV ou JSON.", comment: "Message du panneau d'ouverture de fichiers (Mac) ; %lld = nombre de documents qu'on peut encore joindre (au moins 2). PDF, Word, Markdown, CSV et JSON sont des noms de formats.")
     }
 
     /// Sans accord en nombre : la ligne au-dessus nomme le ou les fichiers.
     static func tooManyFilesMessage(limit: Int) -> String {
-        "Limite de \(limit) fichiers par conversation atteinte."
+        String(localized: "Limite de \(limit) fichiers par conversation atteinte.", comment: "Message affiché quand on essaie de joindre trop de fichiers d'un coup ; %lld = nombre maximal de fichiers par conversation (toujours au moins 2).")
     }
 
     static func countLimitReachedMessage(limit: Int) -> String {
-        "Tu as déjà joint \(limit) fichiers, le maximum pour une conversation. Retire-en un pour en ajouter un autre."
+        String(localized: "Tu as déjà joint \(limit) fichiers, le maximum pour une conversation. Retire-en un pour en ajouter un autre.", comment: "Message affiché quand la limite de fichiers joints est atteinte ; %lld = nombre maximal de fichiers par conversation (toujours au moins 2).")
     }
 
     /// `nil` pour `CancellationError` (fichier retiré ou conversation vidée :
@@ -146,22 +152,22 @@ nonisolated enum FileAttachmentPresentation {
     static func truncationNote(for attachment: IndexedAttachment) -> FileAttachmentTruncationNote? {
         guard attachment.isTruncated else { return nil }
         guard attachment.kind == .pdf else {
-            return FileAttachmentTruncationNote(summary: "Début du fichier seulement", detail: "Seul le début de ce fichier sera utilisé pour répondre.")
+            return FileAttachmentTruncationNote(summary: String(localized: "Début du fichier seulement", comment: "Résumé court (capsule) : seul le début d'un fichier non PDF sera lu."), detail: String(localized: "Seul le début de ce fichier sera utilisé pour répondre.", comment: "Phrase complète (VoiceOver, infobulle) : seul le début d'un fichier non PDF sera lu."))
         }
         let lastReadPage = attachment.chunks.compactMap { $0.pageRange?.upperBound }.max()
         guard let pageCount = attachment.pageCount, let lastReadPage else {
-            return FileAttachmentTruncationNote(summary: "Début du document seulement", detail: "Seul le début de ce document sera utilisé pour répondre.")
+            return FileAttachmentTruncationNote(summary: String(localized: "Début du document seulement", comment: "Résumé court (capsule) : seul le début d'un PDF sera lu."), detail: String(localized: "Seul le début de ce document sera utilisé pour répondre.", comment: "Phrase complète (VoiceOver, infobulle) : seul le début d'un PDF sera lu."))
         }
         // Coupé au milieu de sa dernière page : seule la fin manque.
         guard lastReadPage < pageCount else {
-            return FileAttachmentTruncationNote(summary: "Fin du document non lue", detail: "La fin de ce document ne sera pas utilisée pour répondre.")
+            return FileAttachmentTruncationNote(summary: String(localized: "Fin du document non lue", comment: "Résumé court (capsule) : la fin d'un PDF n'a pas été lue (coupé au milieu de sa dernière page)."), detail: String(localized: "La fin de ce document ne sera pas utilisée pour répondre.", comment: "Phrase complète (VoiceOver, infobulle) : la fin d'un PDF n'a pas été lue."))
         }
         guard lastReadPage > 1 else {
-            return FileAttachmentTruncationNote(summary: "Page 1 sur \(pageCount) seulement", detail: "Seule la première page sur \(pageCount) sera utilisée pour répondre.")
+            return FileAttachmentTruncationNote(summary: String(localized: "Page 1 sur \(pageCount) seulement", comment: "Résumé court (capsule) : seule la première page d'un PDF sera lue ; %lld = nombre total de pages."), detail: String(localized: "Seule la première page sur \(pageCount) sera utilisée pour répondre.", comment: "Phrase complète (VoiceOver, infobulle) : seule la première page d'un PDF sera lue ; %lld = nombre total de pages."))
         }
         return FileAttachmentTruncationNote(
-            summary: "Pages 1 à \(lastReadPage) sur \(pageCount) seulement",
-            detail: "Seules les pages 1 à \(lastReadPage) sur \(pageCount) seront utilisées pour répondre."
+            summary: String(localized: "Pages 1 à \(lastReadPage) sur \(pageCount) seulement", comment: "Résumé court (capsule) : seules les premières pages d'un PDF seront lues ; %1$lld = dernière page lue, %2$lld = nombre total de pages."),
+            detail: String(localized: "Seules les pages 1 à \(lastReadPage) sur \(pageCount) seront utilisées pour répondre.", comment: "Phrase complète (VoiceOver, infobulle) : seules les premières pages d'un PDF seront lues ; %1$lld = dernière page lue, %2$lld = nombre total de pages.")
         )
     }
 
@@ -171,20 +177,37 @@ nonisolated enum FileAttachmentPresentation {
 
     /// Capsule jointe (VoiceOver, infobulle macOS) : le nom, puis la troncature.
     static func attachedAccessibilityLabel(fileName: String, note: FileAttachmentTruncationNote?) -> String {
-        displayName(for: fileName) + (note.map { ". \($0.detail)" } ?? "")
+        appendingNote(note, to: displayName(for: fileName))
+    }
+
+    /// « Nom. Phrase de troncature » ; le nom seul quand il n'y a pas de note. Une seule chaîne pour que
+    /// l'ordre et la ponctuation puissent changer d'une langue à l'autre.
+    static func appendingNote(_ note: FileAttachmentTruncationNote?, to name: String) -> String {
+        guard let note else { return name }
+        return String(localized: "\(name). \(note.detail)", comment: "Libellé VoiceOver d'un fichier joint partiellement lu ; %1$@ = nom du fichier, %2$@ = phrase qui explique ce qui sera lu.")
     }
 
     static func attachedAnnouncement(for attachment: IndexedAttachment) -> String {
-        let detail = truncationNote(for: attachment).map { " \($0.detail)" } ?? ""
-        return "\(displayName(for: attachment.fileName)) joint.\(detail)"
+        let name = displayName(for: attachment.fileName)
+        guard let note = truncationNote(for: attachment) else {
+            return String(localized: "\(name) joint.", comment: "Annonce VoiceOver après l'ajout d'un fichier ; %@ = nom du fichier. « joint » = attaché à la question.")
+        }
+        return String(localized: "\(name) joint. \(note.detail)", comment: "Annonce VoiceOver après l'ajout d'un fichier partiellement lu ; %1$@ = nom du fichier, %2$@ = phrase qui explique ce qui sera lu. « joint » = attaché à la question.")
     }
 
-    static func pendingAccessibilityLabel(fileName: String) -> String { "\(displayName(for: fileName)), lecture en cours" }
-    static func removeAccessibilityLabel(fileName: String) -> String { "Retirer \(displayName(for: fileName))" }
-    static func cancelAccessibilityLabel(fileName: String) -> String { "Annuler l'ajout de \(displayName(for: fileName))" }
+    static func pendingAccessibilityLabel(fileName: String) -> String {
+        String(localized: "\(displayName(for: fileName)), lecture en cours", comment: "Libellé VoiceOver d'un fichier en cours de lecture après son ajout ; %@ = nom du fichier.")
+    }
+    static func removeAccessibilityLabel(fileName: String) -> String {
+        String(localized: "Retirer \(displayName(for: fileName))", comment: "Libellé VoiceOver du bouton qui retire un fichier joint ; %@ = nom du fichier.")
+    }
+    static func cancelAccessibilityLabel(fileName: String) -> String {
+        String(localized: "Annuler l'ajout de \(displayName(for: fileName))", comment: "Libellé VoiceOver du bouton qui annule la lecture d'un fichier en cours d'ajout ; %@ = nom du fichier.")
+    }
 
     static func announcement(for notice: FileAttachmentNotice) -> String {
-        notice.fileNames.isEmpty ? notice.message : "\(joinedFileNames(notice.fileNames)). \(notice.message)"
+        if notice.fileNames.isEmpty { return notice.message }
+        return String(localized: "\(joinedFileNames(notice.fileNames)). \(notice.message)", comment: "Annonce VoiceOver d'un message sur des fichiers joints ; %1$@ = noms des fichiers concernés, %2$@ = message.")
     }
 }
 

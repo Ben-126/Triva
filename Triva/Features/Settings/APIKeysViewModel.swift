@@ -45,7 +45,10 @@ final class APIKeysViewModel {
     func save(rawKey: String) async {
         let trimmed = rawKey.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            state = .failed("Entre une clé API avant d'enregistrer.")
+            state = .failed(String(
+                localized: "Entre une clé API avant d'enregistrer.",
+                comment: "Erreur affichée quand le champ de la clé API est vide au moment d'enregistrer. Tutoiement voulu."
+            ))
             return
         }
 
@@ -54,10 +57,16 @@ final class APIKeysViewModel {
             try await validator.validate(apiKey: trimmed)
         } catch APIKeyValidationError.unverifiable(let message) {
             // Pas un refus : on ne dit pas « clé invalide » à quelqu'un dont le réseau est coupé.
-            state = .failed("Impossible de vérifier la clé pour l'instant. \(message)")
+            state = .failed(String(
+                localized: "Impossible de vérifier la clé pour l'instant. \(message)",
+                comment: "Erreur de vérification d'une clé API (réseau coupé, par exemple). L'espace réservé est une explication courte déjà traduite, ajoutée à la fin."
+            ))
             return
         } catch {
-            state = .failed("Clé invalide ou refusée par le fournisseur.")
+            state = .failed(String(
+                localized: "Clé invalide ou refusée par le fournisseur.",
+                comment: "Erreur quand le fournisseur refuse la clé API saisie."
+            ))
             return
         }
 
@@ -73,8 +82,14 @@ final class APIKeysViewModel {
     }
 
     /// Textes validés par Ben le 2026-11-18.
-    static let keychainSaveFailureMessage = "La clé est valide, mais le Trousseau n'a pas pu l'enregistrer. Réessaie."
-    static let keychainDeleteFailureMessage = "La clé n'a pas pu être supprimée du Trousseau : elle y est toujours. Réessaie."
+    static let keychainSaveFailureMessage = String(
+        localized: "La clé est valide, mais le Trousseau n'a pas pu l'enregistrer. Réessaie.",
+        comment: "Erreur : la clé API est valide mais le Trousseau (Keychain d'Apple) n'a pas pu la stocker. Tutoiement voulu."
+    )
+    static let keychainDeleteFailureMessage = String(
+        localized: "La clé n'a pas pu être supprimée du Trousseau : elle y est toujours. Réessaie.",
+        comment: "Erreur : la clé API n'a pas pu être supprimée du Trousseau (Keychain d'Apple). Tutoiement voulu."
+    )
 
     /// Supprime la clé Keychain de ce fournisseur. Si ce fournisseur était le
     /// fournisseur BYOK actuellement sélectionné (`CloudProviderSelectionStore`),

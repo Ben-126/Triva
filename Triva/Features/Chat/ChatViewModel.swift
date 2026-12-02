@@ -82,9 +82,12 @@ final class ChatViewModel {
     }
 
     /// Décision (c) de Ben : textes fixes de l'état `.noReliableSources`.
-    static let noReliableSourcesMessage = "Aucune source fiable pour ce type de question."
-    static let retryInQuickModeTitle = "Relancer en mode Rapide"
-    static let missingConversationMessage = "Cette conversation n'existe plus."
+    static let noReliableSourcesMessage = String(localized: "Aucune source fiable pour ce type de question.",
+                                                 comment: "Message affiché quand la recherche n'a trouvé aucune source assez fiable pour répondre.")
+    static let retryInQuickModeTitle = String(localized: "Relancer en mode Rapide",
+                                              comment: "Bouton qui relance la question dans le mode de réponse « Rapide » (l'un des modes de réponse de Triva : Rapide, etc.).")
+    static let missingConversationMessage = String(localized: "Cette conversation n'existe plus.",
+                                                   comment: "Message d'erreur quand la conversation à rouvrir a été supprimée.")
 
     private(set) var messages: [Message] = []
     private(set) var isGenerating = false

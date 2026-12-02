@@ -25,8 +25,8 @@ nonisolated enum MessageBubblePresentation {
 
     // MARK: Textes
 
-    static let questionAccessibilityPrefix = "Question"
-    static let progressAccessibilityLabel = "Génération de la réponse en cours"
+    static let questionAccessibilityPrefix = String(localized: "Question", comment: "Premier mot lu par VoiceOver sur la bulle de la question de l'utilisateur, avant le texte de la question (nom, pas un verbe).")
+    static let progressAccessibilityLabel = String(localized: "Génération de la réponse en cours", comment: "Libellé VoiceOver de l'indicateur de progression pendant que l'IA rédige la réponse.")
 
     // MARK: Révélation progressive pendant le streaming
 
@@ -177,13 +177,16 @@ nonisolated enum MessageBubblePresentation {
     /// affiché, puis les fichiers joints. Jamais de Markdown interprété : ce
     /// qui est lu est ce qui est à l'écran.
     static func questionAccessibilityLabel(text: String, attachedFileNames: [String]) -> String {
-        let question = "\(questionAccessibilityPrefix), \(text)"
+        let question = String(localized: "\(questionAccessibilityPrefix), \(text)", comment: "Libellé VoiceOver de la question de l'utilisateur ; le premier %@ est le mot « Question », le second le texte exact de la question.")
         guard !attachedFileNames.isEmpty else { return question }
         // Pas de second point après « ? » ou « . » : la pause existe déjà.
         let endsSentence = text.last.map { sentenceEndings.contains($0) } ?? false
         let separator = endsSentence ? " " : ". "
-        let heading = attachedFileNames.count == 1 ? "Fichier joint" : "Fichiers joints"
-        return "\(question)\(separator)\(heading) : \(FileAttachmentPresentation.joinedFileNames(attachedFileNames))"
+        let joinedNames = FileAttachmentPresentation.joinedFileNames(attachedFileNames)
+        let attachments = attachedFileNames.count == 1
+            ? String(localized: "Fichier joint : \(joinedNames)", comment: "Fin du libellé VoiceOver d'une question accompagnée d'un seul fichier ; %@ = nom du fichier joint.")
+            : String(localized: "Fichiers joints : \(joinedNames)", comment: "Fin du libellé VoiceOver d'une question accompagnée de plusieurs fichiers ; %@ = noms des fichiers joints, séparés par des virgules.")
+        return "\(question)\(separator)\(attachments)"
     }
 
     private static let sentenceEndings: Set<Character> = [".", "?", "!", "…"]
@@ -191,7 +194,9 @@ nonisolated enum MessageBubblePresentation {
     // MARK: Favori
 
     static func favoriteTitle(isFavorite: Bool) -> String {
-        isFavorite ? "Retirer des favoris" : "Ajouter aux favoris"
+        isFavorite
+            ? String(localized: "Retirer des favoris", comment: "Action qui retire une réponse des favoris : bouton étoile sous une réponse, menu d'une ligne des Favoris et bouton du détail d'un favori (info-bulle et libellé VoiceOver compris).")
+            : String(localized: "Ajouter aux favoris", comment: "Bouton étoile sous une réponse : l'ajoute aux favoris (info-bulle et libellé VoiceOver).")
     }
 
     static func favoriteSymbolName(isFavorite: Bool) -> String {
@@ -290,21 +295,21 @@ nonisolated enum MessageBubblePresentation {
     /// donc aucun résultat de ce service à annoncer.
     static func resultsOriginLabel(_ answer: AnswerSnapshot) -> String? {
         guard let kind = answer.webSourceKind, kind != .searxng, answer.webSourceCount > 0 else { return nil }
-        return "Résultats\u{00A0}: \(kind.displayName)"
+        return String(localized: "Résultats\u{00A0}: \(kind.displayName)", comment: "Ligne discrète sous les sources quand les résultats ne viennent pas du moteur de recherche habituel (SearXNG) ; %@ = nom du service qui a répondu (par exemple Wikipédia, Brave).")
     }
 
     /// Décision 3 de Ben (mission A2) : une réponse rédigée sans aucune
     /// recherche le dit. Constat Q1 : « 330 pieds » pour la hauteur de la tour
     /// Eiffel, sans source, sans que rien ne signale l'absence de recherche.
-    static let answerWithoutSearchLabel = "Réponse sans recherche"
+    static let answerWithoutSearchLabel = String(localized: "Réponse sans recherche", comment: "Mention sous une réponse que l'IA a rédigée sans faire de recherche web.")
 
     /// Tâche 1.16 (décision de Ben) : la même précision factuelle quand la cause est l'absence de
     /// connexion. Une seule mention à la fois : celle-ci l'emporte, elle dit aussi POURQUOI.
-    static let answerOfflineLabel = "Hors connexion, sans source"
+    static let answerOfflineLabel = String(localized: "Hors connexion, sans source", comment: "Mention sous une réponse donnée sans connexion Internet : l'IA a répondu de mémoire, sans source.")
 
     /// Mission E1a : une recherche a eu lieu mais aucune source n'était lisible, la réponse vient de
     /// la mémoire du modèle. Même style que « Réponse sans recherche » : un constat, pas un avertissement.
-    static let answerWithoutReadableSourceLabel = "Réponse sans source lisible"
+    static let answerWithoutReadableSourceLabel = String(localized: "Réponse sans source lisible", comment: "Mention sous une réponse : une recherche a eu lieu mais aucune page n'a pu être lue, l'IA a répondu de mémoire.")
 
     /// La mention à poser sous la réponse, `nil` si aucune.
     static func answerNote(_ answer: AnswerSnapshot) -> String? {
@@ -322,7 +327,7 @@ nonisolated enum MessageBubblePresentation {
     /// Décision 6 de Ben (mission A2) : aucune source n'a passé le test
     /// lexical, la chaîne a gardé la moins éloignée. « Probablement » : le
     /// test compare des mots, il ne lit pas le sens.
-    static let offTopicSourcesLabel = "Sources probablement hors sujet"
+    static let offTopicSourcesLabel = String(localized: "Sources probablement hors sujet", comment: "Mention sous la liste des sources : aucune des pages trouvées ne semble répondre à la question.")
 
     /// Sous un texte, pas sur une bulle vide ni sur l'état « Aucune source
     /// fiable » : la mention qualifie une réponse, il en faut une. Ni widget

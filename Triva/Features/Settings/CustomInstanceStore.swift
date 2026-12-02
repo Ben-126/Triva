@@ -50,21 +50,45 @@ nonisolated enum CustomInstanceError: Error, Sendable, Equatable {
     var userFacingMessage: String {
         switch self {
         case .emptyInput:
-            "Saisis l'adresse d'une instance."
+            String(
+                localized: "Saisis l'adresse d'une instance.",
+                comment: "Erreur de saisie : le champ de l'adresse d'une instance de recherche SearXNG est vide. Tutoiement voulu."
+            )
         case .invalidAddress:
-            "Adresse invalide. Exemple : https://searx.exemple.org"
+            String(
+                localized: "Adresse invalide. Exemple : https://searx.exemple.org",
+                comment: "Erreur de saisie d'une instance de recherche SearXNG : l'adresse n'est pas valable. L'adresse d'exemple se garde telle quelle."
+            )
         case .httpsRequired:
-            "Seules les adresses https:// sont acceptées."
+            String(
+                localized: "Seules les adresses https:// sont acceptées.",
+                comment: "Erreur de saisie d'une instance de recherche SearXNG : seules les adresses https sont acceptées. « https:// » ne se traduit pas."
+            )
         case .credentialsNotAllowed:
-            "Retire l'identifiant de l'adresse : il serait enregistré en clair sur l'appareil."
+            String(
+                localized: "Retire l'identifiant de l'adresse : il serait enregistré en clair sur l'appareil.",
+                comment: "Erreur de saisie d'une instance de recherche SearXNG : l'adresse contient un identifiant (nom d'utilisateur ou mot de passe). Tutoiement voulu."
+            )
         case .parametersNotAllowed:
-            "Indique l'adresse de base de l'instance, sans «\u{00A0}?\u{00A0}» ni «\u{00A0}#\u{00A0}»."
+            String(
+                localized: "Indique l'adresse de base de l'instance, sans «\u{00A0}?\u{00A0}» ni «\u{00A0}#\u{00A0}».",
+                comment: "Erreur de saisie d'une instance de recherche SearXNG : l'adresse ne doit pas contenir de paramètres. Les symboles ? et # sont entre guillemets : adapter les guillemets à la langue. Tutoiement voulu."
+            )
         case .alreadyInList:
-            "Cette instance est déjà dans la liste."
+            String(
+                localized: "Cette instance est déjà dans la liste.",
+                comment: "Erreur de saisie : l'instance de recherche SearXNG ajoutée est déjà dans la liste."
+            )
         case .cannotRemoveLastInstance:
-            "Garde au moins une instance : la recherche en a besoin."
+            String(
+                localized: "Garde au moins une instance : la recherche en a besoin.",
+                comment: "Erreur : il est impossible de retirer la dernière instance de recherche SearXNG. Tutoiement voulu."
+            )
         case .notInList:
-            "Cette instance n'est plus dans la liste."
+            String(
+                localized: "Cette instance n'est plus dans la liste.",
+                comment: "Erreur : l'instance de recherche SearXNG à retirer n'est plus dans la liste."
+            )
         }
     }
 }
@@ -414,19 +438,40 @@ nonisolated enum SearXNGInstanceFailure: Sendable, Equatable {
     var userFacingMessage: String {
         switch self {
         case .timeout:
-            "Délai dépassé"
+            String(
+                localized: "Délai dépassé",
+                comment: "Motif d'échec du test d'une instance de recherche SearXNG : elle a mis trop de temps à répondre."
+            )
         case .httpStatus(429):
-            "Trop de requêtes (429)"
+            String(
+                localized: "Trop de requêtes (429)",
+                comment: "Motif d'échec du test d'une instance de recherche SearXNG : trop de requêtes. 429 est un code HTTP, à garder."
+            )
         case .httpStatus(403):
-            "Accès refusé (403)"
+            String(
+                localized: "Accès refusé (403)",
+                comment: "Motif d'échec du test d'une instance de recherche SearXNG : accès refusé. 403 est un code HTTP, à garder."
+            )
         case .httpStatus(let statusCode):
-            "Erreur HTTP \(statusCode)"
+            String(
+                localized: "Erreur HTTP \(statusCode)",
+                comment: "Motif d'échec du test d'une instance de recherche SearXNG. L'espace réservé est un code HTTP (ex. 500)."
+            )
         case .notJSON:
-            "Pas de réponse JSON (protection anti-robot ?)"
+            String(
+                localized: "Pas de réponse JSON (protection anti-robot ?)",
+                comment: "Motif d'échec du test d'une instance de recherche SearXNG : la réponse n'est pas du JSON, souvent à cause d'une protection anti-robot."
+            )
         case .network:
-            "Injoignable"
+            String(
+                localized: "Injoignable",
+                comment: "Motif d'échec du test d'une instance de recherche SearXNG : le serveur ne répond pas (réseau)."
+            )
         case .invalidAddress:
-            "Adresse invalide"
+            String(
+                localized: "Adresse invalide",
+                comment: "Motif d'échec du test d'une instance de recherche SearXNG : l'adresse n'est pas valable."
+            )
         }
     }
 }
@@ -449,8 +494,14 @@ nonisolated enum SearXNGInstanceConnectivity: Sendable, Equatable {
         case .reachable(let resultCount, let latency):
             let milliseconds = Int((latency / Duration.milliseconds(1)).rounded())
             return resultCount > 0
-                ? "Répond · \(milliseconds) ms"
-                : "Répond, sans résultat · \(milliseconds) ms"
+                ? String(
+                    localized: "Répond · \(milliseconds) ms",
+                    comment: "Résumé du test d'une instance de recherche SearXNG qui répond. L'espace réservé est le temps de réponse en millisecondes."
+                )
+                : String(
+                    localized: "Répond, sans résultat · \(milliseconds) ms",
+                    comment: "Résumé du test d'une instance de recherche SearXNG qui répond mais ne renvoie aucun résultat. L'espace réservé est le temps de réponse en millisecondes."
+                )
         case .unreachable(let failure):
             return failure.userFacingMessage
         }

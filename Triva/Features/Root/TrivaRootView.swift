@@ -31,11 +31,11 @@ enum TrivaRootDestination: String, CaseIterable, Identifiable, Hashable, Sendabl
     /// il suit donc la règle de langue du reste de l'app.
     var title: String {
         switch self {
-        case .search: "Recherche"
-        case .discover: "Découvrir"
-        case .library: "Bibliothèque"
-        case .favorites: "Favoris"
-        case .settings: "Réglages"
+        case .search: String(localized: "Recherche", comment: "Nom de la destination où l'on pose des questions à Triva (barre latérale, onglets, menu Aller). Nom commun, pas un verbe.")
+        case .discover: String(localized: "Découvrir", comment: "Nom de la destination qui propose des articles à découvrir (barre latérale, onglets, menu Aller). Nom de fonction, pas une action.")
+        case .library: String(localized: "Bibliothèque", comment: "Nom de la destination qui liste les conversations passées (barre latérale, onglets, menu Aller).")
+        case .favorites: String(localized: "Favoris", comment: "Nom de la destination qui liste les réponses mises en favori (barre latérale, onglets, menu Aller).")
+        case .settings: String(localized: "Réglages", comment: "Nom de la destination des réglages de Triva, pas de l'app Réglages du système (barre latérale, onglets).")
         }
     }
 
@@ -246,6 +246,11 @@ struct TrivaRootView: View {
     /// Écran de choix d'un changement de moteur. Reconfirmer le moteur en
     /// vigueur ne touche pas au store : rien n'est reconstruit, la
     /// conversation continue (même règle que `SettingsView.applyPendingEngine`).
+    private static let engineChangeTitle = String(
+        localized: "Changer de moteur",
+        comment: "Titre de l'écran où l'on choisit un autre moteur d'IA (Apple Intelligence, modèle local ou fournisseur cloud) en cours de conversation. « Moteur » = moteur d'IA."
+    )
+
     private var engineChangeScreen: some View {
         NavigationStack {
             AIEngineSelectionView(
@@ -256,8 +261,8 @@ struct TrivaRootView: View {
                 guard chosen != stores.engineSettings.selectedOption else { return }
                 stores.engineSettings.selectedOption = chosen
             }
-            .navigationTitle("Changer de moteur")
-            .macSheetTitleBar("Changer de moteur")
+            .navigationTitle(Self.engineChangeTitle)
+            .macSheetTitleBar(Self.engineChangeTitle)
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
@@ -622,7 +627,7 @@ private struct TrivaRootShell: View {
                     .tag(destination)
             }
         }
-        .navigationTitle("Triva")
+        .navigationTitle(Text(verbatim: "Triva"))
     }
 
     /// Chaque espace a sa pile, mais toutes partagent cette colonne : leurs chemins doivent

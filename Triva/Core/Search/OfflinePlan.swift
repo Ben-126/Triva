@@ -26,13 +26,25 @@ nonisolated enum OfflineBlockReason: Sendable, Equatable {
     var message: String {
         switch self {
         case .cloudKey:
-            "Hors connexion : ton fournisseur ne peut pas répondre sans Internet. Relance ta question au retour de la connexion."
+            String(
+                localized: "Hors connexion : ton fournisseur ne peut pas répondre sans Internet. Relance ta question au retour de la connexion.",
+                comment: "Bandeau affiché hors connexion quand le moteur est un fournisseur d'IA en ligne (clé API personnelle). Tutoiement voulu."
+            )
         case .localModelUnavailable:
-            "Hors connexion : le modèle local n'est pas disponible sur cet appareil sans Internet (téléchargement absent ou incomplet). Reconnecte-toi pour le télécharger, ou change de moteur dans les Réglages."
+            String(
+                localized: "Hors connexion : le modèle local n'est pas disponible sur cet appareil sans Internet (téléchargement absent ou incomplet). Reconnecte-toi pour le télécharger, ou change de moteur dans les Réglages.",
+                comment: "Bandeau affiché hors connexion quand le modèle local (MLX) n'est pas entièrement téléchargé. « moteur » = moteur d'IA. « les Réglages » = l'écran de réglages de Triva."
+            )
         case .reliableMode:
-            "Hors connexion : le mode Fiable ne répond qu'avec des sources. Relance ta question au retour de la connexion, ou réponds sans source en mode Rapide."
+            String(
+                localized: "Hors connexion : le mode Fiable ne répond qu'avec des sources. Relance ta question au retour de la connexion, ou réponds sans source en mode Rapide.",
+                comment: "Bandeau affiché hors connexion en mode de réponse Fiable. « Fiable » et « Rapide » sont les noms de deux modes de réponse : même traduction que les noms de ces modes (sélecteur de mode)."
+            )
         case .weather:
-            "Hors connexion : la météo a besoin d'Internet. Relance ta question au retour de la connexion."
+            String(
+                localized: "Hors connexion : la météo a besoin d'Internet. Relance ta question au retour de la connexion.",
+                comment: "Bandeau affiché hors connexion quand la question porte sur la météo."
+            )
         }
     }
 
@@ -72,11 +84,20 @@ nonisolated enum OfflinePlan: Sendable, Equatable {
     var statusText: String {
         switch self {
         case .answerWithoutSearch:
-            "Hors connexion : le modèle répond sans recherche, donc sans source."
+            String(
+                localized: "Hors connexion : le modèle répond sans recherche, donc sans source.",
+                comment: "Ligne d'état de l'écran de recherche quand l'appareil est hors connexion et que le modèle sur l'appareil répond sans recherche web."
+            )
         case .blocked(let reason):
             reason == .cloudKey
-                ? "Hors connexion : ton fournisseur a besoin d'Internet pour répondre."
-                : "Hors connexion : le modèle local n'est pas disponible sans Internet."
+                ? String(
+                    localized: "Hors connexion : ton fournisseur a besoin d'Internet pour répondre.",
+                    comment: "Ligne d'état de l'écran de recherche hors connexion quand le moteur est un fournisseur d'IA en ligne. Tutoiement voulu."
+                )
+                : String(
+                    localized: "Hors connexion : le modèle local n'est pas disponible sans Internet.",
+                    comment: "Ligne d'état de l'écran de recherche hors connexion quand le modèle local (MLX) n'est pas téléchargé."
+                )
         }
     }
 }

@@ -36,13 +36,13 @@ nonisolated enum MLXModelStorageError: Error, Sendable, Equatable {
     var userFacingMessage: String {
         switch self {
         case .scanFailed:
-            "Le dossier des modèles n'a pas pu être lu."
+            String(localized: "Le dossier des modèles n'a pas pu être lu.", comment: "Erreur affichée dans Réglages > Modèles MLX quand la liste des modèles d'IA locaux téléchargés ne peut pas être lue sur l'appareil.")
         case .invalidModelID:
-            "Ce dossier ne peut pas être supprimé d'ici."
+            String(localized: "Ce dossier ne peut pas être supprimé d'ici.", comment: "Erreur affichée dans Réglages > Modèles MLX quand l'utilisateur essaie de supprimer un dossier qui n'est pas un modèle téléchargé.")
         case .modelInUse:
-            "Ce modèle est en service : choisis-en un autre ou change de moteur avant de le supprimer."
+            String(localized: "Ce modèle est en service : choisis-en un autre ou change de moteur avant de le supprimer.", comment: "Erreur affichée quand l'utilisateur essaie de supprimer le modèle d'IA local actuellement utilisé. « Moteur » = moteur d'IA.")
         case .deletionFailed:
-            "La suppression a échoué. Réessaie."
+            String(localized: "La suppression a échoué. Réessaie.", comment: "Erreur affichée quand la suppression d'un modèle d'IA local échoue.")
         }
     }
 }
@@ -227,7 +227,7 @@ struct MLXStorageView: View {
             onRequestDeletion: { requestDeletion(id: $0) },
             onRetry: { retry() }
         )
-        .navigationTitle("Modèles MLX")
+        .navigationTitle(Text("Modèles MLX", comment: "Titre de l'écran qui liste les modèles d'IA locaux (MLX) téléchargés et l'espace qu'ils occupent. MLX est un nom technique, il ne se traduit pas."))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
@@ -240,16 +240,16 @@ struct MLXStorageView: View {
             titleVisibility: .visible,
             presenting: pendingDeletion
         ) { model in
-            Button("Supprimer", role: .destructive) {
+            Button(String(localized: "Supprimer", comment: "Bouton destructif de la confirmation de suppression d'un modèle d'IA local téléchargé."), role: .destructive) {
                 Task { await delete(model) }
             }
             // Explicite : celui du système sortirait en anglais.
-            Button("Annuler", role: .cancel) {}
+            Button(String(localized: "Annuler", comment: "Bouton qui abandonne la suppression d'un modèle d'IA local téléchargé."), role: .cancel) {}
         } message: { model in
             Text(verbatim: deletionMessage(for: model))
         }
         .alert(deletionError?.userFacingMessage ?? "", isPresented: isShowingDeletionError) {
-            Button("OK", role: .cancel) {}
+            Button(String(localized: "OK", comment: "Bouton qui ferme le message d'erreur de suppression d'un modèle d'IA local."), role: .cancel) {}
         }
     }
 
@@ -301,11 +301,11 @@ struct MLXStorageView: View {
 
     private var deletionTitle: String {
         guard let pendingDeletion else { return "" }
-        return "Supprimer \(displayName(for: pendingDeletion))\u{00A0}?"
+        return String(localized: "Supprimer \(displayName(for: pendingDeletion))\u{00A0}?", comment: "Titre de la confirmation de suppression d'un modèle d'IA local ; %@ = nom du modèle (par exemple « Qwen3 4B »).")
     }
 
     private func deletionMessage(for model: MLXStoredModel) -> String {
-        "\(Self.formattedSize(model.allocatedBytes)) seront libérés. Il faudra le retélécharger pour l'utiliser à nouveau."
+        String(localized: "\(Self.formattedSize(model.allocatedBytes)) seront libérés. Il faudra le retélécharger pour l'utiliser à nouveau.", comment: "Message de la confirmation de suppression d'un modèle d'IA local ; %@ = espace disque libéré, déjà formaté (par exemple « 2,3 Go »).")
     }
 
     /// Même format que la taille de téléchargement affichée au choix du
@@ -459,9 +459,9 @@ private struct MLXStorageContent: View {
 
     private func footer(rows: [MLXStorageRow], totalSize: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(verbatim: "\(totalSize) au total.")
+            Text("\(totalSize) au total.", comment: "Pied de la liste des modèles d'IA locaux téléchargés ; %@ = espace disque total occupé, déjà formaté (par exemple « 2,7 Go »).")
             if rows.contains(where: \.isInUse) {
-                Text("Le modèle en service ne peut pas être supprimé : choisis-en un autre ou change de moteur d'abord.")
+                Text("Le modèle en service ne peut pas être supprimé : choisis-en un autre ou change de moteur d'abord.", comment: "Pied de la liste des modèles d'IA locaux : explique pourquoi le modèle utilisé n'a pas de bouton de suppression. « Moteur » = moteur d'IA.")
             }
         }
     }
@@ -476,20 +476,20 @@ private struct MLXStorageContent: View {
             EmptyView()
         case .failed:
             ContentUnavailableView {
-                Label("Lecture impossible", systemImage: "exclamationmark.triangle")
+                Label(String(localized: "Lecture impossible", comment: "Titre affiché quand la liste des modèles d'IA locaux téléchargés ne peut pas être lue."), systemImage: "exclamationmark.triangle")
             } description: {
                 Text(MLXModelStorageError.scanFailed.userFacingMessage)
             } actions: {
                 // Seule action de l'écran dans cet état : action principale
                 // (DESIGN.md), comme dans Découvrir et Favoris.
-                Button("Réessayer", action: onRetry)
+                Button(String(localized: "Réessayer", comment: "Bouton qui relance la lecture de la liste des modèles d'IA locaux après un échec."), action: onRetry)
                     .buttonStyle(.glassProminent)
             }
         case .loaded(let rows, _) where rows.isEmpty:
             ContentUnavailableView(
-                "Aucun modèle téléchargé",
+                String(localized: "Aucun modèle téléchargé", comment: "Titre affiché quand aucun modèle d'IA local (MLX) n'est téléchargé sur l'appareil."),
                 systemImage: "internaldrive",
-                description: Text("Les modèles MLX que tu télécharges apparaissent ici, avec la place qu'ils occupent.")
+                description: Text("Les modèles MLX que tu télécharges apparaissent ici, avec la place qu'ils occupent.", comment: "Explication affichée quand aucun modèle d'IA local (MLX) n'est téléchargé : où les modèles apparaîtront.")
             )
         case .loaded:
             EmptyView()
@@ -534,7 +534,7 @@ private struct MLXStorageRowView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: row.name)
                 if row.isInUse {
-                    Text("En service")
+                    Text("En service", comment: "Étiquette sous le nom du modèle d'IA local actuellement utilisé par l'app.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -552,13 +552,13 @@ private struct MLXStorageRowView: View {
         if row.isDeleting {
             ProgressView()
                 .controlSize(.small)
-                .accessibilityLabel("Suppression de \(row.name) en cours")
+                .accessibilityLabel(Text("Suppression de \(row.name) en cours", comment: "Libellé VoiceOver de l'indicateur de progression pendant la suppression d'un modèle d'IA local ; %@ = nom du modèle."))
         } else if !row.isInUse {
             Button(role: .destructive, action: onRequestDeletion) {
                 Image(systemName: "trash")
             }
             .buttonStyle(.borderless)
-            .accessibilityLabel("Supprimer \(row.name)")
+            .accessibilityLabel(Text("Supprimer \(row.name)", comment: "Libellé VoiceOver du bouton corbeille d'un modèle d'IA local ; %@ = nom du modèle."))
         }
     }
 
@@ -566,7 +566,7 @@ private struct MLXStorageRowView: View {
     private var deleteAction: some View {
         if !row.isInUse && !row.isDeleting {
             Button(role: .destructive, action: onRequestDeletion) {
-                Label("Supprimer", systemImage: "trash")
+                Label(String(localized: "Supprimer", comment: "Action de balayage et du menu contextuel d'un modèle d'IA local : le supprime de l'appareil."), systemImage: "trash")
             }
         }
     }

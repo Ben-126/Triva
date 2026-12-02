@@ -243,7 +243,7 @@ struct CitationSourceCard: View {
                 Button {
                     onOpen(url)
                 } label: {
-                    Label("Ouvrir la source", systemImage: "arrow.up.right")
+                    Label(String(localized: "Ouvrir la source", comment: "Bouton de la fiche d'une source citée : ouvre la page web de la source."), systemImage: "arrow.up.right")
                 }
                 .buttonStyle(.glassProminent)
             }
@@ -263,7 +263,7 @@ struct CitationSourceCard: View {
                 .font(.caption2.weight(.medium))
                 .tracking(1.5)
                 .foregroundStyle(.tertiary)
-                .accessibilityLabel("Source \(selection.citationIndex)")
+                .accessibilityLabel(Text("Source \(selection.citationIndex)", comment: "Libellé VoiceOver de l'étiquette de la fiche d'une source citée ; %lld = numéro de la source."))
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(verbatim: title)

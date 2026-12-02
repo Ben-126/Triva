@@ -15,14 +15,14 @@
 import SwiftUI
 
 nonisolated enum VoiceSettingsText {
-    static let header = "Voix"
+    static let header = String(localized: "Voix", comment: "Titre de la section des Réglages sur la dictée de la question et la lecture à voix haute des réponses.")
 
-    static let autoReadTitle = "Lire les réponses aux questions dictées"
-    static let autoReadDetail = "La réponse n'est lue que si tu as dicté ta question, et jamais quand VoiceOver est actif."
+    static let autoReadTitle = String(localized: "Lire les réponses aux questions dictées", comment: "Interrupteur des Réglages : lire automatiquement la réponse à voix haute quand la question a été dictée.")
+    static let autoReadDetail = String(localized: "La réponse n'est lue que si tu as dicté ta question, et jamais quand VoiceOver est actif.", comment: "Explication sous l'interrupteur de lecture automatique des réponses. VoiceOver est le lecteur d'écran d'Apple (nom officiel).")
 
     /// La phrase sur la dictée ne dit PAS qu'elle se fait « sur ton appareil » : l'essai en mode Avion (spec §7) n'est
     /// pas fait. À compléter après cet essai (spec §4.4 : « La dictée et la lecture se font sur ton appareil »).
-    static let footer = "La dictée écrit ta question dans la barre de saisie sans l'envoyer. La lecture se fait sur ton appareil, avec la voix choisie dans les réglages de ton appareil."
+    static let footer = String(localized: "La dictée écrit ta question dans la barre de saisie sans l'envoyer. La lecture se fait sur ton appareil, avec la voix choisie dans les réglages de ton appareil.", comment: "Pied de la section Voix des Réglages. « Les réglages de ton appareil » = l'app Réglages (ou Réglages Système sur Mac) du système, pas ceux de Triva.")
 
     static let autoReadStorageKey = VoicePreferences.autoReadKey
     static let autoReadDefault = VoicePreferences.autoReadDefault

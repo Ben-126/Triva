@@ -230,11 +230,11 @@ private struct ImageResultTile: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(MediaResultsPresentation.accessibilityLabel(title: image.title, domain: domain))
-        .accessibilityHint("Affiche l'image en grand")
+        .accessibilityHint(Text("Affiche l'image en grand", comment: "Indication VoiceOver d'une vignette d'image dans la grille de résultats : toucher ouvre l'image en grand dans la visionneuse."))
         .accessibilityAddTraits(.isImage)
         .help(image.title)
         .contextMenu {
-            Button("Ouvrir la source", systemImage: "arrow.up.right.square") {
+            Button(String(localized: "Ouvrir la source", comment: "Bouton qui ouvre la page web d'où vient une image de résultat : menu contextuel de la grille et bouton sous l'image en grand."), systemImage: "arrow.up.right.square") {
                 openURL(image.sourceURL)
             }
         }
@@ -263,7 +263,7 @@ private struct MoreImagesTile: View {
             Color.clear
                 .aspectRatio(MediaResultsPresentation.imageTileAspectRatio, contentMode: .fit)
                 .overlay {
-                    Text("+\(hiddenCount)")
+                    Text(verbatim: "+\(hiddenCount)")
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(.primary)
                 }
@@ -320,7 +320,7 @@ private struct ImageResultsViewer: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("Fermer") { dismiss() }
+                    Button(String(localized: "Fermer", comment: "Bouton qui ferme la visionneuse d'images.")) { dismiss() }
                 }
             }
         }
@@ -357,7 +357,7 @@ private struct ImageResultsViewer: View {
     private var pageButtons: some View {
         GlassEffectContainer(spacing: 8) {
             HStack(spacing: 8) {
-                Button("Image précédente", systemImage: "chevron.left") {
+                Button(String(localized: "Image précédente", comment: "Bouton de la visionneuse d'images (Mac), icône seule : affiche l'image d'avant."), systemImage: "chevron.left") {
                     showNeighbor(offset: -1)
                 }
                 .keyboardShortcut(.leftArrow, modifiers: [])
@@ -365,7 +365,7 @@ private struct ImageResultsViewer: View {
 
                 Spacer()
 
-                Button("Image suivante", systemImage: "chevron.right") {
+                Button(String(localized: "Image suivante", comment: "Bouton de la visionneuse d'images (Mac), icône seule : affiche l'image d'après."), systemImage: "chevron.right") {
                     showNeighbor(offset: 1)
                 }
                 .keyboardShortcut(.rightArrow, modifiers: [])
@@ -428,7 +428,7 @@ private struct ImageViewerPage: View {
             Button {
                 openURL(image.sourceURL)
             } label: {
-                Label("Ouvrir la source", systemImage: "arrow.up.right.square")
+                Label(String(localized: "Ouvrir la source", comment: "Bouton qui ouvre la page web d'où vient une image de résultat : menu contextuel de la grille et bouton sous l'image en grand."), systemImage: "arrow.up.right.square")
             }
             .font(.subheadline)
             .buttonStyle(.glass)

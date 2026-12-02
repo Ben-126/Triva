@@ -5,6 +5,14 @@
 //  Chantier 2.1 (mission A) : raccourcis proposés sans configuration (Raccourcis, Siri, Spotlight). Les phrases
 //  sont à valider par Ben. Une phrase ne peut pas contenir de texte libre : seulement le nom de l'app.
 //
+//  Chantier 2.6 (traduction). Notes pour les traducteurs, car une phrase Siri ne porte pas de `comment:` :
+//  - `\(.applicationName)` devient `${applicationName}` dans le catalogue (`AppShortcuts.xcstrings`) et doit rester
+//    tel quel dans CHAQUE phrase traduite : le système y met « Triva ».
+//  - Ce sont des phrases DITES à voix haute à Siri : courtes, naturelles, à l'impératif, avec le tutoiement.
+//  - Les deux phrases du premier raccourci sont deux façons de dire la même chose ; la traduction garde deux
+//    valeurs, dans le même ordre.
+//  - Chaque `shortTitle` est le nom court du raccourci dans l'app Raccourcis et Spotlight (pas une phrase dite).
+//
 
 import AppIntents
 
@@ -16,7 +24,10 @@ nonisolated struct TrivaShortcuts: AppShortcutsProvider {
                 "Demande à \(.applicationName)",
                 "Pose une question à \(.applicationName)",
             ],
-            shortTitle: "Poser une question",
+            shortTitle: LocalizedStringResource(
+                "Poser une question",
+                comment: "Nom court du raccourci Siri et Raccourcis qui pose une question à Triva sans ouvrir l'app. Verbe à l'infinitif."
+            ),
             systemImageName: "questionmark.bubble"
         )
         AppShortcut(
@@ -24,7 +35,10 @@ nonisolated struct TrivaShortcuts: AppShortcutsProvider {
             phrases: [
                 "Nouvelle recherche dans \(.applicationName)",
             ],
-            shortTitle: "Nouvelle recherche",
+            shortTitle: LocalizedStringResource(
+                "Nouvelle recherche",
+                comment: "Nouvelle recherche : menu Fichier (Mac, iPad), titre d'une fenêtre sans conversation, et raccourci Siri ou Raccourcis. Mène à une barre de saisie vide."
+            ),
             systemImageName: "square.and.pencil"
         )
         AppShortcut(
@@ -32,7 +46,10 @@ nonisolated struct TrivaShortcuts: AppShortcutsProvider {
             phrases: [
                 "Question à la voix dans \(.applicationName)",
             ],
-            shortTitle: "Question à la voix",
+            shortTitle: LocalizedStringResource(
+                "Question à la voix",
+                comment: "Nom court du raccourci Siri et Raccourcis qui ouvre Triva et lance la dictée d'une question."
+            ),
             systemImageName: "mic"
         )
         AppShortcut(
@@ -40,7 +57,10 @@ nonisolated struct TrivaShortcuts: AppShortcutsProvider {
             phrases: [
                 "Cherche dans l'historique de \(.applicationName)",
             ],
-            shortTitle: "Chercher dans l'historique",
+            shortTitle: LocalizedStringResource(
+                "Chercher dans l'historique",
+                comment: "Nom court du raccourci Siri et Raccourcis qui cherche parmi les conversations passées de Triva. Verbe à l'infinitif."
+            ),
             systemImageName: "magnifyingglass"
         )
         AppShortcut(
@@ -48,7 +68,10 @@ nonisolated struct TrivaShortcuts: AppShortcutsProvider {
             phrases: [
                 "Ouvre une conversation \(.applicationName)",
             ],
-            shortTitle: "Ouvrir une conversation",
+            shortTitle: LocalizedStringResource(
+                "Ouvrir une conversation",
+                comment: "Nom court du raccourci Siri et Raccourcis qui ouvre une conversation passée de Triva. Verbe à l'infinitif."
+            ),
             systemImageName: "clock"
         )
     }

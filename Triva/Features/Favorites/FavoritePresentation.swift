@@ -76,15 +76,17 @@ nonisolated struct FavoriteDetailContent: Sendable, Equatable {
 nonisolated enum FavoritePresentation {
     /// Repli d'une question vide, cas prévu par `FavoritesStore` quand aucune
     /// question ne précède la réponse marquée.
-    static let missingQuestionTitle = "Question non enregistrée"
+    static let missingQuestionTitle = String(localized: "Question non enregistrée", comment: "Titre de remplacement d'un favori dont la question n'a pas été gardée.")
 
-    static let removalTitle = "Retirer ce favori ?"
+    static let removalTitle = String(localized: "Retirer ce favori ?", comment: "Titre de la confirmation avant de retirer une réponse des favoris.")
 
     /// Vrai que la conversation d'origine existe encore ou non. Supprimée, le
     /// favori est la dernière trace de la réponse : d'où une confirmation que
     /// la version web d'origine n'a pas.
-    static let removalMessage =
-        "La copie enregistrée sera effacée de cet appareil. La conversation d'origine n'est pas modifiée."
+    static let removalMessage = String(
+        localized: "La copie enregistrée sera effacée de cet appareil. La conversation d'origine n'est pas modifiée.",
+        comment: "Précision de la confirmation de retrait d'un favori : le favori est une copie de la réponse ; la conversation d'où elle vient reste intacte."
+    )
 
     /// Blancs normalisés, coupée sur un mot à la longueur d'un titre de la
     /// Bibliothèque : une question collée depuis un PDF ne doit ni s'étaler,

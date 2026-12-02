@@ -33,7 +33,7 @@ nonisolated extension BYOKSearchSource {
         switch self {
         case .brave: nil
         case .tavily:
-            "Tavily est réservé aux personnes de 18 ans et plus. Tavily peut réutiliser les requêtes que tu lui envoies."
+            String(localized: "Tavily est réservé aux personnes de 18 ans et plus. Tavily peut réutiliser les requêtes que tu lui envoies.", comment: "LÉGAL — Mention sous la section Tavily de l'écran des clés de recherche : limite d'âge du service et réutilisation possible des requêtes envoyées. Tavily est un nom propre.")
         }
     }
 }
@@ -64,9 +64,9 @@ enum SearchKeyFeedback: Sendable, Equatable {
 
     var message: String {
         switch self {
-        case .valid: "Clé valide."
-        case .validQuotaReached: "Clé valide, quota atteint pour le moment."
-        case .draftRejected(let error): "\(error.userFacingMessage) La clé n'a pas été enregistrée."
+        case .valid: String(localized: "Clé valide.", comment: "Résultat d'un test de clé API de service de recherche : la clé est acceptée par le service.")
+        case .validQuotaReached: String(localized: "Clé valide, quota atteint pour le moment.", comment: "Résultat d'un test de clé API de service de recherche : la clé est acceptée, mais le quota de requêtes du service est épuisé pour le moment.")
+        case .draftRejected(let error): String(localized: "\(error.userFacingMessage) La clé n'a pas été enregistrée.", comment: "Résultat d'un test de clé API de service de recherche refusée ; %@ = explication de l'échec, déjà traduite, qui se termine par un point. La clé saisie n'est pas gardée.")
         case .storedKeyFailed(let error): error.userFacingMessage
         case .storage(let error): error.userFacingMessage
         }

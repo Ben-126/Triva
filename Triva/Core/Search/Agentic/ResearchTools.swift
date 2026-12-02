@@ -27,10 +27,12 @@ nonisolated struct WebSearchTool: Tool {
     let search: Search
 
     let name = ResearchToolKind.search.rawValue
+    // i18n: consigne IA, ne pas traduire
     let description = "Cherche sur le web. Donne une requête de 3 à 12 mots. Renvoie jusqu'à 5 résultats numérotés."
 
     @Generable
     nonisolated struct Arguments {
+        // i18n: consigne IA, ne pas traduire
         @Guide(description: "La requête de recherche, 3 à 12 mots")
         var query: String
     }
@@ -79,10 +81,12 @@ nonisolated struct ReadPageTool: Tool {
     let focusQuery: String
 
     let name = ResearchToolKind.read.rawValue
+    // i18n: consigne IA, ne pas traduire
     let description = "Lit la page d'un résultat déjà trouvé. Donne le NUMÉRO du résultat, jamais une adresse."
 
     @Generable
     nonisolated struct Arguments {
+        // i18n: consigne IA, ne pas traduire
         @Guide(description: "Numéro du résultat à lire", .range(1...20))
         var source: Int
     }
@@ -125,10 +129,12 @@ nonisolated struct FinishResearchTool: Tool {
     let ledger: ResearchLedger
 
     let name = ResearchToolKind.finish.rawValue
+    // i18n: consigne IA, ne pas traduire
     let description = "Termine l'enquête quand les sources suffisent."
 
     @Generable
     nonisolated struct Arguments {
+        // i18n: consigne IA, ne pas traduire
         @Guide(description: "Vrai si les sources trouvées suffisent pour répondre")
         var enough: Bool
     }

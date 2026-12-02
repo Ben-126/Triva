@@ -72,44 +72,65 @@ nonisolated enum AttachmentExtractionError: Error, Sendable, Equatable {
             // Un seul message pour tous les chemins (sélecteur, dépôt, collage, partage) : celui du dépôt.
             return DropRefusal.unsupportedTypeMessage
         case .fileUnreadable:
-            return "Impossible d'ouvrir ce fichier. Vérifie qu'il est disponible sur l'appareil, puis réessaie."
+            return String(
+                localized: "Impossible d'ouvrir ce fichier. Vérifie qu'il est disponible sur l'appareil, puis réessaie.",
+                comment: "Message d'erreur quand un fichier joint ne peut pas être ouvert. Tutoiement voulu."
+            )
         case let .fileTooLarge(_, maximumByteCount):
             let megabytes = max(1, maximumByteCount / (1_024 * 1_024))
-            return "Ce fichier est trop volumineux : \(megabytes) Mo maximum pour un fichier texte."
+            return String(
+                localized: "Ce fichier est trop volumineux : \(megabytes) Mo maximum pour un fichier texte.",
+                comment: "Message d'erreur quand un fichier texte joint dépasse la taille maximale. L'espace réservé est la taille maximale en mégaoctets (nombre entier)."
+            )
         case .emptyFile:
-            return "Ce fichier est vide."
+            return String(localized: "Ce fichier est vide.", comment: "Message d'erreur quand un fichier joint ne contient aucun octet.")
         case .binaryContent:
-            return "Ce fichier ne contient pas de texte lisible."
+            return String(localized: "Ce fichier ne contient pas de texte lisible.", comment: "Message d'erreur quand un fichier joint est binaire et ne contient pas de texte.")
         case .undecodableText:
-            return "Impossible de décoder le texte de ce fichier."
+            return String(localized: "Impossible de décoder le texte de ce fichier.", comment: "Message d'erreur quand l'encodage du texte d'un fichier joint n'est pas reconnu.")
         case .invalidPDF:
-            return "Ce PDF est illisible ou endommagé."
+            return String(localized: "Ce PDF est illisible ou endommagé.", comment: "Message d'erreur quand un PDF joint est corrompu.")
         case .passwordProtectedPDF:
-            return "Ce PDF est protégé par un mot de passe. Retire la protection, puis joins-le à nouveau."
+            return String(
+                localized: "Ce PDF est protégé par un mot de passe. Retire la protection, puis joins-le à nouveau.",
+                comment: "Message d'erreur quand un PDF joint est protégé par un mot de passe. Tutoiement voulu."
+            )
         case .copyProtectedPDF:
             // Validé par Ben le 2026-11-18 (texte légal)
             return PDFCopyPolicy.refusalMessage
         case .noExtractableText:
-            return "Ce PDF ne contient aucun texte sélectionnable. C'est sans doute un document scanné."
+            return String(
+                localized: "Ce PDF ne contient aucun texte sélectionnable. C'est sans doute un document scanné.",
+                comment: "Message d'erreur quand un PDF joint n'a pas de texte extractible (document scanné)."
+            )
         case .invalidImage:
-            return "Cette image est illisible ou endommagée."
+            return String(localized: "Cette image est illisible ou endommagée.", comment: "Message d'erreur quand une image jointe est corrompue.")
         case let .imageTooLarge(_, maximumByteCount):
             let megabytes = max(1, maximumByteCount / (1_024 * 1_024))
-            return "Cette image est trop volumineuse : \(megabytes) Mo maximum."
+            return String(
+                localized: "Cette image est trop volumineuse : \(megabytes) Mo maximum.",
+                comment: "Message d'erreur quand une image jointe dépasse la taille maximale. L'espace réservé est la taille maximale en mégaoctets (nombre entier)."
+            )
         case .imageDimensionsTooLarge:
             // À valider par Ben.
-            return "Cette image est trop grande (en pixels). Réduis-la, puis joins-la à nouveau."
+            return String(
+                localized: "Cette image est trop grande (en pixels). Réduis-la, puis joins-la à nouveau.",
+                comment: "Message d'erreur quand les dimensions en pixels d'une image jointe dépassent la limite. Tutoiement voulu."
+            )
         case .noTextInImage:
-            return "Triva ne trouve aucun texte dans cette image."
+            return String(localized: "Triva ne trouve aucun texte dans cette image.", comment: "Message d'erreur quand la reconnaissance de texte ne trouve rien dans une image jointe.")
         // Textes de la mission W : à valider par Ben.
         case .invalidDocx:
-            return "Ce document Word est illisible ou endommagé."
+            return String(localized: "Ce document Word est illisible ou endommagé.", comment: "Message d'erreur quand un document Word (.docx) joint est corrompu.")
         case .protectedOrLegacyWord:
-            return "Ce document Word est protégé par un mot de passe ou dans un ancien format. Retire la protection ou enregistre-le au format .docx, puis joins-le à nouveau."
+            return String(
+                localized: "Ce document Word est protégé par un mot de passe ou dans un ancien format. Retire la protection ou enregistre-le au format .docx, puis joins-le à nouveau.",
+                comment: "Message d'erreur quand un document Word joint est protégé par mot de passe ou au format ancien (.doc). Tutoiement voulu."
+            )
         case .docxTooLarge:
-            return "Ce document Word est trop volumineux ou trop complexe pour être lu."
+            return String(localized: "Ce document Word est trop volumineux ou trop complexe pour être lu.", comment: "Message d'erreur quand un document Word joint dépasse les limites de lecture.")
         case .noTextInDocument:
-            return "Ce document Word ne contient aucun texte."
+            return String(localized: "Ce document Word ne contient aucun texte.", comment: "Message d'erreur quand un document Word joint n'a aucun texte (pages d'images seulement).")
         }
     }
 }
@@ -125,5 +146,8 @@ nonisolated enum PDFCopyPolicy {
     }
 
     /// Validé par Ben le 2026-11-18 (texte légal)
-    static let refusalMessage = "Ce PDF interdit la copie de son texte : Triva ne peut pas le lire."
+    static let refusalMessage = String(
+        localized: "Ce PDF interdit la copie de son texte : Triva ne peut pas le lire.",
+        comment: "LÉGAL — Message de refus quand un PDF interdit la copie de son texte (droit d'auteur, mesure technique de protection)."
+    )
 }

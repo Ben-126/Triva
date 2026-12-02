@@ -64,16 +64,26 @@ nonisolated enum InstanceFailureReason: String, Codable, Sendable, Equatable, Ca
     /// Libellé court en français, pour les Réglages.
     var userFacingMessage: String {
         switch self {
-        case .timeout: "Délai dépassé"
-        case .network: "Injoignable"
-        case .rateLimited: "Trop de requêtes (429)"
-        case .accessDenied: "Format JSON refusé (403)"
-        case .notJSON: "Pas de réponse JSON (protection anti-robot ?)"
-        case .serverError: "Erreur du serveur"
-        case .httpError: "Réponse inattendue"
-        case .emptyResults: "Répond, sans résultat"
-        case .invalidAddress: "Adresse invalide"
-        case .unknown: "Échec inconnu"
+        case .timeout:
+            String(localized: "Délai dépassé", comment: "État d'une instance de recherche dans les Réglages de Triva : elle a mis trop de temps à répondre.")
+        case .network:
+            String(localized: "Injoignable", comment: "État d'une instance de recherche dans les Réglages de Triva : impossible de la joindre (réseau).")
+        case .rateLimited:
+            String(localized: "Trop de requêtes (429)", comment: "État d'une instance de recherche dans les Réglages de Triva : le serveur limite le nombre de requêtes (code HTTP 429).")
+        case .accessDenied:
+            String(localized: "Format JSON refusé (403)", comment: "État d'une instance de recherche dans les Réglages de Triva : le serveur refuse de répondre au format JSON (code HTTP 403).")
+        case .notJSON:
+            String(localized: "Pas de réponse JSON (protection anti-robot ?)", comment: "État d'une instance de recherche dans les Réglages de Triva : la réponse n'est pas du JSON, sans doute une page de protection anti-robot.")
+        case .serverError:
+            String(localized: "Erreur du serveur", comment: "État d'une instance de recherche dans les Réglages de Triva : le serveur a renvoyé une erreur.")
+        case .httpError:
+            String(localized: "Réponse inattendue", comment: "État d'une instance de recherche dans les Réglages de Triva : le serveur a renvoyé une réponse HTTP inattendue.")
+        case .emptyResults:
+            String(localized: "Répond, sans résultat", comment: "État d'une instance de recherche dans les Réglages de Triva : le serveur répond mais ne renvoie aucun résultat.")
+        case .invalidAddress:
+            String(localized: "Adresse invalide", comment: "État d'une instance de recherche dans les Réglages de Triva : l'adresse saisie n'est pas valide.")
+        case .unknown:
+            String(localized: "Échec inconnu", comment: "État d'une instance de recherche dans les Réglages de Triva : échec dont la cause n'est pas connue.")
         }
     }
 

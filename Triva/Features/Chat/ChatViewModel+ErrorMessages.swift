@@ -75,20 +75,20 @@ extension ChatViewModel {
         if let failoverError = error as? FailoverError {
             switch failoverError {
             case .noInstancesConfigured:
-                return "Aucune instance de recherche n'est configurée."
+                return String(localized: "Aucune instance de recherche n'est configurée.", comment: "Message d'erreur affiché sous la conversation.")
             case .allInstancesUnavailable:
-                return "Aucune instance de recherche n'a répondu. Réessaie dans un instant."
+                return String(localized: "Aucune instance de recherche n'a répondu. Réessaie dans un instant.", comment: "Message d'erreur affiché sous la conversation.")
             }
         }
         if error is ChatViewModelError {
-            return "Le moteur IA n'a renvoyé aucune réponse. Réessaie."
+            return String(localized: "Le moteur IA n'a renvoyé aucune réponse. Réessaie.", comment: "Message d'erreur affiché sous la conversation. « moteur » = moteur d'IA (Apple Intelligence, modèle local ou clé API).")
         }
         if let sessionError = error as? SearchSessionError {
             // `switch` exhaustif : un nouveau cas exigera son propre message.
             switch sessionError {
             case .sessionEnded:
                 // Fenêtre fermée ou moteur changé en pleine génération (voir `SearchSessionError`).
-                return "Réponse interrompue : la fenêtre a été fermée ou le moteur IA a changé."
+                return String(localized: "Réponse interrompue : la fenêtre a été fermée ou le moteur IA a changé.", comment: "Message d'erreur affiché sous la conversation. « moteur » = moteur d'IA (Apple Intelligence, modèle local ou clé API).")
             }
         }
         if let historyError = error as? ChatHistoryStoreError {
@@ -103,17 +103,17 @@ extension ChatViewModel {
     private static func resolverMessage(for error: ActiveAIProviderResolverError) -> String {
         switch error {
         case .noEngineSelected:
-            return "Aucun moteur IA sélectionné. Choisis-en un dans les Réglages."
+            return String(localized: "Aucun moteur IA sélectionné. Choisis-en un dans les Réglages.", comment: "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système. « moteur » = moteur d'IA (Apple Intelligence, modèle local ou clé API).")
         case .appleIntelligenceUnavailable:
-            return "Apple Intelligence n'est pas disponible sur cet appareil."
+            return String(localized: "Apple Intelligence n'est pas disponible sur cet appareil.", comment: "Message d'erreur affiché sous la conversation.")
         case .noMLXModelSelected:
-            return "Aucun modèle local choisi. Sélectionne un modèle MLX dans les Réglages."
+            return String(localized: "Aucun modèle local choisi. Sélectionne un modèle MLX dans les Réglages.", comment: "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système. MLX = modèles d'IA locaux, nom à ne pas traduire.")
         case .mlxModelNotInCatalog:
-            return "Le modèle local choisi n'est plus disponible. Choisis-en un autre dans les Réglages."
+            return String(localized: "Le modèle local choisi n'est plus disponible. Choisis-en un autre dans les Réglages.", comment: "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système.")
         case .noCloudSelectionStored:
-            return "Aucun fournisseur configuré. Va dans Réglages pour en choisir un."
+            return String(localized: "Aucun fournisseur configuré. Va dans Réglages pour en choisir un.", comment: "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système.")
         case .cloudSelectionUnresolvable:
-            return "Le fournisseur choisi n'est plus disponible. Vérifie tes Réglages."
+            return String(localized: "Le fournisseur choisi n'est plus disponible. Vérifie tes Réglages.", comment: "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système.")
         }
     }
 
@@ -132,24 +132,24 @@ extension ChatViewModel {
         if let appleError = error as? AppleIntelligenceError {
             switch appleError {
             case .generationFailed:
-                return "Apple Intelligence n'a pas pu répondre. Si la conversation est longue, commence-en une nouvelle."
+                return String(localized: "Apple Intelligence n'a pas pu répondre. Si la conversation est longue, commence-en une nouvelle.", comment: "Message d'erreur affiché sous la conversation.")
             case .modelNotReady:
-                return "Apple Intelligence se prépare encore sur cet appareil. Réessaie dans quelques minutes."
+                return String(localized: "Apple Intelligence se prépare encore sur cet appareil. Réessaie dans quelques minutes.", comment: "Message d'erreur affiché sous la conversation.")
             case .deviceNotEligible, .appleIntelligenceNotEnabled, .unavailableForOtherReason:
-                return "Apple Intelligence n'est pas disponible sur cet appareil."
+                return String(localized: "Apple Intelligence n'est pas disponible sur cet appareil.", comment: "Message d'erreur affiché sous la conversation.")
             }
         }
         if let mlxError = error as? MLXProviderError {
             switch mlxError {
             case .simulatorUnsupported:
                 // Garde-fou anti-crash de `MLXProvider` (Metal absent du Simulateur).
-                return "Les modèles locaux (MLX) ne fonctionnent pas sur le Simulateur — teste sur un appareil réel."
+                return String(localized: "Les modèles locaux (MLX) ne fonctionnent pas sur le Simulateur — teste sur un appareil réel.", comment: "Message d'erreur affiché sous la conversation. MLX = modèles d'IA locaux, nom à ne pas traduire. « Simulateur » = le simulateur d'appareils de Xcode.")
             case .generationFailed, .modelNotLoaded:
-                return "Le modèle local n'a pas pu répondre. Si la conversation est longue, commence-en une nouvelle."
+                return String(localized: "Le modèle local n'a pas pu répondre. Si la conversation est longue, commence-en une nouvelle.", comment: "Message d'erreur affiché sous la conversation.")
             case .unavailableInBackground:
                 return HeadlessForegroundFallback.refusedMessage
             case .downloadFailed:
-                return "Le téléchargement du modèle local a échoué. Vérifie ta connexion et réessaie."
+                return String(localized: "Le téléchargement du modèle local a échoué. Vérifie ta connexion et réessaie.", comment: "Message d'erreur affiché sous la conversation.")
             }
         }
         return nil
@@ -164,8 +164,8 @@ extension ChatViewModel {
     /// Clé ABSENTE : cas typé, message précis. `switch` exhaustifs : un
     /// nouveau cas exigera son message.
     private static func cloudMessage(for error: Error) -> String? {
-        let missingKey = "Aucune clé API n'est enregistrée pour ce fournisseur. Ajoute-la dans les Réglages."
-        let neutral = "Le fournisseur IA n'a pas pu répondre. Réessaie dans un instant ; si ça continue, vérifie ta clé API dans les Réglages."
+        let missingKey = String(localized: "Aucune clé API n'est enregistrée pour ce fournisseur. Ajoute-la dans les Réglages.", comment: "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système. « clé API » = clé personnelle d'un fournisseur d'IA.")
+        let neutral = String(localized: "Le fournisseur IA n'a pas pu répondre. Réessaie dans un instant ; si ça continue, vérifie ta clé API dans les Réglages.", comment: "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système. « clé API » = clé personnelle d'un fournisseur d'IA.")
         if let openAIError = error as? OpenAICompatibleProviderError {
             switch openAIError {
             case .missingAPIKey: return missingKey

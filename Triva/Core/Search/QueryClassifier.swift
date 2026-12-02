@@ -365,6 +365,7 @@ struct QueryClassifier: Sendable {
     /// essai par question) ; la réponse venait alors de tête, sans source.
     /// Les calculs, la météo et les écritures restent sautés (3 sur 3). Un
     /// écart assumé avec la version web d'origine, qui garde l'ancienne règle.
+    // i18n: consigne IA, ne pas traduire
     private static let classifierSystemPrompt: String = """
     <role>
     Tu es un système d'IA avancé chargé d'analyser la requête de l'utilisateur et l'historique de la conversation pour déterminer la classification la plus appropriée de l'opération de recherche.
@@ -457,6 +458,7 @@ struct QueryClassifier: Sendable {
     /// plus la recherche académique. « Cite les 27 pays de l'UE » partait sur
     /// arXiv (constat Q1), « Explique en détail… » sur OpenAlex (éval A2) ;
     /// et « fais des recherches sur X » veut dire « cherche X ».
+    // i18n: consigne IA, ne pas traduire
     private static let classifierSystemPromptConcise: String = """
     Analyse la requête ci-dessous (et l'historique de conversation si utile) et réponds UNIQUEMENT avec ce JSON, sans aucun texte autour :
     {

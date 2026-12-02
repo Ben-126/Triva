@@ -9,7 +9,7 @@ import Foundation
 
 extension TrivaRootCoordinator {
     /// Titre d'une fenêtre qui n'affiche aucune conversation enregistrée.
-    static let newSearchTitle = "Nouvelle recherche"
+    static let newSearchTitle = String(localized: "Nouvelle recherche", comment: "Nouvelle recherche : menu Fichier (Mac, iPad), titre d'une fenêtre sans conversation, et raccourci Siri ou Raccourcis. Mène à une barre de saisie vide.")
 
     /// Aligne la cible de la fenêtre (`windowTarget`), son titre et le registre sur le fil réellement affiché.
     ///

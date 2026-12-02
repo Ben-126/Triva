@@ -23,6 +23,7 @@ import Foundation
 /// SearXNG de la chaîne — une seule liste, les deux chemins ne divergent pas.
 struct AcademicSearchAction: WebSearchingAction {
     let name = "academicSearch"
+    // i18n: consigne IA, ne pas traduire
     let descriptionForPlanner = "Recherche académique : à utiliser pour des articles scientifiques, études ou publications de recherche (arXiv, Google Scholar, PubMed)."
     let webSearchCategory: WebSearchCategory = .academic
     let webSearchChain: WebSearchChain?

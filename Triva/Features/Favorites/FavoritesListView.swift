@@ -50,14 +50,14 @@ struct FavoritesContentView: View {
     /// plateformes, pour les raisons données sur `LibraryContentView`.
     private func row(for favorite: FavoriteSummary, referenceDate: Date) -> some View {
         rowContent(for: favorite, referenceDate: referenceDate)
-        .accessibilityHint("Ouvre la réponse complète")
+        .accessibilityHint(Text("Ouvre la réponse complète", comment: "Indication VoiceOver d'une ligne des Favoris : toucher ouvre la réponse enregistrée en entier."))
         .accessibilityIdentifier("favorites.row")
         .listRowInsets(HistoryListLayout.rowInsets)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            removeButton(for: favorite, title: "Retirer")
+            removeButton(for: favorite, title: String(localized: "Retirer", comment: "Action courte qui retire une réponse des favoris : balayage d'une ligne des Favoris et bouton rouge de la confirmation."))
         }
         .contextMenu {
-            removeButton(for: favorite, title: "Retirer des favoris")
+            removeButton(for: favorite, title: String(localized: "Retirer des favoris", comment: "Action qui retire une réponse des favoris : bouton étoile sous une réponse, menu d'une ligne des Favoris et bouton du détail d'un favori (info-bulle et libellé VoiceOver compris)."))
         }
     }
 
@@ -99,20 +99,24 @@ struct FavoritesContentView: View {
             } actions: {
                 // Seule action de l'écran dans cet état : action principale
                 // (DESIGN.md), comme dans Découvrir.
-                Button("Réessayer", action: onRetry)
+                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori."), action: onRetry)
                     .buttonStyle(.glassProminent)
             }
         case .loaded(let snapshot) where snapshot.isEmpty:
             if trimmedQuery.isEmpty {
-                ContentUnavailableView("Aucun favori", systemImage: "star", description: Text(
-                    "Les réponses que tu marques d'une étoile apparaîtront ici."
-                ))
+                ContentUnavailableView {
+                    Label(String(localized: "Aucun favori", comment: "Titre des Favoris quand aucune réponse n'a été marquée."), systemImage: "star")
+                } description: {
+                    Text("Les réponses que tu marques d'une étoile apparaîtront ici.", comment: "Précision sous « Aucun favori » ; tutoiement ; l'étoile est le bouton sous chaque réponse.")
+                }
             } else {
                 // Pas `ContentUnavailableView.search` : son texte vient du
                 // système et sortirait en anglais.
-                ContentUnavailableView("Aucun résultat", systemImage: "magnifyingglass", description: Text(
-                    verbatim: "Aucun favori ne correspond à «\u{00A0}\(trimmedQuery)\u{00A0}»."
-                ))
+                ContentUnavailableView {
+                    Label(String(localized: "Aucun résultat", comment: "Titre d'un écran vide quand la recherche ne trouve rien : Bibliothèque et Favoris."), systemImage: "magnifyingglass")
+                } description: {
+                    Text(verbatim: String(localized: "Aucun favori ne correspond à «\u{00A0}\(trimmedQuery)\u{00A0}».", comment: "Précision sous « Aucun résultat » dans les Favoris ; %@ = le texte que l'utilisateur a cherché, entre guillemets français avec espaces insécables."))
+                }
             }
         case .loaded:
             EmptyView()

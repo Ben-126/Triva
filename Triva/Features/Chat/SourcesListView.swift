@@ -22,11 +22,11 @@ nonisolated enum SourcesListPresentation {
     /// « rapport.pdf, fichier joint » : VoiceOver doit savoir qu'aucun lien
     /// ne s'ouvre ici, et que la source est un document de l'utilisateur.
     static func attachmentAccessibilityLabel(title: String) -> String {
-        "\(FileAttachmentPresentation.displayName(for: title)), fichier joint"
+        String(localized: "\(FileAttachmentPresentation.displayName(for: title)), fichier joint", comment: "Libellé VoiceOver d'une source tirée d'un fichier joint ; %@ = nom du fichier (par exemple « rapport.pdf, fichier joint »).")
     }
 
     /// Mention d'une source affichée mais jamais lue (mission C1, rapport E2).
-    static let unreadLabel = "non lue"
+    static let unreadLabel = String(localized: "non lue", comment: "Mention (minuscules) ajoutée à une source citée dans la liste mais que l'IA n'a pas pu lire ; apparaît après le domaine (« lemonde.fr · non lue ») et dans le libellé VoiceOver.")
 
     /// Mention sous le domaine d'une source dont la lecture automatique a été refusée par le site,
     /// puis de son sort après un clic sur « Lire cette page » (texte validé, voir `ReadPagePresentation`).
@@ -52,17 +52,17 @@ nonisolated enum SourcesListPresentation {
         let host = URL(string: source.url)?.host?.lowercased() ?? ""
         if host == "wikipedia.org" || host.hasSuffix(".wikipedia.org") {
             return LicenseAttribution(
-                text: "Wikipédia · CC BY-SA 4.0", licenseName: "CC BY-SA 4.0",
+                text: String(localized: "Wikipédia · CC BY-SA 4.0", comment: "LÉGAL — Mention de licence sous une source Wikipédia (CC BY-SA 4.0), texte validé par Ben le 2026-11-18 ; ne pas modifier le nom de la licence."), licenseName: "CC BY-SA 4.0",
                 licenseURL: URL(string: "https://creativecommons.org/licenses/by-sa/4.0/")!
             )
         }
         if host == "arxiv.org" || host.hasSuffix(".arxiv.org") {
             // Simple provenance : pas de logo, aucune formule d'aval (arXiv API Terms of Use).
-            return LicenseAttribution(text: "Source : arXiv.org", licenseName: "", licenseURL: nil)
+            return LicenseAttribution(text: String(localized: "Source : arXiv.org", comment: "LÉGAL — Mention de provenance sous une source arXiv (conditions d'utilisation de l'API arXiv) ; ne pas traduire « arXiv.org »."), licenseName: "", licenseURL: nil)
         }
         if source.licenseKey == SourcesLicense.marginaliaKey {
             return LicenseAttribution(
-                text: "Résultat Marginalia Search · CC BY-NC-SA 4.0", licenseName: "CC BY-NC-SA 4.0",
+                text: String(localized: "Résultat Marginalia Search · CC BY-NC-SA 4.0", comment: "LÉGAL — Mention de licence sous une source du moteur Marginalia Search (CC BY-NC-SA 4.0), texte validé par Ben le 2026-11-18 ; ne pas modifier le nom de la licence ni « Marginalia Search »."), licenseName: "CC BY-NC-SA 4.0",
                 licenseURL: URL(string: "https://creativecommons.org/licenses/by-nc-sa/4.0/")!
             )
         }
@@ -102,9 +102,10 @@ nonisolated enum SourcesListPresentation {
     static func webAccessibilityLabel(
         number: Int, title: String, domain: String, isUnread: Bool, readStatus: String? = nil
     ) -> String {
-        let base = "Source \(number), \(title), \(domain)"
-        if let readStatus { return "\(base), \(readStatus)" }
-        return isUnread ? "\(base), \(unreadLabel)" : base
+        guard let status = readStatus ?? (isUnread ? unreadLabel : nil) else {
+            return String(localized: "Source \(number), \(title), \(domain)", comment: "Libellé VoiceOver d'une source web de la liste ; %lld = numéro de la source (celui des citations [1], [2]…), puis titre de la page, puis domaine du site.")
+        }
+        return String(localized: "Source \(number), \(title), \(domain), \(status)", comment: "Libellé VoiceOver d'une source web de la liste, avec une mention d'état à la fin ; %lld = numéro de la source, puis titre, domaine du site, et état (par exemple « non lue » ou « lecture refusée »).")
     }
 }
 
@@ -178,7 +179,7 @@ struct SourcesListView: View {
                 .foregroundStyle(.primary)
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Source \(number), " + SourcesListPresentation.attachmentAccessibilityLabel(title: source.title))
+        .accessibilityLabel(String(localized: "Source \(number), \(SourcesListPresentation.attachmentAccessibilityLabel(title: source.title))", comment: "Libellé VoiceOver d'une source tirée d'un fichier joint ; %lld = numéro de la source, puis le libellé du fichier (par exemple « rapport.pdf, fichier joint »)."))
     }
 
     @ViewBuilder
@@ -272,9 +273,8 @@ struct SourcesListView: View {
     /// « lemonde.fr » ou « lemonde.fr · non lue » : la mention reste sur la ligne du domaine,
     /// discrète, sans couleur ni icône.
     private func domainLine(domain: String, isUnread: Bool, readStatus: String?) -> String {
-        var line = domain
-        if let readStatus { line += " · \(readStatus)" } else if isUnread { line += " · \(SourcesListPresentation.unreadLabel)" }
-        return line
+        guard let status = readStatus ?? (isUnread ? SourcesListPresentation.unreadLabel : nil) else { return domain }
+        return String(localized: "\(domain) · \(status)", comment: "Ligne sous le titre d'une source : le domaine du site, un point médian, puis une mention d'état (par exemple « lemonde.fr · non lue »).")
     }
 }
 

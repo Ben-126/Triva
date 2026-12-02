@@ -64,7 +64,8 @@ nonisolated enum CitationPresentation {
     static let maxExcerptLength = 280
 
     /// Titre de repli quand la source n'a ni titre ni hôte lisible.
-    static let untitledSourceTitle = "Source sans titre"
+    static let untitledSourceTitle = String(localized: "Source sans titre",
+                                            comment: "Titre de repli d'une source web qui n'a ni titre ni nom de site lisible.")
 
     /// Police du badge : plus petite que le corps (voir le type), `.medium`
     /// pour qu'un chiffre isolé reste lisible à cette taille.
@@ -179,7 +180,7 @@ nonisolated enum CitationPresentation {
                 spoken += runText
                 continue
             }
-            spoken += (runText.hasPrefix(narrowNoBreakSpace) ? ", " : "") + "source \(index)"
+            spoken += (runText.hasPrefix(narrowNoBreakSpace) ? ", " : "") + String(localized: "source \(index)", comment: "Lu à voix haute par VoiceOver à la place d'un repère de citation [n] dans la réponse ; %lld = numéro de la source. Peut suivre une virgule.")
         }
         return spoken
     }
@@ -402,12 +403,12 @@ nonisolated enum CitationPresentation {
 
     /// Label de section de la fiche, style « ESSAIE » de la DA.
     static func sourceLabel(citationIndex: Int) -> String {
-        "SOURCE \(citationIndex)"
+        String(localized: "SOURCE \(citationIndex)", comment: "Étiquette en majuscules au-dessus de la fiche d'une source citée ; %lld = numéro de la source.")
     }
 
     /// Nom d'une action VoiceOver : « Source 3 : titre ».
     static func accessibilityActionName(for selection: CitationSelection) -> String {
-        "Source \(selection.citationIndex) : \(displayTitle(for: selection.source))"
+        String(localized: "Source \(selection.citationIndex) : \(displayTitle(for: selection.source))", comment: "Nom d'une action VoiceOver qui ouvre une source citée ; %1$lld = numéro de la source, %2$@ = titre de la source.")
     }
 
     private static func collapsedWhitespace(_ text: String) -> String {

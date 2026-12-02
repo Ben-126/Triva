@@ -34,16 +34,16 @@ nonisolated enum SuggestionsPresentation {
     /// `TrivaHomeReferenceView` (label 11 pt, majuscules, tracking 1,5,
     /// `.tertiary`). Une forme courte et familière, dans le ton tutoyé de la
     /// DA, plutôt qu'une traduction littérale du « Related » de la version web d'origine.
-    static let sectionTitle = "À CREUSER"
+    static let sectionTitle = String(localized: "À CREUSER", comment: "Titre, en majuscules, de la rangée de questions de suivi proposées sous une réponse ; sens : « pour aller plus loin ». Court et familier (tutoiement).")
 
     /// Ce que VoiceOver lit pour l'en-tête de section : « À CREUSER » est
     /// clair à l'œil à côté des puces, moins à l'oreille sans contexte.
-    static let sectionAccessibilityLabel = "Questions de suivi"
+    static let sectionAccessibilityLabel = String(localized: "Questions de suivi", comment: "Libellé VoiceOver de la rangée de questions de suivi proposées sous une réponse.")
 
     /// Conséquence d'un toucher sur une puce, lue après le libellé : une
     /// suggestion pose une NOUVELLE question, ce que rien n'indique à
     /// l'oreille.
-    static let chipAccessibilityHint = "Pose cette question"
+    static let chipAccessibilityHint = String(localized: "Pose cette question", comment: "Indication VoiceOver d'une question de suivi proposée : la toucher pose cette question (impératif, tutoiement).")
 
     /// Les suggestions réellement affichées, dans l'ordre reçu.
     ///

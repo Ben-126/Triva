@@ -10,7 +10,12 @@ import AppIntents
 import Foundation
 
 struct SearchHistoryIntent: AppIntent {
-    static var title: LocalizedStringResource { "Chercher dans l'historique" }
+    static var title: LocalizedStringResource {
+        LocalizedStringResource(
+            "Chercher dans l'historique",
+            comment: "Nom de l'action Raccourcis et Siri qui cherche parmi les conversations passées de Triva. Verbe à l'infinitif."
+        )
+    }
     static var description: IntentDescription {
         IntentDescription("Retrouve des conversations de ton historique Triva.")
     }
@@ -21,7 +26,10 @@ struct SearchHistoryIntent: AppIntent {
     /// d'oracle sur le contenu de l'historique. Siri demande donc de déverrouiller (mission X1, S1).
     static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
 
-    @Parameter(title: "Recherche", requestValueDialog: "Que veux-tu retrouver ?")
+    @Parameter(
+        title: LocalizedStringResource("Recherche", comment: "Nom du paramètre de l'action « Chercher dans l'historique » : le texte à chercher. Nom commun."),
+        requestValueDialog: IntentDialog(LocalizedStringResource("Que veux-tu retrouver ?", comment: "Question posée par Siri pour savoir quel texte chercher dans l'historique des conversations. Tutoiement."))
+    )
     var query: String
 
     @Dependency var services: TrivaAppServices
@@ -53,11 +61,18 @@ struct SearchHistoryIntent: AppIntent {
 nonisolated enum SearchHistoryDialog {
     static func text(count: Int, limit: Int) -> String {
         switch count {
-        case ..<1: "Aucune conversation trouvée."
-        case 1: "Une conversation trouvée."
+        case ..<1:
+            String(localized: "Aucune conversation trouvée.", comment: "Phrase lue par Siri : la recherche dans l'historique n'a rien trouvé.")
+        case 1:
+            String(localized: "Une conversation trouvée.", comment: "Phrase lue par Siri : la recherche dans l'historique a trouvé exactement une conversation.")
         // Limite atteinte : il y en a peut-être d'autres, le nombre n'est pas un total.
-        case limit...: "Voici les \(limit) conversations les plus récentes qui correspondent."
-        default: "\(count) conversations trouvées."
+        case limit...:
+            String(
+                localized: "Voici les \(limit) conversations les plus récentes qui correspondent.",
+                comment: "Phrase lue par Siri : il y a plus de résultats que la limite. %lld est le nombre maximal de conversations rendues."
+            )
+        default:
+            String(localized: "\(count) conversations trouvées.", comment: "Phrase lue par Siri : %lld est le nombre de conversations trouvées (au moins 2).")
         }
     }
 }

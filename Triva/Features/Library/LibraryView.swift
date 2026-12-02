@@ -20,9 +20,9 @@ nonisolated enum LibraryPeriod: CaseIterable, Identifiable, Hashable, Sendable {
 
     var title: String {
         switch self {
-        case .today: "Aujourd'hui"
-        case .thisWeek: "Cette semaine"
-        case .older: "Plus ancien"
+        case .today: String(localized: "Aujourd'hui", comment: "Titre de section de la Bibliothèque : conversations d'aujourd'hui (affiché en majuscules).")
+        case .thisWeek: String(localized: "Cette semaine", comment: "Titre de section de la Bibliothèque : conversations de la semaine en cours, hors aujourd'hui (affiché en majuscules).")
+        case .older: String(localized: "Plus ancien", comment: "Titre de section de la Bibliothèque : conversations plus anciennes que cette semaine (affiché en majuscules).")
         }
     }
 
@@ -210,13 +210,13 @@ struct LibraryView: View {
                     retryCount += 1
                 }
             )
-            .navigationTitle("Bibliothèque")
+            .navigationTitle(Text("Bibliothèque", comment: "Titre de l'écran qui liste les conversations passées (l'historique) ; aussi le nom de l'onglet."))
             // Titre en ligne comme Découvrir et Favoris : sans réglage explicite, Bibliothèque
             // s'ouvrait en titre en ligne et la page suivante en grand titre (finding Q3 n°30).
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
-            .searchable(text: $query, prompt: Text("Rechercher dans l'historique"))
+            .searchable(text: $query, prompt: Text("Rechercher dans l'historique", comment: "Texte indicatif du champ de recherche de la Bibliothèque : cherche dans les conversations passées."))
             .searchFocused($isSearchFocused)
             // Un court délai : à l'arrivée sur la Bibliothèque, le champ n'existe pas encore au premier passage.
             .task(id: focusSearchRequest.wrappedValue) {
@@ -229,20 +229,20 @@ struct LibraryView: View {
                 await reload()
             }
             .confirmationDialog(
-                "Supprimer cette conversation ?",
+                Text("Supprimer cette conversation ?", comment: "Titre de la confirmation avant de supprimer une conversation de la Bibliothèque."),
                 isPresented: isConfirmingDeletion,
                 titleVisibility: .visible,
                 presenting: pendingDeletion
             ) { summary in
-                Button("Supprimer", role: .destructive) { delete(summary) }
+                Button(String(localized: "Supprimer", comment: "Action qui supprime une conversation de la Bibliothèque : balayage, menu contextuel et bouton rouge de la confirmation."), role: .destructive) { delete(summary) }
                 // Fourni explicitement : celui que le système ajouterait de
                 // lui-même sortirait en anglais (aucune localisation fr).
-                Button("Annuler", role: .cancel) {}
+                Button(String(localized: "Annuler", comment: "Bouton qui abandonne une action en attente de confirmation : suppression d'une conversation, retrait d'un favori."), role: .cancel) {}
             } message: { _ in
-                Text("Elle sera effacée de cet appareil. Ses réponses mises en favori restent dans Favoris.")
+                Text("Elle sera effacée de cet appareil. Ses réponses mises en favori restent dans Favoris.", comment: "Précision de la confirmation de suppression : « Elle » = la conversation ; « Favoris » = le nom de l'onglet des réponses mises en favori.")
             }
             .alert(deletionErrorMessage ?? "", isPresented: isShowingDeletionError) {
-                Button("OK", role: .cancel) {}
+                Button(String(localized: "OK", comment: "Bouton qui ferme un message d'erreur."), role: .cancel) {}
             }
         }
     }
@@ -277,7 +277,7 @@ struct LibraryView: View {
         } catch let error as ChatHistoryStoreError {
             phase = .failed(message: error.userFacingMessage)
         } catch {
-            phase = .failed(message: "Impossible de lire l'historique.")
+            phase = .failed(message: String(localized: "Impossible de lire l'historique.", comment: "Message d'erreur de la Bibliothèque : la liste des conversations n'a pas pu être lue."))
         }
     }
 
@@ -318,7 +318,7 @@ struct LibraryView: View {
         } catch {
             // Message fixe, jamais `diagnosticDescription` : le détail
             // technique n'a rien à faire à l'écran.
-            deletionErrorMessage = "Impossible de supprimer cette conversation."
+            deletionErrorMessage = String(localized: "Impossible de supprimer cette conversation.", comment: "Message d'erreur affiché quand la suppression d'une conversation de la Bibliothèque a échoué.")
             return
         }
         // Retrait immédiat, sans attendre le rechargement déclenché par
@@ -432,7 +432,7 @@ private struct LibraryContentView: View {
             #if os(macOS)
             .buttonStyle(.plain)
             #endif
-            .accessibilityHint("Ouvre la conversation")
+            .accessibilityHint(Text("Ouvre la conversation", comment: "Indication VoiceOver d'une ligne de la Bibliothèque : toucher ouvre la conversation."))
             .accessibilityIdentifier("library.row")
         } else {
             label
@@ -445,7 +445,7 @@ private struct LibraryContentView: View {
         Button(role: .destructive) {
             onRequestDeletion(conversation)
         } label: {
-            Label("Supprimer", systemImage: "trash")
+            Label(String(localized: "Supprimer", comment: "Action qui supprime une conversation de la Bibliothèque : balayage, menu contextuel et bouton rouge de la confirmation."), systemImage: "trash")
         }
     }
 
@@ -466,23 +466,23 @@ private struct LibraryContentView: View {
             } actions: {
                 // Seule action de l'écran dans cet état : action principale
                 // (DESIGN.md), comme dans Découvrir et les Favoris.
-                Button("Réessayer", action: onRetry)
+                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori."), action: onRetry)
                     .buttonStyle(.glassProminent)
             }
         case .loaded(let snapshot) where snapshot.isEmpty:
             if trimmedQuery.isEmpty {
                 ContentUnavailableView {
-                    Label("Aucune conversation", systemImage: "clock")
+                    Label(String(localized: "Aucune conversation", comment: "Titre de la Bibliothèque quand l'historique est vide."), systemImage: "clock")
                 } description: {
-                    Text("Tes conversations apparaîtront ici.")
+                    Text("Tes conversations apparaîtront ici.", comment: "Précision sous « Aucune conversation » (Bibliothèque vide) ; tutoiement.")
                 }
             } else {
                 // Pas `ContentUnavailableView.search` : son texte vient du
                 // système et sortirait en anglais (aucune localisation fr).
                 ContentUnavailableView {
-                    Label("Aucun résultat", systemImage: "magnifyingglass")
+                    Label(String(localized: "Aucun résultat", comment: "Titre d'un écran vide quand la recherche ne trouve rien : Bibliothèque et Favoris."), systemImage: "magnifyingglass")
                 } description: {
-                    Text(verbatim: "Aucune conversation ne correspond à «\u{00A0}\(trimmedQuery)\u{00A0}».")
+                    Text(verbatim: String(localized: "Aucune conversation ne correspond à «\u{00A0}\(trimmedQuery)\u{00A0}».", comment: "Précision sous « Aucun résultat » dans la Bibliothèque ; %@ = le texte que l'utilisateur a cherché, entre guillemets français avec espaces insécables."))
                 }
             }
         case .loaded:
@@ -514,7 +514,7 @@ private struct LibraryRowLabel: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
             } else {
-                Text("Aucune réponse enregistrée")
+                Text("Aucune réponse enregistrée", comment: "Aperçu d'une ligne de la Bibliothèque pour une conversation dont la question n'a pas reçu de réponse.")
                     .font(.subheadline)
                     .foregroundStyle(.tertiary)
             }

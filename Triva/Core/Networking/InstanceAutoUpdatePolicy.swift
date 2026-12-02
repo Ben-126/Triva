@@ -33,6 +33,12 @@ nonisolated enum InstanceAutoUpdatePolicy {
 /// Textes du réglage (`textes/ecrans.md`, section F).
 nonisolated enum InstanceAutoUpdateText {
     // Validé par Ben le 2026-11-18 (texte légal)
-    static let toggle = "Mettre à jour la liste automatiquement"
-    static let footer = "Quand tu ouvres Triva, l'app télécharge la liste des instances publiques sur searx.space (au plus une fois par jour) et teste quelques instances avec la recherche «\u{00A0}test\u{00A0}». Aucune de tes questions n'est envoyée, mais ces sites voient l'adresse IP de ton appareil. Désactivé, Triva garde la dernière liste connue."
+    static let toggle = String(
+        localized: "Mettre à jour la liste automatiquement",
+        comment: "LÉGAL — Titre d'un interrupteur des Réglages de Triva : mise à jour automatique de la liste des instances de recherche publiques (SearXNG)."
+    )
+    static let footer = String(
+        localized: "Quand tu ouvres Triva, l'app télécharge la liste des instances publiques sur searx.space (au plus une fois par jour) et teste quelques instances avec la recherche «\u{00A0}test\u{00A0}». Aucune de tes questions n'est envoyée, mais ces sites voient l'adresse IP de ton appareil. Désactivé, Triva garde la dernière liste connue.",
+        comment: "LÉGAL — Texte d'explication sous l'interrupteur de mise à jour de la liste des instances. Informe l'utilisateur que ces sites voient son adresse IP. Les guillemets français et les espaces insécables entourent le mot test. Tutoiement voulu."
+    )
 }

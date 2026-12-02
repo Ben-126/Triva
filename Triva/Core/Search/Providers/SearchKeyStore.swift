@@ -130,8 +130,10 @@ enum SearchKeyStoreError: Error, Sendable, Equatable {
 
     var userFacingMessage: String {
         switch self {
-        case .emptyKey: "Renseigne la clé avant de l'enregistrer."
-        case .keychainFailure: "Impossible d'accéder au trousseau de l'appareil."
+        case .emptyKey:
+            String(localized: "Renseigne la clé avant de l'enregistrer.", comment: "Message d'erreur quand on enregistre une clé de recherche (API) laissée vide. « clé » = clé API. Tutoiement voulu.")
+        case .keychainFailure:
+            String(localized: "Impossible d'accéder au trousseau de l'appareil.", comment: "Message d'erreur quand le trousseau (Keychain) de l'appareil refuse l'accès à la clé de recherche.")
         }
     }
 }

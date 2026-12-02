@@ -18,13 +18,14 @@ nonisolated enum DropRefusal: Sendable, Equatable {
     case unreadable
 
     /// Message unique de refus d'un type (fermé : ne recopie jamais le nom ni le contenu du fichier).
-    static let unsupportedTypeMessage = "Triva ne lit pas ce type de fichier."
+    static let unsupportedTypeMessage = String(localized: "Triva ne lit pas ce type de fichier.",
+                                               comment: "Message de refus quand un fichier déposé ou collé est d'un type que Triva ne sait pas lire.")
 
     var message: String {
         switch self {
         case .unsupportedType: Self.unsupportedTypeMessage
-        case .tooLarge: "Ce fichier est trop volumineux pour être joint."
-        case .unreadable: "Impossible de lire ce fichier."
+        case .tooLarge: String(localized: "Ce fichier est trop volumineux pour être joint.", comment: "Message de refus quand un fichier dépasse la taille maximale des pièces jointes.")
+        case .unreadable: String(localized: "Impossible de lire ce fichier.", comment: "Message d'erreur quand un fichier joint, déposé ou collé ne peut pas être lu.")
         }
     }
 }

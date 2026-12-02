@@ -14,7 +14,7 @@ import SwiftUI
 struct LocalModelQueueLine: View {
     /// Texte neutre (X2, à valider par Ben) : le modèle peut aussi être occupé par Siri ou Raccourcis, sans aucune
     /// autre fenêtre.
-    static let text = "Le modèle local est déjà utilisé. Ta question part juste après."
+    static let text = String(localized: "Le modèle local est déjà utilisé. Ta question part juste après.", comment: "Ligne d'état sous le champ de question : le modèle d'IA local (MLX) est occupé par une autre fenêtre, Siri ou Raccourcis ; la question est mise en file et part ensuite.")
 
     var body: some View {
         Label(Self.text, systemImage: "hourglass")

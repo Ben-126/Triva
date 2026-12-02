@@ -173,6 +173,7 @@ nonisolated struct LexicalRelevance: Sendable, Equatable {
     /// langues, et un mot vide d'une langue n'est presque jamais un mot plein de l'autre.
     static let stopWords: Set<String> = Set((frenchStopWords + englishStopWords).map(singular))
 
+    // i18n: mots d'analyse (comparaison, jamais affichés) : ne pas traduire
     private static let frenchStopWords = """
     le la les un une des du de au aux et ou ni mais donc or car que qu qui quoi dont quand comment pourquoi combien \
     quel quelle quels quelles lequel laquelle lesquels lesquelles est sont suis es sommes etes etre ete etait etaient \

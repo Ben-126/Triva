@@ -43,10 +43,10 @@ enum SpeakAnswerPresentation {
     }
 
     // Textes « à valider par Ben ».
-    static let speakTitle = "Écouter la réponse"
-    static let pauseTitle = "Mettre en pause"
-    static let resumeTitle = "Reprendre"
-    static let stopTitle = "Arrêter la lecture"
+    static let speakTitle = String(localized: "Écouter la réponse", comment: "Bouton sous la réponse de l'IA : lit la réponse à voix haute.")
+    static let pauseTitle = String(localized: "Mettre en pause", comment: "Bouton sous la réponse de l'IA : met en pause la lecture à voix haute.")
+    static let resumeTitle = String(localized: "Reprendre", comment: "Bouton sous la réponse de l'IA : reprend la lecture à voix haute mise en pause. Verbe.")
+    static let stopTitle = String(localized: "Arrêter la lecture", comment: "Bouton sous la réponse de l'IA : arrête la lecture à voix haute.")
 
     static let primaryIdentifier = "chat.speakAnswer"
     static let stopIdentifier = "chat.stopSpeaking"

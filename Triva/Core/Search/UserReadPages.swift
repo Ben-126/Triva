@@ -95,13 +95,31 @@ final class SiteReadRefusals {
 /// Textes de « Lire cette page » (validé par Ben le 2026-11-18, texte légal : sobres, sans mention juridique).
 nonisolated enum ReadPagePresentation {
     // Validé par Ben le 2026-11-18 (texte légal)
-    static let refusedLabel = "lecture refusée par le site"
-    static let buttonTitle = "Lire cette page"
-    static let readingLabel = "Lecture…"
-    static let readLabel = "page lue"
-    static let failedLabel = "lecture impossible"
+    static let refusedLabel = String(
+        localized: "lecture refusée par le site",
+        comment: "LÉGAL — Mention (en minuscules) sous une source dont le site a refusé la lecture automatique par Triva."
+    )
+    static let buttonTitle = String(
+        localized: "Lire cette page",
+        comment: "LÉGAL — Bouton qui permet à l'utilisateur de demander lui-même la lecture d'une page que le site a refusé de laisser lire automatiquement."
+    )
+    static let readingLabel = String(
+        localized: "Lecture…",
+        comment: "LÉGAL — Mention affichée pendant que Triva lit une page à la demande de l'utilisateur."
+    )
+    static let readLabel = String(
+        localized: "page lue",
+        comment: "LÉGAL — Mention (en minuscules) sous une source : la page a été lue à la demande de l'utilisateur."
+    )
+    static let failedLabel = String(
+        localized: "lecture impossible",
+        comment: "LÉGAL — Mention (en minuscules) sous une source dont la lecture à la demande de l'utilisateur a échoué."
+    )
 
     static func buttonAccessibilityLabel(title: String) -> String {
-        "Lire la page « \(title) » : le site a refusé la lecture automatique"
+        String(
+            localized: "Lire la page « \(title) » : le site a refusé la lecture automatique",
+            comment: "LÉGAL — Libellé d'accessibilité (VoiceOver) du bouton « Lire cette page ». L'espace réservé est le titre de la page web (contenu, ne pas le traduire)."
+        )
     }
 }

@@ -35,6 +35,7 @@ nonisolated enum ImageRecognitionPreparationImage {
     static let height = 800
     /// Mot que la lecture doit retrouver pour que la préparation soit jugée réussie.
     static let expectedWord = "Triva"
+    // i18n: texte dessiné dans une image interne pour préparer la reconnaissance, jamais affiché : ne pas traduire.
     static let lines = [
         "Triva prépare la lecture des images",
         "Bonjour, ceci est une capture d'écran de 2026.",

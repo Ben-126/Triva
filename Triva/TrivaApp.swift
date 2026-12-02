@@ -359,6 +359,9 @@ nonisolated enum TrivaTestHost {
 
 @main
 struct TrivaApp: App {
+    /// Nom de l'app, jamais traduit (barre des menus du Mac).
+    private static let appName = "Triva"
+
     /// Créés une seule fois pour toute la durée de vie de l'app et partagés par
     /// toutes les fenêtres (voir `TrivaSharedStores`). `@State` : SwiftUI en
     /// garde la propriété pour toute la vie de l'app.
@@ -438,7 +441,8 @@ struct TrivaApp: App {
         // restaure au relancement. `defaultValue` : « Fichier > Nouvelle fenêtre » (⌘N) et le lancement
         // ouvrent chaque fois une recherche NEUVE (identifiant neuf, sinon SwiftUI ramènerait la fenêtre
         // existante au lieu d'en ouvrir une autre).
-        WindowGroup("Triva", id: TrivaWindowTarget.sceneID, for: TrivaWindowTarget.self) { $target in
+        // Le nom de l'app ne se traduit pas : `Text(verbatim:)` le garde hors du catalogue.
+        WindowGroup(Text(verbatim: "Triva"), id: TrivaWindowTarget.sceneID, for: TrivaWindowTarget.self) { $target in
             TrivaRootView(stores: stores, windowTarget: $target)
                 .environment(\.externalQueryInbox, ExternalSearchLauncher.shared.inbox)
         } defaultValue: {
@@ -498,7 +502,10 @@ struct TrivaApp: App {
         #if os(macOS)
         // Navigateur intégré du Mac (mission C3) : une fenêtre par page, ouverte par
         // `opensLinksInApp()` (`openWindow(value: url)`). `SFSafariViewController` n'existe pas sur Mac.
-        WindowGroup("Navigateur", for: URL.self) { $url in
+        WindowGroup(
+            LocalizedStringResource("Navigateur", comment: "Titre de la fenêtre du navigateur intégré de Triva sur Mac, qui affiche une page web. Nom commun, pas le nom d'un navigateur."),
+            for: URL.self
+        ) { $url in
             if let url {
                 MacBrowserWindowContent(url: url)
             }
@@ -514,7 +521,8 @@ struct TrivaApp: App {
 
         // Icône de la barre des menus (chantier 2.2, M7), à la demande de l'utilisateur seulement. Style fenêtre :
         // il faut un champ de saisie. Retirée à la main de la barre, le réglage repasse tout seul à « non ».
-        MenuBarExtra("Triva", image: "TrivaMenuBar", isInserted: $showsMenuBarItem) {
+        // Nom de l'app : une `String` (jamais traduite), pas un littéral qui irait au catalogue.
+        MenuBarExtra(Self.appName, image: "TrivaMenuBar", isInserted: $showsMenuBarItem) {
             MenuBarSearchPanel(stores: stores, launcher: externalSearch)
         }
         .menuBarExtraStyle(.window)

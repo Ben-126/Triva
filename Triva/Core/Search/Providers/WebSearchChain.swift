@@ -496,12 +496,12 @@ nonisolated enum WebSearchChainError: Error, Sendable, Equatable, CustomStringCo
     /// est le cas le plus courant, la connexion n'est pas prouvée coupée).
     var userFacingMessage: String {
         if isDeviceOffline {
-            return "Pas de connexion à internet. Reconnecte-toi, puis réessaie."
+            return String(localized: "Pas de connexion à internet. Reconnecte-toi, puis réessaie.", comment: "Message d'erreur de recherche quand l'appareil n'a pas de connexion à Internet. Tutoiement voulu.")
         }
         if reachedAService {
-            return "Les sources de recherche sont surchargées ou indisponibles pour le moment. Réessaie dans un instant."
+            return String(localized: "Les sources de recherche sont surchargées ou indisponibles pour le moment. Réessaie dans un instant.", comment: "Message d'erreur de recherche quand les services de recherche ont répondu par une erreur ou une limite.")
         }
-        return "Aucune source de recherche n'a répondu. Réessaie dans un instant ; si ça continue, vérifie ta connexion."
+        return String(localized: "Aucune source de recherche n'a répondu. Réessaie dans un instant ; si ça continue, vérifie ta connexion.", comment: "Message d'erreur de recherche quand aucun service de recherche n'a répondu.")
     }
 
     var description: String { userFacingMessage }

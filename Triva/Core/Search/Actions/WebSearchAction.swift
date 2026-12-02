@@ -21,6 +21,7 @@ import Foundation
 /// Sans chaîne, SearXNG seul, comme avant.
 struct WebSearchAction: WebSearchingAction {
     let name = "webSearch"
+    // i18n: consigne IA, ne pas traduire
     let descriptionForPlanner = "Recherche web générale : à utiliser pour toute question nécessitant des informations à jour ou externes, sans domaine particulier."
     let webSearchCategory: WebSearchCategory = .general
     let webSearchChain: WebSearchChain?

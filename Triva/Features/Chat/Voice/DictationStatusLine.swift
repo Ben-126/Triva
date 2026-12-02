@@ -22,13 +22,13 @@ nonisolated enum DictationStatusContent: Equatable, Sendable {
 
 nonisolated enum DictationPresentation {
     /// Textes visibles : « à valider par Ben ».
-    static let preparingText = "Préparation de la dictée…"
-    static let listeningPlaceholder = "Je t'écoute…"
-    static let idlePlaceholder = "Pose ta question…"
-    static let listeningValue = "J'écoute"
+    static let preparingText = String(localized: "Préparation de la dictée…", comment: "Ligne d'état sous la barre de saisie pendant la préparation de la reconnaissance vocale (téléchargement éventuel du modèle de langue).")
+    static let listeningPlaceholder = String(localized: "Je t'écoute…", comment: "Texte indicatif du champ de saisie pendant que l'app écoute la dictée ; tutoiement voulu.")
+    static let idlePlaceholder = String(localized: "Pose ta question…", comment: "Texte indicatif du champ de saisie vide, avant d'écrire ou de dicter la question ; tutoiement voulu.")
+    static let listeningValue = String(localized: "J'écoute", comment: "Valeur VoiceOver du bouton de dictée pendant que l'app écoute (l'app parle d'elle-même, « j'écoute »).")
     /// Posée une seule fois, à la fin de l'écoute : une annonce pendant l'écoute serait transcrite dans la question.
-    static let finishedAnnouncement = "Dictée terminée"
-    static let openSettingsTitle = "Ouvrir Réglages"
+    static let finishedAnnouncement = String(localized: "Dictée terminée", comment: "Annonce VoiceOver à la fin de la dictée vocale.")
+    static let openSettingsTitle = String(localized: "Ouvrir Réglages", comment: "Bouton qui ouvre l'app Réglages du système (confidentialité du microphone ou de la reconnaissance vocale), pas les réglages de Triva.")
 
     static func statusContent(for state: DictationState) -> DictationStatusContent? {
         switch state {

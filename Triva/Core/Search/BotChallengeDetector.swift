@@ -67,12 +67,14 @@ nonisolated enum BotChallengeDetector {
     /// Titres complets, comparés sans ponctuation finale : « Un instant… » est
     /// le titre français de Cloudflare, mais « Un instant de bonheur » est un
     /// vrai titre d'article, d'où l'égalité plutôt que `contains`.
+    // i18n: mots d'analyse (comparaison, jamais affichés) : ne pas traduire
     private static let exactTitles: Set<String> = [
         "just a moment", "un instant", "one moment please", "please wait", "attention required! | cloudflare", "attention required",
         "verifying you are human", "verification en cours", "security check", "ddos-guard",
     ]
 
     /// Titres qu'aucun vrai article ne porte tels quels, même suivis d'un nom de site.
+    // i18n: mots d'analyse (comparaison, jamais affichés) : ne pas traduire
     private static let titleFragments = [
         "making sure you're not a bot", "making sure you are not a bot", "je m'assure que vous n'etes pas un robot",
         "attention required! | cloudflare", "ddos-guard", "just a moment...",
@@ -89,6 +91,7 @@ nonisolated enum BotChallengeDetector {
     /// connues. Anubis (Techaro) en français et en anglais, Cloudflare (y
     /// compris Turnstile), DDoS-Guard, Sucuri, et le blocage générique « trafic
     /// inhabituel ».
+    // i18n: mots d'analyse (comparaison, jamais affichés) : ne pas traduire
     private static let bodyPhrases = [
         "je m'assure que vous n'etes pas un robot", "making sure you're not a bot", "making sure you are not a bot",
         "protected by anubis", "protege par anubis", "techaro",

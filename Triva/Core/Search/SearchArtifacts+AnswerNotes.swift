@@ -92,12 +92,14 @@ nonisolated enum SmallTalk {
     }
 
     /// Normalisé comme `vocabulary`. Ni « ok », ni « d'accord », ni « super » (voir `isBareSalutation`).
+    // i18n: mots d'analyse (comparaison, jamais affichés) : ne pas traduire
     private static let salutationVocabulary: Set<String> = Set("""
     bonjour bonsoir salut coucou hello hi hey rebonjour bjr slt merci beaucoup thanks thank you triva tout le monde
     """.split(whereSeparator: \.isWhitespace).map(String.init))
 
     /// Normalisé (minuscules, sans accents). Formules et mots qui les accompagnent (« tout le monde »,
     /// « à toi », « Triva »), en français et en anglais.
+    // i18n: mots d'analyse (comparaison, jamais affichés) : ne pas traduire
     private static let vocabulary: Set<String> = Set("""
     bonjour bonsoir salut coucou hello hi hey yo hola allo bjr slt cc re rebonjour \
     merci thanks thank thx beaucoup bien super parfait genial top cool ok okay d accord daccord nickel \

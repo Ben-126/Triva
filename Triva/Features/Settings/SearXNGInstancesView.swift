@@ -38,13 +38,13 @@ struct SearXNGInstancesView: View {
         Form {
             if store.defaultListLoadFailed {
                 Section {
-                    Label("La liste par défaut n'a pas pu être chargée.", systemImage: "exclamationmark.triangle")
+                    Label(String(localized: "La liste par défaut n'a pas pu être chargée.", comment: "Avertissement en tête de l'écran des instances SearXNG : la liste d'instances de recherche fournie avec l'app n'a pas pu être lue."), systemImage: "exclamationmark.triangle")
                         .foregroundStyle(.secondary)
                 }
             }
             addSection
             if !store.customInstances.isEmpty {
-                Section("Tes instances") {
+                Section(String(localized: "Tes instances", comment: "Titre de la section qui liste les instances SearXNG (serveurs de recherche) ajoutées par l'utilisateur.")) {
                     instanceRows(store.customInstances)
                 }
             }
@@ -55,12 +55,12 @@ struct SearXNGInstancesView: View {
             actionsSection
         }
         .formStyle(.grouped)
-        .navigationTitle("Instances SearXNG")
+        .navigationTitle(Text("Instances SearXNG", comment: "Titre de l'écran qui gère les instances SearXNG (serveurs de recherche web publics ou personnels) utilisées par Triva. SearXNG est un nom propre."))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .alert(actionError?.userFacingMessage ?? "", isPresented: isShowingActionError) {
-            Button("OK", role: .cancel) {}
+            Button(String(localized: "OK", comment: "Bouton qui ferme le message d'erreur de l'écran des instances SearXNG."), role: .cancel) {}
         }
     }
 
@@ -71,7 +71,9 @@ struct SearXNGInstancesView: View {
     /// `FavoritesView`. Un seul `confirmationDialog` par vue, de surcroît.
     private var addSection: some View {
         Section {
-            TextField("Adresse", text: $newAddress, prompt: Text(verbatim: "https://searx.exemple.org"))
+            TextField(text: $newAddress, prompt: Text(verbatim: "https://searx.exemple.org")) {
+                Text("Adresse", comment: "Libellé VoiceOver du champ où l'utilisateur saisit l'adresse web (URL) d'une instance SearXNG.")
+            }
                 .autocorrectionDisabled()
                 #if os(iOS)
                 .keyboardType(.URL)
@@ -79,23 +81,23 @@ struct SearXNGInstancesView: View {
                 #endif
                 .onSubmit(submit)
             // Style de bouton même désactivé : sinon, même gris que l'adresse d'exemple (finding 37).
-            Button("Ajouter", action: submit)
+            Button(String(localized: "Ajouter", comment: "Bouton qui ajoute l'instance SearXNG dont l'adresse vient d'être saisie."), action: submit)
                 .buttonStyle(.glass)
                 .disabled(isAddressEmpty)
                 .confirmationDialog(
-                    "Adresse locale",
+                    Text("Adresse locale", comment: "Titre de la confirmation affichée quand l'adresse saisie est celle d'un serveur du réseau local (adresse privée)."),
                     isPresented: isConfirmingLocalAddress,
                     titleVisibility: .visible,
                     presenting: pendingLocalCandidate
                 ) { candidate in
-                    Button("Ajouter quand même") { commit(candidate) }
+                    Button(String(localized: "Ajouter quand même", comment: "Bouton de la confirmation d'adresse locale : ajoute l'instance malgré tout.")) { commit(candidate) }
                     // Explicite : celui du système sortirait en anglais.
-                    Button("Annuler", role: .cancel) {}
+                    Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'ajout d'une instance SearXNG à adresse locale."), role: .cancel) {}
                 } message: { _ in
-                    Text("Cette instance ne répondra que depuis ton réseau local ou ton VPN.")
+                    Text("Cette instance ne répondra que depuis ton réseau local ou ton VPN.", comment: "Message de la confirmation d'ajout d'une instance SearXNG dont l'adresse est locale : elle ne sera joignable que depuis le réseau local ou un VPN.")
                 }
         } header: {
-            Text("Ajouter une instance")
+            Text("Ajouter une instance", comment: "Titre de la section où l'utilisateur saisit l'adresse d'une nouvelle instance SearXNG (serveur de recherche).")
         } footer: {
             addFooter
         }
@@ -109,7 +111,7 @@ struct SearXNGInstancesView: View {
         if let inputError {
             Label(inputError.userFacingMessage, systemImage: "exclamationmark.triangle")
         } else {
-            Text("L'instance doit accepter le format JSON. Tes instances sont essayées avant celles par défaut.")
+            Text("L'instance doit accepter le format JSON. Tes instances sont essayées avant celles par défaut.", comment: "Pied de la section d'ajout d'une instance SearXNG : l'instance doit répondre en JSON ; les instances de l'utilisateur passent avant celles fournies avec l'app.")
         }
     }
 
@@ -117,7 +119,7 @@ struct SearXNGInstancesView: View {
         Section {
             instanceRows(store.defaultSectionInstances)
         } header: {
-            Text("Par défaut")
+            Text("Par défaut", comment: "Titre de la section des instances SearXNG fournies avec l'app (par opposition à celles de l'utilisateur).")
         } footer: {
             if store.hiddenDefaultCount > 0 {
                 Text(verbatim: hiddenCountText)
@@ -137,7 +139,7 @@ struct SearXNGInstancesView: View {
                 instanceRows(instances, rowIdentifier: "searxng.row.automatic")
             }
         } header: {
-            Text("Ajoutées automatiquement")
+            Text("Ajoutées automatiquement", comment: "Titre de la section des instances SearXNG que Triva ajoute tout seul à partir de l'annuaire public searx.space.")
         } footer: {
             Text(verbatim: automaticFooterText)
         }
@@ -145,28 +147,28 @@ struct SearXNGInstancesView: View {
 
     private var actionsSection: some View {
         Section {
-            Button("Tester toutes les instances") {
+            Button(String(localized: "Tester toutes les instances", comment: "Bouton qui teste la connexion de chaque instance SearXNG de la liste.")) {
                 Task { await store.testAllConnectivity() }
             }
             .disabled(isTestingEveryInstance)
             if store.isCustomized {
-                Button("Revenir à la liste par défaut", role: .destructive) {
+                Button(String(localized: "Revenir à la liste par défaut", comment: "Bouton qui efface les instances SearXNG de l'utilisateur et rétablit la liste fournie avec l'app (une confirmation suit)."), role: .destructive) {
                     isConfirmingReset = true
                 }
                 .accessibilityIdentifier("searxng.reset")
                 .confirmationDialog(
-                    "Revenir à la liste par défaut\u{00A0}?",
+                    Text("Revenir à la liste par défaut\u{00A0}?", comment: "Titre de la confirmation avant de rétablir la liste d'instances SearXNG fournie avec l'app."),
                     isPresented: $isConfirmingReset,
                     titleVisibility: .visible
                 ) {
-                    Button("Rétablir la liste", role: .destructive) { store.resetToDefaults() }
-                    Button("Annuler", role: .cancel) {}
+                    Button(String(localized: "Rétablir la liste", comment: "Bouton destructif de la confirmation : rétablit la liste d'instances SearXNG par défaut."), role: .destructive) { store.resetToDefaults() }
+                    Button(String(localized: "Annuler", comment: "Bouton qui abandonne le rétablissement de la liste d'instances SearXNG par défaut."), role: .cancel) {}
                 } message: {
-                    Text("Tes instances seront retirées et les instances masquées reviendront.")
+                    Text("Tes instances seront retirées et les instances masquées reviendront.", comment: "Message de la confirmation de rétablissement de la liste d'instances SearXNG par défaut : les instances de l'utilisateur disparaissent, celles qu'il avait masquées reviennent.")
                 }
             }
         } footer: {
-            Text("Si une instance ne répond pas, Triva passe à la suivante.")
+            Text("Si une instance ne répond pas, Triva passe à la suivante.", comment: "Pied de l'écran des instances SearXNG : si un serveur de recherche ne répond pas, Triva essaie le suivant de la liste.")
         }
     }
 
@@ -183,7 +185,7 @@ struct SearXNGInstancesView: View {
                 removeButton(for: instance)
             }
             .contextMenu {
-                Button("Tester", systemImage: "network") { test(instance) }
+                Button(String(localized: "Tester", comment: "Action du menu contextuel d'une instance SearXNG : teste si ce serveur de recherche répond."), systemImage: "network") { test(instance) }
                 removeButton(for: instance)
             }
         }
@@ -199,7 +201,7 @@ struct SearXNGInstancesView: View {
             Button(role: .destructive) {
                 remove(instance)
             } label: {
-                Label("Retirer", systemImage: "minus.circle")
+                Label(String(localized: "Retirer", comment: "Action d'une instance SearXNG (balayage, menu contextuel) : la retire de la liste. Pour une instance par défaut, c'est un masquage réversible."), systemImage: "minus.circle")
             }
         }
     }
@@ -216,23 +218,26 @@ struct SearXNGInstancesView: View {
 
     private var hiddenCountText: String {
         store.hiddenDefaultCount == 1
-            ? "1 instance par défaut masquée."
-            : "\(store.hiddenDefaultCount) instances par défaut masquées."
+            ? String(localized: "1 instance par défaut masquée.", comment: "Pied de la section des instances par défaut : une seule instance de la liste fournie avec l'app a été masquée par l'utilisateur.")
+            : String(localized: "\(store.hiddenDefaultCount) instances par défaut masquées.", comment: "Pied de la section des instances par défaut : %lld (au moins 2) instances de la liste fournie avec l'app ont été masquées par l'utilisateur.")
     }
 
     private var automaticEmptyText: String {
         store.overrides.hidesEveryDefault(of: store.defaultInstances)
-            ? "Aucune : tu as retiré toutes les instances par défaut, Triva n'en ajoute donc pas."
-            : "Aucune pour le moment."
+            ? String(localized: "Aucune : tu as retiré toutes les instances par défaut, Triva n'en ajoute donc pas.", comment: "Section des instances ajoutées automatiquement, vide : l'utilisateur a retiré toutes les instances par défaut, donc Triva n'en ajoute pas.")
+            : String(localized: "Aucune pour le moment.", comment: "Section des instances ajoutées automatiquement, vide pour le moment.")
     }
 
     private var automaticFooterText: String {
-        let source = "Instances publiques vérifiées, tirées de l'annuaire searx.space. Elles sont essayées après les autres."
+        let source = String(localized: "Instances publiques vérifiées, tirées de l'annuaire searx.space. Elles sont essayées après les autres.", comment: "Pied de la section des instances SearXNG ajoutées automatiquement : serveurs publics vérifiés de l'annuaire searx.space, essayés après les instances de l'utilisateur et celles par défaut.")
+        // Phrases entières mises bout à bout, séparées par une espace : chaque morceau est une clé complète.
+        let hidden: String
         switch store.hiddenAutomaticCount {
         case 0: return source
-        case 1: return source + " 1 instance masquée."
-        case let count: return source + " \(count) instances masquées."
+        case 1: hidden = String(localized: "1 instance masquée.", comment: "Suite du pied de la section des instances automatiques : une instance ajoutée automatiquement a été masquée par l'utilisateur.")
+        case let count: hidden = String(localized: "\(count) instances masquées.", comment: "Suite du pied de la section des instances automatiques : %lld (au moins 2) instances ajoutées automatiquement ont été masquées par l'utilisateur.")
         }
+        return [source, hidden].joined(separator: " ")
     }
 
     private var isConfirmingLocalAddress: Binding<Bool> {
@@ -290,7 +295,7 @@ struct SearXNGInstancesView: View {
     private func report(inputError error: any Error) {
         let instanceError = (error as? CustomInstanceError) ?? .invalidAddress
         inputError = instanceError
-        AccessibilityNotification.Announcement("Erreur : \(instanceError.userFacingMessage)").post()
+        AccessibilityNotification.Announcement(String(localized: "Erreur : \(instanceError.userFacingMessage)", comment: "Annonce VoiceOver d'une erreur à l'ajout d'une instance SearXNG ; %@ = explication déjà traduite.")).post()
     }
 
     private func remove(_ instance: URL) {
@@ -344,7 +349,7 @@ private struct SearXNGInstanceRow: View {
                 .lineLimit(1)
                 .truncationMode(.middle)
             if isLocalOrPrivate {
-                Text("Réseau local uniquement")
+                Text("Réseau local uniquement", comment: "Mention sous l'adresse d'une instance SearXNG située sur le réseau local : elle ne répond que depuis ce réseau.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
@@ -377,11 +382,11 @@ private struct SearXNGInstanceRow: View {
         if connectivity == .testing {
             ProgressView()
                 .controlSize(.small)
-                .accessibilityLabel("Test de \(address) en cours")
+                .accessibilityLabel(Text("Test de \(address) en cours", comment: "Libellé VoiceOver de l'indicateur de progression du test d'une instance SearXNG ; %@ = adresse de l'instance."))
         } else {
-            Button("Tester", action: onTest)
+            Button(String(localized: "Tester", comment: "Bouton d'une ligne d'instance SearXNG : teste si ce serveur de recherche répond."), action: onTest)
                 .buttonStyle(.borderless)
-                .accessibilityLabel("Tester \(address)")
+                .accessibilityLabel(Text("Tester \(address)", comment: "Libellé VoiceOver du bouton de test d'une instance SearXNG ; %@ = adresse de l'instance."))
         }
     }
 

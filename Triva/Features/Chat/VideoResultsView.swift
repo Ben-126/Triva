@@ -175,7 +175,7 @@ private struct VideoResultRow: View {
         }
         .buttonStyle(.plain)
         .accessibilityLabel(MediaResultsPresentation.accessibilityLabel(title: video.title, domain: domain))
-        .accessibilityHint("Ouvre la page de la vidéo")
+        .accessibilityHint(Text("Ouvre la page de la vidéo", comment: "Indication VoiceOver d'une ligne de résultat vidéo : toucher ouvre la page web de la vidéo."))
         .accessibilityRemoveTraits(.isButton)
         .accessibilityAddTraits(.isLink)
         .help(video.title)

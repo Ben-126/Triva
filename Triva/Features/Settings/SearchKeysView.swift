@@ -30,14 +30,14 @@ struct SearchKeysView: View {
     var body: some View {
         Form {
             Section {
-                Text("Une clé Brave ou Tavily fait passer tes recherches d'abord par ce service : des résultats plus fiables que les instances publiques, quel que soit ton moteur IA.")
+                Text("Une clé Brave ou Tavily fait passer tes recherches d'abord par ce service : des résultats plus fiables que les instances publiques, quel que soit ton moteur IA.", comment: "Explication en tête de l'écran des clés de recherche. Brave et Tavily sont des services de recherche web (noms propres). « Clé » = clé API ; « instances publiques » = serveurs de recherche SearXNG ouverts à tous ; « moteur IA » = moteur d'IA.")
             } footer: {
-                Text("Facultatif. Ta clé reste dans le Trousseau de cet appareil et ne part que vers ce service. Chaque test consomme une requête de ton quota.")
+                Text("Facultatif. Ta clé reste dans le Trousseau de cet appareil et ne part que vers ce service. Chaque test consomme une requête de ton quota.", comment: "Pied de l'écran des clés de recherche. « Trousseau » = le Trousseau d'accès d'Apple (Keychain), à traduire par le nom officiel d'Apple dans la langue. « Clé » = clé API.")
             }
             Section {
                 Text(CloudWebSearchCostNotice.sentence)
             } header: {
-                Text("Recherche par ton fournisseur IA")
+                Text("Recherche par ton fournisseur IA", comment: "Titre d'une section de l'écran des clés de recherche : la recherche web fournie par le fournisseur d'IA de l'utilisateur (par exemple OpenAI), avec sa clé API.")
             }
             // Ordre d'essai de la chaîne : l'écran montre d'abord la clé qui sert d'abord.
             ForEach(BYOKSearchSource.preferenceOrder, id: \.self) { source in
@@ -45,7 +45,7 @@ struct SearchKeysView: View {
             }
         }
         .formStyle(.grouped)
-        .navigationTitle("Clés de recherche")
+        .navigationTitle(Text("Clés de recherche", comment: "Titre de l'écran où l'utilisateur enregistre les clés API des services de recherche web (Brave, Tavily). « Clé » = clé API."))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
@@ -98,7 +98,9 @@ private struct SearchKeySection: View {
 
     @ViewBuilder
     private func draftRows(_ entry: SearchKeyEntry) -> some View {
-        SecureField("Clé \(source.displayName)", text: $draft, prompt: Text("Colle ta clé"))
+        SecureField(text: $draft, prompt: Text("Colle ta clé", comment: "Texte indicatif du champ où l'utilisateur colle sa clé API d'un service de recherche web.")) {
+            Text("Clé \(source.displayName)", comment: "Libellé VoiceOver du champ de saisie de la clé API d'un service de recherche ; %@ = nom du service (Brave ou Tavily).")
+        }
             .autocorrectionDisabled()
             #if os(iOS)
             .textInputAutocapitalization(.never)
@@ -108,7 +110,7 @@ private struct SearchKeySection: View {
             .accessibilityIdentifier("searchKeys.field.\(source.rawValue)")
 
         Button(action: submitDraft) {
-            SearchKeyTestLabel(title: "Tester et enregistrer", isTesting: entry.isTesting)
+            SearchKeyTestLabel(title: String(localized: "Tester et enregistrer", comment: "Bouton qui teste la clé API saisie auprès du service de recherche (une requête de son quota), puis l'enregistre si elle est valide."), isTesting: entry.isTesting)
         }
         // Style de bouton même désactivé : en texte nu, il avait le gris du placeholder « Colle ta
         // clé » juste au-dessus, on ne voyait pas qu'il y avait un bouton (QA Q3, finding 37).
@@ -119,7 +121,7 @@ private struct SearchKeySection: View {
         if let keyPageURL = source.keyPageURL {
             Link(destination: keyPageURL) {
                 // Retrait suspendu à AX3 (finding 36).
-                HangingLabel("Obtenir une clé \(source.displayName)", systemImage: "arrow.up.forward.square")
+                HangingLabel(String(localized: "Obtenir une clé \(source.displayName)", comment: "Lien qui ouvre le site du service de recherche pour y créer une clé API ; %@ = nom du service (Brave ou Tavily)."), systemImage: "arrow.up.forward.square")
             }
             .accessibilityIdentifier("searchKeys.link.\(source.rawValue)")
         }
@@ -130,7 +132,7 @@ private struct SearchKeySection: View {
     /// plusieurs services ne la montrent qu'à sa création.
     @ViewBuilder
     private func storedKeyRows(_ entry: SearchKeyEntry) -> some View {
-        Label("Clé enregistrée", systemImage: "key")
+        Label(String(localized: "Clé enregistrée", comment: "Indique qu'une clé API est déjà enregistrée dans le Trousseau pour ce service de recherche. La clé n'est jamais réaffichée."), systemImage: "key")
             // La copie en clair de la saisie ne survit pas à l'enregistrement, quel qu'en soit le
             // chemin : ce champ, ou une autre fenêtre vue à la relecture du trousseau.
             .onAppear { draft = "" }
@@ -141,27 +143,27 @@ private struct SearchKeySection: View {
                 announceResult()
             }
         } label: {
-            SearchKeyTestLabel(title: "Tester la clé", isTesting: entry.isTesting)
+            SearchKeyTestLabel(title: String(localized: "Tester la clé", comment: "Bouton qui retest la clé API enregistrée auprès du service de recherche (consomme une requête de son quota)."), isTesting: entry.isTesting)
         }
         .disabled(entry.isTesting)
 
-        Button("Supprimer la clé", role: .destructive) {
+        Button(String(localized: "Supprimer la clé", comment: "Bouton qui demande à supprimer la clé API enregistrée pour ce service de recherche."), role: .destructive) {
             isConfirmingDeletion = true
         }
         .disabled(entry.isTesting)
         .confirmationDialog(
-            "Supprimer la clé \(source.displayName)\u{00A0}?",
+            Text("Supprimer la clé \(source.displayName)\u{00A0}?", comment: "Titre de la confirmation de suppression d'une clé API de service de recherche ; %@ = nom du service (Brave ou Tavily)."),
             isPresented: $isConfirmingDeletion,
             titleVisibility: .visible
         ) {
-            Button("Supprimer la clé", role: .destructive) {
+            Button(String(localized: "Supprimer la clé", comment: "Bouton destructif de la confirmation : supprime la clé API enregistrée pour ce service de recherche."), role: .destructive) {
                 viewModel.deleteKey(for: source)
                 announceResult()
             }
             // Explicite : celui du système sortirait en anglais.
-            Button("Annuler", role: .cancel) {}
+            Button(String(localized: "Annuler", comment: "Bouton qui abandonne la suppression de la clé API d'un service de recherche."), role: .cancel) {}
         } message: {
-            Text("Triva ne l'utilisera plus. Pour la retrouver, il faudra la saisir à nouveau.")
+            Text("Triva ne l'utilisera plus. Pour la retrouver, il faudra la saisir à nouveau.", comment: "Message de la confirmation de suppression d'une clé API de service de recherche. « La » = la clé.")
         }
     }
 
@@ -186,8 +188,11 @@ private struct SearchKeySection: View {
     /// où l'état bascule. L'annonce pourrait se répéter, ou se perdre.
     private func announceResult() {
         guard let feedback = viewModel.entry(for: source).feedback else { return }
-        let prefix = feedback.isPositive ? "" : "Erreur : "
-        AccessibilityNotification.Announcement("\(source.displayName), \(prefix)\(feedback.message)").post()
+        // Échec : une seule chaîne localisée (l'ordre des mots peut changer d'une langue à l'autre).
+        let announcement = feedback.isPositive
+            ? "\(source.displayName), \(feedback.message)"
+            : String(localized: "\(source.displayName), Erreur : \(feedback.message)", comment: "Annonce VoiceOver du résultat d'un test de clé API qui a échoué ; le premier %@ = nom du service de recherche (Brave ou Tavily), le second = message d'erreur déjà traduit.")
+        AccessibilityNotification.Announcement(announcement).post()
     }
 }
 
@@ -203,7 +208,7 @@ private struct SearchKeyTestLabel: View {
             HStack(spacing: 8) {
                 ProgressView()
                     .controlSize(.small)
-                Text("Test en cours…")
+                Text("Test en cours…", comment: "Texte du bouton de test de clé API pendant que le test est en cours.")
             }
             .accessibilityElement(children: .combine)
         } else {

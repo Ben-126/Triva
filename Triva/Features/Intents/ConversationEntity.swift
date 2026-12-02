@@ -11,7 +11,7 @@ import Foundation
 
 nonisolated struct ConversationEntity: AppEntity {
     static var typeDisplayRepresentation: TypeDisplayRepresentation {
-        TypeDisplayRepresentation(name: "Conversation")
+        TypeDisplayRepresentation(name: LocalizedStringResource("Conversation", comment: "Nom du type « conversation » dans Raccourcis et Siri : une discussion passée avec Triva. Nom commun."))
     }
 
     static var defaultQuery: ConversationQuery { ConversationQuery() }
@@ -21,10 +21,10 @@ nonisolated struct ConversationEntity: AppEntity {
     private let storedTitle: String
     private let storedUpdatedAt: Date
 
-    @ComputedProperty(title: "Titre")
+    @ComputedProperty(title: LocalizedStringResource("Titre", comment: "Propriété d'une conversation dans Raccourcis : son titre. Nom commun."))
     var title: String { storedTitle }
 
-    @ComputedProperty(title: "Dernière modification")
+    @ComputedProperty(title: LocalizedStringResource("Dernière modification", comment: "Propriété d'une conversation dans Raccourcis : la date de sa dernière modification."))
     var updatedAt: Date { storedUpdatedAt }
 
     init(id: UUID, title: String, updatedAt: Date) {
