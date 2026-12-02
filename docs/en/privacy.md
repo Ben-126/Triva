@@ -2,7 +2,7 @@
 
 # Triva Privacy Policy
 
-*Last updated: 26 November 2026*
+*Last updated: 2 December 2026*
 
 *This is a translation. The [French version](../confidentialite.md) is the authoritative one. Triva's screens are in French: the names of screens and buttons are given in English, followed by the French label in brackets the first time.*
 
@@ -16,6 +16,7 @@ This page explains, in plain words, what Triva does with your data. It is writte
 - When Triva sends something over the Internet, it goes **directly** from your device to an outside service (a search engine, an AI you chose…). These services can see at least your device's **IP address**. Each one applies its own rules. They are all listed below.
 - The **widget**, **Spotlight**, the **Live Activity**, **sharing** to Triva, **Siri** and **Shortcuts** work on your device: Triva sends none of it to its publisher. The first three are set in **Settings > Integrations** (« Réglages > Intégrations »), and section 2 shows exactly what they keep.
 - **Handoff** (picking up your conversation in progress on another of your devices) is **on by default**: the text of your question in progress is then offered, by Apple's system, to your devices signed in to the same iCloud account; if you pick up on one of them, your **whole conversation** (your questions, the answers and their sources) is sent to it directly from your device and saved in its history. Triva does not send it to its publisher. You can turn it off in **Settings > Integrations** (see sections 2.1 and 3.8). <!-- à valider par Ben -->
+- **Dictation** (microphone button) and **reading answers aloud** happen on your device. Triva only opens the microphone when you tap the microphone button, keeps **no recording**, and the dictated text lands in the input bar without ever being sent on its own (see 2.2). <!-- à valider par Ben ; « sur l'appareil » confirmé par l'essai en mode Avion de Ben le 2026-12-02 -->
 - You can erase your history, favorites, caches and what Triva published in the widget, in Spotlight and in the Live Activity at any time in **Settings > Data > Erase All** (« Réglages > Données > Tout effacer »); your keys and local models are deleted in their own settings (see section 7).
 
 ## 1. Who publishes Triva?
@@ -62,6 +63,21 @@ On Mac, there is no share extension and no Live Activity (Handoff does work on M
 **Siri and Shortcuts.** Triva's actions ("Ask Triva a question" (« Poser une question à Triva »), "New search" (« Nouvelle recherche »), "Search the history" (« Chercher dans l'historique »), "Open a conversation" (« Ouvrir une conversation »), "Choose the answer mode" (« Choisir le mode de réponse »)) keep nothing beyond what is described here. A question asked through Siri or Shortcuts is saved in your history like the others. The conversations Siri and Shortcuts see are reduced to their title and date; "Search the history" also finds text in your messages, but returns only titles and dates, and requires the device to be unlocked. See also section 3.7.
 
 **Pasting and photo library.** Pasting a file or an image (⌘V on Mac, "Paste" in the paperclip menu on iPhone and iPad) reads the clipboard only when you ask for it. For a photo, Triva has no access to your photo library: the system's photo picker opens, and Triva only receives the photos you choose in it. A pasted file or a photo then follows the same rule as any attached file (the "Files you attach" row above).
+
+### 2.2 Dictation and reading aloud
+
+These two features rely on the voice tools built into your device. Neither goes through a server of the publisher.
+
+| Feature | What happens, and where | How long |
+|---|---|---|
+| **Dictation** (microphone button in the input bar, or the "Question by voice" command (« Question à la voix »); iPhone, iPad and Mac) | Triva only opens the **microphone** when you tap the microphone button or run the "Question by voice" command (Action button, Control Center, Siri or Shortcuts). Your voice is turned into text **on your device**, by Apple's speech recognition built into the system. Triva keeps **no recording**: it writes no sound file, and only the recognized text arrives in the input bar. You then choose whether to send it: **nothing is ever sent on its own** after dictation. The microphone closes when you tap "Stop dictation" (« Arrêter la dictée »), after a short silence, after about a minute, or, on iPhone and iPad, when Triva goes to the background | No sound is kept. The recognized text stays in the input bar like text you would have typed (so, like it, it can be offered through Handoff, see 2.1) |
+| **Reading aloud** ("Listen to the answer" (« Écouter la réponse ») under each finished answer; the "Read answers to dictated questions" (« Lire les réponses aux questions dictées ») setting in **Settings > Voice** (« Réglages > Voix »), off by default) | The text of the answer is read by Apple's speech synthesis built into the system, with the voice chosen in your device's settings, **sending nothing**: Triva does not record the synthesized voice and does not share it. The setting is kept in the app's settings (`UserDefaults`) | As long as the reading lasts; it stops when you stop it, when the conversation changes or is erased, or when you open the microphone |
+
+**Permissions.** Triva asks for permission to use the **microphone** the first time you tap the microphone button, never when the app launches. Depending on your device, the system may also ask for the "**Speech Recognition**" permission. If you refuse either one, only dictation is unavailable: the rest of Triva works as before. You can withdraw or grant them again at any time in your device's settings (iPhone and iPad: Settings > Triva; Mac: System Settings > Privacy & Security). Reading aloud needs no permission.
+
+**The recognition model.** The first time you dictate, your device may need to download from Apple the speech recognition model for your language. This download is done by the system, with nothing of what you say (see 3.9). Dictation is done in your device's language.
+
+A dictated question that you then send follows exactly the same path as a typed one (sections 3.2 and 3.3), with the AI engine you chose. <!-- à valider par Ben ; « sur l'appareil » confirmé par l'essai en mode Avion de Ben le 2026-12-02 -->
 
 ## 3. What goes over the Internet, and to whom
 
@@ -119,6 +135,10 @@ The widget, Spotlight, the Live Activity and sharing send nothing over the Inter
 ### 3.8 When you use Handoff
 
 Handoff sends nothing to a service Triva chose: Apple's system carries, between your devices signed in to the same iCloud account, the announcement (the text of your question in progress and the identifier of your conversation, see 2.1) and then, if you pick up, your whole conversation. According to Apple's security guide on Handoff, your devices recognize each other through your iCloud account; each keeps in its keychain a key that encrypts and authenticates what it announces, and the content of the announcement is protected and transferred in the same way as an iMessage. It travels over Bluetooth; Apple states that, "in some situations", these messages are sent through its notification service (APNs) instead, so through its servers. For larger content, the same guide says some apps use Apple features that send the data over a direct Wi-Fi connection between the two devices: that connection is "encrypted (with TLS)", with an identity shared through iCloud Keychain and checked against yours. Triva sends your conversation through the Apple feature meant for this ("continuation streams", which Apple's documentation describes as a connection from the device that picks up back to the original device); the security guide does not name it, and what Triva can state about it stops there. The guide does not say whether Apple keeps a copy either: Apple's own rules apply (see [Apple's privacy policy](https://www.apple.com/legal/privacy/)). Triva's publisher receives nothing. On the device that picks up, the conversation is saved in the local history, like all the others. To turn it all off, turn off "Continue on my other devices" in **Settings > Integrations**; Handoff also has its own setting in your device's settings. <!-- à valider par Ben -->
+
+### 3.9 When you dictate for the first time
+
+If the speech recognition model for your language is not on your device yet, Apple's system downloads it, not Triva: Apple receives at least your device's IP address and knows which model is requested. This download contains nothing of what you say, and Triva does not send your voice to Apple. Once the model is installed, dictation no longer needs the Internet. Apple applies its own rules (see [Apple's privacy policy](https://www.apple.com/legal/privacy/)). With no network and no model, Triva tells you to connect once. <!-- à valider par Ben ; « sur l'appareil » confirmé par l'essai en mode Avion de Ben le 2026-12-02 -->
 
 ## 4. Outside services follow their own rules
 
@@ -205,7 +225,7 @@ In France, under 15, some uses of your data require a parent's permission as wel
 - No tracking across apps or websites, no advertising identifier.
 - No automated decisions about you: Triva makes no decision about you that would have legal effects or significantly affect you (GDPR, article 22).
 - No selling or sharing of data by the publisher: it has none.
-- No access to your location, contacts, microphone or camera, and no access to your whole photo library: to attach a photo, you pick it in the system's picker, and Triva only receives those. Triva only reads the files, images and texts you choose to attach, paste or share to Triva yourself. Triva may ask for access to the **local network**, only if you add a search instance hosted at home.
+- No access to your location, contacts or camera. Triva only uses the **microphone** when you tap the microphone button (or run the "Question by voice" command), for the time it takes to dictate your question, and keeps no recording (see 2.2). No access to your whole photo library: to attach a photo, you pick it in the system's picker, and Triva only receives those. Triva only reads the files, images and texts you choose to attach, paste or share to Triva yourself. Triva may ask for access to the **local network**, only if you add a search instance hosted at home.
 
 ## 11. Changes to this policy
 
@@ -218,3 +238,4 @@ If Triva changes the way it handles your data, this page will be updated and its
 | 1.0 | 18 November 2026 | First version. |
 | 1.1 | 25 November 2026 | Added the widget, Spotlight, the Live Activity, sharing to Triva, Siri and Shortcuts, pasting and the photo library (sections 2.1, 3.7, 7 and 10); erasure rule for temporary copies of files. |
 | 1.2 | 26 November 2026 | Added Handoff, including sending the whole conversation to the device that picks up (sections In short, 2.1, 3.8 and 7). |
+| 1.3 | 2 December 2026 | Added dictation (microphone) and reading aloud (sections In short, 2.2, 3.9 and 10). |

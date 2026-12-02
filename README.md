@@ -73,7 +73,8 @@ Triva se construit par versions. La **V0**, la fondation, est terminée. La **V1
   - **Siri et Raccourcis** : poser une question, ouvrir une nouvelle recherche, chercher dans l'historique, ouvrir une conversation, choisir le mode de réponse ; une question ne part jamais vers une IA en ligne sans ton accord pour ce fournisseur ;
   - **coller** une image ou un fichier, et joindre des photos choisies dans la **photothèque** (le sélecteur du système : Triva ne voit que les photos choisies).
   - **Handoff** : reprendre une conversation (questions, réponses et sources) et le texte en cours sur ton autre iPhone, iPad ou Mac connecté au même compte iCloud ; elle passe directement d'un appareil à l'autre, réglable et allumé par défaut.
-- À venir : la voix, la synchronisation iCloud et la traduction en anglais et en espagnol
+- La voix : dicte ta question (la dictée se fait sur ton appareil) et écoute les réponses à voix haute
+- À venir : la synchronisation iCloud et la traduction en anglais et en espagnol
 
 **Plus tard**
 - La publication sur l'App Store
