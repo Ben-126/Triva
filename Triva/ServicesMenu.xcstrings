@@ -1,0 +1,10 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    "Rechercher avec Triva" : {
+      "comment" : "Entrée du menu Services du Mac (clic droit sur un texte sélectionné > Services). Verbe + nom de l'app. « Triva » est le nom de l'app : ne pas le traduire.",
+      "extractionState" : "manual"
+    }
+  },
+  "version" : "1.0"
+}

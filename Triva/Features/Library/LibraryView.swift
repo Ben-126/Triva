@@ -210,13 +210,13 @@ struct LibraryView: View {
                     retryCount += 1
                 }
             )
-            .navigationTitle(Text("Bibliothèque", comment: "Titre de l'écran qui liste les conversations passées (l'historique) ; aussi le nom de l'onglet."))
+            .navigationTitle(Text("Bibliothèque", comment: "Nom de l'espace qui liste les conversations passées (l'historique) : destination de la barre latérale, des onglets et du menu Aller, titre de l'écran et nom de l'onglet."))
             // Titre en ligne comme Découvrir et Favoris : sans réglage explicite, Bibliothèque
             // s'ouvrait en titre en ligne et la page suivante en grand titre (finding Q3 n°30).
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
-            .searchable(text: $query, prompt: Text("Rechercher dans l'historique", comment: "Texte indicatif du champ de recherche de la Bibliothèque : cherche dans les conversations passées."))
+            .searchable(text: $query, prompt: Text("Rechercher dans l'historique", comment: "Cherche parmi les conversations passées. Deux usages : commande du menu Édition (Mac, iPad) et texte indicatif du champ de recherche de la Bibliothèque."))
             .searchFocused($isSearchFocused)
             // Un court délai : à l'arrivée sur la Bibliothèque, le champ n'existe pas encore au premier passage.
             .task(id: focusSearchRequest.wrappedValue) {
@@ -234,15 +234,15 @@ struct LibraryView: View {
                 titleVisibility: .visible,
                 presenting: pendingDeletion
             ) { summary in
-                Button(String(localized: "Supprimer", comment: "Action qui supprime une conversation de la Bibliothèque : balayage, menu contextuel et bouton rouge de la confirmation."), role: .destructive) { delete(summary) }
+                Button(String(localized: "Supprimer", comment: "Action qui supprime définitivement un élément. Usages : conversation de la Bibliothèque (balayage, menu contextuel, bouton rouge de la confirmation), modèle d'IA local téléchargé (balayage, menu contextuel, confirmation), clé API enregistrée pour un fournisseur d'IA, fournisseur d'IA personnalisé et sa clé API. Verbe à l'infinitif."), role: .destructive) { delete(summary) }
                 // Fourni explicitement : celui que le système ajouterait de
                 // lui-même sortirait en anglais (aucune localisation fr).
-                Button(String(localized: "Annuler", comment: "Bouton qui abandonne une action en attente de confirmation : suppression d'une conversation, retrait d'un favori."), role: .cancel) {}
+                Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."), role: .cancel) {}
             } message: { _ in
                 Text("Elle sera effacée de cet appareil. Ses réponses mises en favori restent dans Favoris.", comment: "Précision de la confirmation de suppression : « Elle » = la conversation ; « Favoris » = le nom de l'onglet des réponses mises en favori.")
             }
             .alert(deletionErrorMessage ?? "", isPresented: isShowingDeletionError) {
-                Button(String(localized: "OK", comment: "Bouton qui ferme un message d'erreur."), role: .cancel) {}
+                Button(String(localized: "OK", comment: "Bouton qui ferme un message ou une alerte d'erreur : écran des instances SearXNG, suppression d'un modèle d'IA local, autres alertes d'erreur."), role: .cancel) {}
             }
         }
     }
@@ -277,7 +277,7 @@ struct LibraryView: View {
         } catch let error as ChatHistoryStoreError {
             phase = .failed(message: error.userFacingMessage)
         } catch {
-            phase = .failed(message: String(localized: "Impossible de lire l'historique.", comment: "Message d'erreur de la Bibliothèque : la liste des conversations n'a pas pu être lue."))
+            phase = .failed(message: String(localized: "Impossible de lire l'historique.", comment: "Message d'erreur : la lecture de l'historique des conversations a échoué. Affiché dans la discussion et dans la Bibliothèque."))
         }
     }
 
@@ -445,7 +445,7 @@ private struct LibraryContentView: View {
         Button(role: .destructive) {
             onRequestDeletion(conversation)
         } label: {
-            Label(String(localized: "Supprimer", comment: "Action qui supprime une conversation de la Bibliothèque : balayage, menu contextuel et bouton rouge de la confirmation."), systemImage: "trash")
+            Label(String(localized: "Supprimer", comment: "Action qui supprime définitivement un élément. Usages : conversation de la Bibliothèque (balayage, menu contextuel, bouton rouge de la confirmation), modèle d'IA local téléchargé (balayage, menu contextuel, confirmation), clé API enregistrée pour un fournisseur d'IA, fournisseur d'IA personnalisé et sa clé API. Verbe à l'infinitif."), systemImage: "trash")
         }
     }
 
@@ -466,7 +466,7 @@ private struct LibraryContentView: View {
             } actions: {
                 // Seule action de l'écran dans cet état : action principale
                 // (DESIGN.md), comme dans Découvrir et les Favoris.
-                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori."), action: onRetry)
+                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : liste des modèles d'IA, recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori, question restée sans réponse. Verbe à l'infinitif."), action: onRetry)
                     .buttonStyle(.glassProminent)
             }
         case .loaded(let snapshot) where snapshot.isEmpty:

@@ -24,21 +24,21 @@ nonisolated enum AskTrivaError: Error, CustomLocalizedStringResourceConvertible 
 }
 
 struct AskTrivaIntent: LongRunningIntent, CancellableIntent {
-    static var title: LocalizedStringResource { "Poser une question à Triva" }
+    static var title: LocalizedStringResource { LocalizedStringResource("Poser une question à Triva", comment: "Titre de l'action Raccourcis et Siri qui pose une question à Triva et rend sa réponse. Verbe à l'infinitif. « Triva » est le nom de l'app : ne pas le traduire.") }
     static var description: IntentDescription {
-        IntentDescription("Pose une question à Triva et rend sa réponse, avec ses sources.")
+        IntentDescription(LocalizedStringResource("Pose une question à Triva et rend sa réponse, avec ses sources.", comment: "Description de l'action Raccourcis « Poser une question à Triva », affichée dans l'app Raccourcis. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."))
     }
 
     static var supportedModes: IntentModes { [.background, .foreground(.dynamic)] }
     static var allowedExecutionTargets: IntentExecutionTargets { .main }
 
     @Parameter(
-        title: LocalizedStringResource("Question", comment: "Nom du paramètre de l'action « Poser une question à Triva » : le texte de la question. Nom commun."),
+        title: LocalizedStringResource("Question", comment: "Nom commun (pas un verbe) : le texte posé à Triva. Trois usages : paramètre de l'action « Poser une question à Triva », premier mot lu par VoiceOver sur la bulle de la question de l'utilisateur, propriété d'une réponse de Triva dans Raccourcis."),
         requestValueDialog: IntentDialog(LocalizedStringResource("Quelle est ta question ?", comment: "Question posée par Siri pour demander le texte de la question à poser à Triva. Tutoiement."))
     )
     var question: String
 
-    @Parameter(title: LocalizedStringResource("Mode de réponse", comment: "Nom du paramètre qui choisit la manière dont Triva répond : Rapide, Approfondie ou Fiable."))
+    @Parameter(title: LocalizedStringResource("Mode de réponse", comment: "Manière dont Triva répond : Rapide, Approfondie ou Fiable. Trois usages : nom du paramètre dans les Réglages, nom du sélecteur de la barre de saisie (titre de sa liste et libellé VoiceOver), nom du type de choix dans Raccourcis."))
     var mode: ResponseModeAppEnum?
 
     @Dependency var services: TrivaAppServices

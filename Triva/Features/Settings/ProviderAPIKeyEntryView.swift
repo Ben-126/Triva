@@ -76,7 +76,7 @@ struct ProviderAPIKeyEntryView: View {
     /// aucun moyen de savoir que la validation vient d'échouer tant qu'il ne
     /// réexplore pas l'écran.
     private func announce(error description: String) {
-        AccessibilityNotification.Announcement(String(localized: "Erreur : \(description)", comment: "Annonce VoiceOver d'un échec de validation de clé API ; %@ = explication de l'échec, déjà traduite.")).post()
+        AccessibilityNotification.Announcement(String(localized: "Erreur : \(description)", comment: "Annonce VoiceOver ou bandeau d'erreur ; %@ = explication de l'erreur, déjà traduite. Quatre usages : échec de validation d'une clé API, erreur de validation, erreur à l'ajout d'une instance SearXNG, bandeau d'erreur sous la conversation.")).post()
     }
 
     /// Accord d'envoi à ce fournisseur et son retrait (textes A.2 de `ecrans.md`).
@@ -151,14 +151,14 @@ struct ProviderAPIKeyEntryView: View {
     private var storedKeyCard: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Clé enregistrée", comment: "Indique qu'une clé API est déjà enregistrée pour ce fournisseur d'IA. La clé n'est jamais réaffichée.")
+                Text("Clé enregistrée", comment: "Indique qu'une clé API est déjà enregistrée dans le Trousseau, pour un service de recherche ou pour un fournisseur d'IA. La clé n'est jamais réaffichée.")
                     .font(.headline)
                 Text("Stockée uniquement sur cet appareil (Keychain).", comment: "Précision sous « Clé enregistrée » : la clé API reste dans le Trousseau de l'appareil (Keychain, nom officiel d'Apple pour le Trousseau d'accès).")
                     .font(.caption)
                     .foregroundStyle(.tertiary)
             }
             Spacer()
-            Button(String(localized: "Supprimer", comment: "Bouton qui supprime la clé API enregistrée pour ce fournisseur d'IA."), role: .destructive) {
+            Button(String(localized: "Supprimer", comment: "Action qui supprime définitivement un élément. Usages : conversation de la Bibliothèque (balayage, menu contextuel, bouton rouge de la confirmation), modèle d'IA local téléchargé (balayage, menu contextuel, confirmation), clé API enregistrée pour un fournisseur d'IA, fournisseur d'IA personnalisé et sa clé API. Verbe à l'infinitif."), role: .destructive) {
                 viewModel.deleteStoredKey()
                 rawKey = ""
             }

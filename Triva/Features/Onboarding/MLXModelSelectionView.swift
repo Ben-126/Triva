@@ -66,7 +66,7 @@ struct MLXModelSelectionView: View {
                     // de glissement la fermait, sans que rien ne l'indique (finding Q3 n°22). Sur Mac,
                     // la barre du bas de `EngineStatusView` porte déjà « Fermer ».
                     ToolbarItem(placement: .cancellationAction) {
-                        Button(String(localized: "Fermer", comment: "Bouton qui ferme la feuille ouverte sans rien modifier.")) { dismiss() }
+                        Button(String(localized: "Fermer", comment: "Bouton qui ferme un écran ou une feuille sans rien modifier : écran des clés API, feuille de choix du modèle local (Mac), visionneuse d'images, feuille ouverte. Verbe à l'infinitif.")) { dismiss() }
                             .accessibilityIdentifier("mlx.selection.close")
                     }
                 }
@@ -226,7 +226,7 @@ struct MLXModelSelectionView: View {
                     .foregroundStyle(.secondary)
             }
 
-            Button(String(localized: "Annuler", comment: "Bouton qui annule l'action en cours sans rien modifier."), role: .destructive) {
+            Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."), role: .destructive) {
                 coordinator.cancelDownload()
             }
             .buttonStyle(.glass)
@@ -270,7 +270,7 @@ struct MLXModelSelectionView: View {
                 } label: {
                     if coordinator.isGeneratingTrialAnswer {
                         ProgressView()
-                            .accessibilityLabel(Text("Génération de la réponse en cours", comment: "Libellé VoiceOver de l'indicateur de progression pendant que le modèle d'IA local répond à une question de démo."))
+                            .accessibilityLabel(Text("Génération de la réponse en cours", comment: "Libellé VoiceOver de l'indicateur de progression pendant que l'IA rédige la réponse, y compris celle du modèle d'IA local à une question de démo."))
                     } else {
                         Text("Poser cette question", comment: "Bouton du mode essai qui envoie au modèle d'IA local la question de démo affichée au-dessus.")
                     }

@@ -31,11 +31,11 @@ enum TrivaRootDestination: String, CaseIterable, Identifiable, Hashable, Sendabl
     /// il suit donc la règle de langue du reste de l'app.
     var title: String {
         switch self {
-        case .search: String(localized: "Recherche", comment: "Nom de la destination où l'on pose des questions à Triva (barre latérale, onglets, menu Aller). Nom commun, pas un verbe.")
-        case .discover: String(localized: "Découvrir", comment: "Nom de la destination qui propose des articles à découvrir (barre latérale, onglets, menu Aller). Nom de fonction, pas une action.")
-        case .library: String(localized: "Bibliothèque", comment: "Nom de la destination qui liste les conversations passées (barre latérale, onglets, menu Aller).")
-        case .favorites: String(localized: "Favoris", comment: "Nom de la destination qui liste les réponses mises en favori (barre latérale, onglets, menu Aller).")
-        case .settings: String(localized: "Réglages", comment: "Nom de la destination des réglages de Triva, pas de l'app Réglages du système (barre latérale, onglets).")
+        case .search: String(localized: "Recherche", comment: "Nom commun, pas un verbe. Trois usages : destination où l'on pose des questions à Triva (barre latérale, onglets, menu Aller), paramètre de l'action « Chercher dans l'historique » (le texte à chercher), titre de section des Réglages (où partent les recherches web : clés de recherche, instances).")
+        case .discover: String(localized: "Découvrir", comment: "Nom de l'espace qui propose des articles d'actualité à découvrir : destination de la barre latérale, des onglets et du menu Aller, titre de l'écran et nom de l'onglet. Nom de fonction, pas une action.")
+        case .library: String(localized: "Bibliothèque", comment: "Nom de l'espace qui liste les conversations passées (l'historique) : destination de la barre latérale, des onglets et du menu Aller, titre de l'écran et nom de l'onglet.")
+        case .favorites: String(localized: "Favoris", comment: "Nom de l'espace qui liste les réponses que l'utilisateur a marquées d'une étoile : destination de la barre latérale, des onglets et du menu Aller, titre de l'écran et nom de l'onglet.")
+        case .settings: String(localized: "Réglages", comment: "Les Réglages de Triva, pas l'app Réglages du système. Sert de destination (barre latérale, onglets) et de titre de l'écran.")
         }
     }
 
@@ -248,7 +248,7 @@ struct TrivaRootView: View {
     /// conversation continue (même règle que `SettingsView.applyPendingEngine`).
     private static let engineChangeTitle = String(
         localized: "Changer de moteur",
-        comment: "Titre de l'écran où l'on choisit un autre moteur d'IA (Apple Intelligence, modèle local ou fournisseur cloud) en cours de conversation. « Moteur » = moteur d'IA."
+        comment: "Change de moteur d'IA (Apple Intelligence, modèle local ou clé API) en cours de conversation. Trois usages : info-bulle et libellé VoiceOver du bouton, titre de l'écran de choix, titre de la feuille de choix. « Moteur » = moteur d'IA."
     )
 
     private var engineChangeScreen: some View {

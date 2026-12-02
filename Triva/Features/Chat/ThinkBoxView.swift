@@ -189,7 +189,7 @@ nonisolated enum ThinkBoxPresentation {
             return ""
         case .inProgress:
             guard let elapsed, let seconds = wholeSeconds(elapsed), seconds >= 1 else {
-                return String(localized: "Réflexion…", comment: "En-tête du bloc de raisonnement pendant que l'IA réfléchit, avant la première seconde.")
+                return String(localized: "Réflexion…", comment: "Indicateur d'état affiché pendant que l'IA analyse la question, et en-tête de la boîte de raisonnement avant la première seconde. Même mot aux deux endroits.")
             }
             return String(localized: "Réflexion… \(durationText(seconds: seconds))", comment: "En-tête du bloc de raisonnement pendant que l'IA réfléchit ; %@ = temps écoulé (par exemple « Réflexion… 12 s »).")
         case .completed:

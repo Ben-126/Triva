@@ -34,7 +34,7 @@ struct LocalDataEraseSection: View {
 
     var body: some View {
         Section {
-            Button(String(localized: "Tout effacer", comment: "Bouton de la section Données des Réglages : efface les conversations, les favoris et les caches de l'app (une confirmation suit)."), role: .destructive) {
+            Button(String(localized: "Tout effacer", comment: "Efface les conversations, les favoris et les caches de l'app, sur cet appareil seulement. Deux usages : bouton de la section Données des Réglages (une confirmation suit) et bouton destructif de la confirmation."), role: .destructive) {
                 isConfirming = true
             }
             .disabled(phase == .erasing)
@@ -47,7 +47,7 @@ struct LocalDataEraseSection: View {
                 Button(Self.confirmButtonTitle(everywhere: everywhere), role: .destructive) {
                     Task { await erase() }
                 }
-                Button(String(localized: "Annuler", comment: "Bouton qui abandonne la confirmation « Tout effacer »."), role: .cancel) {}
+                Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."), role: .cancel) {}
             } message: {
                 Text(Self.confirmationText(everywhere: everywhere))
             }
@@ -79,7 +79,7 @@ struct LocalDataEraseSection: View {
     static func confirmButtonTitle(everywhere: Bool) -> String {
         everywhere
             ? String(localized: "Tout effacer partout", comment: "Bouton destructif de la confirmation quand la synchronisation iCloud est active : efface sur tous les appareils et dans iCloud.")
-            : String(localized: "Tout effacer", comment: "Bouton destructif de la confirmation « Tout effacer » (cet appareil seulement).")
+            : String(localized: "Tout effacer", comment: "Efface les conversations, les favoris et les caches de l'app, sur cet appareil seulement. Deux usages : bouton de la section Données des Réglages (une confirmation suit) et bouton destructif de la confirmation.")
     }
 
     /// Dit où ça part ET ce qui reste, comme la version locale : les clés, les modèles et le moteur ne changent pas.

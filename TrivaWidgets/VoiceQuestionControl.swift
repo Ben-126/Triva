@@ -17,7 +17,7 @@ struct VoiceQuestionControl: ControlWidget {
     private static let entry: ComposerEntryAppEnum = .voice
 
     /// Libellé de la commande : on dicte sa question au lieu de l'écrire.
-    private static let title = LocalizedStringResource("Question à la voix", comment: "Libellé de la commande du Centre de contrôle et du bouton Action : ouvre Triva et démarre la dictée de la question.")
+    private static let title = LocalizedStringResource("Question à la voix", comment: "Ouvre Triva et démarre la dictée d'une question. Sert de libellé de la commande du Centre de contrôle et du bouton Action, et de nom court du raccourci Siri et Raccourcis.")
 
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: TrivaWidgetKind.voiceQuestionControl) {
@@ -26,6 +26,6 @@ struct VoiceQuestionControl: ControlWidget {
             }
         }
         .displayName(LocalizedStringResource("Question à la voix Triva", comment: "Nom de la commande dans la galerie du Centre de contrôle : ouvre Triva et démarre la dictée. « Triva » est le nom de l'app et ne se traduit pas."))
-        .description("Ouvre Triva, prêt à écouter ta question.")
+        .description(LocalizedStringResource("Ouvre Triva, prêt à écouter ta question.", comment: "Description de la commande « Question à la voix Triva » dans la galerie du Centre de contrôle : ouvre l'app prête à dicter. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."))
     }
 }

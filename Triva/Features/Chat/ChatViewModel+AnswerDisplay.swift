@@ -24,9 +24,9 @@ nonisolated enum GenerationStage: Sendable, Equatable {
 
     var statusText: String {
         switch self {
-        case .analyzing: String(localized: "Réflexion…", comment: "Indicateur d'état affiché pendant que l'IA analyse la question (même mot que l'en-tête de la boîte de raisonnement).")
+        case .analyzing: String(localized: "Réflexion…", comment: "Indicateur d'état affiché pendant que l'IA analyse la question, et en-tête de la boîte de raisonnement avant la première seconde. Même mot aux deux endroits.")
         case .searching: String(localized: "Recherche des sources…", comment: "Indicateur d'état affiché pendant que Triva cherche des sources web.")
-        case .writing: String(localized: "Rédaction…", comment: "Indicateur d'état affiché pendant que l'IA rédige la réponse.")
+        case .writing: String(localized: "Rédaction…", comment: "Indicateur d'état affiché pendant que l'IA rédige la réponse (étape de progression).")
         }
     }
 }

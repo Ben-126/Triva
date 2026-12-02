@@ -15,7 +15,7 @@ import AppKit
 ///   à une, leurs coffres ne se vident donc pas d'eux-mêmes).
 final class TrivaMacAppDelegate: NSObject, NSApplicationDelegate {
     /// Titre de l'entrée du menu du Dock ; même libellé que Fichier > Nouvelle recherche.
-    static let dockNewSearchTitle = String(localized: "Nouvelle recherche", comment: "Entrée du menu du Dock (clic droit sur l'icône de Triva sur Mac) : ouvre une nouvelle fenêtre de recherche. Même traduction que Fichier > Nouvelle recherche.")
+    static let dockNewSearchTitle = String(localized: "Nouvelle recherche", comment: "Ouvre une barre de saisie vide pour une nouvelle recherche. Usages : menu Fichier (Mac, iPad), entrée du menu du Dock (Mac), titre d'une fenêtre sans conversation, raccourci Siri et Raccourcis. Une seule traduction pour tous.")
 
     private let launcher: ExternalSearchLauncher
     private let servicesProvider: TrivaServicesProvider

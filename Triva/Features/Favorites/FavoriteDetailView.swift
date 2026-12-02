@@ -90,7 +90,7 @@ struct FavoriteDetailScreen: View {
             ContentUnavailableView {
                 Label(message, systemImage: "exclamationmark.triangle")
             } actions: {
-                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori.")) { retryCount += 1 }
+                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : liste des modèles d'IA, recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori, question restée sans réponse. Verbe à l'infinitif.")) { retryCount += 1 }
                     .buttonStyle(.glassProminent)
             }
         }
@@ -115,7 +115,7 @@ struct FavoriteDetailScreen: View {
             let detail = FavoritePresentation.detailContent(copying: favorite)
             phase = .loaded(detail, canOpenConversation: conversationStillExists(detail.conversationID))
         } catch {
-            phase = .failed(message: (error as? FavoritesStoreError)?.userFacingMessage ?? String(localized: "Impossible de lire les favoris.", comment: "Message d'erreur des Favoris : la liste n'a pas pu être lue."))
+            phase = .failed(message: (error as? FavoritesStoreError)?.userFacingMessage ?? String(localized: "Impossible de lire les favoris.", comment: "Message d'erreur : la lecture de la liste des favoris a échoué. Affiché à l'écran et dans les Favoris."))
         }
     }
 
@@ -146,8 +146,8 @@ struct FavoriteDetailScreen: View {
         }
         .accessibilityIdentifier("favorites.detail.remove")
         .confirmationDialog(FavoritePresentation.removalTitle, isPresented: $isConfirmingRemoval, titleVisibility: .visible) {
-            Button(String(localized: "Retirer", comment: "Action courte qui retire une réponse des favoris : balayage d'une ligne des Favoris et bouton rouge de la confirmation."), role: .destructive) { onRemove(messageID) }
-            Button(String(localized: "Annuler", comment: "Bouton qui abandonne une action en attente de confirmation : suppression d'une conversation, retrait d'un favori."), role: .cancel) {}
+            Button(String(localized: "Retirer", comment: "LÉGAL — Action courte qui retire un élément d'une liste ou retire un accord. Trois usages : retire une réponse des favoris (balayage et bouton rouge de la confirmation), retire une instance SearXNG (balayage, menu contextuel ; pour une instance par défaut, c'est un masquage réversible), bouton de confirmation qui retire l'accord d'envoi des questions à un fournisseur d'IA. Verbe à l'infinitif."), role: .destructive) { onRemove(messageID) }
+            Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."), role: .cancel) {}
         } message: {
             Text(FavoritePresentation.removalMessage)
         }

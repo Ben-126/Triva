@@ -45,7 +45,7 @@ struct SearchKeysView: View {
             }
         }
         .formStyle(.grouped)
-        .navigationTitle(Text("Clés de recherche", comment: "Titre de l'écran où l'utilisateur enregistre les clés API des services de recherche web (Brave, Tavily). « Clé » = clé API."))
+        .navigationTitle(Text("Clés de recherche", comment: "Clés API des services de recherche web (Brave, Tavily). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. « Clé » = clé API."))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
@@ -132,7 +132,7 @@ private struct SearchKeySection: View {
     /// plusieurs services ne la montrent qu'à sa création.
     @ViewBuilder
     private func storedKeyRows(_ entry: SearchKeyEntry) -> some View {
-        Label(String(localized: "Clé enregistrée", comment: "Indique qu'une clé API est déjà enregistrée dans le Trousseau pour ce service de recherche. La clé n'est jamais réaffichée."), systemImage: "key")
+        Label(String(localized: "Clé enregistrée", comment: "Indique qu'une clé API est déjà enregistrée dans le Trousseau, pour un service de recherche ou pour un fournisseur d'IA. La clé n'est jamais réaffichée."), systemImage: "key")
             // La copie en clair de la saisie ne survit pas à l'enregistrement, quel qu'en soit le
             // chemin : ce champ, ou une autre fenêtre vue à la relecture du trousseau.
             .onAppear { draft = "" }
@@ -147,7 +147,7 @@ private struct SearchKeySection: View {
         }
         .disabled(entry.isTesting)
 
-        Button(String(localized: "Supprimer la clé", comment: "Bouton qui demande à supprimer la clé API enregistrée pour ce service de recherche."), role: .destructive) {
+        Button(String(localized: "Supprimer la clé", comment: "Supprime la clé API enregistrée pour un service de recherche. Deux usages : bouton qui demande la suppression et bouton destructif de la confirmation."), role: .destructive) {
             isConfirmingDeletion = true
         }
         .disabled(entry.isTesting)
@@ -156,12 +156,12 @@ private struct SearchKeySection: View {
             isPresented: $isConfirmingDeletion,
             titleVisibility: .visible
         ) {
-            Button(String(localized: "Supprimer la clé", comment: "Bouton destructif de la confirmation : supprime la clé API enregistrée pour ce service de recherche."), role: .destructive) {
+            Button(String(localized: "Supprimer la clé", comment: "Supprime la clé API enregistrée pour un service de recherche. Deux usages : bouton qui demande la suppression et bouton destructif de la confirmation."), role: .destructive) {
                 viewModel.deleteKey(for: source)
                 announceResult()
             }
             // Explicite : celui du système sortirait en anglais.
-            Button(String(localized: "Annuler", comment: "Bouton qui abandonne la suppression de la clé API d'un service de recherche."), role: .cancel) {}
+            Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."), role: .cancel) {}
         } message: {
             Text("Triva ne l'utilisera plus. Pour la retrouver, il faudra la saisir à nouveau.", comment: "Message de la confirmation de suppression d'une clé API de service de recherche. « La » = la clé.")
         }

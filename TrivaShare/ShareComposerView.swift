@@ -85,7 +85,7 @@ struct ShareComposerView: View {
             }
         default:
             ToolbarItem(placement: .cancellationAction) {
-                Button(String(localized: "Annuler", comment: "Bouton qui annule l'action en cours sans rien modifier."), action: onCancel)
+                Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."), action: onCancel)
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button(ShareMessages.addButtonTitle) { Task { await model.send() } }

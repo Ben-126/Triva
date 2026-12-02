@@ -227,7 +227,7 @@ struct MLXStorageView: View {
             onRequestDeletion: { requestDeletion(id: $0) },
             onRetry: { retry() }
         )
-        .navigationTitle(Text("Modèles MLX", comment: "Titre de l'écran qui liste les modèles d'IA locaux (MLX) téléchargés et l'espace qu'ils occupent. MLX est un nom technique, il ne se traduit pas."))
+        .navigationTitle(Text("Modèles MLX", comment: "Liste des modèles d'IA locaux (MLX) téléchargés et espace qu'ils occupent. Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. MLX est un nom technique, il ne se traduit pas."))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
@@ -240,16 +240,16 @@ struct MLXStorageView: View {
             titleVisibility: .visible,
             presenting: pendingDeletion
         ) { model in
-            Button(String(localized: "Supprimer", comment: "Bouton destructif de la confirmation de suppression d'un modèle d'IA local téléchargé."), role: .destructive) {
+            Button(String(localized: "Supprimer", comment: "Action qui supprime définitivement un élément. Usages : conversation de la Bibliothèque (balayage, menu contextuel, bouton rouge de la confirmation), modèle d'IA local téléchargé (balayage, menu contextuel, confirmation), clé API enregistrée pour un fournisseur d'IA, fournisseur d'IA personnalisé et sa clé API. Verbe à l'infinitif."), role: .destructive) {
                 Task { await delete(model) }
             }
             // Explicite : celui du système sortirait en anglais.
-            Button(String(localized: "Annuler", comment: "Bouton qui abandonne la suppression d'un modèle d'IA local téléchargé."), role: .cancel) {}
+            Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."), role: .cancel) {}
         } message: { model in
             Text(verbatim: deletionMessage(for: model))
         }
         .alert(deletionError?.userFacingMessage ?? "", isPresented: isShowingDeletionError) {
-            Button(String(localized: "OK", comment: "Bouton qui ferme le message d'erreur de suppression d'un modèle d'IA local."), role: .cancel) {}
+            Button(String(localized: "OK", comment: "Bouton qui ferme un message ou une alerte d'erreur : écran des instances SearXNG, suppression d'un modèle d'IA local, autres alertes d'erreur."), role: .cancel) {}
         }
     }
 
@@ -301,7 +301,7 @@ struct MLXStorageView: View {
 
     private var deletionTitle: String {
         guard let pendingDeletion else { return "" }
-        return String(localized: "Supprimer \(displayName(for: pendingDeletion))\u{00A0}?", comment: "Titre de la confirmation de suppression d'un modèle d'IA local ; %@ = nom du modèle (par exemple « Qwen3 4B »).")
+        return String(localized: "Supprimer \(displayName(for: pendingDeletion))\u{00A0}?", comment: "Titre d'une confirmation de suppression ; %@ = nom de l'élément. Deux usages : un fournisseur d'IA personnalisé (nom du fournisseur) et un modèle d'IA local téléchargé (nom du modèle, par exemple « Qwen3 4B »).")
     }
 
     private func deletionMessage(for model: MLXStoredModel) -> String {
@@ -482,7 +482,7 @@ private struct MLXStorageContent: View {
             } actions: {
                 // Seule action de l'écran dans cet état : action principale
                 // (DESIGN.md), comme dans Découvrir et Favoris.
-                Button(String(localized: "Réessayer", comment: "Bouton qui relance la lecture de la liste des modèles d'IA locaux après un échec."), action: onRetry)
+                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : liste des modèles d'IA, recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori, question restée sans réponse. Verbe à l'infinitif."), action: onRetry)
                     .buttonStyle(.glassProminent)
             }
         case .loaded(let rows, _) where rows.isEmpty:
@@ -566,7 +566,7 @@ private struct MLXStorageRowView: View {
     private var deleteAction: some View {
         if !row.isInUse && !row.isDeleting {
             Button(role: .destructive, action: onRequestDeletion) {
-                Label(String(localized: "Supprimer", comment: "Action de balayage et du menu contextuel d'un modèle d'IA local : le supprime de l'appareil."), systemImage: "trash")
+                Label(String(localized: "Supprimer", comment: "Action qui supprime définitivement un élément. Usages : conversation de la Bibliothèque (balayage, menu contextuel, bouton rouge de la confirmation), modèle d'IA local téléchargé (balayage, menu contextuel, confirmation), clé API enregistrée pour un fournisseur d'IA, fournisseur d'IA personnalisé et sa clé API. Verbe à l'infinitif."), systemImage: "trash")
             }
         }
     }

@@ -248,7 +248,7 @@ struct EngineStatusView: View {
             Divider()
             HStack {
                 Spacer()
-                Button(String(localized: "Fermer", comment: "Bouton qui ferme la feuille de choix du modèle local (Mac).")) {
+                Button(String(localized: "Fermer", comment: "Bouton qui ferme un écran ou une feuille sans rien modifier : écran des clés API, feuille de choix du modèle local (Mac), visionneuse d'images, feuille ouverte. Verbe à l'infinitif.")) {
                     session.isChoosingMLXModel = false
                 }
                 .keyboardShortcut(.cancelAction)
@@ -335,7 +335,7 @@ struct EngineStatusView: View {
                 }
 
                 if !isHeaderCollapsed {
-                    Button(String(localized: "Changer de moteur", comment: "Info-bulle et libellé VoiceOver du bouton qui permet de changer de moteur d'IA (Apple Intelligence, modèle local ou clé API)."), action: onChangeEngine)
+                    Button(String(localized: "Changer de moteur", comment: "Change de moteur d'IA (Apple Intelligence, modèle local ou clé API) en cours de conversation. Trois usages : info-bulle et libellé VoiceOver du bouton, titre de l'écran de choix, titre de la feuille de choix. « Moteur » = moteur d'IA."), action: onChangeEngine)
                         .buttonStyle(.glass)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("search.changeEngine")
@@ -358,12 +358,12 @@ struct EngineStatusView: View {
         HStack(alignment: .center, spacing: 12) {
             EngineBadge(badge: badge, showsCaption: false, badgeIdentifier: "search.engineBadge", iconOnly: isBadgeIconOnly)
             Spacer(minLength: 0)
-            Button(String(localized: "Changer de moteur", comment: "Info-bulle et libellé VoiceOver du bouton qui permet de changer de moteur d'IA (Apple Intelligence, modèle local ou clé API)."), systemImage: "arrow.triangle.2.circlepath", action: onChangeEngine)
+            Button(String(localized: "Changer de moteur", comment: "Change de moteur d'IA (Apple Intelligence, modèle local ou clé API) en cours de conversation. Trois usages : info-bulle et libellé VoiceOver du bouton, titre de l'écran de choix, titre de la feuille de choix. « Moteur » = moteur d'IA."), systemImage: "arrow.triangle.2.circlepath", action: onChangeEngine)
                 .labelStyle(.iconOnly)
                 .buttonStyle(.glass)
                 .accessibilityIdentifier("search.changeEngine")
                 #if os(macOS)
-                .help(String(localized: "Changer de moteur", comment: "Info-bulle et libellé VoiceOver du bouton qui permet de changer de moteur d'IA (Apple Intelligence, modèle local ou clé API)."))
+                .help(String(localized: "Changer de moteur", comment: "Change de moteur d'IA (Apple Intelligence, modèle local ou clé API) en cours de conversation. Trois usages : info-bulle et libellé VoiceOver du bouton, titre de l'écran de choix, titre de la feuille de choix. « Moteur » = moteur d'IA."))
                 #endif
         }
     }

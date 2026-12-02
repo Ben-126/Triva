@@ -47,7 +47,7 @@ struct CloudSyncSection: View {
                     Task { await model.setEnabled(false) }
                 }
                 Button(role: .cancel) {} label: {
-                    Text("Annuler", comment: "Bouton qui annule l'action en cours sans rien modifier.")
+                    Text("Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif.")
                 }
             } message: {
                 Text(CloudSyncSectionPresentation.stopConfirmationMessage)

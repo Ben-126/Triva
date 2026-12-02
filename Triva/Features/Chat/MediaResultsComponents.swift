@@ -172,7 +172,7 @@ nonisolated enum MediaResultsPresentation {
     static func accessibilityLabel(title: String, domain: String?) -> String {
         let trimmedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard let domain, !domain.isEmpty else { return trimmedTitle }
-        return trimmedTitle.isEmpty ? domain : String(localized: "\(trimmedTitle), \(domain)", comment: "Libellé VoiceOver d'un résultat image ou vidéo ; le premier %@ est le titre, le second le domaine du site source (par exemple « Chat roux, lemonde.fr »).")
+        return trimmedTitle.isEmpty ? domain : String(localized: "\(trimmedTitle), \(domain)", comment: "Libellé VoiceOver en deux parties séparées par une virgule. Deux usages : (1) un résultat image ou vidéo, le premier %@ est le titre et le second le domaine du site source (par exemple « Chat roux, lemonde.fr ») ; (2) la question de l'utilisateur, le premier %@ est le mot « Question » et le second le texte exact de la question.")
     }
 }
 
@@ -359,7 +359,7 @@ struct MediaResultsStatusView: View {
                     .font(.footnote)
                     .foregroundStyle(.secondary)
                 Button(action: onSearch) {
-                    Label(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori."), systemImage: "arrow.clockwise")
+                    Label(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : liste des modèles d'IA, recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori, question restée sans réponse. Verbe à l'infinitif."), systemImage: "arrow.clockwise")
                 }
                 .font(.subheadline)
                 .buttonStyle(.glass)

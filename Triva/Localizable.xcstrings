@@ -1,0 +1,2797 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    "%@ %@" : {
+      "comment" : "Durée lue à voix haute par VoiceOver : minutes puis secondes ; %@ = les minutes (« 1 minute »), puis les secondes (« 5 secondes »).",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%@ : %@. %@" : {
+      "comment" : "Info-bulle Mac du sélecteur de mode de réponse ; %@ = nom du sélecteur, nom du mode actif, puis explication du mode (par exemple « Mode de réponse : Rapide. … »).",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ : %2$@. %3$@"
+          }
+        }
+      }
+    },
+    "%@ Dernière mise à jour : %@." : {
+      "comment" : "Avertissement de l'écran Découvrir ; le premier %@ = phrase qui précède (par exemple « Hors connexion. »), le second = ancienneté des articles (par exemple « il y a 3 heures »). L'espace avant « : » est insécable (typographie française) : à retirer dans les autres langues.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ Dernière mise à jour : %2$@."
+          }
+        }
+      }
+    },
+    "%@ La clé n'a pas été enregistrée." : {
+      "comment" : "Résultat d'un test de clé API de service de recherche refusée ; %@ = explication de l'échec, déjà traduite, qui se termine par un point. La clé saisie n'est pas gardée."
+    },
+    "%@ Vérifie ta connexion." : {
+      "comment" : "Avertissement de l'écran Découvrir ; %@ = phrase qui précède, par exemple « Actualisation impossible. ». La phrase ajoutée invite à vérifier la connexion Internet."
+    },
+    "%@ a refusé la requête (erreur %lld). Vérifie le modèle choisi dans les Réglages." : {
+      "comment" : "Message d'erreur affiché dans la discussion : le fournisseur d'IA a refusé la requête. %@ = nom du fournisseur, puis %lld = code HTTP de l'erreur ; « Réglages » = les réglages de Triva.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ a refusé la requête (erreur %2$lld). Vérifie le modèle choisi dans les Réglages."
+          }
+        }
+      }
+    },
+    "%@ au total." : {
+      "comment" : "Pied de la liste des modèles d'IA locaux téléchargés ; %@ = espace disque total occupé, déjà formaté (par exemple « 2,7 Go »)."
+    },
+    "%@ est momentanément indisponible. Réessaie dans un instant." : {
+      "comment" : "Message d'erreur affiché dans la discussion : le serveur du fournisseur d'IA est indisponible. %@ = nom du fournisseur (OpenAI, Groq, Mistral…)."
+    },
+    "%@ est prêt" : {
+      "comment" : "Titre affiché quand un modèle d'IA local est validé ; %@ = nom du modèle."
+    },
+    "%@ joint." : {
+      "comment" : "Annonce VoiceOver après l'ajout d'un fichier ; %@ = nom du fichier. « joint » = attaché à la question."
+    },
+    "%@ joint. %@" : {
+      "comment" : "Annonce VoiceOver après l'ajout d'un fichier partiellement lu ; %1$@ = nom du fichier, %2$@ = phrase qui explique ce qui sera lu. « joint » = attaché à la question.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ joint. %2$@"
+          }
+        }
+      }
+    },
+    "%@ les traite selon ses propres conditions et sa politique de confidentialité, qui fixent notamment combien de temps elles sont gardées et dans quel pays." : {
+      "comment" : "LÉGAL — Information du consentement : le fournisseur traite les données selon ses propres conditions. L'espace réservé est le nom du fournisseur ; « les » = les données envoyées."
+    },
+    "%@ n'a pas pu être actualisé." : {
+      "comment" : "Début de l'avertissement de l'écran Découvrir ; %@ = nom d'un seul sujet dont les articles n'ont pas pu être rechargés (Tech, Finance, Sport…)."
+    },
+    "%@ n'ont pas pu être actualisés." : {
+      "comment" : "Début de l'avertissement de l'écran Découvrir ; %@ = liste de plusieurs sujets dont les articles n'ont pas pu être rechargés (par exemple « Tech et Sport »)."
+    },
+    "%@ peut aussi utiliser ta question pour chercher sur le web. Ces recherches sont facturées sur ton compte %@." : {
+      "comment" : "LÉGAL — Information du consentement : le fournisseur d'IA peut lancer des recherches web facturées sur le compte de l'utilisateur. Les deux espaces réservés sont le nom du fournisseur.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ peut aussi utiliser ta question pour chercher sur le web. Ces recherches sont facturées sur ton compte %2$@."
+          }
+        }
+      }
+    },
+    "%@ seront libérés. Il faudra le retélécharger pour l'utiliser à nouveau." : {
+      "comment" : "Message de la confirmation de suppression d'un modèle d'IA local ; %@ = espace disque libéré, déjà formaté (par exemple « 2,3 Go »)."
+    },
+    "%@ · %@" : {
+      "comment" : "Ligne sous le titre d'une source : le domaine du site, un point médian, puis une mention d'état (par exemple « lemonde.fr · non lue »).",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%@ • Wi-Fi requis" : {
+      "comment" : "Sous-titre pendant le téléchargement d'un modèle d'IA local ; %@ = taille du téléchargement (par exemple « 2,1 Go »). Le téléchargement exige une connexion Wi-Fi."
+    },
+    "%@, %@" : {
+      "comment" : "Libellé VoiceOver en deux parties séparées par une virgule. Deux usages : (1) un résultat image ou vidéo, le premier %@ est le titre et le second le domaine du site source (par exemple « Chat roux, lemonde.fr ») ; (2) la question de l'utilisateur, le premier %@ est le mot « Question » et le second le texte exact de la question.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%@, Erreur : %@" : {
+      "comment" : "Annonce VoiceOver du résultat d'un test de clé API qui a échoué ; le premier %@ = nom du service de recherche (Brave ou Tavily), le second = message d'erreur déjà traduit.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, Erreur : %2$@"
+          }
+        }
+      }
+    },
+    "%@, a réfléchi pendant %@" : {
+      "comment" : "Valeur VoiceOver du bloc de raisonnement terminé ; le premier %@ = état du bloc (« replié » ou « déplié »), le second = durée lue en toutes lettres (« 12 secondes »).",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, a réfléchi pendant %2$@"
+          }
+        }
+      }
+    },
+    "%@, chargement en cours" : {
+      "comment" : "Libellé VoiceOver d'un sujet de l'écran Découvrir dont les articles arrivent ; %@ = nom du sujet (Tech, Finance, Sport…)."
+    },
+    "%@, fichier joint" : {
+      "comment" : "Libellé VoiceOver d'une source tirée d'un fichier joint ; %@ = nom du fichier (par exemple « rapport.pdf, fichier joint »)."
+    },
+    "%@, lecture en cours" : {
+      "comment" : "Libellé VoiceOver d'un fichier en cours de lecture après son ajout ; %@ = nom du fichier."
+    },
+    "%@, réflexion en cours" : {
+      "comment" : "Valeur VoiceOver du bloc de raisonnement pendant la réflexion de l'IA ; %@ = état du bloc (« replié » ou « déplié »)."
+    },
+    "%@, réflexion interrompue" : {
+      "comment" : "Valeur VoiceOver du bloc de raisonnement dont la réflexion a été interrompue ; %@ = état du bloc (« replié » ou « déplié »)."
+    },
+    "%@. %@" : {
+      "comment" : "Libellé VoiceOver en deux phrases. Deux usages : (1) annonce d'un message sur des fichiers joints, %1$@ = noms des fichiers concernés et %2$@ = message ; (2) fichier joint partiellement lu, %1$@ = nom du fichier et %2$@ = phrase qui explique ce qui sera lu.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@. %2$@"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "%lld %%" : {
+      "comment" : "Pourcentage d'avancement du téléchargement d'un modèle d'IA local ; %lld = nombre entre 0 et 100."
+    },
+    "%lld conversations trouvées." : {
+      "comment" : "Phrase lue par Siri : %lld est le nombre de conversations trouvées (au moins 2)."
+    },
+    "%lld images trouvées" : {
+      "comment" : "Annonce VoiceOver à la fin d'une recherche d'images ; %lld = nombre d'images (2 ou plus)."
+    },
+    "%lld instances masquées." : {
+      "comment" : "Suite du pied de la section des instances automatiques : %lld (au moins 2) instances ajoutées automatiquement ont été masquées par l'utilisateur."
+    },
+    "%lld instances par défaut masquées." : {
+      "comment" : "Pied de la section des instances par défaut : %lld (au moins 2) instances de la liste fournie avec l'app ont été masquées par l'utilisateur."
+    },
+    "%lld minute" : {
+      "comment" : "Durée lue à voix haute par VoiceOver, au singulier ; %lld = nombre de minutes (par exemple « 1 minute »)."
+    },
+    "%lld minutes" : {
+      "comment" : "Durée lue à voix haute par VoiceOver, au pluriel ; %lld = nombre de minutes (par exemple « 2 minutes »)."
+    },
+    "%lld partages plus anciens n'ont pas pu être gardés." : {
+      "comment" : "Information : la boîte de partage garde 10 partages au plus ; %lld partages plus anciens (au moins 2) ont été retirés."
+    },
+    "%lld seconde" : {
+      "comment" : "Durée lue à voix haute par VoiceOver, au singulier ; %lld = nombre de secondes (par exemple « 1 seconde »)."
+    },
+    "%lld secondes" : {
+      "comment" : "Durée lue à voix haute par VoiceOver, au pluriel ; %lld = nombre de secondes (par exemple « 12 secondes »)."
+    },
+    "%lld sur %lld" : {
+      "comment" : "Titre de la visionneuse d'images : position de l'image affichée ; le premier nombre est la position, le second le total (par exemple « 3 sur 10 »).",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld sur %2$lld"
+          }
+        }
+      }
+    },
+    "%lld vidéos trouvées" : {
+      "comment" : "Annonce VoiceOver à la fin d'une recherche de vidéos ; %lld = nombre de vidéos (2 ou plus)."
+    },
+    "%lld min" : {
+      "comment" : "Durée de réflexion de l'IA en minutes pleines, avec une espace insécable avant l'unité ; %lld = nombre de minutes (par exemple « 2 min »)."
+    },
+    "%lld min %lld s" : {
+      "comment" : "Durée de réflexion de l'IA en minutes et secondes, avec des espaces insécables avant les unités ; le premier %lld = minutes, le second = secondes (par exemple « 1 min 5 s »).",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld min %2$lld s"
+          }
+        }
+      }
+    },
+    "%lld s" : {
+      "comment" : "Durée de réflexion de l'IA en secondes, avec une espace insécable avant l'unité ; %lld = nombre de secondes (par exemple « 12 s »)."
+    },
+    "(bloc de code)" : {
+      "comment" : "Ce que la voix dit à la place d'un bloc de code quand elle lit une réponse à voix haute. Court, entre parenthèses, comme une indication. Dans la langue de la réponse."
+    },
+    "1 image trouvée" : {
+      "comment" : "Annonce VoiceOver à la fin d'une recherche d'images : un seul résultat."
+    },
+    "1 instance masquée." : {
+      "comment" : "Suite du pied de la section des instances automatiques : une instance ajoutée automatiquement a été masquée par l'utilisateur."
+    },
+    "1 instance par défaut masquée." : {
+      "comment" : "Pied de la section des instances par défaut : une seule instance de la liste fournie avec l'app a été masquée par l'utilisateur."
+    },
+    "1 partage plus ancien n'a pas pu être gardé." : {
+      "comment" : "Information : la boîte de partage garde 10 partages au plus ; un seul partage plus ancien a été retiré."
+    },
+    "1 vidéo trouvée" : {
+      "comment" : "Annonce VoiceOver à la fin d'une recherche de vidéos : un seul résultat."
+    },
+    "A réfléchi pendant %@" : {
+      "comment" : "En-tête du bloc de raisonnement une fois terminé ; %@ = durée de la réflexion (par exemple « A réfléchi pendant 12 s »). Sujet : l'IA."
+    },
+    "Accessible uniquement via la liste complète, jamais suggéré automatiquement" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 32B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange)."
+    },
+    "Accès refusé (403)" : {
+      "comment" : "Motif d'échec du test d'une instance de recherche SearXNG : accès refusé. 403 est un code HTTP, à garder."
+    },
+    "Activité en direct pendant une recherche" : {
+      "comment" : "Interrupteur des Réglages : affiche la progression de la recherche dans une Live Activity (écran verrouillé, Dynamic Island). « Activité en direct » = Live Activity d'Apple."
+    },
+    "Actualisation en cours" : {
+      "comment" : "Libellé VoiceOver de l'indicateur de progression pendant que l'écran Découvrir met ses articles à jour."
+    },
+    "Actualisation impossible" : {
+      "comment" : "Annonce VoiceOver quand le rechargement de l'écran Découvrir a échoué."
+    },
+    "Actualisation impossible." : {
+      "comment" : "Début de l'avertissement de l'écran Découvrir : le rechargement a échoué, les articles affichés sont anciens."
+    },
+    "Actualiser" : {
+      "comment" : "Bouton de la barre d'outils du Mac qui recharge les articles de l'écran Découvrir (⌘R)."
+    },
+    "Actualiser (⌘R)" : {
+      "comment" : "Info-bulle du bouton qui recharge l'écran Découvrir sur Mac ; ⌘R est le raccourci clavier."
+    },
+    "Actualiser Découvrir" : {
+      "comment" : "Commande (Mac, iPad, iPhone avec clavier) : recharge la liste d'articles de l'onglet Découvrir."
+    },
+    "Actualité chargée" : {
+      "comment" : "Annonce VoiceOver, à la fin du premier chargement de l'écran Découvrir."
+    },
+    "Actualité indisponible" : {
+      "comment" : "Message de l'écran Découvrir quand aucun article d'actualité n'a pu être chargé (aucune source n'a répondu alors que la connexion fonctionne). Sert de titre à l'écran et d'annonce VoiceOver."
+    },
+    "Actualité mise à jour" : {
+      "comment" : "Annonce VoiceOver, à la fin d'un rechargement réussi de l'écran Découvrir dont les articles étaient déjà affichés."
+    },
+    "Adresse" : {
+      "comment" : "Libellé VoiceOver du champ où l'utilisateur saisit l'adresse web (URL) d'une instance SearXNG."
+    },
+    "Adresse invalide" : {
+      "comment" : "Instance de recherche SearXNG : l'adresse saisie n'est pas valide. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva."
+    },
+    "Adresse invalide. Exemple : https://searx.exemple.org" : {
+      "comment" : "Erreur de saisie d'une instance de recherche SearXNG : l'adresse n'est pas valable. L'adresse d'exemple se garde telle quelle."
+    },
+    "Adresse locale" : {
+      "comment" : "Titre de la confirmation affichée quand l'adresse saisie est celle d'un serveur du réseau local (adresse privée)."
+    },
+    "Affiche l'image en grand" : {
+      "comment" : "Indication VoiceOver d'une vignette d'image dans la grille de résultats : toucher ouvre l'image en grand dans la visionneuse."
+    },
+    "Affiche le raisonnement complet" : {
+      "comment" : "Indication VoiceOver du bloc de raisonnement fermé : toucher l'ouvre et montre tout le raisonnement de l'IA."
+    },
+    "Afficher 1 autre article" : {
+      "comment" : "Bouton qui déplie un sujet de l'écran Découvrir quand un seul article est caché (singulier ; le cas général est « Afficher les %lld autres articles »)."
+    },
+    "Afficher 1 autre image" : {
+      "comment" : "Bouton qui déplie la grille d'images : il reste une seule image cachée."
+    },
+    "Afficher 1 autre vidéo" : {
+      "comment" : "Bouton qui déplie la liste de vidéos : il reste une seule vidéo cachée."
+    },
+    "Afficher Triva dans la barre des menus" : {
+      "comment" : "Interrupteur des Réglages sur Mac : montre l'icône de Triva dans la barre des menus (en haut de l'écran du Mac)."
+    },
+    "Afficher la question" : {
+      "comment" : "Interrupteur des Réglages : montre le texte de la question dans l'activité en direct (Live Activity) de la recherche."
+    },
+    "Afficher les %lld autres articles" : {
+      "comment" : "Bouton qui déplie un sujet de l'écran Découvrir ; %lld = nombre d'articles encore cachés (2 ou plus)."
+    },
+    "Afficher les %lld autres images" : {
+      "comment" : "Bouton qui déplie la grille d'images ; %lld = nombre d'images cachées (2 ou plus)."
+    },
+    "Afficher les %lld autres vidéos" : {
+      "comment" : "Bouton qui déplie la liste de vidéos ; %lld = nombre de vidéos cachées (2 ou plus)."
+    },
+    "Ajoute ta clé API, puis choisis un fournisseur et un modèle dans les Réglages." : {
+      "comment" : "Message sur l'écran de recherche quand aucun fournisseur d'IA en ligne n'est configuré. « clé API » = clé d'accès personnelle au service d'IA. « les Réglages » = l'écran de réglages de Triva. Tutoiement voulu."
+    },
+    "Ajouter" : {
+      "comment" : "Bouton de validation d'un formulaire d'ajout dans les Réglages de Triva. Deux usages : ajoute l'instance SearXNG dont l'adresse vient d'être saisie, ou enregistre le nouveau fournisseur d'IA personnalisé. Verbe à l'infinitif."
+    },
+    "Ajouter aux favoris" : {
+      "comment" : "Bouton étoile sous une réponse : l'ajoute aux favoris (info-bulle et libellé VoiceOver)."
+    },
+    "Ajouter quand même" : {
+      "comment" : "Bouton de la confirmation d'adresse locale : ajoute l'instance malgré tout."
+    },
+    "Ajouter une clé" : {
+      "comment" : "Bouton du premier lancement qui ouvre l'écran où l'on enregistre une clé API de recherche (Brave ou Tavily). « Clé » = clé API."
+    },
+    "Ajouter une clé API" : {
+      "comment" : "Bouton qui ouvre l'écran des clés API. « clé API » = clé personnelle chez un fournisseur d'IA."
+    },
+    "Ajouter une clé de recherche" : {
+      "comment" : "Bouton sous un bandeau d'erreur de recherche : ouvre l'écran où l'utilisateur enregistre sa clé personnelle d'un service de recherche web (Brave ou Tavily)."
+    },
+    "Ajouter une instance" : {
+      "comment" : "Titre de la section où l'utilisateur saisit l'adresse d'une nouvelle instance SearXNG (serveur de recherche)."
+    },
+    "Ajoutées automatiquement" : {
+      "comment" : "Titre de la section des instances SearXNG que Triva ajoute tout seul à partir de l'annuaire public searx.space."
+    },
+    "Aller" : {
+      "comment" : "Titre d'un menu de la barre de menus (Mac, iPad) qui regroupe les commandes pour changer de destination : Recherche, Découvrir, Bibliothèque, Favoris. Verbe à l'impératif (comme « Go » sur Mac)."
+    },
+    "Allumé, ta question se lit dans l'activité sans déverrouiller l'appareil. Éteint, seule l'étape de la recherche s'affiche : aucune trace de ta question." : {
+      "comment" : "Explication sous l'interrupteur « Afficher la question ». « Allumé » / « Éteint » = interrupteur activé / désactivé ; « l'activité » = l'activité en direct (Live Activity)."
+    },
+    "Annuler" : {
+      "comment" : "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."
+    },
+    "Annuler l'ajout de %@" : {
+      "comment" : "Libellé VoiceOver du bouton qui annule la lecture d'un fichier en cours d'ajout ; %@ = nom du fichier."
+    },
+    "Apple Intelligence a mis trop de temps à répondre. Réessaie." : {
+      "comment" : "Message d'erreur affiché dans la discussion : Apple Intelligence a dépassé le délai de réponse."
+    },
+    "Apple Intelligence a refusé de répondre. Reformule ta question ou choisis un autre moteur dans les Réglages." : {
+      "comment" : "Message d'erreur affiché dans la discussion : Apple Intelligence a refusé de répondre. « moteur » = moteur d'IA ; « Réglages » = les réglages de Triva."
+    },
+    "Apple Intelligence est désactivé. Active-le dans les réglages de l'appareil, ou choisis un autre moteur." : {
+      "comment" : "Message quand Apple Intelligence est désactivé. « les réglages de l'appareil » = l'app Réglages du système (pas ceux de Triva). « moteur » = moteur d'IA."
+    },
+    "Apple Intelligence limite temporairement les requêtes. Réessaie dans un instant." : {
+      "comment" : "Message d'erreur affiché dans la discussion : Apple Intelligence limite temporairement le nombre de requêtes."
+    },
+    "Apple Intelligence n'a pas pu répondre. Réessaie." : {
+      "comment" : "Message quand Apple Intelligence a échoué à générer une réponse."
+    },
+    "Apple Intelligence n'a pas pu répondre. Si la conversation est longue, commence-en une nouvelle." : {
+      "comment" : "Message d'erreur affiché sous la conversation."
+    },
+    "Apple Intelligence n'est pas disponible pour le moment. Réessaie plus tard, ou choisis un autre moteur." : {
+      "comment" : "Message quand Apple Intelligence est indisponible pour une raison inconnue. « moteur » = moteur d'IA."
+    },
+    "Apple Intelligence n'est pas disponible sur cet appareil." : {
+      "comment" : "Message d'erreur affiché sous la conversation."
+    },
+    "Apple Intelligence ne prend pas en charge la langue de cette demande. Écris dans une autre langue ou choisis un autre moteur dans les Réglages." : {
+      "comment" : "Message d'erreur affiché dans la discussion : Apple Intelligence ne gère pas la langue de la question. « moteur » = moteur d'IA ; « Réglages » = les réglages de Triva."
+    },
+    "Apple Intelligence se prépare encore sur cet appareil. Réessaie dans quelques minutes." : {
+      "comment" : "Message d'erreur affiché sous la conversation."
+    },
+    "Apple Intelligence · Sur l'appareil" : {
+      "comment" : "Titre du badge de confidentialité du moteur d'IA Apple Intelligence : le traitement se fait sur l'appareil, rien ne part sur Internet. « moteur » = moteur d'IA."
+    },
+    "Apple · Cloud privé" : {
+      "comment" : "Titre du badge de confidentialité : Apple Intelligence utilise le « Private Cloud Compute » d'Apple (cloud privé d'Apple)."
+    },
+    "Approfondie" : {
+      "comment" : "Nom d'un mode de réponse (sélecteur de mode) : recherche plus longue et plus complète, réponse structurée. Adjectif féminin, accordé avec « réponse »."
+    },
+    "Arrêter la dictée" : {
+      "comment" : "Libellé VoiceOver du bouton principal pendant la dictée : arrête l'écoute."
+    },
+    "Arrêter la génération" : {
+      "comment" : "Interrompt la réponse en cours d'écriture. Deux usages : commande de menu (Mac, iPad, iPhone avec clavier) et libellé VoiceOver du bouton principal pendant que l'IA rédige."
+    },
+    "Arrêter la lecture" : {
+      "comment" : "Bouton sous la réponse de l'IA : arrête la lecture à voix haute."
+    },
+    "Arrêter la réponse" : {
+      "comment" : "Menu Conversation (Mac, iPad) : interrompt la réponse en cours d'écriture."
+    },
+    "Arrêter la synchronisation" : {
+      "comment" : "Bouton de confirmation qui arrête la synchronisation iCloud."
+    },
+    "Arrêter la synchronisation ?" : {
+      "comment" : "Titre de la confirmation pour arrêter la synchronisation iCloud. Garder le point d'interrogation final tel que la langue le demande."
+    },
+    "Art & Culture" : {
+      "comment" : "Nom d'un sujet d'actualité de l'écran Découvrir : arts, expositions, livres, spectacles. Aussi le texte de sa puce de filtre."
+    },
+    "Articles en anglais pour ce sujet." : {
+      "comment" : "Note de l'écran Découvrir : faute de flux dans la langue de l'appareil (le français), les articles de ce sujet sont en anglais."
+    },
+    "Articles en français pour ce sujet." : {
+      "comment" : "Note de l'écran Découvrir : faute de flux dans la langue de l'appareil (l'anglais ou une autre langue), les articles de ce sujet sont en français."
+    },
+    "Assistance" : {
+      "comment" : "LÉGAL — Titre de la ligne qui ouvre la page d'aide et de contact (support)."
+    },
+    "Aucun article" : {
+      "comment" : "Titre de l'écran Découvrir quand le fil ne contient aucun article."
+    },
+    "Aucun article récent, ou la source ne répond pas pour le moment." : {
+      "comment" : "Explication affichée quand un sujet de l'écran Découvrir n'a aucun article."
+    },
+    "Aucun compte iCloud sur cet appareil." : {
+      "comment" : "État de la synchronisation iCloud : l'appareil n'est connecté à aucun compte iCloud."
+    },
+    "Aucun favori" : {
+      "comment" : "Titre des Favoris quand aucune réponse n'a été marquée."
+    },
+    "Aucun favori ne correspond à « %@ »." : {
+      "comment" : "Précision sous « Aucun résultat » dans les Favoris ; %@ = le texte que l'utilisateur a cherché, entre guillemets français avec espaces insécables."
+    },
+    "Aucun fournisseur configuré. Va dans Réglages pour en choisir un." : {
+      "comment" : "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système."
+    },
+    "Aucun micro n'est disponible sur cet appareil." : {
+      "comment" : "Message sous la barre de saisie quand la dictée est impossible : l'appareil n'a aucun micro utilisable."
+    },
+    "Aucun modèle disponible pour le moment." : {
+      "comment" : "Message affiché quand la liste des modèles d'IA locaux proposés pour cet appareil est vide."
+    },
+    "Aucun modèle local choisi. Sélectionne un modèle MLX dans les Réglages." : {
+      "comment" : "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système. MLX = modèles d'IA locaux, nom à ne pas traduire."
+    },
+    "Aucun modèle téléchargé" : {
+      "comment" : "Titre affiché quand aucun modèle d'IA local (MLX) n'est téléchargé sur l'appareil."
+    },
+    "Aucun moteur IA sélectionné. Choisis-en un dans les Réglages." : {
+      "comment" : "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système. « moteur » = moteur d'IA (Apple Intelligence, modèle local ou clé API)."
+    },
+    "Aucun résultat" : {
+      "comment" : "Titre d'un écran vide quand la recherche ne trouve rien : Bibliothèque et Favoris."
+    },
+    "Aucun texte sélectionné." : {
+      "comment" : "Erreur affichée par le système (menu Services du Mac) quand l'utilisateur lance « Rechercher avec Triva » sans texte sélectionné."
+    },
+    "Aucune : tu as retiré toutes les instances par défaut, Triva n'en ajoute donc pas." : {
+      "comment" : "Section des instances ajoutées automatiquement, vide : l'utilisateur a retiré toutes les instances par défaut, donc Triva n'en ajoute pas."
+    },
+    "Aucune IA cloud utilisée" : {
+      "comment" : "Légende du badge de confidentialité d'un moteur d'IA local : aucun service d'IA en ligne n'est utilisé."
+    },
+    "Aucune clé API Perplexity n'est enregistrée. Ajoute-la dans les Réglages." : {
+      "comment" : "Message d'erreur affiché dans la discussion : aucune clé API Perplexity n'est enregistrée. « Réglages » = les réglages de Triva."
+    },
+    "Aucune clé API n'est enregistrée pour ce fournisseur. Ajoute-la dans les Réglages." : {
+      "comment" : "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système. « clé API » = clé personnelle d'un fournisseur d'IA."
+    },
+    "Aucune clé de recherche n'est enregistrée pour ce service." : {
+      "comment" : "Erreur d'un service de recherche : aucune clé API n'est enregistrée pour lui."
+    },
+    "Aucune clé lisible pour ce fournisseur : la liste des modèles ne peut pas être chargée. Saisis le nom exact du modèle." : {
+      "comment" : "Message quand la clé API du fournisseur ne peut pas être lue : la liste des modèles d'IA est indisponible. Tutoiement voulu."
+    },
+    "Aucune conversation" : {
+      "comment" : "Titre de la Bibliothèque quand l'historique est vide."
+    },
+    "Aucune conversation ne correspond à « %@ »." : {
+      "comment" : "Précision sous « Aucun résultat » dans la Bibliothèque ; %@ = le texte que l'utilisateur a cherché, entre guillemets français avec espaces insécables."
+    },
+    "Aucune conversation trouvée." : {
+      "comment" : "Phrase lue par Siri : la recherche dans l'historique n'a rien trouvé."
+    },
+    "Aucune image trouvée" : {
+      "comment" : "État vide : la recherche d'images n'a rien donné."
+    },
+    "Aucune instance de recherche n'a répondu. Réessaie dans un instant." : {
+      "comment" : "Message d'erreur affiché sous la conversation."
+    },
+    "Aucune instance de recherche n'est configurée." : {
+      "comment" : "Message d'erreur affiché sous la conversation."
+    },
+    "Aucune pour le moment." : {
+      "comment" : "Section des instances ajoutées automatiquement, vide pour le moment."
+    },
+    "Aucune réponse enregistrée" : {
+      "comment" : "Aperçu d'une ligne de la Bibliothèque pour une conversation dont la question n'a pas reçu de réponse."
+    },
+    "Aucune source de recherche n'a répondu. Réessaie dans un instant ; si ça continue, vérifie ta connexion." : {
+      "comment" : "Message d'erreur de recherche quand aucun service de recherche n'a répondu."
+    },
+    "Aucune source fiable pour ce type de question." : {
+      "comment" : "Message affiché quand la recherche n'a trouvé aucune source assez fiable pour répondre."
+    },
+    "Aucune source n'a répondu. Vérifie ta connexion, puis réessaie." : {
+      "comment" : "Explication de l'écran Découvrir quand aucune source d'actualité n'a répondu."
+    },
+    "Aucune vidéo trouvée" : {
+      "comment" : "État vide : la recherche de vidéos n'a rien donné."
+    },
+    "Aujourd'hui" : {
+      "comment" : "Titre de section de la Bibliothèque : conversations d'aujourd'hui (affiché en majuscules)."
+    },
+    "Autoriser" : {
+      "comment" : "LÉGAL — Bouton qui accepte l'envoi des questions au fournisseur d'IA, dans l'écran de consentement."
+    },
+    "Autoriser plusieurs modèles en mémoire" : {
+      "comment" : "Interrupteur de l'écran Modèles MLX : permet de garder plusieurs modèles d'IA locaux chargés en mémoire en même temps. « Mémoire » = mémoire vive de l'appareil."
+    },
+    "Avancé" : {
+      "comment" : "Réglages avancés de la recherche (instances SearXNG, filtre pour adultes). Sert de ligne des Réglages qui ouvre la page, et de titre de cette page. « Réglages » = les Réglages de Triva."
+    },
+    "Avant le premier envoi à un fournisseur, Triva te demande ton accord. Tu peux le retirer ici." : {
+      "comment" : "LÉGAL — Pied de l'écran d'un fournisseur : explique le consentement et sa révocation. Tutoiement voulu."
+    },
+    "Avec ce moteur, c'est %@ qui écrit les réponses. Pour ça, Triva lui envoie :" : {
+      "comment" : "LÉGAL — Introduction de la liste de ce qui est envoyé au fournisseur. « moteur » = moteur d'IA (le modèle qui écrit la réponse). L'espace réservé est le nom du fournisseur. La phrase se termine par deux-points : une liste suit."
+    },
+    "Avec ta propre clé, chaque question est payée chez le fournisseur (OpenAI, Anthropic…), ou décomptée de ton quota gratuit s'il en offre un, sur ton compte chez lui. Triva est gratuite et ne reçoit jamais d'argent. Apple Intelligence et les modèles sur l'appareil sont gratuits." : {
+      "comment" : "LÉGAL — Mention affichée au choix du moteur et dans les écrans de clés API : une clé API personnelle est payée chez le fournisseur. « clé » = clé API. Tutoiement voulu. « Apple Intelligence » ne se traduit pas."
+    },
+    "Avec une clé gratuite, Google peut utiliser ce que tu envoies pour améliorer ses produits, et des personnes peuvent le relire. N'envoie pas d'informations personnelles." : {
+      "comment" : "LÉGAL — Information du consentement propre à Gemini (Google) avec une clé API gratuite. « clé » = clé API. Tutoiement voulu."
+    },
+    "Averses de neige faibles" : {
+      "comment" : "Condition météo (code WMO 85) : averses de neige faibles (snow showers). Libellé court dans la carte météo, avec une icône."
+    },
+    "Averses de neige fortes" : {
+      "comment" : "Condition météo (code WMO 86) : averses de neige fortes (snow showers). Libellé court dans la carte météo, avec une icône."
+    },
+    "Averses de pluie faibles" : {
+      "comment" : "Condition météo (code WMO 80) : averses de pluie faibles (rain showers). Libellé court dans la carte météo, avec une icône."
+    },
+    "Averses de pluie modérées" : {
+      "comment" : "Condition météo (code WMO 81) : averses de pluie modérées (rain showers). Libellé court dans la carte météo, avec une icône."
+    },
+    "Averses de pluie violentes" : {
+      "comment" : "Condition météo (code WMO 82) : averses de pluie violentes (rain showers). Libellé court dans la carte météo, avec une icône."
+    },
+    "Avis (NOTICE)" : {
+      "comment" : "LÉGAL — Titre du bloc qui reproduit le fichier NOTICE d'une bibliothèque (obligation de la licence Apache 2.0). « NOTICE » est le nom du fichier : le garder."
+    },
+    "Basé sur la puissance de ton appareil. Tu pourras en changer à tout moment." : {
+      "comment" : "Phrase sous le titre du choix du modèle local : les modèles proposés dépendent de la puissance de l'appareil ; « en » = du modèle."
+    },
+    "Bibliothèque" : {
+      "comment" : "Nom de l'espace qui liste les conversations passées (l'historique) : destination de la barre latérale, des onglets et du menu Aller, titre de l'écran et nom de l'onglet."
+    },
+    "Bien plus fiable que les tailles inférieures" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 4B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Bon choix pour un Mac 24-32 Go" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 14B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Bon compromis sur iPhone et Mac d'entrée de gamme" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 1.7B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Bonjour" : {
+      "comment" : "Salutation au-dessus du titre de l'écran d'accueil de référence."
+    },
+    "Bonne qualité de réponse" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 8B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Brouillard" : {
+      "comment" : "Condition météo (code WMO 45) : brouillard. Libellé court dans la carte météo, avec une icône."
+    },
+    "Brouillard givrant" : {
+      "comment" : "Condition météo (code WMO 48) : brouillard qui dépose du givre (rime fog). Libellé court dans la carte météo, avec une icône."
+    },
+    "Bruine dense" : {
+      "comment" : "Condition météo (code WMO 55) : bruine dense. Libellé court dans la carte météo, avec une icône."
+    },
+    "Bruine légère" : {
+      "comment" : "Condition météo (code WMO 51) : bruine légère (fine pluie). Libellé court dans la carte météo, avec une icône."
+    },
+    "Bruine modérée" : {
+      "comment" : "Condition météo (code WMO 53) : bruine modérée. Libellé court dans la carte météo, avec une icône."
+    },
+    "Bruine verglaçante dense" : {
+      "comment" : "Condition météo (code WMO 57) : bruine verglaçante dense (freezing drizzle). Libellé court dans la carte météo, avec une icône."
+    },
+    "Bruine verglaçante légère" : {
+      "comment" : "Condition météo (code WMO 56) : bruine verglaçante légère (freezing drizzle). Libellé court dans la carte météo, avec une icône."
+    },
+    "Calcul. %@ égale %@." : {
+      "comment" : "Libellé VoiceOver de la carte calculatrice ; %1$@ = expression lue en toutes lettres, %2$@ = résultat lu en toutes lettres. « égale » = est égal à.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Calcul. %1$@ égale %2$@."
+          }
+        }
+      }
+    },
+    "Calcul. Résultat %@." : {
+      "comment" : "Libellé VoiceOver de la carte calculatrice quand l'expression est vide ; %@ = résultat lu en toutes lettres."
+    },
+    "Ce PDF est illisible ou endommagé." : {
+      "comment" : "Message d'erreur quand un PDF joint est corrompu."
+    },
+    "Ce PDF est protégé par un mot de passe. Retire la protection, puis joins-le à nouveau." : {
+      "comment" : "Message d'erreur quand un PDF joint est protégé par un mot de passe. Tutoiement voulu."
+    },
+    "Ce PDF interdit la copie de son texte : Triva ne peut pas le lire." : {
+      "comment" : "LÉGAL — Message de refus quand un PDF interdit la copie de son texte (droit d'auteur, mesure technique de protection)."
+    },
+    "Ce PDF ne contient aucun texte sélectionnable. C'est sans doute un document scanné." : {
+      "comment" : "Message d'erreur quand un PDF joint n'a pas de texte extractible (document scanné)."
+    },
+    "Ce document Word est illisible ou endommagé." : {
+      "comment" : "Message d'erreur quand un document Word (.docx) joint est corrompu."
+    },
+    "Ce document Word est protégé par un mot de passe ou dans un ancien format. Retire la protection ou enregistre-le au format .docx, puis joins-le à nouveau." : {
+      "comment" : "Message d'erreur quand un document Word joint est protégé par mot de passe ou au format ancien (.doc). Tutoiement voulu."
+    },
+    "Ce document Word est trop volumineux ou trop complexe pour être lu." : {
+      "comment" : "Message d'erreur quand un document Word joint dépasse les limites de lecture."
+    },
+    "Ce document Word ne contient aucun texte." : {
+      "comment" : "Message d'erreur quand un document Word joint n'a aucun texte (pages d'images seulement)."
+    },
+    "Ce dossier ne peut pas être supprimé d'ici." : {
+      "comment" : "Erreur affichée dans Réglages > Modèles MLX quand l'utilisateur essaie de supprimer un dossier qui n'est pas un modèle téléchargé."
+    },
+    "Ce fichier est trop volumineux : %lld Mo maximum pour un fichier texte." : {
+      "comment" : "Message d'erreur quand un fichier texte joint dépasse la taille maximale. L'espace réservé est la taille maximale en mégaoctets (nombre entier)."
+    },
+    "Ce fichier est trop volumineux pour être joint." : {
+      "comment" : "Message de refus quand un fichier dépasse la taille maximale des pièces jointes."
+    },
+    "Ce fichier est vide." : {
+      "comment" : "Message d'erreur quand un fichier joint ne contient aucun octet."
+    },
+    "Ce fichier ne contient pas de texte lisible." : {
+      "comment" : "Message d'erreur quand un fichier joint est binaire et ne contient pas de texte."
+    },
+    "Ce fournisseur a été ajouté par toi. Triva ne le connaît pas : vérifie ses conditions avant d'accepter." : {
+      "comment" : "LÉGAL — Information du consentement pour un fournisseur d'IA personnalisé, ajouté par l'utilisateur. Tutoiement voulu."
+    },
+    "Ce fournisseur ne publie pas sa liste de modèles. Saisis le nom exact du modèle." : {
+      "comment" : "Message affiché sous le menu des modèles (Réglages des clés API) : ce fournisseur n'offre pas de liste de modèles, l'utilisateur doit taper le nom du modèle."
+    },
+    "Ce modèle est en service : choisis-en un autre ou change de moteur avant de le supprimer." : {
+      "comment" : "Erreur affichée quand l'utilisateur essaie de supprimer le modèle d'IA local actuellement utilisé. « Moteur » = moteur d'IA."
+    },
+    "Ce modèle est maintenant ton choix par défaut." : {
+      "comment" : "Phrase sous le titre affiché quand un modèle d'IA local vient d'être validé."
+    },
+    "Ce n'est pas un avis médical, juridique ou financier. Pour ces sujets, demande à un professionnel." : {
+      "comment" : "LÉGAL — Écran d'information IA : la réponse ne remplace pas un professionnel. Tutoiement voulu."
+    },
+    "Ce que Triva avait partagé avec le widget ou Spotlight n'a pas pu être entièrement retiré." : {
+      "comment" : "Phrase d'un effacement incomplet : une partie de ce qui était publié dans le widget ou Spotlight reste."
+    },
+    "Ce qui reste sur ton appareil, ce qui part et vers qui" : {
+      "comment" : "LÉGAL — Sous-titre de la ligne Confidentialité des Réglages. Tutoiement voulu."
+    },
+    "Ce service de recherche ne répond pas." : {
+      "comment" : "Erreur d'un service de recherche : le service ne répond pas."
+    },
+    "Ce service ne couvre pas ce type de recherche." : {
+      "comment" : "Erreur d'un service de recherche : il ne traite pas cette catégorie de recherche (ex. articles scientifiques)."
+    },
+    "Ces réglages ne servent qu'avec le moteur « Clé API personnelle »." : {
+      "comment" : "Pied de la section des clés API dans les Réglages. « Clé API personnelle » est le nom exact d'un moteur d'IA, à traduire comme dans le titre de cette section."
+    },
+    "Cet appareil ne prend pas en charge Apple Intelligence. Choisis un autre moteur." : {
+      "comment" : "Message quand l'appareil n'est pas compatible avec Apple Intelligence. « moteur » = moteur d'IA. « Apple Intelligence » ne se traduit pas."
+    },
+    "Cette clé n'a pas accès à la liste des modèles." : {
+      "comment" : "Message affiché sous le menu des modèles (Réglages des clés API) : la clé API n'a pas le droit de lister les modèles."
+    },
+    "Cette conversation n'existe plus." : {
+      "comment" : "Message d'erreur quand la conversation à rouvrir a été supprimée."
+    },
+    "Cette image est illisible ou endommagée." : {
+      "comment" : "Message d'erreur quand une image jointe est corrompue."
+    },
+    "Cette image est trop grande (en pixels). Réduis-la, puis joins-la à nouveau." : {
+      "comment" : "Message d'erreur quand les dimensions en pixels d'une image jointe dépassent la limite. Tutoiement voulu."
+    },
+    "Cette image est trop volumineuse : %lld Mo maximum." : {
+      "comment" : "Message d'erreur quand une image jointe dépasse la taille maximale. L'espace réservé est la taille maximale en mégaoctets (nombre entier)."
+    },
+    "Cette instance est déjà dans la liste." : {
+      "comment" : "Erreur de saisie : l'instance de recherche SearXNG ajoutée est déjà dans la liste."
+    },
+    "Cette instance n'est plus dans la liste." : {
+      "comment" : "Erreur : l'instance de recherche SearXNG à retirer n'est plus dans la liste."
+    },
+    "Cette instance ne répondra que depuis ton réseau local ou ton VPN." : {
+      "comment" : "Message de la confirmation d'ajout d'une instance SearXNG dont l'adresse est locale : elle ne sera joignable que depuis le réseau local ou un VPN."
+    },
+    "Cette réponse n'a pas de source." : {
+      "comment" : "Volet des sources (iPhone Duo déplié) : la réponse montrée n'a cité aucune page web."
+    },
+    "Cette semaine" : {
+      "comment" : "Titre de section de la Bibliothèque : conversations de la semaine en cours, hors aujourd'hui (affiché en majuscules)."
+    },
+    "Change le mode de réponse de Triva : rapide, approfondie ou fiable." : {
+      "comment" : "Description de l'action Raccourcis « Choisir le mode de réponse », affichée dans l'app Raccourcis. Rapide, approfondie et fiable sont les trois modes de réponse : garder les mêmes traductions que leurs noms. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."
+    },
+    "Changer de modèle MLX" : {
+      "comment" : "Bouton qui rouvre la liste des modèles d'IA locaux (MLX) pour en choisir un autre."
+    },
+    "Changer de moteur" : {
+      "comment" : "Change de moteur d'IA (Apple Intelligence, modèle local ou clé API) en cours de conversation. Trois usages : info-bulle et libellé VoiceOver du bouton, titre de l'écran de choix, titre de la feuille de choix. « Moteur » = moteur d'IA."
+    },
+    "Chaque clé reste dans le Trousseau de cet appareil, envoyée uniquement à son fournisseur." : {
+      "comment" : "LÉGAL — Information sur les clés API : stockées dans le Trousseau (Keychain d'Apple) de l'appareil, envoyées seulement au fournisseur d'IA choisi. « clé » = clé API personnelle."
+    },
+    "Charge sur presque tous les appareils" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 0.6B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Chargement des modèles…" : {
+      "comment" : "Message pendant le chargement de la liste des modèles d'IA d'un fournisseur."
+    },
+    "Chargement en cours" : {
+      "comment" : "Libellé VoiceOver de l'indicateur de progression pendant que le fil Découvrir se recharge."
+    },
+    "Chercher dans Triva" : {
+      "comment" : "Action d'un article de l'écran Découvrir : lance dans Triva une recherche sur cet article (menu contextuel). « Triva » est le nom de l'app."
+    },
+    "Chercher dans l'historique" : {
+      "comment" : "Cherche parmi les conversations passées de Triva. Sert de nom court du raccourci Siri et Raccourcis et de nom de l'action. Verbe à l'infinitif."
+    },
+    "Choisir le mode de réponse" : {
+      "comment" : "Titre de l'action Raccourcis et Siri qui change le mode de réponse de Triva (Rapide, Approfondie ou Fiable). Verbe à l'infinitif."
+    },
+    "Choisir un autre modèle" : {
+      "comment" : "Bouton qui abandonne le modèle d'IA local en cours d'essai ou de téléchargement et revient à la liste des modèles."
+    },
+    "Choisir un modèle MLX" : {
+      "comment" : "Bouton qui ouvre la liste des modèles d'IA locaux (MLX) à télécharger et à utiliser."
+    },
+    "Choisis jusqu'à %lld documents : PDF, Word, image, texte, Markdown, CSV ou JSON." : {
+      "comment" : "Message du panneau d'ouverture de fichiers (Mac) ; %lld = nombre de documents qu'on peut encore joindre (au moins 2). PDF, Word, Markdown, CSV et JSON sont des noms de formats."
+    },
+    "Choisis ton modèle local" : {
+      "comment" : "Titre de l'écran où l'on choisit le modèle d'IA qui tourne sur l'appareil (MLX). « Modèle » = modèle d'IA."
+    },
+    "Choisis ton moteur IA" : {
+      "comment" : "Titre de l'écran d'accueil où l'on choisit le moteur d'IA (Apple Intelligence, modèle local ou clé API). « Moteur » = moteur d'IA."
+    },
+    "Choisis un document : PDF, Word, image, texte, Markdown, CSV ou JSON." : {
+      "comment" : "Message du panneau d'ouverture de fichiers (Mac) quand on peut encore joindre un seul document. PDF, Word, Markdown, CSV et JSON sont des noms de formats."
+    },
+    "Choisis un favori dans la liste." : {
+      "comment" : "Volet de droite vide (iPhone Duo déplié, Mac) tant qu'aucun favori n'est ouvert ; tutoiement."
+    },
+    "Ciel dégagé" : {
+      "comment" : "Condition météo (code WMO 0) : ciel sans nuage. Libellé court dans la carte météo, avec une icône."
+    },
+    "Clavier" : {
+      "comment" : "Mode de saisie d'une nouvelle question : on écrit au clavier."
+    },
+    "Cloud privé" : {
+      "comment" : "Option du modèle d'Apple Intelligence (libellé court, dans le sélecteur du choix du moteur) : le cloud privé d'Apple (Private Cloud Compute)."
+    },
+    "Cloud privé : plus puissant, protégé par Apple, rien n'est conservé. Sur l'appareil : marche sans Internet, rien ne quitte ton appareil." : {
+      "comment" : "Deux phrases sous le sélecteur du choix du moteur : elles comparent les options « Cloud privé » et « Sur l'appareil » du modèle d'Apple Intelligence. Les deux libellés qui précèdent les deux-points sont ceux du sélecteur."
+    },
+    "Cloud privé d'Apple" : {
+      "comment" : "Option du modèle d'Apple Intelligence (libellé complet, dans les Réglages) : le cloud privé d'Apple (Private Cloud Compute), plus puissant, où Apple ne conserve rien."
+    },
+    "Clé %@" : {
+      "comment" : "Libellé VoiceOver du champ de saisie de la clé API d'un service de recherche ; %@ = nom du service (Brave ou Tavily)."
+    },
+    "Clé API %@" : {
+      "comment" : "Libellé VoiceOver et texte indicatif du champ où l'utilisateur colle sa clé API ; %@ = nom du fournisseur d'IA (par exemple OpenAI)."
+    },
+    "Clé API personnelle" : {
+      "comment" : "Nom d'un moteur d'IA en ligne : celui qui utilise la clé API personnelle de l'utilisateur chez un fournisseur. Sert de nom de carte dans le choix du moteur, de titre de section des Réglages et de titre du badge de confidentialité du moteur. « Clé » = clé API."
+    },
+    "Clé API refusée par %@. Vérifie-la dans les Réglages." : {
+      "comment" : "Message d'erreur affiché dans la discussion : le fournisseur d'IA a refusé la clé API. %@ = nom du fournisseur (OpenAI, Groq, Mistral…) ; « Réglages » = les réglages de Triva."
+    },
+    "Clé enregistrée" : {
+      "comment" : "Indique qu'une clé API est déjà enregistrée dans le Trousseau, pour un service de recherche ou pour un fournisseur d'IA. La clé n'est jamais réaffichée."
+    },
+    "Clé invalide ou refusée par le fournisseur." : {
+      "comment" : "Erreur quand le fournisseur refuse la clé API saisie."
+    },
+    "Clé refusée par le fournisseur. Vérifie-la dans les réglages des clés." : {
+      "comment" : "Message affiché sous le menu des modèles (Réglages des clés API) : le fournisseur d'IA a refusé la clé API."
+    },
+    "Clé valide, quota atteint pour le moment." : {
+      "comment" : "Résultat d'un test de clé API de service de recherche : la clé est acceptée, mais le quota de requêtes du service est épuisé pour le moment."
+    },
+    "Clé valide." : {
+      "comment" : "Résultat d'un test de clé API de service de recherche : la clé est acceptée par le service."
+    },
+    "Clés API" : {
+      "comment" : "Titre de l'écran qui liste les fournisseurs d'IA en ligne dont l'utilisateur peut enregistrer une clé API personnelle."
+    },
+    "Clés de recherche" : {
+      "comment" : "Clés API des services de recherche web (Brave, Tavily). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. « Clé » = clé API."
+    },
+    "Colle ta clé" : {
+      "comment" : "Texte indicatif du champ où l'utilisateur colle sa clé API d'un service de recherche web."
+    },
+    "Coller" : {
+      "comment" : "Entrée du menu trombone (iPhone, iPad) : coller le contenu du presse-papiers comme pièce jointe. Verbe."
+    },
+    "Commencer" : {
+      "comment" : "Bouton qui termine l'étape « clé de recherche » du premier lancement sans ajouter de clé et ouvre l'app."
+    },
+    "Comment se forme un trou noir ?" : {
+      "comment" : "Exemple de question de culture générale sur l'écran vide ; touchée, elle est envoyée telle quelle comme question de l'utilisateur."
+    },
+    "Compare deux produits" : {
+      "comment" : "Suggestion de question sur l'écran d'accueil de référence (puce à toucher) ; tutoiement voulu."
+    },
+    "Compare les voitures électriques les plus vendues en France" : {
+      "comment" : "Exemple de question sur l'écran vide ; touchée, elle est envoyée telle quelle comme question de l'utilisateur. Garder le pays (France) ou l'adapter à la langue."
+    },
+    "Compromis : %@" : {
+      "comment" : "Libellé VoiceOver de la liste des inconvénients d'un modèle d'IA local (ce qu'il faut accepter en échange) ; %@ = inconvénients séparés par des virgules."
+    },
+    "Conditions" : {
+      "comment" : "LÉGAL — Libellé d'un lien vers les conditions d'utilisation d'une source de données ou d'un flux, dans le détail d'une licence."
+    },
+    "Conditions d'utilisation" : {
+      "comment" : "LÉGAL — Titre de la ligne qui ouvre la page des conditions d'utilisation de l'app."
+    },
+    "Conditions d'utilisation de l'API" : {
+      "comment" : "LÉGAL — Libellé d'un lien vers les conditions d'utilisation de l'API du fournisseur d'IA."
+    },
+    "Conditions inconnues" : {
+      "comment" : "Condition météo : code météo que Triva ne connaît pas. Libellé de repli. Libellé court dans la carte météo, avec une icône."
+    },
+    "Confidentialité" : {
+      "comment" : "LÉGAL — Titre de la ligne qui ouvre la page de confidentialité (politique de protection des données)."
+    },
+    "Configure au moins une clé API pour choisir un fournisseur." : {
+      "comment" : "Message affiché quand aucune clé API n'est enregistrée. « clé API » = clé personnelle chez un fournisseur d'IA. Tutoiement voulu."
+    },
+    "Configurer une clé API" : {
+      "comment" : "Bouton qui ouvre les Réglages de Triva pour enregistrer une clé API (clé personnelle d'un fournisseur d'IA)."
+    },
+    "Configuré" : {
+      "comment" : "Valeur de la ligne d'un fournisseur d'IA : une clé API est déjà enregistrée pour lui."
+    },
+    "Connexion à Perplexity impossible. Vérifie ta connexion." : {
+      "comment" : "Message d'erreur affiché dans la discussion : impossible de joindre Perplexity (réseau)."
+    },
+    "Continuer" : {
+      "comment" : "Bouton qui valide le moteur d'IA choisi au premier lancement et passe à l'étape suivante."
+    },
+    "Continuer sur mes autres appareils" : {
+      "comment" : "Interrupteur des Réglages : active Handoff (continuité d'Apple) pour reprendre la conversation sur un autre appareil de l'utilisateur."
+    },
+    "Conversation" : {
+      "comment" : "Nom commun. Trois usages : paramètre de l'action « Ouvrir une conversation » (la conversation à ouvrir), type « conversation » dans Raccourcis et Siri (une discussion passée avec Triva), titre d'un menu de la barre de menus (Mac, iPad) qui regroupe les commandes de la conversation en cours."
+    },
+    "Conversation sans titre" : {
+      "comment" : "Titre affiché dans la liste des recherches récentes du panneau de la barre des menus (Mac) quand la conversation n'a pas de titre."
+    },
+    "Conversion MLX" : {
+      "comment" : "LÉGAL — Libellé d'un lien vers la version du modèle d'IA convertie pour MLX (framework Apple), dans le détail d'une licence. « MLX » ne se traduit pas."
+    },
+    "Copier la réponse" : {
+      "comment" : "Copie la réponse de l'IA dans le presse-papiers. Deux usages : libellé VoiceOver et info-bulle du bouton, et commande du menu Édition (Mac, iPad) pour la dernière réponse de Triva."
+    },
+    "Coup d'œil" : {
+      "comment" : "Entrée de menu : aperçu rapide (Quick Look) d'un fichier joint ou d'une source web."
+    },
+    "Couvert" : {
+      "comment" : "Condition météo (code WMO 3) : ciel entièrement couvert de nuages (overcast), sans pluie. Libellé court dans la carte météo, avec une icône."
+    },
+    "Demande un peu plus de RAM" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 4B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange). RAM = mémoire vive."
+    },
+    "Dernière modification" : {
+      "comment" : "Propriété d'une conversation dans Raccourcis : la date de sa dernière modification."
+    },
+    "Dernière question dans le widget" : {
+      "comment" : "Interrupteur des Réglages : le widget de l'écran d'accueil affiche le titre de la dernière conversation."
+    },
+    "Dicter la question" : {
+      "comment" : "Démarre ou arrête la dictée vocale de la question dans la barre de saisie. Deux usages : commande de menu (Mac, iPad avec clavier, Maj-Commande-D) et libellé VoiceOver du bouton principal de la barre de saisie quand le champ est vide."
+    },
+    "Dictée terminée" : {
+      "comment" : "Annonce VoiceOver à la fin de la dictée vocale."
+    },
+    "Divertissement" : {
+      "comment" : "Nom d'un sujet d'actualité de l'écran Découvrir : cinéma, séries, musique, jeux. Aussi le texte de sa puce de filtre."
+    },
+    "Document" : {
+      "comment" : "Nom de fichier par défaut d'un document joint dont le nom est vide ou inutilisable (copie dans le coffre des pièces jointes) ; l'extension éventuelle n'est pas ajoutée ici."
+    },
+    "Document sans nom" : {
+      "comment" : "Nom affiché pour un fichier joint dont le nom est vide."
+    },
+    "Donne-moi 2 idées de sujets à approfondir sur l'espace." : {
+      "comment" : "Seconde question de démo posée au modèle d'IA local pendant le mode essai ; elle est aussi envoyée au modèle, qui répond dans la langue de la question."
+    },
+    "Données" : {
+      "comment" : "Titre de la section des Réglages qui contient le bouton « Tout effacer » : les données enregistrées par l'app (conversations, favoris)."
+    },
+    "Données météo : Open-Meteo.com (CC BY 4.0)" : {
+      "comment" : "LÉGAL — Attribution obligatoire de la licence CC BY 4.0 des données météo Open-Meteo, texte validé par Ben le 2026-11-18. Garder « Open-Meteo.com » et « CC BY 4.0 » tels quels : l'app y attache les liens."
+    },
+    "Début du document seulement" : {
+      "comment" : "Résumé court (capsule) : seul le début d'un PDF sera lu."
+    },
+    "Début du fichier seulement" : {
+      "comment" : "Résumé court (capsule) : seul le début d'un fichier non PDF sera lu."
+    },
+    "Découvrir" : {
+      "comment" : "Nom de l'espace qui propose des articles d'actualité à découvrir : destination de la barre latérale, des onglets et du menu Aller, titre de l'écran et nom de l'onglet. Nom de fonction, pas une action."
+    },
+    "Décris le problème (réponse fausse, choquante, dangereuse…). Tu peux coller la question et la réponse si tu veux : rien n'est ajouté sans toi." : {
+      "comment" : "LÉGAL — Corps de l'e-mail préparé par « Signaler un problème » : consigne à l'utilisateur. Tutoiement voulu."
+    },
+    "Déjà joint à cette conversation." : {
+      "comment" : "Message affiché quand le même fichier est déjà joint à la conversation."
+    },
+    "Délai dépassé" : {
+      "comment" : "Instance de recherche SearXNG : elle a mis trop de temps à répondre. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva."
+    },
+    "Démarre quasi instantanément" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 0.6B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Dépose pour ajouter à ta question" : {
+      "comment" : "Étiquette affichée au-dessus de la fenêtre pendant qu'on glisse un fichier, une image ou un lien dessus. Tutoiement."
+    },
+    "Dépôt" : {
+      "comment" : "LÉGAL — Libellé d'un lien vers le dépôt de code source d'une bibliothèque (GitHub), dans le détail d'une licence."
+    },
+    "Déverrouille ton %@ pour utiliser ce moteur." : {
+      "comment" : "Message affiché quand le moteur d'IA choisi ne peut pas répondre parce que l'appareil est verrouillé (par exemple une question posée à Siri écran verrouillé). « moteur » = moteur d'IA (le modèle qui répond), pas un moteur de recherche. L'espace réservé est le nom de l'appareil : iPhone, iPad ou Mac (noms de produits, jamais traduits). Tutoiement."
+    },
+    "ESSAIE" : {
+      "comment" : "Intitulé en majuscules au-dessus des suggestions de questions : invite à essayer l'une d'elles ; tutoiement voulu."
+    },
+    "Effacement en cours…" : {
+      "comment" : "Pied de la section Données pendant l'effacement des données de cet appareil."
+    },
+    "Effacement en cours… iCloud peut mettre quelques secondes à confirmer." : {
+      "comment" : "Pied de la section Données pendant l'effacement quand la synchronisation iCloud est active."
+    },
+    "Elle sera effacée de cet appareil. Ses réponses mises en favori restent dans Favoris." : {
+      "comment" : "Précision de la confirmation de suppression : « Elle » = la conversation ; « Favoris » = le nom de l'onglet des réponses mises en favori."
+    },
+    "En attente de la première synchronisation." : {
+      "comment" : "État de la synchronisation iCloud : activée, mais aucune synchronisation n'a encore eu lieu."
+    },
+    "En service" : {
+      "comment" : "Étiquette sous le nom du modèle d'IA local actuellement utilisé par l'app."
+    },
+    "Enregistrer" : {
+      "comment" : "Bouton qui valide la clé API saisie auprès du fournisseur d'IA, puis l'enregistre dans le Trousseau."
+    },
+    "Enregistrée le %@" : {
+      "comment" : "Sous la question d'un favori ; %@ = date d'enregistrement en toutes lettres (par exemple « 14 novembre 2026 »). « Enregistrée » s'accorde avec la réponse (féminin)."
+    },
+    "Entre une clé API avant d'enregistrer." : {
+      "comment" : "Erreur affichée quand le champ de la clé API est vide au moment d'enregistrer. Tutoiement voulu."
+    },
+    "Envoi autorisé" : {
+      "comment" : "LÉGAL — Statut affiché dans l'écran d'un fournisseur quand l'utilisateur a accepté l'envoi de ses questions."
+    },
+    "Envoyer" : {
+      "comment" : "Libellé VoiceOver du bouton principal de la barre de saisie : envoie la question. Verbe."
+    },
+    "Envoyer tes questions à %@ ?" : {
+      "comment" : "LÉGAL — Titre de l'écran de consentement avant l'envoi des questions à un fournisseur d'IA en ligne. L'espace réservé est le nom du fournisseur, parfois suivi de son adresse entre parenthèses. Tutoiement voulu."
+    },
+    "Envoyé au cloud privé d'Apple, rien n'y est conservé" : {
+      "comment" : "Légende du badge de confidentialité du cloud privé d'Apple : la demande part chez Apple, qui ne conserve rien."
+    },
+    "Envoyé directement à ton fournisseur — jamais à un serveur Triva" : {
+      "comment" : "Légende du badge de confidentialité du moteur d'IA en ligne : les données partent de l'appareil vers le fournisseur choisi par l'utilisateur ; Triva n'a aucun serveur."
+    },
+    "Envoyée directement à %@ — jamais à un serveur Triva." : {
+      "comment" : "Phrase sous le titre de l'écran de saisie d'une clé API ; %@ = nom du fournisseur d'IA (par exemple OpenAI). « Envoyée » se rapporte à la clé API ; Triva n'a aucun serveur."
+    },
+    "Erreur : %@" : {
+      "comment" : "Annonce VoiceOver ou bandeau d'erreur ; %@ = explication de l'erreur, déjà traduite. Quatre usages : échec de validation d'une clé API, erreur de validation, erreur à l'ajout d'une instance SearXNG, bandeau d'erreur sous la conversation."
+    },
+    "Erreur HTTP %lld" : {
+      "comment" : "Motif d'échec du test d'une instance de recherche SearXNG. L'espace réservé est un code HTTP (ex. 500)."
+    },
+    "Erreur du serveur" : {
+      "comment" : "État d'une instance de recherche dans les Réglages de Triva : le serveur a renvoyé une erreur."
+    },
+    "Essaie" : {
+      "comment" : "Titre de section au-dessus des exemples de questions ; verbe à l'impératif (tutoiement), affiché en majuscules."
+    },
+    "Explique en une phrase simple ce qu'est la photosynthèse." : {
+      "comment" : "Première question de démo posée au modèle d'IA local pendant le mode essai ; elle est aussi envoyée au modèle, qui répond dans la langue de la question."
+    },
+    "Explique-moi un concept" : {
+      "comment" : "Suggestion de question sur l'écran d'accueil de référence (puce à toucher) ; tutoiement voulu."
+    },
+    "Facultatif. Ta clé reste dans le Trousseau de cet appareil et ne part que vers ce service. Chaque test consomme une requête de ton quota." : {
+      "comment" : "Pied de l'écran des clés de recherche. « Trousseau » = le Trousseau d'accès d'Apple (Keychain), à traduire par le nom officiel d'Apple dans la langue. « Clé » = clé API."
+    },
+    "Facultatif. Tu peux passer cette étape." : {
+      "comment" : "Phrase sous le titre de l'étape « clé de recherche » du premier lancement : l'étape n'est pas obligatoire."
+    },
+    "Favori" : {
+      "comment" : "Titre de l'écran de détail d'une réponse mise en favori (nom)."
+    },
+    "Favori introuvable" : {
+      "comment" : "Titre du détail d'un favori qui n'existe plus."
+    },
+    "Favoris" : {
+      "comment" : "Nom de l'espace qui liste les réponses que l'utilisateur a marquées d'une étoile : destination de la barre latérale, des onglets et du menu Aller, titre de l'écran et nom de l'onglet."
+    },
+    "Fermer" : {
+      "comment" : "Bouton qui ferme un écran ou une feuille sans rien modifier : écran des clés API, feuille de choix du modèle local (Mac), visionneuse d'images, feuille ouverte. Verbe à l'infinitif."
+    },
+    "Fermer le clavier" : {
+      "comment" : "Libellé VoiceOver du bouton qui ferme le clavier sans envoyer le brouillon."
+    },
+    "Fiable" : {
+      "comment" : "Nom d'un mode de réponse (sélecteur de mode) : réponse limitée aux sources les plus vérifiables. Adjectif. Cité aussi dans le texte du bandeau hors connexion : garder la même traduction."
+    },
+    "Fichier joint : %@" : {
+      "comment" : "Fin du libellé VoiceOver d'une question accompagnée d'un seul fichier ; %@ = nom du fichier joint."
+    },
+    "Fichiers joints : %@" : {
+      "comment" : "Fin du libellé VoiceOver d'une question accompagnée de plusieurs fichiers ; %@ = noms des fichiers joints, séparés par des virgules."
+    },
+    "Fichiers, photos ou contenu copié." : {
+      "comment" : "Indication VoiceOver du menu trombone : ce qu'on peut joindre."
+    },
+    "Fichiers…" : {
+      "comment" : "Entrée du menu trombone (iPhone, iPad) : choisir un fichier dans l'app Fichiers."
+    },
+    "Filtrer les contenus pour adultes" : {
+      "comment" : "Interrupteur des réglages avancés : masque les contenus pour adultes dans les recherches web (filtre « SafeSearch »)."
+    },
+    "Fin du document non lue" : {
+      "comment" : "Résumé court (capsule) : la fin d'un PDF n'a pas été lue (coupé au milieu de sa dernière page)."
+    },
+    "Finance" : {
+      "comment" : "Nom d'un sujet d'actualité de l'écran Découvrir : économie et argent. Aussi le texte de sa puce de filtre."
+    },
+    "Flux de Découvrir" : {
+      "comment" : "LÉGAL — Titre d'une section de l'écran des licences : flux d'articles de l'onglet « Découvrir » (nom d'onglet, à traduire comme l'onglet)."
+    },
+    "Flux publics" : {
+      "comment" : "LÉGAL — Résumé de licence d'un flux d'articles sans licence précise : flux publics (RSS). Écran des licences."
+    },
+    "Format JSON refusé (403)" : {
+      "comment" : "État d'une instance de recherche dans les Réglages de Triva : le serveur refuse de répondre au format JSON (code HTTP 403)."
+    },
+    "Fournisseur et modèle" : {
+      "comment" : "Choix du fournisseur d'IA en ligne et du modèle à utiliser avec la clé API (moteur « Clé API personnelle »). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran."
+    },
+    "Fournisseur personnalisé" : {
+      "comment" : "Fournisseur d'IA qui n'est pas dans la liste : « personnalisé » = ajouté par l'utilisateur. Sert de bouton qui ouvre le formulaire d'ajout et de titre de la feuille d'ajout."
+    },
+    "Garde au moins une instance : la recherche en a besoin." : {
+      "comment" : "Erreur : il est impossible de retirer la dernière instance de recherche SearXNG. Tutoiement voulu."
+    },
+    "Glisser la réponse vers une autre app" : {
+      "comment" : "Libellé VoiceOver et infobulle de la poignée qui permet de glisser la réponse de l'IA vers une autre app (iPad et Mac)."
+    },
+    "Grains de neige" : {
+      "comment" : "Condition météo (code WMO 77) : grains de neige (snow grains), de très petits grains de glace. Libellé court dans la carte météo, avec une icône."
+    },
+    "Gratuit, sur l'appareil. Nécessite un appareil compatible avec Apple Intelligence activé." : {
+      "comment" : "Description de la carte « Apple Intelligence » dans le choix du moteur d'IA : gratuit, tourne sur l'appareil, demande un appareil compatible. « Apple Intelligence » est un nom propre."
+    },
+    "Gratuit, sur l'appareil. Un modèle adapté à la puissance de ton appareil te sera proposé au choix." : {
+      "comment" : "Description de la carte « Modèle local (MLX) » dans le choix du moteur d'IA : gratuit, tourne sur l'appareil ; l'app propose ensuite un modèle selon la puissance de l'appareil."
+    },
+    "Gratuit. Nécessite un appareil compatible avec Apple Intelligence activé." : {
+      "comment" : "Description de la carte « Apple Intelligence » dans le choix du moteur d'IA quand le cloud privé d'Apple est proposé : gratuit, demande un appareil compatible. « Apple Intelligence » est un nom propre."
+    },
+    "Généralement dégagé" : {
+      "comment" : "Condition météo (code WMO 1) : ciel le plus souvent dégagé, quelques nuages passagers. Libellé court dans la carte météo, avec une icône."
+    },
+    "Génération de la réponse en cours" : {
+      "comment" : "Libellé VoiceOver de l'indicateur de progression pendant que l'IA rédige la réponse, y compris celle du modèle d'IA local à une question de démo."
+    },
+    "Générée par IA, peut se tromper. Vérifie les sources." : {
+      "comment" : "LÉGAL — Version courte de l'avertissement sous chaque réponse, quand la place manque. IA = intelligence artificielle."
+    },
+    "Gérer les clés API" : {
+      "comment" : "Bouton des Réglages qui ouvre la feuille où l'utilisateur enregistre ses clés API personnelles (clés des fournisseurs d'IA en ligne)."
+    },
+    "Historique dans Spotlight" : {
+      "comment" : "Interrupteur des Réglages : publie les conversations dans la recherche Spotlight du système. Spotlight est le nom d'Apple."
+    },
+    "Hors connexion" : {
+      "comment" : "Titre de l'écran Découvrir quand l'appareil n'a pas de connexion Internet."
+    },
+    "Hors connexion : la météo a besoin d'Internet. Relance ta question au retour de la connexion." : {
+      "comment" : "Bandeau affiché hors connexion quand la question porte sur la météo."
+    },
+    "Hors connexion : le mode Fiable ne répond qu'avec des sources. Relance ta question au retour de la connexion, ou réponds sans source en mode Rapide." : {
+      "comment" : "Bandeau affiché hors connexion en mode de réponse Fiable. « Fiable » et « Rapide » sont les noms de deux modes de réponse : même traduction que les noms de ces modes (sélecteur de mode)."
+    },
+    "Hors connexion : le modèle local n'est pas disponible sans Internet." : {
+      "comment" : "Ligne d'état de l'écran de recherche hors connexion quand le modèle local (MLX) n'est pas téléchargé."
+    },
+    "Hors connexion : le modèle local n'est pas disponible sur cet appareil sans Internet (téléchargement absent ou incomplet). Reconnecte-toi pour le télécharger, ou change de moteur dans les Réglages." : {
+      "comment" : "Bandeau affiché hors connexion quand le modèle local (MLX) n'est pas entièrement téléchargé. « moteur » = moteur d'IA. « les Réglages » = l'écran de réglages de Triva."
+    },
+    "Hors connexion : le modèle répond sans recherche, donc sans source." : {
+      "comment" : "Ligne d'état de l'écran de recherche quand l'appareil est hors connexion et que le modèle sur l'appareil répond sans recherche web."
+    },
+    "Hors connexion : ton fournisseur a besoin d'Internet pour répondre." : {
+      "comment" : "Ligne d'état de l'écran de recherche hors connexion quand le moteur est un fournisseur d'IA en ligne. Tutoiement voulu."
+    },
+    "Hors connexion : ton fournisseur ne peut pas répondre sans Internet. Relance ta question au retour de la connexion." : {
+      "comment" : "Bandeau affiché hors connexion quand le moteur est un fournisseur d'IA en ligne (clé API personnelle). Tutoiement voulu."
+    },
+    "Hors connexion, sans source" : {
+      "comment" : "Mention sous une réponse donnée sans connexion Internet : l'IA a répondu de mémoire, sans source."
+    },
+    "Hors connexion." : {
+      "comment" : "Début de l'avertissement de l'écran Découvrir : l'appareil n'a pas de connexion Internet, les articles affichés sont anciens."
+    },
+    "Il a été retiré des favoris." : {
+      "comment" : "Précision sous « Favori introuvable » : « Il » = le favori."
+    },
+    "Image collée" : {
+      "comment" : "Début du nom donné à une image collée depuis le presse-papiers, suivi de la date et de l'heure, par exemple « Image collée 2026-11-18 14.32.05.png ». Pas de deux-points ni de barre oblique."
+    },
+    "Image indisponible" : {
+      "comment" : "Texte affiché à la place d'une image de résultat qui n'a pas pu être chargée."
+    },
+    "Image précédente" : {
+      "comment" : "Affiche l'image d'avant dans la visionneuse d'images. Deux usages : bouton à icône seule (Mac) et commande de menu avec la touche flèche gauche."
+    },
+    "Image suivante" : {
+      "comment" : "Affiche l'image d'après dans la visionneuse d'images. Deux usages : bouton à icône seule (Mac) et commande de menu avec la touche flèche droite."
+    },
+    "Images" : {
+      "comment" : "Titre de la section des images dans une réponse (affiché en majuscules)."
+    },
+    "Impossible d'accéder au trousseau de l'appareil." : {
+      "comment" : "Message d'erreur quand le trousseau (Keychain) de l'appareil refuse l'accès à la clé de recherche."
+    },
+    "Impossible d'enregistrer dans l'historique." : {
+      "comment" : "Message d'erreur affiché dans la discussion : l'écriture dans l'historique des conversations a échoué."
+    },
+    "Impossible d'ouvrir ce fichier. Vérifie qu'il est disponible sur l'appareil, puis réessaie." : {
+      "comment" : "Message d'erreur quand un fichier joint ne peut pas être ouvert. Tutoiement voulu."
+    },
+    "Impossible d'ouvrir les fichiers choisis. Réessaie." : {
+      "comment" : "Message d'erreur quand le sélecteur de fichiers échoue."
+    },
+    "Impossible d'ouvrir tes conversations enregistrées" : {
+      "comment" : "Titre de l'écran d'erreur affiché quand la base locale des conversations ne peut pas être ouverte."
+    },
+    "Impossible de décoder le texte de ce fichier." : {
+      "comment" : "Message d'erreur quand l'encodage du texte d'un fichier joint n'est pas reconnu."
+    },
+    "Impossible de joindre %@. Vérifie ta connexion et réessaie." : {
+      "comment" : "Message d'erreur affiché dans la discussion : impossible de joindre le fournisseur d'IA (réseau). %@ = nom du fournisseur (OpenAI, Groq, Mistral…)."
+    },
+    "Impossible de joindre le fournisseur. Vérifie ta connexion." : {
+      "comment" : "Message affiché sous le menu des modèles (Réglages des clés API) : impossible de joindre le fournisseur (réseau)."
+    },
+    "Impossible de lire ce fichier." : {
+      "comment" : "Message d'erreur quand un fichier joint, déposé ou collé ne peut pas être lu."
+    },
+    "Impossible de lire l'historique." : {
+      "comment" : "Message d'erreur : la lecture de l'historique des conversations a échoué. Affiché dans la discussion et dans la Bibliothèque."
+    },
+    "Impossible de lire la clé API Perplexity dans le trousseau." : {
+      "comment" : "Message d'erreur affiché dans la discussion : la clé API Perplexity est illisible dans le trousseau (Keychain) de l'appareil."
+    },
+    "Impossible de lire la liste des licences. Elle est aussi publiée sur la page Licences du site de Triva." : {
+      "comment" : "LÉGAL — Explication affichée quand la liste des licences ne peut pas être lue : elle existe aussi sur le site web de Triva, page « Licences »."
+    },
+    "Impossible de lire les favoris." : {
+      "comment" : "Message d'erreur : la lecture de la liste des favoris a échoué. Affiché à l'écran et dans les Favoris."
+    },
+    "Impossible de modifier les favoris." : {
+      "comment" : "Message d'erreur : l'écriture dans les favoris a échoué (par exemple le retrait d'un favori)."
+    },
+    "Impossible de supprimer cette conversation." : {
+      "comment" : "Message d'erreur affiché quand la suppression d'une conversation de la Bibliothèque a échoué."
+    },
+    "Impossible de vérifier la clé pour l'instant. %@" : {
+      "comment" : "Erreur de vérification d'une clé API (réseau coupé, par exemple). L'espace réservé est une explication courte déjà traduite, ajoutée à la fin."
+    },
+    "Inclus par : %@." : {
+      "comment" : "LÉGAL — Note d'une bibliothèque dans l'écran des licences : elle est apportée par une autre. L'espace réservé est le nom de cette autre bibliothèque."
+    },
+    "Indique l'adresse de base de l'instance, sans « ? » ni « # »." : {
+      "comment" : "Erreur de saisie d'une instance de recherche SearXNG : l'adresse ne doit pas contenir de paramètres. Les symboles ? et # sont entre guillemets : adapter les guillemets à la langue. Tutoiement voulu."
+    },
+    "Indisponible dans cet environnement" : {
+      "comment" : "Titre affiché quand le modèle d'IA local ne peut pas tourner dans l'environnement actuel (le Simulateur Xcode, sans vrai GPU) ; rien n'a été téléchargé."
+    },
+    "Injoignable" : {
+      "comment" : "Instance de recherche SearXNG : le serveur ne répond pas (réseau). Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva."
+    },
+    "Instances SearXNG" : {
+      "comment" : "Titre de l'écran qui gère les instances SearXNG (serveurs de recherche web publics ou personnels) utilisées par Triva. SearXNG est un nom propre."
+    },
+    "Instances publiques vérifiées, tirées de l'annuaire searx.space. Elles sont essayées après les autres." : {
+      "comment" : "Pied de la section des instances SearXNG ajoutées automatiquement : serveurs publics vérifiés de l'annuaire searx.space, essayés après les instances de l'utilisateur et celles par défaut."
+    },
+    "Intégrations" : {
+      "comment" : "Titre de la section des Réglages sur ce que Triva montre en dehors de l'app (Spotlight, widget, activité en direct, Handoff, Raccourcis)."
+    },
+    "J'ai compris" : {
+      "comment" : "Bouton de l'écran d'information IA pour continuer (« j'ai compris »). IA = intelligence artificielle."
+    },
+    "J'écoute" : {
+      "comment" : "Valeur VoiceOver du bouton de dictée pendant que l'app écoute (l'app parle d'elle-même, « j'écoute »)."
+    },
+    "Je n'ai rien entendu." : {
+      "comment" : "Message sous la barre de saisie quand la dictée s'est arrêtée sans avoir entendu de parole. C'est l'app qui parle (« je »)."
+    },
+    "Je t'écoute…" : {
+      "comment" : "Texte indicatif du champ de saisie pendant que l'app écoute la dictée ; tutoiement voulu."
+    },
+    "Joindre" : {
+      "comment" : "Verbe. Bouton de confirmation du panneau d'ouverture de fichiers (Mac) et libellé VoiceOver du menu trombone : joindre un fichier, une photo ou un contenu copié à la question."
+    },
+    "Joindre des fichiers…" : {
+      "comment" : "Menu Fichier (Mac, iPad) : ouvre le choix de fichiers à joindre à la question. Les points de suspension annoncent qu'un écran s'ouvre."
+    },
+    "Joindre un fichier" : {
+      "comment" : "Libellé VoiceOver du bouton trombone qui permet de joindre un fichier à la question."
+    },
+    "Joindre un fichier : PDF, Word, image, texte, Markdown, CSV ou JSON" : {
+      "comment" : "Infobulle (Mac) du bouton trombone : action puis liste des types de fichiers acceptés. PDF, Word, Markdown, CSV et JSON sont des noms de formats."
+    },
+    "L'actualité a besoin d'Internet. Elle s'affichera au retour de la connexion." : {
+      "comment" : "Explication de l'écran Découvrir quand l'appareil est hors connexion."
+    },
+    "L'effacement a bien eu lieu sur cet appareil, mais iCloud ne l'a pas encore reçu. Il partira dès que la connexion revient." : {
+      "comment" : "Phrase d'un effacement incomplet : l'effacement n'est pas encore parti vers iCloud (pas de connexion) et sera envoyé plus tard."
+    },
+    "L'envoi part directement de ton appareil vers %@, avec ta clé. Triva n'a pas de serveur : ces données ne passent jamais par Triva et Triva ne les voit pas." : {
+      "comment" : "LÉGAL — Information du consentement : l'envoi va directement de l'appareil au fournisseur, sans serveur Triva. L'espace réservé est le nom du fournisseur. « clé » = clé API. Tutoiement voulu."
+    },
+    "L'historique de Triva n'est pas lisible pour le moment." : {
+      "comment" : "Message d'erreur de Raccourcis et de Siri : la liste des conversations passées de Triva ne peut pas être lue (base locale indisponible). « Triva » est le nom de l'app : ne pas le traduire."
+    },
+    "L'instance doit accepter le format JSON. Tes instances sont essayées avant celles par défaut." : {
+      "comment" : "Pied de la section d'ajout d'une instance SearXNG : l'instance doit répondre en JSON ; les instances de l'utilisateur passent avant celles fournies avec l'app."
+    },
+    "La clé de recherche a été refusée." : {
+      "comment" : "Erreur d'un service de recherche : le service a refusé la clé API."
+    },
+    "La clé est valide, mais le Trousseau n'a pas pu l'enregistrer. Réessaie." : {
+      "comment" : "Erreur : la clé API est valide mais le Trousseau (Keychain d'Apple) n'a pas pu la stocker. Tutoiement voulu."
+    },
+    "La clé n'a pas pu être supprimée du Trousseau : elle y est toujours. Réessaie." : {
+      "comment" : "Erreur : la clé API n'a pas pu être supprimée du Trousseau (Keychain d'Apple). Tutoiement voulu."
+    },
+    "La clé n'a pas pu être supprimée du Trousseau, le fournisseur est conservé. Réessaie." : {
+      "comment" : "Erreur : la clé API d'un fournisseur d'IA personnalisé n'a pas pu être supprimée du Trousseau (Keychain d'Apple), donc le fournisseur reste dans la liste. Tutoiement voulu."
+    },
+    "La conversation et ses sources sont trop longues pour %@. Commence une nouvelle conversation ou choisis un autre modèle dans les Réglages." : {
+      "comment" : "Message d'erreur affiché dans la discussion : la conversation dépasse la taille que le modèle peut traiter. %@ = nom du fournisseur d'IA ; « Réglages » = les réglages de Triva."
+    },
+    "La conversation et ses sources sont trop longues pour Apple Intelligence. Commence une nouvelle conversation ou choisis un autre moteur dans les Réglages." : {
+      "comment" : "Message d'erreur affiché dans la discussion : la conversation et ses sources dépassent la taille que peut traiter Apple Intelligence. « moteur » = moteur d'IA ; « Réglages » = les réglages de Triva."
+    },
+    "La copie enregistrée sera effacée de cet appareil. La conversation d'origine n'est pas modifiée." : {
+      "comment" : "Précision de la confirmation de retrait d'un favori : le favori est une copie de la réponse ; la conversation d'où elle vient reste intacte."
+    },
+    "La dictée n'a pas pu démarrer. Réessaie." : {
+      "comment" : "Message sous la barre de saisie quand la dictée a échoué pour une raison inconnue. « Dictée » = saisie du texte à la voix."
+    },
+    "La dictée n'est pas disponible dans la langue de ton appareil." : {
+      "comment" : "Message sous la barre de saisie quand la dictée est impossible : la reconnaissance vocale d'Apple ne gère pas la langue de l'appareil. « Dictée » = saisie du texte à la voix."
+    },
+    "La dictée écrit ta question dans la barre de saisie sans l'envoyer. La lecture se fait sur ton appareil, avec la voix choisie dans les réglages de ton appareil." : {
+      "comment" : "Pied de la section Voix des Réglages. « Les réglages de ton appareil » = l'app Réglages (ou Réglages Système sur Mac) du système, pas ceux de Triva."
+    },
+    "La discussion n'a pas pu arriver depuis l'autre appareil. Seul le texte de ta question a été repris." : {
+      "comment" : "Bandeau d'information après un Handoff (continuité entre appareils) : la conversation n'a pas pu être transférée depuis l'autre appareil de l'utilisateur, seul le texte de sa question est repris. « discussion » = la conversation avec Triva. Deux phrases, tutoiement."
+    },
+    "La fin de ce document ne sera pas utilisée pour répondre." : {
+      "comment" : "Phrase complète (VoiceOver, infobulle) : la fin d'un PDF n'a pas été lue."
+    },
+    "La limite de recherches de ce service est atteinte pour le moment." : {
+      "comment" : "Erreur d'un service de recherche : limite de requêtes atteinte."
+    },
+    "La liste de modèles de ce fournisseur est dans un format inconnu. Saisis le nom exact du modèle." : {
+      "comment" : "Message affiché sous le menu des modèles (Réglages des clés API) : la liste de modèles reçue est dans un format inconnu, l'utilisateur doit taper le nom du modèle."
+    },
+    "La liste par défaut n'a pas pu être chargée." : {
+      "comment" : "Avertissement en tête de l'écran des instances SearXNG : la liste d'instances de recherche fournie avec l'app n'a pas pu être lue."
+    },
+    "La recherche a été interrompue." : {
+      "comment" : "Message d'erreur de Siri et Raccourcis : la recherche s'est arrêtée avant la fin."
+    },
+    "La recherche d'images a échoué" : {
+      "comment" : "Message d'erreur : la recherche d'images n'a pas abouti."
+    },
+    "La recherche de vidéos a échoué" : {
+      "comment" : "Message d'erreur : la recherche de vidéos n'a pas abouti."
+    },
+    "La recherche n'a pas abouti. Réessaie." : {
+      "comment" : "Message d'erreur de Siri et Raccourcis : la recherche a échoué sans cause précise. Tutoiement."
+    },
+    "La réponse complète est dans Triva." : {
+      "comment" : "Phrase dite par Siri après un extrait de réponse coupé : la réponse entière est dans l'app Triva. Lue à voix haute, phrase complète, avec le point."
+    },
+    "La réponse de Perplexity est illisible. Réessaie." : {
+      "comment" : "Message d'erreur affiché dans la discussion : la réponse reçue de Perplexity n'a pas pu être lue."
+    },
+    "La réponse du service de recherche est illisible." : {
+      "comment" : "Erreur d'un service de recherche : réponse illisible ou au format inattendu."
+    },
+    "La réponse n'est lue que si tu as dicté ta question, et jamais quand VoiceOver est actif." : {
+      "comment" : "Explication sous l'interrupteur de lecture automatique des réponses. VoiceOver est le lecteur d'écran d'Apple (nom officiel)."
+    },
+    "La suppression a échoué. Réessaie." : {
+      "comment" : "Erreur affichée quand la suppression d'un modèle d'IA local échoue."
+    },
+    "La synchronisation a rencontré un problème. Tes données restent sur cet appareil." : {
+      "comment" : "État de la synchronisation iCloud : une erreur est survenue. Tutoiement voulu."
+    },
+    "La synchronisation iCloud n'est pas disponible dans cette version de Triva." : {
+      "comment" : "Message : la synchronisation iCloud n'est pas disponible dans cette version de l'app."
+    },
+    "Latence perceptible sur du matériel plus modeste" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 14B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange)."
+    },
+    "Latence sensible même sur du matériel haut de gamme" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 32B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange)."
+    },
+    "Le badge du moteur indique toujours quel moteur d'IA répond et si ta question est envoyée à une IA en ligne." : {
+      "comment" : "LÉGAL — Écran d'information IA : explique le badge. « moteur » = moteur d'IA (le modèle qui écrit la réponse), pas un moteur de recherche."
+    },
+    "Le bouton s'active au retour de la connexion." : {
+      "comment" : "Précision sous le bouton « Relancer ma question » quand il est grisé : l'appareil est encore hors connexion."
+    },
+    "Le dossier des modèles n'a pas pu être lu." : {
+      "comment" : "Erreur affichée dans Réglages > Modèles MLX quand la liste des modèles d'IA locaux téléchargés ne peut pas être lue sur l'appareil."
+    },
+    "Le fichier partagé n'a pas pu être copié dans Triva (place insuffisante ?). Partage-le de nouveau." : {
+      "comment" : "Information sous la barre de saisie : un fichier partagé depuis une autre app n'a pas pu être enregistré dans Triva. Tutoiement."
+    },
+    "Le fournisseur IA n'a pas pu répondre. Réessaie dans un instant ; si ça continue, vérifie ta clé API dans les Réglages." : {
+      "comment" : "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système. « clé API » = clé personnelle d'un fournisseur d'IA."
+    },
+    "Le fournisseur choisi n'est plus disponible. Vérifie tes Réglages." : {
+      "comment" : "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système."
+    },
+    "Le fournisseur et sa clé API seront effacés de cet appareil." : {
+      "comment" : "Message de la confirmation de suppression d'un fournisseur d'IA personnalisé. « clé API » = clé personnelle chez le fournisseur."
+    },
+    "Le fournisseur et sa clé API seront effacés de cet appareil. Il est utilisé en ce moment : tu devras en choisir un autre." : {
+      "comment" : "Message de la confirmation de suppression d'un fournisseur d'IA personnalisé qui est actuellement choisi. « clé API » = clé personnelle chez le fournisseur. Tutoiement voulu."
+    },
+    "Le fournisseur met trop de temps à répondre." : {
+      "comment" : "Message affiché sous le menu des modèles (Réglages des clés API) : le fournisseur a dépassé le délai de réponse."
+    },
+    "Le fournisseur ne répond pas correctement pour le moment." : {
+      "comment" : "Message affiché sous le menu des modèles (Réglages des clés API) : le serveur du fournisseur est en panne."
+    },
+    "Le micro est bloqué sur cet appareil." : {
+      "comment" : "Message sous la barre de saisie quand la dictée est impossible : le micro est interdit par une restriction de l'appareil (contrôle parental, profil de gestion)."
+    },
+    "Le micro est utilisé par une autre app." : {
+      "comment" : "Message sous la barre de saisie quand la dictée est impossible : une autre application utilise déjà le micro (appel, enregistrement)."
+    },
+    "Le modèle Apple Intelligence est en cours de téléchargement. Réessaie dans quelques minutes." : {
+      "comment" : "Message quand le modèle Apple Intelligence n'est pas encore téléchargé par le système."
+    },
+    "Le modèle de ton appareil ne peut pas tourner en arrière-plan. Ouvre Triva et réessaie." : {
+      "comment" : "Message d'erreur (Siri, Raccourcis, discussion) : le modèle d'IA local ne peut pas démarrer en arrière-plan. Tutoiement."
+    },
+    "Le modèle en service ne peut pas être supprimé : choisis-en un autre ou change de moteur d'abord." : {
+      "comment" : "Pied de la liste des modèles d'IA locaux : explique pourquoi le modèle utilisé n'a pas de bouton de suppression. « Moteur » = moteur d'IA."
+    },
+    "Le modèle local choisi n'est plus disponible. Choisis-en un autre dans les Réglages." : {
+      "comment" : "Message d'erreur affiché sous la conversation. « Réglages » = l'écran de réglages de Triva, pas l'app Réglages du système."
+    },
+    "Le modèle local est déjà utilisé. Ta question part juste après." : {
+      "comment" : "Ligne d'état sous le champ de question : le modèle d'IA local (MLX) est occupé par une autre fenêtre, Siri ou Raccourcis ; la question est mise en file et part ensuite."
+    },
+    "Le modèle local n'a pas pu répondre. Si la conversation est longue, commence-en une nouvelle." : {
+      "comment" : "Message d'erreur affiché sous la conversation."
+    },
+    "Le moteur IA n'a renvoyé aucune réponse. Réessaie." : {
+      "comment" : "Message d'erreur affiché sous la conversation. « moteur » = moteur d'IA (Apple Intelligence, modèle local ou clé API)."
+    },
+    "Le plus puissant. Tes questions lui sont envoyées directement ; ta clé reste dans le Trousseau de cet appareil." : {
+      "comment" : "Description de la carte « Clé API personnelle » dans le choix du moteur d'IA : les questions partent directement chez le fournisseur choisi, la clé reste dans le Trousseau (Keychain) de l'appareil. L'espace avant « ; » est insécable (typographie française) : à retirer dans les autres langues."
+    },
+    "Le reste a été effacé." : {
+      "comment" : "Phrase d'un effacement incomplet, après la liste de ce qui n'a pas pu être effacé : tout le reste l'a été."
+    },
+    "Le service de recherche a mis trop de temps à répondre." : {
+      "comment" : "Erreur d'un service de recherche : délai dépassé."
+    },
+    "Le texte de l'image est lu sur l'appareil ; l'image n'est jamais envoyée." : {
+      "comment" : "Indication VoiceOver de l'entrée Photothèque : la reconnaissance du texte de l'image se fait localement sur l'appareil et l'image n'est jamais envoyée."
+    },
+    "Le titre et la date de tes conversations se retrouvent dans Spotlight. Jamais le texte des réponses." : {
+      "comment" : "Explication sous l'interrupteur Spotlight : seuls le titre et la date sont publiés, jamais les réponses."
+    },
+    "Le téléchargement a échoué" : {
+      "comment" : "Titre affiché quand le téléchargement d'un modèle d'IA local a échoué."
+    },
+    "Le téléchargement du modèle local a échoué. Vérifie ta connexion et réessaie." : {
+      "comment" : "Message d'erreur affiché sous la conversation."
+    },
+    "Le widget affiche le titre de ta dernière conversation. Éteint, rien de ta question n'est partagé avec lui." : {
+      "comment" : "Explication sous l'interrupteur du widget. « Éteint » = interrupteur désactivé."
+    },
+    "Lecture d'une source" : {
+      "comment" : "Étape de progression : Triva lit une seule page web."
+    },
+    "Lecture de %lld sources" : {
+      "comment" : "Étape de progression : Triva lit plusieurs pages web. %lld est le nombre de sources (au moins 2)."
+    },
+    "Lecture impossible" : {
+      "comment" : "Titre affiché quand la liste des modèles d'IA locaux téléchargés ne peut pas être lue."
+    },
+    "Lecture…" : {
+      "comment" : "LÉGAL — Mention affichée pendant que Triva lit une page à la demande de l'utilisateur."
+    },
+    "Les articles appartiennent à leurs auteurs." : {
+      "comment" : "LÉGAL — Phrase sous la liste des flux de l'onglet « Découvrir » dans l'écran des licences."
+    },
+    "Les copies temporaires de tes fichiers joints n'ont pas pu être toutes effacées." : {
+      "comment" : "Phrase d'un effacement incomplet : des copies temporaires de fichiers joints à des questions sont restées sur l'appareil."
+    },
+    "Les données du navigateur intégré n'ont pas pu être effacées : Safari n'a pas répondu." : {
+      "comment" : "Phrase d'un effacement incomplet : le navigateur intégré à l'app (basé sur Safari) n'a pas répondu, ses données restent."
+    },
+    "Les garde-fous d'Apple Intelligence ont bloqué cette réponse. Reformule ta question ou choisis un autre moteur dans les Réglages." : {
+      "comment" : "Message d'erreur affiché dans la discussion : les filtres de sécurité d'Apple Intelligence ont bloqué la réponse. « moteur » = moteur d'IA ; « Réglages » = les réglages de Triva."
+    },
+    "Les modèles MLX que tu télécharges apparaissent ici, avec la place qu'ils occupent." : {
+      "comment" : "Explication affichée quand aucun modèle d'IA local (MLX) n'est téléchargé : où les modèles apparaîtront."
+    },
+    "Les modèles locaux (MLX) ne fonctionnent pas sur le Simulateur — teste sur un appareil réel." : {
+      "comment" : "Message d'erreur affiché sous la conversation. MLX = modèles d'IA locaux, nom à ne pas traduire. « Simulateur » = le simulateur d'appareils de Xcode."
+    },
+    "Les modèles locaux (MLX) nécessitent un vrai appareil : le Simulateur n'a pas de vrai GPU Metal." : {
+      "comment" : "Message affiché quand on essaie de télécharger un modèle d'IA local (MLX) dans le Simulateur Xcode. « Simulateur » = le Simulateur iOS de Xcode ; MLX et Metal sont des noms techniques."
+    },
+    "Les règles pour utiliser Triva" : {
+      "comment" : "LÉGAL — Sous-titre de la ligne Conditions d'utilisation des Réglages."
+    },
+    "Les réponses que tu marques d'une étoile apparaîtront ici." : {
+      "comment" : "Précision sous « Aucun favori » ; tutoiement ; l'étoile est le bouton sous chaque réponse."
+    },
+    "Les sources de la réponse s'affichent ici." : {
+      "comment" : "Volet des sources (iPhone Duo déplié) quand il n'y a encore aucune réponse."
+    },
+    "Les sources de recherche sont surchargées ou indisponibles pour le moment. Réessaie dans un instant." : {
+      "comment" : "Message d'erreur de recherche quand les services de recherche ont répondu par une erreur ou une limite."
+    },
+    "Licence" : {
+      "comment" : "LÉGAL — Libellé d'un lien vers le texte de la licence d'une source de données, dans le détail d'une licence."
+    },
+    "Licence %@" : {
+      "comment" : "LÉGAL — Résumé de la licence de l'app dans l'écran des licences. L'espace réservé est le nom de la licence (ex. MIT)."
+    },
+    "Licences et attributions" : {
+      "comment" : "LÉGAL — Titre de la ligne qui ouvre la liste des licences des logiciels libres, modèles et sources de données utilisés."
+    },
+    "Licences indisponibles" : {
+      "comment" : "LÉGAL — Titre affiché quand la liste des licences ne peut pas être lue."
+    },
+    "Liens des sources" : {
+      "comment" : "Propriété d'une réponse de Triva dans Raccourcis : la liste des adresses (liens) des pages web consultées."
+    },
+    "Limite de %lld fichiers par conversation atteinte." : {
+      "comment" : "Message affiché quand on essaie de joindre trop de fichiers d'un coup ; %lld = nombre maximal de fichiers par conversation (toujours au moins 2)."
+    },
+    "Limite de requêtes atteinte chez %@. Réessaie dans un instant, ou vérifie le crédit de ton compte %@." : {
+      "comment" : "Message d'erreur affiché dans la discussion : limite de requêtes ou crédit épuisé chez le fournisseur d'IA. %@ = nom du fournisseur (OpenAI, Groq, Mistral…), présent deux fois.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Limite de requêtes atteinte chez %1$@. Réessaie dans un instant, ou vérifie le crédit de ton compte %2$@."
+          }
+        }
+      }
+    },
+    "Limite du cloud privé atteinte : réponses sur l'appareil" : {
+      "comment" : "Légende du badge de confidentialité : le quota du cloud privé d'Apple est atteint, les réponses sont donc calculées sur l'appareil."
+    },
+    "Lire cette page" : {
+      "comment" : "LÉGAL — Bouton qui permet à l'utilisateur de demander lui-même la lecture d'une page que le site a refusé de laisser lire automatiquement."
+    },
+    "Lire la page « %@ » : le site a refusé la lecture automatique" : {
+      "comment" : "LÉGAL — Libellé d'accessibilité (VoiceOver) du bouton « Lire cette page ». L'espace réservé est le titre de la page web (contenu, ne pas le traduire)."
+    },
+    "Lire les réponses aux questions dictées" : {
+      "comment" : "Interrupteur des Réglages : lire automatiquement la réponse à voix haute quand la question a été dictée."
+    },
+    "Logiciels libres utilisés" : {
+      "comment" : "LÉGAL — Titre d'une section de l'écran des licences : bibliothèques open source utilisées par l'app."
+    },
+    "Logiciels libres, modèles et sources de données" : {
+      "comment" : "LÉGAL — Sous-titre de la ligne Licences et attributions des Réglages. « modèles » = modèles d'IA."
+    },
+    "Léger et rapide, meilleure qualité que le 0.6B pour un coût mémoire encore faible." : {
+      "comment" : "Présentation du modèle d'IA local « Qwen3 1.7B » dans l'écran de choix du modèle, sous son nom. Phrase courte."
+    },
+    "MODÈLE" : {
+      "comment" : "Intitulé de section en majuscules, au-dessus du choix du modèle d'IA du fournisseur. Garder les majuscules."
+    },
+    "Mac" : {
+      "comment" : "Titre de la section des Réglages propre à l'app Mac. « Mac » est le nom de l'ordinateur d'Apple : ne pas traduire.",
+      "shouldTranslate" : false
+    },
+    "Marche sans Internet. Rien ne quitte ton appareil." : {
+      "comment" : "Phrase qui décrit l'option « Sur l'appareil » du modèle d'Apple Intelligence (Réglages)."
+    },
+    "Masque le raisonnement" : {
+      "comment" : "Indication VoiceOver du bloc de raisonnement ouvert : toucher le referme."
+    },
+    "Masque les résultats et images pour adultes dans les recherches." : {
+      "comment" : "LÉGAL — Explication sous l'interrupteur du filtre pour adultes : ce que le filtre fait."
+    },
+    "Masquer ce message" : {
+      "comment" : "Libellé VoiceOver du bouton qui ferme le message d'erreur ou d'information sous les pièces jointes."
+    },
+    "Meilleur rapport qualité/vitesse du catalogue : aussi rapide qu'un petit modèle, pour une qualité de modèle bien plus gros." : {
+      "comment" : "Présentation du modèle d'IA local « Qwen3 30B-A3B » dans l'écran de choix du modèle, sous son nom. Phrase courte."
+    },
+    "Meilleure qualité brute du catalogue" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 32B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Mentions légales" : {
+      "comment" : "LÉGAL — Titre de la ligne qui ouvre la page des mentions légales (identité de l'éditeur, obligation légale française)."
+    },
+    "Mettre en pause" : {
+      "comment" : "Bouton sous la réponse de l'IA : met en pause la lecture à voix haute."
+    },
+    "Mettre à jour la liste automatiquement" : {
+      "comment" : "LÉGAL — Titre d'un interrupteur des Réglages de Triva : mise à jour automatique de la liste des instances de recherche publiques (SearXNG)."
+    },
+    "Min. / max." : {
+      "comment" : "Libellé court d'une ligne de la carte météo : températures minimale puis maximale du jour (abréviations)."
+    },
+    "Minimum %@, maximum %@." : {
+      "comment" : "Phrase du libellé VoiceOver de la carte météo ; %1$@ = température minimale, %2$@ = température maximale, lues en toutes lettres.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Minimum %1$@, maximum %2$@."
+          }
+        }
+      }
+    },
+    "Mode" : {
+      "comment" : "Nom du paramètre de l'action « Choisir le mode de réponse » : le mode à activer (Rapide, Approfondie ou Fiable)."
+    },
+    "Mode de réponse" : {
+      "comment" : "Manière dont Triva répond : Rapide, Approfondie ou Fiable. Trois usages : nom du paramètre dans les Réglages, nom du sélecteur de la barre de saisie (titre de sa liste et libellé VoiceOver), nom du type de choix dans Raccourcis."
+    },
+    "Mode de réponse : %@." : {
+      "comment" : "Phrase lue par Siri après le changement du mode de réponse. %@ est le nom du mode (Rapide, Approfondie ou Fiable)."
+    },
+    "Mode de saisie" : {
+      "comment" : "Nom du paramètre qui choisit comment on commence la question : au clavier ou à la voix (Raccourcis, Siri)."
+    },
+    "Mode essai — %@" : {
+      "comment" : "Titre de l'écran où l'on essaie un modèle d'IA local avec quelques questions de démo avant de le valider ; %@ = nom du modèle."
+    },
+    "Modèle" : {
+      "comment" : "Libellé du menu qui liste les modèles d'IA d'un fournisseur (ex. GPT, Claude)."
+    },
+    "Modèle actif : %@" : {
+      "comment" : "Carte sous le badge du moteur ; %@ = nom du modèle d'IA local (MLX) en cours d'utilisation."
+    },
+    "Modèle d'Apple Intelligence" : {
+      "comment" : "Libellé VoiceOver (non affiché à l'écran) du sélecteur qui choisit où tourne le modèle d'Apple Intelligence : cloud privé d'Apple ou modèle sur l'appareil. « Apple Intelligence » ne se traduit pas."
+    },
+    "Modèle d'origine" : {
+      "comment" : "LÉGAL — Libellé d'un lien vers le modèle d'IA d'origine, avant sa conversion pour MLX, dans le détail d'une licence."
+    },
+    "Modèle local" : {
+      "comment" : "Titre de la feuille où l'on choisit le modèle d'IA qui tourne sur l'appareil (MLX). « Modèle » = modèle d'IA."
+    },
+    "Modèle local (MLX)" : {
+      "comment" : "Nom de la carte du moteur d'IA qui tourne sur l'appareil dans le choix du moteur. MLX est un nom technique, il ne se traduit pas."
+    },
+    "Modèle local (MLX) · Sur l'appareil" : {
+      "comment" : "Titre du badge de confidentialité du moteur d'IA local (modèle MLX téléchargé) : le traitement se fait sur l'appareil. MLX est un nom de technologie, à ne pas traduire."
+    },
+    "Modèle prêt." : {
+      "comment" : "Annonce VoiceOver : le modèle d'IA local est validé et devient le choix par défaut."
+    },
+    "Modèles MLX" : {
+      "comment" : "Liste des modèles d'IA locaux (MLX) téléchargés et espace qu'ils occupent. Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. MLX est un nom technique, il ne se traduit pas."
+    },
+    "Modèles d'IA" : {
+      "comment" : "LÉGAL — Titre d'une section de l'écran des licences : modèles d'intelligence artificielle (IA) téléchargeables."
+    },
+    "Moins fiable sur des questions complexes" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 0.6B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange)."
+    },
+    "Montre l'avancement de la recherche (réflexion, sources, rédaction) sur l'écran verrouillé, dans la Dynamic Island et, selon tes appareils, sur une montre, un Mac ou un écran CarPlay associés." : {
+      "comment" : "Explication sous l'interrupteur de l'activité en direct. Dynamic Island et CarPlay sont des noms d'Apple."
+    },
+    "Moteur IA" : {
+      "comment" : "Titre de section des Réglages : le moteur d'IA actif (Apple Intelligence, modèle local ou clé API). « Moteur » = moteur d'IA."
+    },
+    "Météo à %@." : {
+      "comment" : "Début du libellé VoiceOver de la carte météo ; %@ = nom du lieu (ville, région, pays)."
+    },
+    "Météo." : {
+      "comment" : "Début du libellé VoiceOver de la carte météo quand le lieu est inconnu."
+    },
+    "Navigateur" : {
+      "comment" : "Titre de la fenêtre du navigateur intégré de Triva sur Mac, qui affiche une page web. Nom commun, pas le nom d'un navigateur."
+    },
+    "Neige faible" : {
+      "comment" : "Condition météo (code WMO 71) : chute de neige faible. Libellé court dans la carte météo, avec une icône."
+    },
+    "Neige forte" : {
+      "comment" : "Condition météo (code WMO 75) : chute de neige forte. Libellé court dans la carte météo, avec une icône."
+    },
+    "Neige modérée" : {
+      "comment" : "Condition météo (code WMO 73) : chute de neige modérée. Libellé court dans la carte météo, avec une icône."
+    },
+    "Net saut de qualité, adapté à un Mac 16 Go typique." : {
+      "comment" : "Présentation du modèle d'IA local « Qwen3 4B » dans l'écran de choix du modèle, sous son nom. Phrase courte."
+    },
+    "Nom (ex. Mon LLM)" : {
+      "comment" : "Texte indicatif du champ « Nom » du formulaire d'ajout d'un fournisseur d'IA personnalisé ; « Mon LLM » est un exemple de nom choisi par l'utilisateur (LLM = grand modèle de langage). Garder « ex. » et les parenthèses."
+    },
+    "Nom du modèle" : {
+      "comment" : "Texte indicatif du champ où l'utilisateur saisit le nom du modèle d'IA à utiliser chez un fournisseur. Deux usages : formulaire d'ajout d'un fournisseur personnalisé et choix du modèle d'un fournisseur."
+    },
+    "Nouvelle conversation" : {
+      "comment" : "Démarre une conversation vide. Trois usages : bouton de la barre d'outils, commande du menu Fichier (Mac, iPad) et titre donné à une conversation dont la question ne contient aucun caractère visible. Une seule traduction pour les trois usages."
+    },
+    "Nouvelle recherche" : {
+      "comment" : "Ouvre une barre de saisie vide pour une nouvelle recherche. Usages : menu Fichier (Mac, iPad), entrée du menu du Dock (Mac), titre d'une fenêtre sans conversation, raccourci Siri et Raccourcis. Une seule traduction pour tous."
+    },
+    "OK" : {
+      "comment" : "Bouton qui ferme un message ou une alerte d'erreur : écran des instances SearXNG, suppression d'un modèle d'IA local, autres alertes d'erreur."
+    },
+    "Obtenir une clé %@" : {
+      "comment" : "Lien qui ouvre le site du service de recherche pour y créer une clé API ; %@ = nom du service (Brave ou Tavily)."
+    },
+    "Occupe beaucoup de mémoire, même s'il répond vite" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 30B-A3B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange)."
+    },
+    "OpenRouter transmet ensuite tes données à l'entreprise qui fait tourner le modèle choisi. Chacune a ses propres règles." : {
+      "comment" : "LÉGAL — Information du consentement propre à OpenRouter (service qui relaie vers d'autres entreprises d'IA). « OpenRouter » ne se traduit pas."
+    },
+    "Orage" : {
+      "comment" : "Condition météo (code WMO 95) : orage (thunderstorm). Libellé court dans la carte météo, avec une icône."
+    },
+    "Orage avec grêle forte" : {
+      "comment" : "Condition météo (code WMO 99) : orage avec grêle forte (thunderstorm with heavy hail). Libellé court dans la carte météo, avec une icône."
+    },
+    "Orage avec grêle légère" : {
+      "comment" : "Condition météo (code WMO 96) : orage avec grêle légère (thunderstorm with slight hail). Libellé court dans la carte météo, avec une icône."
+    },
+    "Ouvre Triva pour autoriser l'envoi à %@." : {
+      "comment" : "Phrase lue par Siri : la question n'est pas envoyée sans l'accord de l'utilisateur. %@ est le nom du fournisseur d'IA cloud (par exemple OpenAI). Tutoiement."
+    },
+    "Ouvre Triva pour choisir ton moteur d'IA." : {
+      "comment" : "Phrase lue par Siri : aucun moteur d'IA n'est choisi. « Moteur » = moteur d'IA (Apple Intelligence, modèle local ou fournisseur cloud). Tutoiement."
+    },
+    "Ouvre Triva pour lire l'information sur l'IA, avant ta première question." : {
+      "comment" : "Phrase lue par Siri : l'écran d'information « Triva répond avec une IA » n'a pas encore été lu. Tutoiement."
+    },
+    "Ouvre Triva sur une nouvelle recherche, prête à écrire." : {
+      "comment" : "Description de l'action Raccourcis « Ouvrir une nouvelle recherche », affichée dans l'app Raccourcis. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."
+    },
+    "Ouvre l'article dans Triva" : {
+      "comment" : "Indication VoiceOver d'un article de l'écran Découvrir : l'ouvrir se fait dans le navigateur, depuis cette ligne."
+    },
+    "Ouvre la conversation" : {
+      "comment" : "Indication VoiceOver d'une ligne de la Bibliothèque : toucher ouvre la conversation."
+    },
+    "Ouvre la page de la vidéo" : {
+      "comment" : "Indication VoiceOver d'une ligne de résultat vidéo : toucher ouvre la page web de la vidéo."
+    },
+    "Ouvre la réponse complète" : {
+      "comment" : "Indication VoiceOver d'une ligne des Favoris : toucher ouvre la réponse enregistrée en entier."
+    },
+    "Ouvre une conversation de ton historique dans Triva." : {
+      "comment" : "Description de l'action Raccourcis « Ouvrir une conversation », affichée dans l'app Raccourcis. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."
+    },
+    "Ouvrir Réglages" : {
+      "comment" : "Bouton qui ouvre l'app Réglages du système (confidentialité du microphone ou de la reconnaissance vocale), pas les réglages de Triva."
+    },
+    "Ouvrir Triva" : {
+      "comment" : "Bouton du panneau de la barre des menus (Mac) : ouvre l'app Triva et la met au premier plan."
+    },
+    "Ouvrir dans le navigateur" : {
+      "comment" : "Bouton du navigateur intégré (Mac) : ouvre la page dans le navigateur par défaut du Mac (Safari, par exemple). Sert de libellé et d'info-bulle."
+    },
+    "Ouvrir dans une nouvelle fenêtre" : {
+      "comment" : "Entrée du menu contextuel d'une conversation (Mac, iPad) : l'ouvre dans une fenêtre séparée."
+    },
+    "Ouvrir l'article" : {
+      "comment" : "Action d'un article de l'écran Découvrir : ouvre la page de l'article dans le navigateur (menu contextuel)."
+    },
+    "Ouvrir la conversation" : {
+      "comment" : "Bouton du détail d'un favori : ouvre la conversation d'où vient la réponse."
+    },
+    "Ouvrir la source" : {
+      "comment" : "Ouvre la page web d'origine. Deux usages : bouton de la fiche d'une source citée et bouton d'une image de résultat (menu contextuel de la grille, bouton sous l'image en grand)."
+    },
+    "Ouvrir une conversation" : {
+      "comment" : "Ouvre une conversation passée dans Triva. Sert de nom court du raccourci Siri et Raccourcis et de nom de l'action. Verbe à l'infinitif."
+    },
+    "Ouvrir une nouvelle recherche" : {
+      "comment" : "Nom de l'action Raccourcis, Siri et bouton Action qui ouvre Triva sur une recherche vide."
+    },
+    "PDF, Word, image, texte, Markdown, CSV ou JSON." : {
+      "comment" : "Indication VoiceOver du bouton trombone : liste des types de fichiers acceptés. PDF, Word, Markdown, CSV et JSON sont des noms de formats."
+    },
+    "Page 1 sur %lld seulement" : {
+      "comment" : "Résumé court (capsule) : seule la première page d'un PDF sera lue ; %lld = nombre total de pages."
+    },
+    "Pages 1 à %lld sur %lld seulement" : {
+      "comment" : "Résumé court (capsule) : seules les premières pages d'un PDF seront lues ; %1$lld = dernière page lue, %2$lld = nombre total de pages.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Pages 1 à %1$lld sur %2$lld seulement"
+          }
+        }
+      }
+    },
+    "Par %@" : {
+      "comment" : "Mention de l'auteur d'un article d'actualité, au-dessus du titre ; %@ = nom de l'auteur. Le nom est exigé par la licence de certains médias, il ne doit pas disparaître."
+    },
+    "Par défaut" : {
+      "comment" : "Instances SearXNG fournies avec l'app (par opposition à celles de l'utilisateur). Sert de titre de section et de valeur de la ligne « Instances SearXNG » quand la liste n'a pas été modifiée."
+    },
+    "Partager" : {
+      "comment" : "Action d'un article de l'écran Découvrir : ouvre la feuille de partage système avec le lien de l'article (menu contextuel)."
+    },
+    "Partager la réponse" : {
+      "comment" : "Libellé VoiceOver et titre du bouton qui ouvre la feuille de partage pour la réponse de l'IA."
+    },
+    "Partiellement nuageux" : {
+      "comment" : "Condition météo (code WMO 2) : ciel partiellement nuageux. Libellé court dans la carte météo, avec une icône."
+    },
+    "Pas de connexion à internet." : {
+      "comment" : "Erreur d'un service de recherche : l'appareil n'a pas de connexion à Internet."
+    },
+    "Pas de connexion à internet. Reconnecte-toi, puis réessaie." : {
+      "comment" : "Message d'erreur de recherche quand l'appareil n'a pas de connexion à Internet. Tutoiement voulu."
+    },
+    "Pas de réponse JSON (protection anti-robot ?)" : {
+      "comment" : "Instance de recherche SearXNG : la réponse n'est pas du JSON, souvent à cause d'une page de protection anti-robot. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva."
+    },
+    "Passer l'essai et valider" : {
+      "comment" : "Bouton qui valide le modèle d'IA local comme modèle par défaut sans poser les questions de démo."
+    },
+    "Perplexity a refusé la clé API. Vérifie-la dans les réglages." : {
+      "comment" : "Message d'erreur affiché dans la discussion : Perplexity a refusé la clé API. « réglages » = les réglages de Triva."
+    },
+    "Perplexity a refusé la requête. Vérifie le niveau d'effort choisi dans les Réglages." : {
+      "comment" : "Message d'erreur affiché dans la discussion : Perplexity a refusé la requête ; « niveau d'effort » est le réglage du modèle Perplexity (fast, low, medium, high). « Réglages » = les réglages de Triva."
+    },
+    "Perplexity est momentanément indisponible. Réessaie plus tard." : {
+      "comment" : "Message d'erreur affiché dans la discussion : le serveur Perplexity est indisponible."
+    },
+    "Perplexity limite temporairement les requêtes. Réessaie dans un instant." : {
+      "comment" : "Message d'erreur affiché dans la discussion : Perplexity limite temporairement le nombre de requêtes."
+    },
+    "Perplexity n'a pas pu terminer la réponse. Réessaie." : {
+      "comment" : "Message d'erreur affiché dans la discussion : Perplexity a échoué pendant la génération de la réponse."
+    },
+    "Personnalisées" : {
+      "comment" : "Valeur de la ligne « Instances SearXNG » quand l'utilisateur a modifié la liste des instances de recherche."
+    },
+    "Photo" : {
+      "comment" : "Début du nom donné à une photo choisie dans la photothèque (suivi d'une date), p. ex. « Photo 2026-11-18 14.32.05.jpg »; nom commun, pas un verbe."
+    },
+    "Photothèque…" : {
+      "comment" : "Entrée du menu trombone (iPhone, iPad) : choisir une photo dans la photothèque (app Photos)."
+    },
+    "Pièces jointes" : {
+      "comment" : "Libellé VoiceOver de la rangée qui liste les fichiers joints à la question."
+    },
+    "Plafond du catalogue, réservé aux Mac Max/Ultra très équipés. Jamais recommandé par défaut : le gain de qualité face au 30B-A3B ne compense pas la perte de fluidité pour un usage chat." : {
+      "comment" : "Présentation du modèle d'IA local « Qwen3 32B » dans l'écran de choix du modèle, sous son nom. Phrase courte."
+    },
+    "Pluie faible" : {
+      "comment" : "Condition météo (code WMO 61) : pluie faible. Libellé court dans la carte météo, avec une icône."
+    },
+    "Pluie forte" : {
+      "comment" : "Condition météo (code WMO 65) : pluie forte. Libellé court dans la carte météo, avec une icône."
+    },
+    "Pluie modérée" : {
+      "comment" : "Condition météo (code WMO 63) : pluie modérée. Libellé court dans la carte météo, avec une icône."
+    },
+    "Pluie verglaçante forte" : {
+      "comment" : "Condition météo (code WMO 67) : pluie verglaçante forte (freezing rain). Libellé court dans la carte météo, avec une icône."
+    },
+    "Pluie verglaçante légère" : {
+      "comment" : "Condition météo (code WMO 66) : pluie verglaçante légère (freezing rain). Libellé court dans la carte météo, avec une icône."
+    },
+    "Plus ancien" : {
+      "comment" : "Titre de section de la Bibliothèque : conversations plus anciennes que cette semaine (affiché en majuscules)."
+    },
+    "Plus lent qu'un 0.6B/1.7B" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 4B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange)."
+    },
+    "Plus performant" : {
+      "comment" : "Pastille sur la carte du modèle d'IA local plus performant que le modèle recommandé, mais plus lent."
+    },
+    "Plus puissant. Protégé par Apple : rien n'est conservé." : {
+      "comment" : "Phrase qui décrit l'option « Cloud privé d'Apple » du modèle d'Apple Intelligence (Réglages)."
+    },
+    "Plus rapide" : {
+      "comment" : "Pastille sur la carte du modèle d'IA local qui répond plus vite mais est moins performant que le modèle recommandé."
+    },
+    "Points forts : %@" : {
+      "comment" : "Libellé VoiceOver de la liste des qualités d'un modèle d'IA local ; %@ = qualités séparées par des virgules."
+    },
+    "Politique de confidentialité de %@" : {
+      "comment" : "LÉGAL — Libellé d'un lien vers la politique de confidentialité du fournisseur d'IA. L'espace réservé est le nom du fournisseur."
+    },
+    "Pose cette question" : {
+      "comment" : "Indication VoiceOver d'une question de suivi proposée : la toucher pose cette question (impératif, tutoiement)."
+    },
+    "Pose quelques questions de démo avant de valider ce modèle par défaut." : {
+      "comment" : "Phrase sous le titre du mode essai : l'utilisateur teste le modèle d'IA local avant d'en faire son choix par défaut."
+    },
+    "Pose ta question" : {
+      "comment" : "Texte indicatif et libellé VoiceOver du champ de question du panneau de la barre des menus (Mac)."
+    },
+    "Pose ta question…" : {
+      "comment" : "Texte indicatif du champ de saisie vide, avant d'écrire ou de dicter la question ; tutoiement voulu."
+    },
+    "Pose une question à Triva et rend sa réponse, avec ses sources." : {
+      "comment" : "Description de l'action Raccourcis « Poser une question à Triva », affichée dans l'app Raccourcis. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."
+    },
+    "Poser cette question" : {
+      "comment" : "Bouton du mode essai qui envoie au modèle d'IA local la question de démo affichée au-dessus."
+    },
+    "Poser une question" : {
+      "comment" : "Nom court du raccourci Siri et Raccourcis qui pose une question à Triva sans ouvrir l'app. Verbe à l'infinitif."
+    },
+    "Poser une question à Triva" : {
+      "comment" : "Titre de l'action Raccourcis et Siri qui pose une question à Triva et rend sa réponse. Verbe à l'infinitif. « Triva » est le nom de l'app : ne pas le traduire."
+    },
+    "Pour dicter la première fois, ton appareil doit télécharger la reconnaissance vocale d'Apple. Connecte-toi à Internet puis réessaie." : {
+      "comment" : "Message sous la barre de saisie quand la dictée est impossible : le modèle de reconnaissance vocale d'Apple n'est pas encore sur l'appareil et le téléchargement a échoué. Deux phrases, tutoiement."
+    },
+    "Pour les recherches d'images et de vidéos, ta question lui est aussi envoyée pour être reformulée." : {
+      "comment" : "LÉGAL — Information du consentement : pour chercher des images et des vidéos, la question est envoyée au fournisseur d'IA pour être reformulée."
+    },
+    "Pourquoi la tour Eiffel a-t-elle été construite ?" : {
+      "comment" : "Exemple de question de culture générale sur l'écran vide ; touchée, elle est envoyée telle quelle comme question de l'utilisateur."
+    },
+    "Première lecture d'image : Triva prépare la reconnaissance du texte, cela peut prendre un moment. Tu peux continuer à écrire ou annuler." : {
+      "comment" : "Phrase complète lue par VoiceOver et affichée en infobulle pendant la préparation de la lecture d'image. Tutoiement voulu."
+    },
+    "Précédent" : {
+      "comment" : "Bouton du navigateur intégré (Mac) : revient à la page précédente de l'historique de navigation. Adjectif."
+    },
+    "Préparation de la dictée…" : {
+      "comment" : "Ligne d'état sous la barre de saisie pendant la préparation de la reconnaissance vocale (téléchargement éventuel du modèle de langue)."
+    },
+    "Préparation de la lecture d'image" : {
+      "comment" : "Ligne courte sur la pièce jointe d'une image, pendant la préparation de la reconnaissance du texte."
+    },
+    "Qu'est-ce qui fait l'actualité aujourd'hui ?" : {
+      "comment" : "Exemple de question sur l'écran vide ; touchée, elle est envoyée telle quelle comme question de l'utilisateur."
+    },
+    "Qualité de réponse avancée" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 14B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Qualité proche d'un gros modèle de 14 milliards de paramètres ou plus" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 30B-A3B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Quand tu ouvres Triva, l'app télécharge la liste des instances publiques sur searx.space (au plus une fois par jour) et teste quelques instances avec la recherche « test ». Aucune de tes questions n'est envoyée, mais ces sites voient l'adresse IP de ton appareil. Désactivé, Triva garde la dernière liste connue." : {
+      "comment" : "LÉGAL — Texte d'explication sous l'interrupteur de mise à jour de la liste des instances. Informe l'utilisateur que ces sites voient son adresse IP. Les guillemets français et les espaces insécables entourent le mot test. Tutoiement voulu."
+    },
+    "Que veux-tu explorer ?" : {
+      "comment" : "Titre de l'écran d'accueil de référence ; tutoiement voulu."
+    },
+    "Que veux-tu retrouver ?" : {
+      "comment" : "Question posée par Siri pour savoir quel texte chercher dans l'historique des conversations. Tutoiement."
+    },
+    "Que veux-tu savoir ?" : {
+      "comment" : "Titre de l'écran vide de la recherche ; tutoiement voulu."
+    },
+    "Quelle conversation ouvrir ?" : {
+      "comment" : "Question posée par Siri pour savoir quelle conversation ouvrir. Tutoiement non nécessaire : formulation neutre."
+    },
+    "Quelle est ta question ?" : {
+      "comment" : "Question posée par Siri pour demander le texte de la question à poser à Triva. Tutoiement."
+    },
+    "Quelles sont les nouveautés d'iOS 27 ?" : {
+      "comment" : "Exemple de question sur l'écran vide ; touchée, elle est envoyée telle quelle comme question de l'utilisateur."
+    },
+    "Quels films sortent au cinéma cette semaine ?" : {
+      "comment" : "Exemple de question sur l'écran vide ; touchée, elle est envoyée telle quelle comme question de l'utilisateur."
+    },
+    "Question" : {
+      "comment" : "Nom commun (pas un verbe) : le texte posé à Triva. Trois usages : paramètre de l'action « Poser une question à Triva », premier mot lu par VoiceOver sur la bulle de la question de l'utilisateur, propriété d'une réponse de Triva dans Raccourcis."
+    },
+    "Question non enregistrée" : {
+      "comment" : "Titre de remplacement d'un favori dont la question n'a pas été gardée."
+    },
+    "Question à la voix" : {
+      "comment" : "Ouvre Triva et démarre la dictée d'une question. Sert de libellé de la commande du Centre de contrôle et du bouton Action, et de nom court du raccourci Siri et Raccourcis."
+    },
+    "Questions de suivi" : {
+      "comment" : "Libellé VoiceOver de la rangée de questions de suivi proposées sous une réponse."
+    },
+    "Questions fréquentes et contact" : {
+      "comment" : "LÉGAL — Sous-titre de la ligne Assistance des Réglages."
+    },
+    "Qui publie Triva" : {
+      "comment" : "LÉGAL — Sous-titre de la ligne Mentions légales des Réglages."
+    },
+    "Raisonnement" : {
+      "comment" : "Nom du bloc dépliable qui montre le raisonnement de l'IA (comment elle a réfléchi avant de répondre) : titre de son en-tête quand la durée est inconnue, et libellé VoiceOver (nom, pas un verbe)."
+    },
+    "Raisonnement nettement meilleur, pour Mac Pro/Max bien équipé." : {
+      "comment" : "Présentation du modèle d'IA local « Qwen3 14B » dans l'écran de choix du modèle, sous son nom. Phrase courte."
+    },
+    "Rapide" : {
+      "comment" : "Nom d'un mode de réponse (sélecteur de mode) : réponse courte et rapide. Adjectif. Cité aussi dans le texte du bandeau hors connexion : garder la même traduction."
+    },
+    "Recherche" : {
+      "comment" : "Nom commun, pas un verbe. Trois usages : destination où l'on pose des questions à Triva (barre latérale, onglets, menu Aller), paramètre de l'action « Chercher dans l'historique » (le texte à chercher), titre de section des Réglages (où partent les recherches web : clés de recherche, instances)."
+    },
+    "Recherche d'images…" : {
+      "comment" : "État de chargement pendant la recherche d'images."
+    },
+    "Recherche de vidéos…" : {
+      "comment" : "État de chargement pendant la recherche de vidéos."
+    },
+    "Recherche des sources…" : {
+      "comment" : "Indicateur d'état affiché pendant que Triva cherche des sources web."
+    },
+    "Recherche du fournisseur IA" : {
+      "comment" : "Nom de la source de recherche web proposée par le fournisseur d'IA en ligne de l'utilisateur (affiché comme origine des sources)."
+    },
+    "Recherche par ton fournisseur IA" : {
+      "comment" : "Titre d'une section de l'écran des clés de recherche : la recherche web fournie par le fournisseur d'IA de l'utilisateur (par exemple OpenAI), avec sa clé API."
+    },
+    "Recherche plus large et réponse structurée en plusieurs parties." : {
+      "comment" : "Explication d'une ligne du mode de réponse Approfondie, sous le sélecteur de mode."
+    },
+    "Rechercher" : {
+      "comment" : "Texte indicatif du champ de recherche de la liste des licences."
+    },
+    "Rechercher dans l'historique" : {
+      "comment" : "Cherche parmi les conversations passées. Deux usages : commande du menu Édition (Mac, iPad) et texte indicatif du champ de recherche de la Bibliothèque."
+    },
+    "Rechercher dans les favoris" : {
+      "comment" : "Texte indicatif du champ de recherche des Favoris."
+    },
+    "Rechercher des images" : {
+      "comment" : "Bouton sous une réponse : lance une recherche d'images sur la question."
+    },
+    "Rechercher des vidéos" : {
+      "comment" : "Bouton sous une réponse : lance une recherche de vidéos sur la question."
+    },
+    "Recherche…" : {
+      "comment" : "Étape de progression affichée par le système pendant que Triva cherche sur le web (Siri, Raccourcis)."
+    },
+    "Recommandé" : {
+      "comment" : "Pastille sur la carte du moteur d'IA ou du modèle local que l'app conseille pour cet appareil."
+    },
+    "Relancer en mode Rapide" : {
+      "comment" : "Bouton qui relance la question dans le mode de réponse « Rapide » (l'un des modes de réponse de Triva : Rapide, etc.)."
+    },
+    "Relancer ma question" : {
+      "comment" : "Bouton du bandeau hors connexion : renvoie la même question normalement, dès que la connexion est revenue."
+    },
+    "Renseigne la clé avant de l'enregistrer." : {
+      "comment" : "Message d'erreur quand on enregistre une clé de recherche (API) laissée vide. « clé » = clé API. Tutoiement voulu."
+    },
+    "Reprendre" : {
+      "comment" : "Verbe à l'infinitif. Deux usages : bouton du widget moyen qui rouvre la dernière conversation, et bouton sous la réponse de l'IA qui reprend la lecture à voix haute mise en pause."
+    },
+    "Ressenti" : {
+      "comment" : "Libellé court d'une ligne de la carte météo : température ressentie (comme « feels like »), pas la température mesurée."
+    },
+    "Ressenti %@." : {
+      "comment" : "Phrase du libellé VoiceOver de la carte météo : température ressentie ; %@ = température lue en toutes lettres."
+    },
+    "Reste fluide sur Mac standard" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 4B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Reste limité sur les questions qui demandent du raisonnement" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 1.7B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange)."
+    },
+    "Retire l'identifiant de l'adresse : il serait enregistré en clair sur l'appareil." : {
+      "comment" : "Erreur de saisie d'une instance de recherche SearXNG : l'adresse contient un identifiant (nom d'utilisateur ou mot de passe). Tutoiement voulu."
+    },
+    "Retirer" : {
+      "comment" : "LÉGAL — Action courte qui retire un élément d'une liste ou retire un accord. Trois usages : retire une réponse des favoris (balayage et bouton rouge de la confirmation), retire une instance SearXNG (balayage, menu contextuel ; pour une instance par défaut, c'est un masquage réversible), bouton de confirmation qui retire l'accord d'envoi des questions à un fournisseur d'IA. Verbe à l'infinitif."
+    },
+    "Retirer %@" : {
+      "comment" : "Libellé VoiceOver du bouton qui retire un fichier joint ; %@ = nom du fichier."
+    },
+    "Retirer ce favori ?" : {
+      "comment" : "Titre de la confirmation avant de retirer une réponse des favoris."
+    },
+    "Retirer des favoris" : {
+      "comment" : "Action qui retire une réponse des favoris : bouton étoile sous une réponse, menu d'une ligne des Favoris et bouton du détail d'un favori (info-bulle et libellé VoiceOver compris)."
+    },
+    "Retirer l'accord" : {
+      "comment" : "LÉGAL — Bouton qui retire l'accord d'envoi des questions à un fournisseur d'IA."
+    },
+    "Retirer l'accord pour %@ ?" : {
+      "comment" : "LÉGAL — Titre de la confirmation pour retirer l'accord. L'espace réservé est le nom du fournisseur."
+    },
+    "Retrouve des conversations de ton historique Triva." : {
+      "comment" : "Description de l'action Raccourcis « Chercher dans l'historique », affichée dans l'app Raccourcis. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."
+    },
+    "Revenir à la liste par défaut" : {
+      "comment" : "Bouton qui efface les instances SearXNG de l'utilisateur et rétablit la liste fournie avec l'app (une confirmation suit)."
+    },
+    "Revenir à la liste par défaut ?" : {
+      "comment" : "Titre de la confirmation avant de rétablir la liste d'instances SearXNG fournie avec l'app."
+    },
+    "Reviens un peu plus tard." : {
+      "comment" : "Explication de l'écran Découvrir quand le fil ne contient aucun article : l'utilisateur est invité à repasser plus tard."
+    },
+    "Rien n'a été envoyé : tu n'as pas autorisé l'envoi à ce fournisseur. Relance ta question pour être invité à le faire." : {
+      "comment" : "LÉGAL — Message quand un envoi est bloqué parce que l'accord a été retiré entre-temps. Tutoiement voulu."
+    },
+    "Rien n'a été envoyé. Tu peux choisir un autre moteur dans les Réglages." : {
+      "comment" : "LÉGAL — Message après un refus de consentement. « moteur » = moteur d'IA. « Réglages » = les Réglages de Triva. Tutoiement voulu."
+    },
+    "Rien à coller : le presse-papiers est vide." : {
+      "comment" : "Message affiché quand on colle alors que le presse-papiers est vide ou ne contient rien que Triva sache lire."
+    },
+    "Récentes" : {
+      "comment" : "Titre de la liste des dernières conversations dans le panneau de la barre des menus (Mac)."
+    },
+    "Rédaction…" : {
+      "comment" : "Indicateur d'état affiché pendant que l'IA rédige la réponse (étape de progression)."
+    },
+    "Réessaie ; si cela se reproduit, redémarre l'app." : {
+      "comment" : "Fin du message d'un effacement incomplet : invite à réessayer, puis à redémarrer l'app."
+    },
+    "Réessayer" : {
+      "comment" : "Bouton qui relance une action ou une lecture qui vient d'échouer : liste des modèles d'IA, recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori, question restée sans réponse. Verbe à l'infinitif."
+    },
+    "Réflexion interrompue" : {
+      "comment" : "En-tête du bloc de raisonnement quand la réflexion de l'IA a été interrompue avant la fin."
+    },
+    "Réflexion…" : {
+      "comment" : "Indicateur d'état affiché pendant que l'IA analyse la question, et en-tête de la boîte de raisonnement avant la première seconde. Même mot aux deux endroits."
+    },
+    "Réflexion… %@" : {
+      "comment" : "En-tête du bloc de raisonnement pendant que l'IA réfléchit ; %@ = temps écoulé (par exemple « Réflexion… 12 s »)."
+    },
+    "Réglages" : {
+      "comment" : "Les Réglages de Triva, pas l'app Réglages du système. Sert de destination (barre latérale, onglets) et de titre de l'écran."
+    },
+    "Réglages…" : {
+      "comment" : "Menu de l'app sur iPad : ouvre les réglages de Triva (pas l'app Réglages du système). Les points de suspension annoncent qu'un écran s'ouvre."
+    },
+    "Répond · %lld ms" : {
+      "comment" : "Résumé du test d'une instance de recherche SearXNG qui répond. L'espace réservé est le temps de réponse en millisecondes."
+    },
+    "Répond, sans résultat" : {
+      "comment" : "État d'une instance de recherche dans les Réglages de Triva : le serveur répond mais ne renvoie aucun résultat."
+    },
+    "Répond, sans résultat · %lld ms" : {
+      "comment" : "Résumé du test d'une instance de recherche SearXNG qui répond mais ne renvoie aucun résultat. L'espace réservé est le temps de réponse en millisecondes."
+    },
+    "Répondre sans source" : {
+      "comment" : "Bouton du bandeau hors connexion (mode Fiable) : le modèle local répond de mémoire, sans recherche web, en mode Rapide."
+    },
+    "Réponse" : {
+      "comment" : "Propriété d'une réponse de Triva dans Raccourcis : le texte de la réponse. Nom commun."
+    },
+    "Réponse copiée" : {
+      "comment" : "Libellé VoiceOver du bouton Copier juste après la copie de la réponse."
+    },
+    "Réponse de Triva" : {
+      "comment" : "Nom du type de résultat rendu par l'action « Poser une question à Triva » dans Raccourcis."
+    },
+    "Réponse directe, sans détour, pour une question simple." : {
+      "comment" : "Explication d'une ligne du mode de réponse Rapide, sous le sélecteur de mode."
+    },
+    "Réponse générée par IA. Elle peut contenir des erreurs : vérifie les sources. Pas un avis médical, juridique ou financier." : {
+      "comment" : "LÉGAL — Avertissement permanent affiché sous chaque réponse. IA = intelligence artificielle. Tutoiement voulu."
+    },
+    "Réponse inattendue" : {
+      "comment" : "État d'une instance de recherche dans les Réglages de Triva : le serveur a renvoyé une réponse HTTP inattendue."
+    },
+    "Réponse inattendue du fournisseur (code %lld)." : {
+      "comment" : "Message affiché sous le menu des modèles (Réglages des clés API) : réponse inattendue du fournisseur ; %lld est le code de statut HTTP."
+    },
+    "Réponse interrompue" : {
+      "comment" : "Note affichée à la place d'une réponse que l'IA n'a pas pu terminer (app fermée ou question restée sans réponse)."
+    },
+    "Réponse interrompue : la fenêtre a été fermée ou le moteur IA a changé." : {
+      "comment" : "Message d'erreur affiché sous la conversation. « moteur » = moteur d'IA (Apple Intelligence, modèle local ou clé API)."
+    },
+    "Réponse sans recherche" : {
+      "comment" : "Mention sous une réponse que l'IA a rédigée sans faire de recherche web."
+    },
+    "Réponse sans source lisible" : {
+      "comment" : "Mention sous une réponse : une recherche a eu lieu mais aucune page n'a pu être lue, l'IA a répondu de mémoire."
+    },
+    "Réponses plus simples" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 0.6B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange)."
+    },
+    "Réseau local uniquement" : {
+      "comment" : "Mention sous l'adresse d'une instance SearXNG située sur le réseau local : elle ne répond que depuis ce réseau."
+    },
+    "Résultat Marginalia Search · CC BY-NC-SA 4.0" : {
+      "comment" : "LÉGAL — Mention de licence sous une source du moteur Marginalia Search (CC BY-NC-SA 4.0), texte validé par Ben le 2026-11-18 ; ne pas modifier le nom de la licence ni « Marginalia Search »."
+    },
+    "Résultats : %@" : {
+      "comment" : "Ligne discrète sous les sources quand les résultats ne viennent pas du moteur de recherche habituel (SearXNG) ; %@ = nom du service qui a répondu (par exemple Wikipédia, Brave)."
+    },
+    "Résume l'actualité tech" : {
+      "comment" : "Suggestion de question sur l'écran d'accueil de référence (puce à toucher) ; tutoiement voulu."
+    },
+    "Rétablir la liste" : {
+      "comment" : "Bouton destructif de la confirmation : rétablit la liste d'instances SearXNG par défaut."
+    },
+    "SOURCE %lld" : {
+      "comment" : "Étiquette en majuscules au-dessus de la fiche d'une source citée ; %lld = numéro de la source."
+    },
+    "Saisie" : {
+      "comment" : "Nom du paramètre de l'action « Ouvrir une nouvelle recherche » : le mode de saisie (clavier ou voix)."
+    },
+    "Saisis l'adresse d'une instance." : {
+      "comment" : "Erreur de saisie : le champ de l'adresse d'une instance de recherche SearXNG est vide. Tutoiement voulu."
+    },
+    "Sans clé, Triva cherche sur des instances SearXNG publiques, parfois lentes ou en panne. Avec une clé Brave ou Tavily, tes recherches passent d'abord par ce service : les résultats sont plus fiables." : {
+      "comment" : "Explication de l'étape facultative « clé de recherche » du premier lancement : sans clé, la recherche web passe par des instances SearXNG publiques, parfois lentes ; avec une clé Brave ou Tavily, ces services sont utilisés en premier. SearXNG, Brave et Tavily sont des noms propres."
+    },
+    "Sans connexion, ou une fois la limite du jour atteinte, Triva répond sur l'appareil." : {
+      "comment" : "Pied de section des Réglages : quand le cloud privé d'Apple n'est pas joignable ou que la limite quotidienne d'Apple est atteinte, l'app bascule sur le modèle de l'appareil. « Triva » est le nom de l'app."
+    },
+    "Se limite aux sources les plus vérifiables disponibles." : {
+      "comment" : "Explication d'une ligne du mode de réponse Fiable, sous le sélecteur de mode."
+    },
+    "Selon sa politique, DeepSeek conserve les données en Chine." : {
+      "comment" : "LÉGAL — Information du consentement propre à DeepSeek (fournisseur d'IA). « DeepSeek » ne se traduit pas."
+    },
+    "Sensiblement plus lent que les tailles 3B et moins" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 8B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange)."
+    },
+    "Seul le début de ce document sera utilisé pour répondre." : {
+      "comment" : "Phrase complète (VoiceOver, infobulle) : seul le début d'un PDF sera lu."
+    },
+    "Seul le début de ce fichier sera utilisé pour répondre." : {
+      "comment" : "Phrase complète (VoiceOver, infobulle) : seul le début d'un fichier non PDF sera lu."
+    },
+    "Seule la première page sur %lld sera utilisée pour répondre." : {
+      "comment" : "Phrase complète (VoiceOver, infobulle) : seule la première page d'un PDF sera lue ; %lld = nombre total de pages."
+    },
+    "Seule une réponse peut être ajoutée aux favoris." : {
+      "comment" : "Message d'erreur affiché à l'écran : on ne peut mettre en favori qu'une réponse de l'assistant, pas une question."
+    },
+    "Seules les adresses https:// sont acceptées." : {
+      "comment" : "Erreur de saisie d'une instance de recherche SearXNG : seules les adresses https sont acceptées. « https:// » ne se traduit pas."
+    },
+    "Seules les pages 1 à %lld sur %lld seront utilisées pour répondre." : {
+      "comment" : "Phrase complète (VoiceOver, infobulle) : seules les premières pages d'un PDF seront lues ; %1$lld = dernière page lue, %2$lld = nombre total de pages.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Seules les pages 1 à %1$lld sur %2$lld seront utilisées pour répondre."
+          }
+        }
+      }
+    },
+    "Seuls les fournisseurs dont la clé est enregistrée apparaissent ici." : {
+      "comment" : "Phrase d'introduction de l'écran de choix du fournisseur d'IA. « clé » = clé API personnelle."
+    },
+    "Si ni tes clés de recherche ni les instances SearXNG ne répondent, Triva peut chercher sur le web via ton fournisseur IA. C'est facturé sur ton compte (environ 1 centime par recherche avec OpenAI)." : {
+      "comment" : "LÉGAL — Avis de coût affiché dans les Réglages (clés de recherche, fournisseur et modèle) : sans clé de recherche ni instance SearXNG disponible, la recherche web est faite par le fournisseur d'IA de l'utilisateur, ce qui est facturé sur son compte (environ 1 centime par recherche avec OpenAI). SearXNG est un nom de logiciel, à ne pas traduire."
+    },
+    "Si tu as moins de 15 ans, accepte avec un de tes parents." : {
+      "comment" : "LÉGAL — Consentement : mineur de moins de 15 ans (seuil de la loi française). Tutoiement voulu."
+    },
+    "Si une instance ne répond pas, Triva passe à la suivante." : {
+      "comment" : "Pied de l'écran des instances SearXNG : si un serveur de recherche ne répond pas, Triva essaie le suivant de la liste."
+    },
+    "Signaler un problème" : {
+      "comment" : "LÉGAL — Titre de la ligne qui prépare un e-mail pour signaler une réponse de l'IA."
+    },
+    "Site" : {
+      "comment" : "LÉGAL — Libellé d'un lien vers le site web d'une source de données, dans le détail d'une licence."
+    },
+    "Solide généraliste, encore fluide sur un Mac correctement équipé." : {
+      "comment" : "Présentation du modèle d'IA local « Qwen3 8B » dans l'écran de choix du modèle, sous son nom. Phrase courte."
+    },
+    "Source %lld" : {
+      "comment" : "Libellé VoiceOver de l'étiquette de la fiche d'une source citée ; %lld = numéro de la source."
+    },
+    "Source %lld : %@" : {
+      "comment" : "Nom d'une action VoiceOver qui ouvre une source citée ; %1$lld = numéro de la source, %2$@ = titre de la source.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Source %1$lld : %2$@"
+          }
+        }
+      }
+    },
+    "Source %lld, %@" : {
+      "comment" : "Libellé VoiceOver d'une source tirée d'un fichier joint ; %lld = numéro de la source, puis le libellé du fichier (par exemple « rapport.pdf, fichier joint »).",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Source %1$lld, %2$@"
+          }
+        }
+      }
+    },
+    "Source %lld, %@, %@" : {
+      "comment" : "Libellé VoiceOver d'une source web de la liste ; %lld = numéro de la source (celui des citations [1], [2]…), puis titre de la page, puis domaine du site.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Source %1$lld, %2$@, %3$@"
+          }
+        }
+      }
+    },
+    "Source %lld, %@, %@, %@" : {
+      "comment" : "Libellé VoiceOver d'une source web de la liste, avec une mention d'état à la fin ; %lld = numéro de la source, puis titre, domaine du site, et état (par exemple « non lue » ou « lecture refusée »).",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Source %1$lld, %2$@, %3$@, %4$@"
+          }
+        }
+      }
+    },
+    "Source : arXiv.org" : {
+      "comment" : "LÉGAL — Mention de provenance sous une source arXiv (conditions d'utilisation de l'API arXiv) ; ne pas traduire « arXiv.org »."
+    },
+    "Source sans titre" : {
+      "comment" : "Titre de repli d'une source web qui n'a ni titre ni nom de site lisible."
+    },
+    "Sources" : {
+      "comment" : "En-tête de la liste des pages web (sources) qui appuient une réponse ; affiché en majuscules."
+    },
+    "Sources de données" : {
+      "comment" : "LÉGAL — Titre d'une section de l'écran des licences : services de données publiques utilisés (météo, etc.)."
+    },
+    "Sources probablement hors sujet" : {
+      "comment" : "Mention sous la liste des sources : aucune des pages trouvées ne semble répondre à la question."
+    },
+    "Sport" : {
+      "comment" : "Nom d'un sujet d'actualité de l'écran Découvrir : actualité sportive. Aussi le texte de sa puce de filtre."
+    },
+    "Stockage" : {
+      "comment" : "Titre de section des Réglages : l'espace occupé sur l'appareil par les modèles d'IA locaux."
+    },
+    "Stockée uniquement sur cet appareil (Keychain)." : {
+      "comment" : "Précision sous « Clé enregistrée » : la clé API reste dans le Trousseau de l'appareil (Keychain, nom officiel d'Apple pour le Trousseau d'accès)."
+    },
+    "Suivant" : {
+      "comment" : "Bouton du navigateur intégré (Mac) : avance à la page suivante de l'historique de navigation (après un retour en arrière). Adjectif."
+    },
+    "Sujets" : {
+      "comment" : "Libellé VoiceOver de la rangée de puces qui filtre l'écran Découvrir par sujet (Tech, Finance, Sport…)."
+    },
+    "Suppression de %@ en cours" : {
+      "comment" : "Libellé VoiceOver de l'indicateur de progression pendant la suppression d'un modèle d'IA local ; %@ = nom du modèle."
+    },
+    "Suppression impossible" : {
+      "comment" : "Titre d'une alerte : le fournisseur personnalisé n'a pas pu être supprimé (clé API toujours dans le Trousseau)."
+    },
+    "Supprime les conversations et les favoris sur tous tes appareils et dans ton iCloud, ainsi que les caches et ce que Triva montre dans le widget et dans Spotlight. Les clés API, les modèles locaux téléchargés et le moteur choisi sont conservés." : {
+      "comment" : "Pied de la section Données quand la synchronisation iCloud est active : ce que « Tout effacer » supprime sur tous les appareils et ce qu'il garde. « Moteur » = moteur d'IA."
+    },
+    "Supprime les conversations, les favoris et les caches, ainsi que ce que Triva montre dans le widget et dans Spotlight. Les clés API, les modèles locaux téléchargés et le moteur choisi sont conservés." : {
+      "comment" : "Pied de la section Données quand rien n'est en cours : ce que « Tout effacer » supprime (cet appareil) et ce qu'il garde. « Moteur » = moteur d'IA."
+    },
+    "Supprimer" : {
+      "comment" : "Action qui supprime définitivement un élément. Usages : conversation de la Bibliothèque (balayage, menu contextuel, bouton rouge de la confirmation), modèle d'IA local téléchargé (balayage, menu contextuel, confirmation), clé API enregistrée pour un fournisseur d'IA, fournisseur d'IA personnalisé et sa clé API. Verbe à l'infinitif."
+    },
+    "Supprimer %@" : {
+      "comment" : "Libellé VoiceOver du bouton corbeille d'un modèle d'IA local ; %@ = nom du modèle."
+    },
+    "Supprimer %@ ?" : {
+      "comment" : "Titre d'une confirmation de suppression ; %@ = nom de l'élément. Deux usages : un fournisseur d'IA personnalisé (nom du fournisseur) et un modèle d'IA local téléchargé (nom du modèle, par exemple « Qwen3 4B »)."
+    },
+    "Supprimer ce fournisseur ?" : {
+      "comment" : "Titre de la confirmation de suppression d'un fournisseur d'IA personnalisé, quand son nom est inconnu."
+    },
+    "Supprimer cette conversation ?" : {
+      "comment" : "Titre de la confirmation avant de supprimer une conversation de la Bibliothèque."
+    },
+    "Supprimer la clé" : {
+      "comment" : "Supprime la clé API enregistrée pour un service de recherche. Deux usages : bouton qui demande la suppression et bouton destructif de la confirmation."
+    },
+    "Supprimer la clé %@ ?" : {
+      "comment" : "Titre de la confirmation de suppression d'une clé API de service de recherche ; %@ = nom du service (Brave ou Tavily)."
+    },
+    "Sur l'appareil" : {
+      "comment" : "Option du modèle d'Apple Intelligence : le modèle tourne sur l'appareil, sans Internet (libellé complet dans les Réglages, libellé court dans le sélecteur du choix du moteur)."
+    },
+    "Synchronisation…" : {
+      "comment" : "État de la synchronisation iCloud : en cours."
+    },
+    "Synchroniser avec iCloud" : {
+      "comment" : "Libellé de l'interrupteur qui synchronise l'historique et les favoris via iCloud (service d'Apple)."
+    },
+    "Synchronisé le %@ à %@" : {
+      "comment" : "État de la synchronisation iCloud, un autre jour. Premier espace réservé : le jour et le mois (ex. 25 novembre). Second : l'heure (ex. 09:05).",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Synchronisé le %1$@ à %2$@"
+          }
+        }
+      }
+    },
+    "Synchronisé à %@" : {
+      "comment" : "État de la synchronisation iCloud, le jour même. L'espace réservé est l'heure de la dernière synchronisation (ex. 14:02)."
+    },
+    "Ta clé %@ n'a pas fonctionné." : {
+      "comment" : "Phrase sous un bandeau d'erreur de recherche, au singulier : %@ = nom du service dont la clé personnelle a échoué (par exemple « Brave »). Tutoiement."
+    },
+    "Ta clé reste dans le Trousseau de cet appareil et ne part que vers ce service. Tu pourras l'ajouter plus tard dans les Réglages." : {
+      "comment" : "Précision de l'étape « clé de recherche » du premier lancement : la clé reste dans le Trousseau (Keychain) de l'appareil et n'est envoyée qu'au service choisi ; « Réglages » = les Réglages de Triva ; « l' » = la clé."
+    },
+    "Ta conversation en cours (questions, réponses et sources) peut être reprise sur ton Mac, ton iPhone ou ton iPad connectés au même compte iCloud (Handoff), ainsi que le texte que tu tapes. Rien n'est envoyé à Triva." : {
+      "comment" : "Explication sous l'interrupteur Handoff. Mac, iPhone, iPad, iCloud et Handoff sont des noms d'Apple ; Triva n'a aucun serveur."
+    },
+    "Ta question a été coupée aux 2 000 premiers caractères." : {
+      "comment" : "Phrase lue par Siri avant la réponse : la question dépassait la limite et a été raccourcie. Tutoiement."
+    },
+    "Tavily est réservé aux personnes de 18 ans et plus. Tavily peut réutiliser les requêtes que tu lui envoies." : {
+      "comment" : "LÉGAL — Mention sous la section Tavily de l'écran des clés de recherche : limite d'âge du service et réutilisation possible des requêtes envoyées. Tavily est un nom propre."
+    },
+    "Tech" : {
+      "comment" : "Nom d'un sujet d'actualité de l'écran Découvrir : technologie et numérique. Aussi le texte de sa puce de filtre."
+    },
+    "Tes clés %@ n'ont pas fonctionné." : {
+      "comment" : "Phrase sous un bandeau d'erreur de recherche, au pluriel : %@ = noms des services dont la clé personnelle a échoué (par exemple « Brave et Tavily »). Tutoiement."
+    },
+    "Tes conversations apparaîtront ici." : {
+      "comment" : "Précision sous « Aucune conversation » (Bibliothèque vide) ; tutoiement."
+    },
+    "Tes conversations enregistrées sont inaccessibles : cet échange ne sera pas enregistré." : {
+      "comment" : "Message d'erreur affiché dans la discussion : la base locale est indisponible, la conversation en cours ne sera pas sauvegardée."
+    },
+    "Tes conversations et tes favoris n'ont pas pu être effacés. Seuls les caches de recherche l'ont été." : {
+      "comment" : "Début d'un message d'effacement incomplet : ni les conversations ni les favoris n'ont été effacés, seuls les caches l'ont été."
+    },
+    "Tes conversations et tes favoris seront supprimés ici, dans ton iCloud et sur tes autres appareils, sans retour possible. Les caches de recherche, le widget et Spotlight sont vidés aussi. Tes clés API, tes modèles locaux téléchargés et le choix de ton moteur IA ne changent pas." : {
+      "comment" : "Message de la confirmation « Tout effacer » quand la synchronisation iCloud est active : l'effacement part aussi dans iCloud et sur les autres appareils. « Clés API » = clés personnelles des fournisseurs ; « moteur IA » = moteur d'IA choisi."
+    },
+    "Tes conversations n'ont pas pu être effacées ; tes favoris et les caches de recherche l'ont été." : {
+      "comment" : "Début d'un message d'effacement incomplet : les conversations restent, les favoris et les caches ont été effacés."
+    },
+    "Tes conversations restent sur cet appareil et dans ton iCloud." : {
+      "comment" : "Message de la confirmation pour arrêter la synchronisation iCloud. Tutoiement voulu."
+    },
+    "Tes conversations, tes favoris et les caches de recherche seront supprimés de cet appareil, sans retour possible. Le widget et Spotlight sont vidés aussi. Tes clés API, tes modèles locaux téléchargés et le choix de ton moteur IA ne changent pas." : {
+      "comment" : "Message de la confirmation « Tout effacer » quand l'effacement ne concerne que cet appareil. « Clés API » = clés personnelles des fournisseurs ; « moteur IA » = moteur d'IA choisi ; « caches » = copies temporaires de résultats de recherche."
+    },
+    "Tes favoris enregistrés sont inaccessibles pour l'instant." : {
+      "comment" : "Message d'erreur affiché à l'écran : la base locale est indisponible, les favoris ne peuvent pas être ouverts."
+    },
+    "Tes favoris n'ont pas pu être effacés ; tes conversations et les caches de recherche l'ont été." : {
+      "comment" : "Début d'un message d'effacement incomplet : les favoris restent, les conversations et les caches ont été effacés."
+    },
+    "Tes instances" : {
+      "comment" : "Titre de la section qui liste les instances SearXNG (serveurs de recherche) ajoutées par l'utilisateur."
+    },
+    "Tes instances seront retirées et les instances masquées reviendront." : {
+      "comment" : "Message de la confirmation de rétablissement de la liste d'instances SearXNG par défaut : les instances de l'utilisateur disparaissent, celles qu'il avait masquées reviennent."
+    },
+    "Tes recherches restent possibles, mais rien n'est enregistré tant que ce problème dure." : {
+      "comment" : "Sous-titre de l'écran d'erreur de la base locale : les recherches fonctionnent encore, mais rien n'est sauvegardé."
+    },
+    "Test de %@ en cours" : {
+      "comment" : "Libellé VoiceOver de l'indicateur de progression du test d'une instance SearXNG ; %@ = adresse de l'instance."
+    },
+    "Test en cours…" : {
+      "comment" : "Texte du bouton de test de clé API pendant que le test est en cours."
+    },
+    "Tester" : {
+      "comment" : "Teste si un serveur de recherche SearXNG répond. Deux usages : bouton d'une ligne d'instance et action du menu contextuel d'une instance."
+    },
+    "Tester %@" : {
+      "comment" : "Libellé VoiceOver du bouton de test d'une instance SearXNG ; %@ = adresse de l'instance."
+    },
+    "Tester et enregistrer" : {
+      "comment" : "Bouton qui teste la clé API saisie auprès du service de recherche (une requête de son quota), puis l'enregistre si elle est valide."
+    },
+    "Tester la clé" : {
+      "comment" : "Bouton qui retest la clé API enregistrée auprès du service de recherche (consomme une requête de son quota)."
+    },
+    "Tester toutes les instances" : {
+      "comment" : "Bouton qui teste la connexion de chaque instance SearXNG de la liste."
+    },
+    "Texte coupé aux %@ premiers caractères." : {
+      "comment" : "Information discrète quand un texte collé ou reçu est trop long ; %@ = nombre maximal de caractères gardés, déjà écrit en chiffres (par exemple 2000)."
+    },
+    "Texte de la licence" : {
+      "comment" : "LÉGAL — Titre du bloc qui reproduit le texte intégral d'une licence (en anglais, tel que publié par les auteurs)."
+    },
+    "Titre" : {
+      "comment" : "Propriété d'une conversation dans Raccourcis : son titre. Nom commun."
+    },
+    "Titres des sources" : {
+      "comment" : "Propriété d'une réponse de Triva dans Raccourcis : la liste des titres des pages web consultées."
+    },
+    "Ton historique et tes favoris sur tes appareils connectés au même compte iCloud. Ils sont gardés dans ton iCloud, pas chez Triva." : {
+      "comment" : "Explication sous l'interrupteur iCloud. Tutoiement voulu."
+    },
+    "Toujours très réactif" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 1.7B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Toujours utilisable en usage interactif" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 8B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Tous les modèles" : {
+      "comment" : "Titre de la liste complète des modèles d'IA locaux disponibles."
+    },
+    "Tout" : {
+      "comment" : "Puce de filtre de l'écran Découvrir qui montre les articles de tous les sujets à la fois, au lieu d'un seul sujet (Tech, Finance…)."
+    },
+    "Tout a été effacé, ici et dans ton iCloud." : {
+      "comment" : "Pied de la section Données une fois l'effacement terminé, synchronisation iCloud active."
+    },
+    "Tout a été effacé." : {
+      "comment" : "Pied de la section Données une fois l'effacement de cet appareil terminé."
+    },
+    "Tout afficher" : {
+      "comment" : "Bouton qui déplie toute la liste de résultats (images ou vidéos), quand il ne reste rien de caché à compter."
+    },
+    "Tout effacer" : {
+      "comment" : "Efface les conversations, les favoris et les caches de l'app, sur cet appareil seulement. Deux usages : bouton de la section Données des Réglages (une confirmation suit) et bouton destructif de la confirmation."
+    },
+    "Tout effacer ?" : {
+      "comment" : "Titre de la confirmation « Tout effacer » quand l'effacement ne concerne que cet appareil."
+    },
+    "Tout effacer partout" : {
+      "comment" : "Bouton destructif de la confirmation quand la synchronisation iCloud est active : efface sur tous les appareils et dans iCloud."
+    },
+    "Tout effacer sur tous tes appareils ?" : {
+      "comment" : "Titre de la confirmation « Tout effacer » quand la synchronisation iCloud est active : l'effacement touche tous les appareils de l'utilisateur."
+    },
+    "Triva : signaler une réponse" : {
+      "comment" : "LÉGAL — Objet de l'e-mail préparé par « Signaler un problème »."
+    },
+    "Triva cherche sur le web, puis une intelligence artificielle rédige la réponse à partir des sources trouvées." : {
+      "comment" : "LÉGAL — Écran d'information IA : explique comment Triva produit une réponse."
+    },
+    "Triva est publiée par [Nom de l'éditeur]. Triva n'a ni serveur, ni compte, ni publicité." : {
+      "comment" : "LÉGAL — Pied de la section À propos. « [Nom de l'éditeur] » est un emplacement à remplacer avant la publication : traduire le texte entre crochets, sans retirer les crochets."
+    },
+    "Triva est un logiciel libre, publié sous licence %@." : {
+      "comment" : "LÉGAL — Note de l'écran des licences. L'espace réservé est le nom de la licence (ex. MIT)."
+    },
+    "Triva n'a pas accès au micro. Tu peux l'autoriser dans Réglages." : {
+      "comment" : "Message sous la barre de saisie quand la dictée est impossible : l'utilisateur a refusé l'accès au micro. « Réglages » est le nom de l'app Réglages du système (Settings sur iPhone et iPad, System Settings sur Mac), pas les réglages de Triva."
+    },
+    "Triva n'a pas accès à la reconnaissance vocale. Tu peux l'autoriser dans Réglages." : {
+      "comment" : "Message sous la barre de saisie quand la dictée est impossible : l'utilisateur a refusé la reconnaissance vocale. « Réglages » est le nom de l'app Réglages du système (Settings sur iPhone et iPad, System Settings sur Mac), pas les réglages de Triva."
+    },
+    "Triva n'a pas compris ta question. Réessaie." : {
+      "comment" : "Message d'erreur de Siri et Raccourcis : la question est vide ou illisible. Tutoiement."
+    },
+    "Triva n'a pas pu changer le mode de synchronisation. Tes données n'ont pas bougé. Réessaie ; si cela se reproduit, redémarre l'app." : {
+      "comment" : "Erreur : l'app n'a pas pu activer ou désactiver la synchronisation iCloud. Tutoiement voulu."
+    },
+    "Triva n'a pas pu tout effacer." : {
+      "comment" : "Début d'un message d'effacement incomplet quand aucune étape précise n'est connue."
+    },
+    "Triva n'enverra plus rien à %@ sans te redemander. Ta clé reste enregistrée. Ce que %@ a déjà reçu dépend de sa politique : Triva ne peut pas l'effacer chez lui." : {
+      "comment" : "LÉGAL — Corps de la confirmation pour retirer l'accord. Les deux espaces réservés sont le nom du fournisseur. « clé » = clé API. Tutoiement voulu.",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Triva n'enverra plus rien à %1$@ sans te redemander. Ta clé reste enregistrée. Ce que %2$@ a déjà reçu dépend de sa politique : Triva ne peut pas l'effacer chez lui."
+          }
+        }
+      }
+    },
+    "Triva ne connaît pas la politique de confidentialité de ce service. Cherche-la sur le site de %@." : {
+      "comment" : "LÉGAL — Consentement d'un fournisseur personnalisé sans lien connu. L'espace réservé est l'adresse du site (ou le nom du fournisseur). Tutoiement voulu."
+    },
+    "Triva ne l'utilisera plus. Pour la retrouver, il faudra la saisir à nouveau." : {
+      "comment" : "Message de la confirmation de suppression d'une clé API de service de recherche. « La » = la clé."
+    },
+    "Triva ne lit pas ce type de fichier." : {
+      "comment" : "Message de refus quand un fichier déposé ou collé est d'un type que Triva ne sait pas lire."
+    },
+    "Triva ne trouve aucun texte dans cette image." : {
+      "comment" : "Message d'erreur quand la reconnaissance de texte ne trouve rien dans une image jointe."
+    },
+    "Triva répond avec une IA" : {
+      "comment" : "LÉGAL — Titre de l'écran d'information affiché une fois, avant la première question. IA = intelligence artificielle."
+    },
+    "Triva s'ouvre pour utiliser le modèle de ton appareil." : {
+      "comment" : "Phrase lue par Siri quand Triva passe au premier plan pour faire tourner le modèle d'IA local de l'appareil. Tutoiement."
+    },
+    "Trop de requêtes (429)" : {
+      "comment" : "Instance de recherche SearXNG : le serveur limite le nombre de requêtes. 429 est un code HTTP, à garder. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva."
+    },
+    "Trop de requêtes pour le moment. Réessaie dans un instant." : {
+      "comment" : "Message affiché sous le menu des modèles (Réglages des clés API) : le fournisseur limite le nombre de requêtes."
+    },
+    "Très lourd à télécharger (~19 Go)" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 32B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange). « Go » = gigaoctets (GB en anglais) ; « ~ » = environ."
+    },
+    "Tu as atteint la limite de texte joint pour cette conversation. Retire une pièce jointe pour en ajouter une autre." : {
+      "comment" : "Message d'erreur quand le total du texte des pièces jointes d'une conversation atteint la limite. Tutoiement voulu."
+    },
+    "Tu as déjà joint %lld fichiers, le maximum pour une conversation. Retire-en un pour en ajouter un autre." : {
+      "comment" : "Message affiché quand la limite de fichiers joints est atteinte ; %lld = nombre maximal de fichiers par conversation (toujours au moins 2)."
+    },
+    "Tu peux retirer cet accord quand tu veux dans Réglages > Clés API." : {
+      "comment" : "LÉGAL — Consentement : où retirer l'accord. « Réglages » = les Réglages de Triva ; « Clés API » = le nom de l'écran des clés API dans les Réglages : utiliser les mêmes noms que dans l'interface traduite. Tutoiement voulu."
+    },
+    "Tu pourras en changer à tout moment depuis les Réglages." : {
+      "comment" : "Phrase sous le titre du choix du moteur d'IA ; « en » = du moteur ; « Réglages » = les Réglages de Triva (pas l'app Réglages du système)."
+    },
+    "Téléchargement : %lld %%" : {
+      "comment" : "Annonce VoiceOver de l'avancement du téléchargement d'un modèle d'IA local ; %lld = pourcentage (25, 50, 75 ou 100)."
+    },
+    "Téléchargement conséquent (~8 Go)" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 14B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange). « Go » = gigaoctets (GB en anglais) ; « ~ » = environ."
+    },
+    "Téléchargement de %@" : {
+      "comment" : "Titre de l'écran pendant le téléchargement d'un modèle d'IA local ; %@ = nom du modèle."
+    },
+    "Téléchargement terminé. Mode essai." : {
+      "comment" : "Annonce VoiceOver : le modèle d'IA local est téléchargé ; l'écran passe au mode essai, où l'on pose quelques questions de démo."
+    },
+    "Téléchargement volumineux (~17 Go)" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 30B-A3B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange). « Go » = gigaoctets (GB en anglais) ; « ~ » = environ."
+    },
+    "Téléchargés à la demande, jamais livrés avec l'app." : {
+      "comment" : "LÉGAL — Phrase sous la liste des modèles d'IA de l'écran des licences."
+    },
+    "URL de base (ex. https://api.exemple.com/v1)" : {
+      "comment" : "Texte indicatif du champ « adresse de base » de l'API d'un fournisseur d'IA personnalisé, avec un exemple d'adresse. « URL » et l'adresse https:// ne se traduisent pas ; traduire « base » et « ex. »."
+    },
+    "URL invalide. Utilisez une adresse https://." : {
+      "comment" : "Erreur du formulaire d'ajout d'un fournisseur : l'adresse saisie n'est pas une URL https. « https:// » ne se traduit pas."
+    },
+    "Ultra-léger et très rapide, pour les appareils les plus contraints." : {
+      "comment" : "Présentation du modèle d'IA local « Qwen3 0.6B » dans l'écran de choix du modèle, sous son nom. Phrase courte."
+    },
+    "Une IA peut se tromper, mal comprendre une source ou inventer un détail. Vérifie les sources citées avant de t'y fier." : {
+      "comment" : "LÉGAL — Écran d'information IA : avertissement sur les erreurs possibles. Tutoiement voulu."
+    },
+    "Une clé Brave ou Tavily fait passer tes recherches d'abord par ce service : des résultats plus fiables que les instances publiques, quel que soit ton moteur IA." : {
+      "comment" : "Explication en tête de l'écran des clés de recherche. Brave et Tavily sont des services de recherche web (noms propres). « Clé » = clé API ; « instances publiques » = serveurs de recherche SearXNG ouverts à tous ; « moteur IA » = moteur d'IA."
+    },
+    "Une clé de recherche ?" : {
+      "comment" : "Titre de l'étape facultative du premier lancement qui propose d'ajouter une clé API de recherche web (Brave ou Tavily). « Clé » = clé API."
+    },
+    "Une clé de recherche personnelle rend les résultats plus fiables." : {
+      "comment" : "Phrase sous un bandeau d'erreur de recherche : conseille d'ajouter sa propre clé de service de recherche web (clé API, pas un mot de passe)."
+    },
+    "Une conversation trouvée." : {
+      "comment" : "Phrase lue par Siri : la recherche dans l'historique a trouvé exactement une conversation."
+    },
+    "Une dictée est déjà en cours dans une autre fenêtre." : {
+      "comment" : "Message sous la barre de saisie quand la dictée est impossible : une autre fenêtre de Triva (Mac, iPad) est déjà en train d'écouter. Une seule dictée à la fois."
+    },
+    "Une réponse fausse, choquante ou dangereuse" : {
+      "comment" : "LÉGAL — Sous-titre de la ligne Signaler un problème des Réglages."
+    },
+    "Utiliser ce moteur" : {
+      "comment" : "Bouton qui valide le nouveau moteur d'IA choisi, quand on change de moteur depuis les Réglages. « Moteur » = moteur d'IA."
+    },
+    "Utilisé pour : %@." : {
+      "comment" : "LÉGAL — Note d'une source de données dans l'écran des licences. L'espace réservé décrit l'usage (ex. la météo)."
+    },
+    "Validation de la clé en cours" : {
+      "comment" : "Libellé VoiceOver de l'indicateur de progression pendant que la clé API est vérifiée auprès du fournisseur d'IA."
+    },
+    "Valider comme modèle par défaut" : {
+      "comment" : "Bouton qui fait du modèle d'IA local essayé le modèle utilisé par défaut par l'app."
+    },
+    "Vent" : {
+      "comment" : "Libellé court d'une ligne de la carte météo : vitesse du vent."
+    },
+    "Vent %@." : {
+      "comment" : "Phrase du libellé VoiceOver de la carte météo : vent ; %@ = vitesse lue en toutes lettres."
+    },
+    "Version %@ (%@)" : {
+      "comment" : "Ligne de version dans les Réglages. Premier espace réservé : numéro de version (ex. 1.0). Second : numéro de build (ex. 42).",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Version %1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "Vidéos" : {
+      "comment" : "Titre de la section des vidéos dans une réponse (affiché en majuscules)."
+    },
+    "Vignette indisponible" : {
+      "comment" : "Texte affiché à la place de la vignette d'une vidéo qui n'a pas pu être chargée."
+    },
+    "Vitesse proche d'un petit modèle de 4 milliards de paramètres" : {
+      "comment" : "Point fort du modèle d'IA local « Qwen3 30B-A3B » : une ligne de la liste « Points forts » de l'écran de choix du modèle."
+    },
+    "Voici les %lld conversations les plus récentes qui correspondent." : {
+      "comment" : "Phrase lue par Siri : il y a plus de résultats que la limite. %lld est le nombre maximal de conversations rendues."
+    },
+    "Voir tous les modèles" : {
+      "comment" : "Bouton qui ouvre la liste complète des modèles d'IA locaux, au-delà des trois modèles conseillés."
+    },
+    "Voix" : {
+      "comment" : "Nom commun. Deux usages : mode de saisie d'une nouvelle question (on dicte à la voix) et titre de la section des Réglages sur la dictée de la question et la lecture à voix haute des réponses."
+    },
+    "Vérifier les clés de recherche" : {
+      "comment" : "Bouton sous un bandeau d'erreur de recherche : ouvre l'écran des clés de recherche (clés personnelles de services web) pour tester celles qui ont échoué."
+    },
+    "Wikipédia" : {
+      "comment" : "Nom de la source Wikipédia (encyclopédie en ligne), dans la langue de l'interface."
+    },
+    "Wikipédia · CC BY-SA 4.0" : {
+      "comment" : "LÉGAL — Mention de licence sous une source Wikipédia (CC BY-SA 4.0), texte validé par Ben le 2026-11-18 ; ne pas modifier le nom de la licence."
+    },
+    "degré" : {
+      "comment" : "Unité de température lue par VoiceOver, au singulier : « 1 degré » (Celsius)."
+    },
+    "degrés" : {
+      "comment" : "Unité de température lue par VoiceOver, au pluriel : « 18 degrés » (Celsius)."
+    },
+    "des extraits des pages trouvées sur le web ;" : {
+      "comment" : "LÉGAL — Troisième élément de la liste de ce qui est envoyé au fournisseur d'IA. Se termine par un point-virgule."
+    },
+    "divisé par" : {
+      "comment" : "Mot lu par VoiceOver à la place du symbole ÷ dans une expression de calcul : « 6 divisé par 3 »."
+    },
+    "déplié" : {
+      "comment" : "État VoiceOver du bloc de raisonnement : il est ouvert (minuscules, adjectif)."
+    },
+    "fois" : {
+      "comment" : "Mot lu par VoiceOver à la place du symbole × dans une expression de calcul : « 2 fois 3 » (multiplication)."
+    },
+    "fois 10 puissance" : {
+      "comment" : "Mots lus par VoiceOver pour l'exposant d'une notation scientifique : « 1,5e3 » se lit « 1,5 fois 10 puissance 3 »."
+    },
+    "iCloud est indisponible pour le moment. Tes données restent sur cet appareil." : {
+      "comment" : "État de la synchronisation iCloud : iCloud ne répond pas pour le moment. Tutoiement voulu."
+    },
+    "iCloud est limité sur cet appareil. Tes données restent sur cet appareil." : {
+      "comment" : "État de la synchronisation iCloud : iCloud est restreint (contrôle parental ou gestion d'entreprise). Tutoiement voulu."
+    },
+    "kilomètre-heure" : {
+      "comment" : "Unité de vitesse du vent lue par VoiceOver, au singulier : « 1 kilomètre-heure » (km/h)."
+    },
+    "kilomètres-heure" : {
+      "comment" : "Unité de vitesse du vent lue par VoiceOver, au pluriel : « 12 kilomètres-heure » (km/h)."
+    },
+    "le texte des fichiers que tu joins (un PDF protégé contre la copie n'est lu que s'il autorise l'extraction pour l'accessibilité ; sinon, il n'est lu par aucun moteur)." : {
+      "comment" : "LÉGAL — Dernier élément de la liste de ce qui est envoyé au fournisseur d'IA : le texte des fichiers joints. « moteur » = moteur d'IA. Tutoiement voulu."
+    },
+    "lecture impossible" : {
+      "comment" : "LÉGAL — Mention (en minuscules) sous une source dont la lecture à la demande de l'utilisateur a échoué."
+    },
+    "lecture refusée par le site" : {
+      "comment" : "LÉGAL — Mention (en minuscules) sous une source dont le site a refusé la lecture automatique par Triva."
+    },
+    "les messages précédents de la conversation en cours ;" : {
+      "comment" : "LÉGAL — Deuxième élément de la liste de ce qui est envoyé au fournisseur d'IA. Se termine par un point-virgule."
+    },
+    "lien" : {
+      "comment" : "Un seul mot : ce que la voix dit à la place d'une adresse web (https://…) quand elle lit une réponse à voix haute, par exemple « Voir lien pour le détail ». Nom commun, singulier, sans article. Dans la langue de la réponse."
+    },
+    "moins" : {
+      "comment" : "Mot lu par VoiceOver à la place du signe − dans une expression de calcul : « 5 moins 2 »."
+    },
+    "moins %@" : {
+      "comment" : "Lu par VoiceOver devant une quantité négative de la carte météo ; %@ = nombre et unité, p. ex. « moins 3 degrés »."
+    },
+    "non lue" : {
+      "comment" : "Mention (minuscules) ajoutée à une source citée dans la liste mais que l'IA n'a pas pu lire ; apparaît après le domaine (« lemonde.fr · non lue ») et dans le libellé VoiceOver."
+    },
+    "page lue" : {
+      "comment" : "LÉGAL — Mention (en minuscules) sous une source : la page a été lue à la demande de l'utilisateur."
+    },
+    "parenthèse fermante" : {
+      "comment" : "Mot lu par VoiceOver à la place de la parenthèse « ) » dans une expression de calcul."
+    },
+    "parenthèse ouvrante" : {
+      "comment" : "Mot lu par VoiceOver à la place de la parenthèse « ( » dans une expression de calcul."
+    },
+    "plus" : {
+      "comment" : "Mot lu par VoiceOver à la place du symbole + dans une expression de calcul : « 2 plus 3 »."
+    },
+    "pour cent" : {
+      "comment" : "Mot lu par VoiceOver à la place du symbole % dans une expression de calcul : « 15 pour cent »."
+    },
+    "puissance" : {
+      "comment" : "Mot lu par VoiceOver à la place du symbole ^ dans une expression de calcul : « 2 puissance 10 » (2 à la puissance 10)."
+    },
+    "racine carrée de" : {
+      "comment" : "Mots lus par VoiceOver à la place du symbole √ dans une expression de calcul : « racine carrée de 16 ». Doit se lire avec le nombre qui suit."
+    },
+    "replié" : {
+      "comment" : "État VoiceOver du bloc de raisonnement : il est fermé (minuscules, adjectif ; le contraire de « déplié »)."
+    },
+    "source %lld" : {
+      "comment" : "Lu à voix haute par VoiceOver à la place d'un repère de citation [n] dans la réponse ; %lld = numéro de la source. Peut suivre une virgule."
+    },
+    "ta question ;" : {
+      "comment" : "LÉGAL — Premier élément de la liste de ce qui est envoyé au fournisseur d'IA. Se termine par un point-virgule."
+    },
+    "ton fournisseur d'IA" : {
+      "comment" : "Nom générique d'un fournisseur d'IA cloud, inséré à la fin de « Ouvre Triva pour autoriser l'envoi à … » quand le vrai nom est inconnu. Minuscule : le texte continue une phrase."
+    },
+    "valeur indisponible" : {
+      "comment" : "Lu par VoiceOver à la place d'une valeur météo absente ou aberrante (affichée « — »). Minuscule : la phrase continue ou la valeur est lue seule."
+    },
+    "~4,5 Go à télécharger" : {
+      "comment" : "Compromis du modèle d'IA local « Qwen3 8B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange). « Go » = gigaoctets (GB en anglais) ; « ~ » = environ."
+    },
+    "À CREUSER" : {
+      "comment" : "Titre, en majuscules, de la rangée de questions de suivi proposées sous une réponse ; sens : « pour aller plus loin ». Court et familier (tutoiement)."
+    },
+    "À propos et mentions légales" : {
+      "comment" : "LÉGAL — En-tête de la dernière section des Réglages de Triva (confidentialité, conditions, mentions légales, licences)."
+    },
+    "Échec inconnu" : {
+      "comment" : "État d'une instance de recherche dans les Réglages de Triva : échec dont la cause n'est pas connue."
+    },
+    "Écouter la réponse" : {
+      "comment" : "Bouton sous la réponse de l'IA : lit la réponse à voix haute."
+    },
+    "Éteindre Spotlight ou la dernière question du widget retire tout de suite ce que Triva avait publié. « Tout effacer » vide aussi le widget et Spotlight." : {
+      "comment" : "Pied de la section Intégrations des Réglages. « Tout effacer » = le bouton de la section Données (même traduction que ce bouton)."
+    },
+    "Éteint, Triva ne garde qu'un modèle en mémoire à la fois : en essayer un autre libère celui qui répond d'habitude, rechargé à ta question suivante. Allumé, les deux restent en mémoire pendant l'essai, ce qui peut ralentir ton appareil si la mémoire est juste." : {
+      "comment" : "Pied de l'interrupteur « Autoriser plusieurs modèles en mémoire ». « Éteint » / « Allumé » = interrupteur désactivé / activé. « Celui qui répond d'habitude » = le modèle d'IA local utilisé par défaut."
+    },
+    "— Réponse générée par IA avec Triva" : {
+      "comment" : "LÉGAL — Mention ajoutée à la fin de toute réponse copiée, partagée ou exportée (règlement européen 2024/1689, art. 50) : le texte a été généré par une IA (intelligence artificielle) avec l'app Triva. Commence par un tiret cadratin et une espace, à garder. « Triva » ne se traduit pas."
+    }
+  },
+  "version" : "1.0"
+}

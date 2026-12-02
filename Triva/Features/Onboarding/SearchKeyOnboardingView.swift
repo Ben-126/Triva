@@ -82,11 +82,11 @@ struct SearchKeyOnboardingView: View {
     private var keySheet: some View {
         NavigationStack {
             SearchKeysView()
-                .macSheetTitleBar(String(localized: "Clés de recherche", comment: "Titre de l'écran où l'utilisateur enregistre les clés API des services de recherche web (Brave, Tavily). « Clé » = clé API."))
+                .macSheetTitleBar(String(localized: "Clés de recherche", comment: "Clés API des services de recherche web (Brave, Tavily). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. « Clé » = clé API."))
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         // Explicite : le libellé du système sortirait en anglais.
-                        Button(String(localized: "Fermer", comment: "Bouton qui ferme la feuille ouverte sans rien modifier.")) { isAddingKey = false }
+                        Button(String(localized: "Fermer", comment: "Bouton qui ferme un écran ou une feuille sans rien modifier : écran des clés API, feuille de choix du modèle local (Mac), visionneuse d'images, feuille ouverte. Verbe à l'infinitif.")) { isAddingKey = false }
                             .accessibilityIdentifier("onboarding.searchKey.close")
                     }
                 }

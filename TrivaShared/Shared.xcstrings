@@ -1,0 +1,63 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    "Ajouter à Triva" : {
+      "comment" : "Bouton de la feuille de partage : dépose la question ou le fichier dans Triva. Rien n'est envoyé ni recherché à ce moment-là, « Ajouter » et non « Envoyer »."
+    },
+    "C'est prêt. Ouvre Triva : ta question t'attend dans la barre de saisie." : {
+      "comment" : "Confirmation de la feuille de partage : seule une question a été déposée dans Triva."
+    },
+    "C'est prêt. Ouvre Triva : ton fichier et ta question t'attendent dans la barre de saisie." : {
+      "comment" : "Confirmation de la feuille de partage : un fichier et une question ont été déposés dans Triva."
+    },
+    "C'est prêt. Ouvre Triva : ton fichier t'attend dans la barre de saisie." : {
+      "comment" : "Confirmation de la feuille de partage : seul un fichier a été déposé dans Triva."
+    },
+    "Ce fichier est trop volumineux pour être joint." : {
+      "comment" : "Erreur de la feuille de partage : le fichier dépasse la taille maximale acceptée."
+    },
+    "Conversation sans titre" : {
+      "comment" : "Titre de remplacement d'une conversation qui n'a pas de titre : dernière recherche du widget, résultat Spotlight."
+    },
+    "Document" : {
+      "comment" : "Nom de fichier par défaut d'un PDF ou d'un document Word partagé sans nom ; l'extension (« .pdf ») est ajoutée après."
+    },
+    "Image" : {
+      "comment" : "Nature d'un fichier image partagé, affichée avant sa taille (« Image · 2 Mo ») dans la feuille de partage, et nom de fichier par défaut d'une image partagée sans nom (l'extension, « .png », est ajoutée après). Nom commun."
+    },
+    "La recherche n'a pas abouti" : {
+      "comment" : "Étape finale de l'activité en direct : une erreur a empêché d'obtenir une réponse."
+    },
+    "Lecture d'une source" : {
+      "comment" : "Étape de l'activité en direct : Triva lit une seule page web."
+    },
+    "Lecture de %lld sources" : {
+      "comment" : "Étape de l'activité en direct : Triva lit plusieurs pages web. %lld est le nombre de sources (au moins 2)."
+    },
+    "Recherche des sources…" : {
+      "comment" : "Étape de l'activité en direct : Triva cherche des sources sur le web."
+    },
+    "Recherche interrompue" : {
+      "comment" : "Étape finale de l'activité en direct : la recherche s'est arrêtée avant la fin (annulée, ou l'app n'a plus la main)."
+    },
+    "Rédaction…" : {
+      "comment" : "Étape de l'activité en direct : Triva rédige la réponse."
+    },
+    "Réflexion…" : {
+      "comment" : "Étape affichée par l'activité en direct (écran verrouillé, Dynamic Island) pendant que l'IA analyse la question ou réfléchit avant d'écrire."
+    },
+    "Réponse prête" : {
+      "comment" : "Étape finale de l'activité en direct : la réponse est terminée et peut être lue dans l'app."
+    },
+    "Triva n'a pas pu lire ce contenu." : {
+      "comment" : "Erreur de la feuille de partage : le contenu partagé est illisible."
+    },
+    "Triva n'a pas pu recevoir ce contenu. Ouvre Triva une fois, puis réessaie." : {
+      "comment" : "Erreur de la feuille de partage : le contenu n'a pas pu être déposé dans Triva (le dossier partagé avec l'app est indisponible)."
+    },
+    "Triva ne lit pas ce type de fichier." : {
+      "comment" : "Erreur de la feuille de partage : le fichier partagé n'est ni un PDF, ni un document Word, ni une image."
+    }
+  },
+  "version" : "1.0"
+}

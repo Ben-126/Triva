@@ -22,7 +22,7 @@ nonisolated enum ComposerEntryAppEnum: String, AppEnum {
     static var caseDisplayRepresentations: [ComposerEntryAppEnum: DisplayRepresentation] {
         [
             .keyboard: DisplayRepresentation(title: LocalizedStringResource("Clavier", comment: "Mode de saisie d'une nouvelle question : on écrit au clavier.")),
-            .voice: DisplayRepresentation(title: LocalizedStringResource("Voix", comment: "Mode de saisie d'une nouvelle question : on dicte à la voix.")),
+            .voice: DisplayRepresentation(title: LocalizedStringResource("Voix", comment: "Nom commun. Deux usages : mode de saisie d'une nouvelle question (on dicte à la voix) et titre de la section des Réglages sur la dictée de la question et la lecture à voix haute des réponses.")),
         ]
     }
 
@@ -40,7 +40,7 @@ struct OpenComposerIntent: OpenIntent {
         LocalizedStringResource("Ouvrir une nouvelle recherche", comment: "Nom de l'action Raccourcis, Siri et bouton Action qui ouvre Triva sur une recherche vide.")
     }
     static var description: IntentDescription {
-        IntentDescription("Ouvre Triva sur une nouvelle recherche, prête à écrire.")
+        IntentDescription(LocalizedStringResource("Ouvre Triva sur une nouvelle recherche, prête à écrire.", comment: "Description de l'action Raccourcis « Ouvrir une nouvelle recherche », affichée dans l'app Raccourcis. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."))
     }
 
     /// Fixé dans l'app : la navigation s'exécute là où vivent les fenêtres (jamais dans une extension).

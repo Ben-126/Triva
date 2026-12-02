@@ -184,7 +184,7 @@ nonisolated enum FileAttachmentPresentation {
     /// l'ordre et la ponctuation puissent changer d'une langue à l'autre.
     static func appendingNote(_ note: FileAttachmentTruncationNote?, to name: String) -> String {
         guard let note else { return name }
-        return String(localized: "\(name). \(note.detail)", comment: "Libellé VoiceOver d'un fichier joint partiellement lu ; %1$@ = nom du fichier, %2$@ = phrase qui explique ce qui sera lu.")
+        return String(localized: "\(name). \(note.detail)", comment: "Libellé VoiceOver en deux phrases. Deux usages : (1) annonce d'un message sur des fichiers joints, %1$@ = noms des fichiers concernés et %2$@ = message ; (2) fichier joint partiellement lu, %1$@ = nom du fichier et %2$@ = phrase qui explique ce qui sera lu.")
     }
 
     static func attachedAnnouncement(for attachment: IndexedAttachment) -> String {
@@ -207,7 +207,7 @@ nonisolated enum FileAttachmentPresentation {
 
     static func announcement(for notice: FileAttachmentNotice) -> String {
         if notice.fileNames.isEmpty { return notice.message }
-        return String(localized: "\(joinedFileNames(notice.fileNames)). \(notice.message)", comment: "Annonce VoiceOver d'un message sur des fichiers joints ; %1$@ = noms des fichiers concernés, %2$@ = message.")
+        return String(localized: "\(joinedFileNames(notice.fileNames)). \(notice.message)", comment: "Libellé VoiceOver en deux phrases. Deux usages : (1) annonce d'un message sur des fichiers joints, %1$@ = noms des fichiers concernés et %2$@ = message ; (2) fichier joint partiellement lu, %1$@ = nom du fichier et %2$@ = phrase qui explique ce qui sera lu.")
     }
 }
 

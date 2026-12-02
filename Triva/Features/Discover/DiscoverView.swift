@@ -155,7 +155,7 @@ struct DiscoverView: View {
                     proxy.scrollTo(Self.topAnchorID, anchor: .top)
                 }
             }
-            .navigationTitle(Text("Découvrir", comment: "Titre de l'écran qui propose des articles d'actualité à découvrir ; aussi le nom de l'onglet. Nom de fonction, pas une action."))
+            .navigationTitle(Text("Découvrir", comment: "Nom de l'espace qui propose des articles d'actualité à découvrir : destination de la barre latérale, des onglets et du menu Aller, titre de l'écran et nom de l'onglet. Nom de fonction, pas une action."))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { backgroundUpdateToolbarItem }
@@ -383,7 +383,7 @@ struct DiscoverView: View {
             Label(
                 model.isShowingOfflineState
                     ? String(localized: "Hors connexion", comment: "Titre de l'écran Découvrir quand l'appareil n'a pas de connexion Internet.")
-                    : String(localized: "Actualité indisponible", comment: "Titre de l'écran Découvrir quand aucune source d'actualité n'a répondu alors que la connexion fonctionne."),
+                    : String(localized: "Actualité indisponible", comment: "Message de l'écran Découvrir quand aucun article d'actualité n'a pu être chargé (aucune source n'a répondu alors que la connexion fonctionne). Sert de titre à l'écran et d'annonce VoiceOver."),
                 systemImage: model.isShowingOfflineState ? "wifi.slash" : "wifi.exclamationmark"
             )
         } description: {
@@ -391,7 +391,7 @@ struct DiscoverView: View {
                 ? String(localized: "L'actualité a besoin d'Internet. Elle s'affichera au retour de la connexion.", comment: "Explication de l'écran Découvrir quand l'appareil est hors connexion.")
                 : String(localized: "Aucune source n'a répondu. Vérifie ta connexion, puis réessaie.", comment: "Explication de l'écran Découvrir quand aucune source d'actualité n'a répondu."))
         } actions: {
-            Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori.")) {
+            Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : liste des modèles d'IA, recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori, question restée sans réponse. Verbe à l'infinitif.")) {
                 Task { await model.refresh() }
             }
             .buttonStyle(.glassProminent)
@@ -427,7 +427,7 @@ struct DiscoverView: View {
                 ProgressView()
                     .accessibilityLabel(Text("Chargement en cours", comment: "Libellé VoiceOver de l'indicateur de progression pendant que le fil Découvrir se recharge."))
             } else {
-                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori.")) {
+                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : liste des modèles d'IA, recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori, question restée sans réponse. Verbe à l'infinitif.")) {
                     Task {
                         isRetryingFromButton = true
                         await model.refresh()

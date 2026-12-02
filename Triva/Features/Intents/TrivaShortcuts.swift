@@ -37,7 +37,7 @@ nonisolated struct TrivaShortcuts: AppShortcutsProvider {
             ],
             shortTitle: LocalizedStringResource(
                 "Nouvelle recherche",
-                comment: "Nouvelle recherche : menu Fichier (Mac, iPad), titre d'une fenêtre sans conversation, et raccourci Siri ou Raccourcis. Mène à une barre de saisie vide."
+                comment: "Ouvre une barre de saisie vide pour une nouvelle recherche. Usages : menu Fichier (Mac, iPad), entrée du menu du Dock (Mac), titre d'une fenêtre sans conversation, raccourci Siri et Raccourcis. Une seule traduction pour tous."
             ),
             systemImageName: "square.and.pencil"
         )
@@ -48,7 +48,7 @@ nonisolated struct TrivaShortcuts: AppShortcutsProvider {
             ],
             shortTitle: LocalizedStringResource(
                 "Question à la voix",
-                comment: "Nom court du raccourci Siri et Raccourcis qui ouvre Triva et lance la dictée d'une question."
+                comment: "Ouvre Triva et démarre la dictée d'une question. Sert de libellé de la commande du Centre de contrôle et du bouton Action, et de nom court du raccourci Siri et Raccourcis."
             ),
             systemImageName: "mic"
         )
@@ -59,7 +59,7 @@ nonisolated struct TrivaShortcuts: AppShortcutsProvider {
             ],
             shortTitle: LocalizedStringResource(
                 "Chercher dans l'historique",
-                comment: "Nom court du raccourci Siri et Raccourcis qui cherche parmi les conversations passées de Triva. Verbe à l'infinitif."
+                comment: "Cherche parmi les conversations passées de Triva. Sert de nom court du raccourci Siri et Raccourcis et de nom de l'action. Verbe à l'infinitif."
             ),
             systemImageName: "magnifyingglass"
         )
@@ -70,7 +70,7 @@ nonisolated struct TrivaShortcuts: AppShortcutsProvider {
             ],
             shortTitle: LocalizedStringResource(
                 "Ouvrir une conversation",
-                comment: "Nom court du raccourci Siri et Raccourcis qui ouvre une conversation passée de Triva. Verbe à l'infinitif."
+                comment: "Ouvre une conversation passée dans Triva. Sert de nom court du raccourci Siri et Raccourcis et de nom de l'action. Verbe à l'infinitif."
             ),
             systemImageName: "clock"
         )

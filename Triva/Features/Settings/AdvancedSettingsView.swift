@@ -35,7 +35,7 @@ struct AdvancedSettingsView: View {
                         "Instances SearXNG",
                         value: instanceStore.isCustomized
                             ? String(localized: "Personnalisées", comment: "Valeur de la ligne « Instances SearXNG » quand l'utilisateur a modifié la liste des instances de recherche.")
-                            : String(localized: "Par défaut", comment: "Valeur de la ligne « Instances SearXNG » quand la liste des instances de recherche n'a pas été modifiée.")
+                            : String(localized: "Par défaut", comment: "Instances SearXNG fournies avec l'app (par opposition à celles de l'utilisateur). Sert de titre de section et de valeur de la ligne « Instances SearXNG » quand la liste n'a pas été modifiée.")
                     )
                 }
                 .accessibilityIdentifier("settings.searxngInstances")
@@ -57,7 +57,7 @@ struct AdvancedSettingsView: View {
             }
         }
         .formStyle(.grouped)
-        .navigationTitle(Text("Avancé", comment: "Titre de la page des réglages avancés de la recherche (instances SearXNG, filtre pour adultes). « Réglages » = les Réglages de Triva."))
+        .navigationTitle(Text("Avancé", comment: "Réglages avancés de la recherche (instances SearXNG, filtre pour adultes). Sert de ligne des Réglages qui ouvre la page, et de titre de cette page. « Réglages » = les Réglages de Triva."))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif

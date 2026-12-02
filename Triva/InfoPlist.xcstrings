@@ -1,0 +1,42 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    "NSLocalNetworkUsageDescription" : {
+      "comment" : "Invite système (accès au réseau local). Texte affiché par iOS et macOS quand l'utilisateur ajoute une instance SearXNG hébergée chez lui. « Triva » est le nom de l'app : ne pas le traduire. Ton : tutoiement.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triva a besoin d'accéder à ton réseau local uniquement si tu ajoutes une instance de recherche SearXNG hébergée chez toi."
+          }
+        }
+      }
+    },
+    "NSMicrophoneUsageDescription" : {
+      "comment" : "Invite système (accès au micro). Affichée quand l'utilisateur touche le bouton micro pour dicter une question. « Triva » est le nom de l'app : ne pas le traduire. Ton : tutoiement.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triva utilise le micro seulement quand tu touches le bouton micro, pour écrire ta question. La reconnaissance se fait sur ton appareil."
+          }
+        }
+      }
+    },
+    "NSSpeechRecognitionUsageDescription" : {
+      "comment" : "Invite système (reconnaissance vocale). Affichée la première fois que l'utilisateur dicte une question. « Triva » est le nom de l'app : ne pas le traduire. Ton : tutoiement.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triva transforme ta voix en texte sur ton appareil, seulement quand tu dictes une question."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

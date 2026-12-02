@@ -1,0 +1,18 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Nom de l'extension de partage, affiché dans la feuille de partage d'iOS (verbe + nom de l'app). « Triva » est le nom de l'app : ne pas le traduire.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher avec Triva"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

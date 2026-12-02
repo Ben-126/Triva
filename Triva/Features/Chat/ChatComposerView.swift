@@ -204,7 +204,7 @@ struct ChatComposerView: View {
                 badgeIdentifier: "search.engineBadge",
                 iconOnly: true
             )
-            Button(String(localized: "Changer de moteur", comment: "Info-bulle et libellé VoiceOver du bouton qui permet de changer de moteur d'IA (Apple Intelligence, modèle local ou clé API)."), systemImage: "arrow.triangle.2.circlepath", action: engineAccessory.onChangeEngine)
+            Button(String(localized: "Changer de moteur", comment: "Change de moteur d'IA (Apple Intelligence, modèle local ou clé API) en cours de conversation. Trois usages : info-bulle et libellé VoiceOver du bouton, titre de l'écran de choix, titre de la feuille de choix. « Moteur » = moteur d'IA."), systemImage: "arrow.triangle.2.circlepath", action: engineAccessory.onChangeEngine)
                 .labelStyle(.iconOnly)
                 .buttonStyle(.glass)
                 .accessibilityIdentifier("search.changeEngine")
@@ -306,7 +306,7 @@ struct ChatComposerView: View {
     @ViewBuilder
     private var dictationShortcut: some View {
         if voiceIsAvailable, !isGenerating {
-            Button(String(localized: "Dicter la question", comment: "Libellé VoiceOver du bouton principal de la barre de saisie quand le champ est vide, et raccourci clavier invisible (Maj-Commande-D) : lance ou arrête la dictée vocale de la question.")) {
+            Button(String(localized: "Dicter la question", comment: "Démarre ou arrête la dictée vocale de la question dans la barre de saisie. Deux usages : commande de menu (Mac, iPad avec clavier, Maj-Commande-D) et libellé VoiceOver du bouton principal de la barre de saisie quand le champ est vide.")) {
                 if dictationState.isActive { dictation?.stop() } else { dictation?.start() }
             }
             .keyboardShortcut("d", modifiers: [.command, .shift])

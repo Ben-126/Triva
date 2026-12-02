@@ -25,8 +25,8 @@ nonisolated enum MessageBubblePresentation {
 
     // MARK: Textes
 
-    static let questionAccessibilityPrefix = String(localized: "Question", comment: "Premier mot lu par VoiceOver sur la bulle de la question de l'utilisateur, avant le texte de la question (nom, pas un verbe).")
-    static let progressAccessibilityLabel = String(localized: "Génération de la réponse en cours", comment: "Libellé VoiceOver de l'indicateur de progression pendant que l'IA rédige la réponse.")
+    static let questionAccessibilityPrefix = String(localized: "Question", comment: "Nom commun (pas un verbe) : le texte posé à Triva. Trois usages : paramètre de l'action « Poser une question à Triva », premier mot lu par VoiceOver sur la bulle de la question de l'utilisateur, propriété d'une réponse de Triva dans Raccourcis.")
+    static let progressAccessibilityLabel = String(localized: "Génération de la réponse en cours", comment: "Libellé VoiceOver de l'indicateur de progression pendant que l'IA rédige la réponse, y compris celle du modèle d'IA local à une question de démo.")
 
     // MARK: Révélation progressive pendant le streaming
 
@@ -177,7 +177,7 @@ nonisolated enum MessageBubblePresentation {
     /// affiché, puis les fichiers joints. Jamais de Markdown interprété : ce
     /// qui est lu est ce qui est à l'écran.
     static func questionAccessibilityLabel(text: String, attachedFileNames: [String]) -> String {
-        let question = String(localized: "\(questionAccessibilityPrefix), \(text)", comment: "Libellé VoiceOver de la question de l'utilisateur ; le premier %@ est le mot « Question », le second le texte exact de la question.")
+        let question = String(localized: "\(questionAccessibilityPrefix), \(text)", comment: "Libellé VoiceOver en deux parties séparées par une virgule. Deux usages : (1) un résultat image ou vidéo, le premier %@ est le titre et le second le domaine du site source (par exemple « Chat roux, lemonde.fr ») ; (2) la question de l'utilisateur, le premier %@ est le mot « Question » et le second le texte exact de la question.")
         guard !attachedFileNames.isEmpty else { return question }
         // Pas de second point après « ? » ou « . » : la pause existe déjà.
         let endsSentence = text.last.map { sentenceEndings.contains($0) } ?? false

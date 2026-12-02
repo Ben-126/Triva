@@ -36,9 +36,9 @@ nonisolated enum FavoritesStoreError: Error, Sendable, Equatable {
     var userFacingMessage: String {
         switch self {
         case .saveFailed:
-            return String(localized: "Impossible de modifier les favoris.", comment: "Message d'erreur affiché à l'écran : l'écriture dans les favoris a échoué.")
+            return String(localized: "Impossible de modifier les favoris.", comment: "Message d'erreur : l'écriture dans les favoris a échoué (par exemple le retrait d'un favori).")
         case .fetchFailed:
-            return String(localized: "Impossible de lire les favoris.", comment: "Message d'erreur affiché à l'écran : la lecture des favoris a échoué.")
+            return String(localized: "Impossible de lire les favoris.", comment: "Message d'erreur : la lecture de la liste des favoris a échoué. Affiché à l'écran et dans les Favoris.")
         case .notAnAssistantMessage:
             return String(localized: "Seule une réponse peut être ajoutée aux favoris.", comment: "Message d'erreur affiché à l'écran : on ne peut mettre en favori qu'une réponse de l'assistant, pas une question.")
         case .storageUnavailable:

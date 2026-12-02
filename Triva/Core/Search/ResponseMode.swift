@@ -28,11 +28,11 @@ nonisolated enum ResponseMode: String, Sendable, Codable, CaseIterable, Equatabl
     var title: String {
         switch self {
         case .quick:
-            return String(localized: "Rapide", comment: "Nom d'un mode de réponse (sélecteur de mode) : réponse rapide. Cité aussi dans le texte du bandeau hors connexion : garder la même traduction.")
+            return String(localized: "Rapide", comment: "Nom d'un mode de réponse (sélecteur de mode) : réponse courte et rapide. Adjectif. Cité aussi dans le texte du bandeau hors connexion : garder la même traduction.")
         case .deep:
-            return String(localized: "Approfondie", comment: "Nom d'un mode de réponse (sélecteur de mode) : recherche approfondie, réponse structurée.")
+            return String(localized: "Approfondie", comment: "Nom d'un mode de réponse (sélecteur de mode) : recherche plus longue et plus complète, réponse structurée. Adjectif féminin, accordé avec « réponse ».")
         case .reliable:
-            return String(localized: "Fiable", comment: "Nom d'un mode de réponse (sélecteur de mode) : réponse limitée aux sources les plus vérifiables. Cité aussi dans le texte du bandeau hors connexion : garder la même traduction.")
+            return String(localized: "Fiable", comment: "Nom d'un mode de réponse (sélecteur de mode) : réponse limitée aux sources les plus vérifiables. Adjectif. Cité aussi dans le texte du bandeau hors connexion : garder la même traduction.")
         }
     }
 

@@ -13,11 +13,11 @@ struct SearchHistoryIntent: AppIntent {
     static var title: LocalizedStringResource {
         LocalizedStringResource(
             "Chercher dans l'historique",
-            comment: "Nom de l'action Raccourcis et Siri qui cherche parmi les conversations passées de Triva. Verbe à l'infinitif."
+            comment: "Cherche parmi les conversations passées de Triva. Sert de nom court du raccourci Siri et Raccourcis et de nom de l'action. Verbe à l'infinitif."
         )
     }
     static var description: IntentDescription {
-        IntentDescription("Retrouve des conversations de ton historique Triva.")
+        IntentDescription(LocalizedStringResource("Retrouve des conversations de ton historique Triva.", comment: "Description de l'action Raccourcis « Chercher dans l'historique », affichée dans l'app Raccourcis. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."))
     }
 
     static var supportedModes: IntentModes { .background }
@@ -27,7 +27,7 @@ struct SearchHistoryIntent: AppIntent {
     static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
 
     @Parameter(
-        title: LocalizedStringResource("Recherche", comment: "Nom du paramètre de l'action « Chercher dans l'historique » : le texte à chercher. Nom commun."),
+        title: LocalizedStringResource("Recherche", comment: "Nom commun, pas un verbe. Trois usages : destination où l'on pose des questions à Triva (barre latérale, onglets, menu Aller), paramètre de l'action « Chercher dans l'historique » (le texte à chercher), titre de section des Réglages (où partent les recherches web : clés de recherche, instances)."),
         requestValueDialog: IntentDialog(LocalizedStringResource("Que veux-tu retrouver ?", comment: "Question posée par Siri pour savoir quel texte chercher dans l'historique des conversations. Tutoiement."))
     )
     var query: String

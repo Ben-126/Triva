@@ -1,0 +1,60 @@
+{
+  "sourceLanguage" : "fr",
+  "strings" : {
+    "Aucune recherche pour l'instant" : {
+      "comment" : "Phrase du widget Recherche rapide quand l'historique de Triva est vide."
+    },
+    "Clavier" : {
+      "comment" : "Mode de saisie d'une nouvelle question : on écrit au clavier."
+    },
+    "Dernière recherche" : {
+      "comment" : "Petit titre, au-dessus du titre de la dernière conversation, dans le widget Recherche rapide."
+    },
+    "Mode de saisie" : {
+      "comment" : "Nom du paramètre qui choisit comment on commence la question : au clavier ou à la voix (Raccourcis, Siri)."
+    },
+    "Nouvelle question" : {
+      "comment" : "Geste principal du widget Recherche rapide et de la commande du Centre de contrôle : ouvre Triva sur une question vide. Le nom du bouton, pas une question."
+    },
+    "Nouvelle question Triva" : {
+      "comment" : "Nom de la commande dans la galerie du Centre de contrôle : ouvre Triva sur une nouvelle question. « Triva » est le nom de l'app et ne se traduit pas."
+    },
+    "Ouvre Triva sur une nouvelle recherche, prête à écrire." : {
+      "comment" : "Description de l'action Raccourcis « Ouvrir une nouvelle recherche », affichée dans l'app Raccourcis. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."
+    },
+    "Ouvre Triva, prêt à écouter ta question." : {
+      "comment" : "Description de la commande « Question à la voix Triva » dans la galerie du Centre de contrôle : ouvre l'app prête à dicter. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."
+    },
+    "Ouvre Triva, prêt à écrire ta question." : {
+      "comment" : "Description de la commande « Nouvelle question Triva » dans la galerie du Centre de contrôle : ouvre l'app prête à écrire. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."
+    },
+    "Ouvrir une nouvelle recherche" : {
+      "comment" : "Nom de l'action Raccourcis, Siri et bouton Action qui ouvre Triva sur une recherche vide."
+    },
+    "Quelle est la capitale de l'Australie ?" : {
+      "comment" : "Exemple de question montré dans la galerie des widgets (jamais une vraie question de l'utilisateur)."
+    },
+    "Question à la voix" : {
+      "comment" : "Ouvre Triva et démarre la dictée d'une question. Sert de libellé de la commande du Centre de contrôle et du bouton Action, et de nom court du raccourci Siri et Raccourcis."
+    },
+    "Question à la voix Triva" : {
+      "comment" : "Nom de la commande dans la galerie du Centre de contrôle : ouvre Triva et démarre la dictée. « Triva » est le nom de l'app et ne se traduit pas."
+    },
+    "Recherche rapide" : {
+      "comment" : "Nom du widget dans la galerie des widgets : une nouvelle question en un toucher, et la dernière recherche."
+    },
+    "Reprendre" : {
+      "comment" : "Verbe à l'infinitif. Deux usages : bouton du widget moyen qui rouvre la dernière conversation, et bouton sous la réponse de l'IA qui reprend la lecture à voix haute mise en pause."
+    },
+    "Saisie" : {
+      "comment" : "Nom du paramètre de l'action « Ouvrir une nouvelle recherche » : le mode de saisie (clavier ou voix)."
+    },
+    "Une nouvelle question en un toucher. Ta dernière recherche s'affiche si tu l'actives dans les Réglages de Triva." : {
+      "comment" : "Description du widget « Recherche rapide » dans la galerie des widgets. Tutoiement. « Réglages de Triva » = les réglages de l'app Triva, pas l'app Réglages du système."
+    },
+    "Voix" : {
+      "comment" : "Nom commun. Deux usages : mode de saisie d'une nouvelle question (on dicte à la voix) et titre de la section des Réglages sur la dictée de la question et la lecture à voix haute des réponses."
+    }
+  },
+  "version" : "1.0"
+}

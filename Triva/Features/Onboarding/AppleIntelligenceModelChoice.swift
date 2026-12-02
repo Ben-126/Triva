@@ -78,7 +78,7 @@ struct AppleIntelligenceModelSegmentedChoice: View {
                     Text(AppleIntelligenceModelCopy.shortTitle(for: kind)).tag(kind)
                 }
             } label: {
-                Text("Modèle d'Apple Intelligence", comment: "Libellé VoiceOver du sélecteur (« cloud privé » ou « sur l'appareil ») qui choisit où tourne le modèle d'Apple Intelligence ; le libellé n'est pas affiché à l'écran.")
+                Text("Modèle d'Apple Intelligence", comment: "Libellé VoiceOver (non affiché à l'écran) du sélecteur qui choisit où tourne le modèle d'Apple Intelligence : cloud privé d'Apple ou modèle sur l'appareil. « Apple Intelligence » ne se traduit pas.")
             }
             .pickerStyle(.segmented)
             .labelsHidden()

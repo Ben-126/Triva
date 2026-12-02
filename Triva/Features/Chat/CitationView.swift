@@ -243,7 +243,7 @@ struct CitationSourceCard: View {
                 Button {
                     onOpen(url)
                 } label: {
-                    Label(String(localized: "Ouvrir la source", comment: "Bouton de la fiche d'une source citée : ouvre la page web de la source."), systemImage: "arrow.up.right")
+                    Label(String(localized: "Ouvrir la source", comment: "Ouvre la page web d'origine. Deux usages : bouton de la fiche d'une source citée et bouton d'une image de résultat (menu contextuel de la grille, bouton sous l'image en grand)."), systemImage: "arrow.up.right")
                 }
                 .buttonStyle(.glassProminent)
             }

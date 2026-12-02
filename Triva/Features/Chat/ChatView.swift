@@ -158,7 +158,7 @@ struct ChatView: View {
             // Bibliothèque. Raccourci ⇧⌘O (menu Fichier) plutôt que ⌘N,
             // qui ouvre une nouvelle fenêtre sur Mac et iPad.
             ToolbarItem(placement: .primaryAction) {
-                Button(String(localized: "Nouvelle conversation", comment: "Bouton de la barre d'outils qui démarre une nouvelle conversation vide."), systemImage: "square.and.pencil") {
+                Button(String(localized: "Nouvelle conversation", comment: "Démarre une conversation vide. Trois usages : bouton de la barre d'outils, commande du menu Fichier (Mac, iPad) et titre donné à une conversation dont la question ne contient aucun caractère visible. Une seule traduction pour les trois usages."), systemImage: "square.and.pencil") {
                     viewModel.startNewConversationFromUser()
                 }
                 .disabled(viewModel.messages.isEmpty)
@@ -166,7 +166,7 @@ struct ChatView: View {
                 // déclarations du même raccourci se disputaient la touche.
                 .accessibilityIdentifier("chat.newConversation")
                 #if os(macOS)
-                .help(String(localized: "Nouvelle conversation", comment: "Bouton de la barre d'outils qui démarre une nouvelle conversation vide."))
+                .help(String(localized: "Nouvelle conversation", comment: "Démarre une conversation vide. Trois usages : bouton de la barre d'outils, commande du menu Fichier (Mac, iPad) et titre donné à une conversation dont la question ne contient aucun caractère visible. Une seule traduction pour les trois usages."))
                 #endif
             }
         }
@@ -247,7 +247,7 @@ struct ChatView: View {
                     }
 
                     if let errorDescription = viewModel.errorDescription {
-                        Label(String(localized: "Erreur : \(errorDescription)", comment: "Bandeau d'erreur sous la conversation ; %@ = message d'erreur déjà traduit, qui explique ce qui s'est passé."), systemImage: "exclamationmark.triangle")
+                        Label(String(localized: "Erreur : \(errorDescription)", comment: "Annonce VoiceOver ou bandeau d'erreur ; %@ = explication de l'erreur, déjà traduite. Quatre usages : échec de validation d'une clé API, erreur de validation, erreur à l'ajout d'une instance SearXNG, bandeau d'erreur sous la conversation."), systemImage: "exclamationmark.triangle")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                             .accessibilityElement(children: .combine)
@@ -378,7 +378,7 @@ struct ChatView: View {
             .onChange(of: viewModel.errorDescription) { _, newValue in
                 scrollToBottom(proxy: proxy)
                 if let newValue {
-                    announce(String(localized: "Erreur : \(newValue)", comment: "Bandeau d'erreur sous la conversation ; %@ = message d'erreur déjà traduit, qui explique ce qui s'est passé."))
+                    announce(String(localized: "Erreur : \(newValue)", comment: "Annonce VoiceOver ou bandeau d'erreur ; %@ = explication de l'erreur, déjà traduite. Quatre usages : échec de validation d'une clé API, erreur de validation, erreur à l'ajout d'une instance SearXNG, bandeau d'erreur sous la conversation."))
                 }
             }
             .onChange(of: viewModel.persistenceErrorDescription) { _, newValue in

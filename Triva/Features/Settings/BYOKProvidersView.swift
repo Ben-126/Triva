@@ -101,7 +101,7 @@ struct BYOKProvidersView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         // Explicite : le libellé du système sortirait en anglais. Échap ferme sur Mac.
                         Button(action: onClose) {
-                            Text("Fermer", comment: "Bouton qui ferme l'écran des clés API.")
+                            Text("Fermer", comment: "Bouton qui ferme un écran ou une feuille sans rien modifier : écran des clés API, feuille de choix du modèle local (Mac), visionneuse d'images, feuille ouverte. Verbe à l'infinitif.")
                         }
                         .keyboardShortcut(.cancelAction)
                             .accessibilityIdentifier("apiKeys.close")
@@ -118,11 +118,11 @@ struct BYOKProvidersView: View {
                 presenting: pendingDeletion
             ) { preset in
                 Button(role: .destructive) { confirmDeletion(of: preset) } label: {
-                    Text("Supprimer", comment: "Bouton qui supprime un fournisseur d'IA personnalisé et sa clé API.")
+                    Text("Supprimer", comment: "Action qui supprime définitivement un élément. Usages : conversation de la Bibliothèque (balayage, menu contextuel, bouton rouge de la confirmation), modèle d'IA local téléchargé (balayage, menu contextuel, confirmation), clé API enregistrée pour un fournisseur d'IA, fournisseur d'IA personnalisé et sa clé API. Verbe à l'infinitif.")
                 }
                 // Explicite : celui que le système ajouterait sortirait en anglais.
                 Button(role: .cancel) {} label: {
-                    Text("Annuler", comment: "Bouton qui annule l'action en cours sans rien modifier.")
+                    Text("Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif.")
                 }
             } message: { preset in
                 Text(Self.deletionMessage(isActive: Self.isActive(preset, selection: selectionStore.selection)))
@@ -135,7 +135,7 @@ struct BYOKProvidersView: View {
                 )
             ) {
                 Button(role: .cancel) {} label: {
-                    Text("OK", comment: "Bouton qui ferme une alerte d'erreur.")
+                    Text("OK", comment: "Bouton qui ferme un message ou une alerte d'erreur : écran des instances SearXNG, suppression d'un modèle d'IA local, autres alertes d'erreur.")
                 }
             } message: {
                 Text(deletionErrorMessage ?? "")
@@ -219,7 +219,7 @@ struct BYOKProvidersView: View {
             isAddingCustomProvider = true
         } label: {
             Label {
-                Text("Fournisseur personnalisé", comment: "Bouton qui ouvre le formulaire d'ajout d'un fournisseur d'IA qui n'est pas dans la liste : « personnalisé » = ajouté par l'utilisateur.")
+                Text("Fournisseur personnalisé", comment: "Fournisseur d'IA qui n'est pas dans la liste : « personnalisé » = ajouté par l'utilisateur. Sert de bouton qui ouvre le formulaire d'ajout et de titre de la feuille d'ajout.")
             } icon: {
                 Image(systemName: "plus")
             }
@@ -253,7 +253,7 @@ struct BYOKProvidersView: View {
             pendingDeletion = preset
         } label: {
             Label {
-                Text("Supprimer", comment: "Bouton qui supprime un fournisseur d'IA personnalisé et sa clé API.")
+                Text("Supprimer", comment: "Action qui supprime définitivement un élément. Usages : conversation de la Bibliothèque (balayage, menu contextuel, bouton rouge de la confirmation), modèle d'IA local téléchargé (balayage, menu contextuel, confirmation), clé API enregistrée pour un fournisseur d'IA, fournisseur d'IA personnalisé et sa clé API. Verbe à l'infinitif.")
             } icon: {
                 Image(systemName: "trash")
             }
@@ -309,7 +309,7 @@ struct BYOKProvidersView: View {
         }
         return String(
             localized: "Supprimer \(name)\u{00A0}?",
-            comment: "Titre de la confirmation de suppression d'un fournisseur d'IA personnalisé. L'espace réservé est le nom du fournisseur."
+            comment: "Titre d'une confirmation de suppression ; %@ = nom de l'élément. Deux usages : un fournisseur d'IA personnalisé (nom du fournisseur) et un modèle d'IA local téléchargé (nom du modèle, par exemple « Qwen3 4B »)."
         )
     }
 

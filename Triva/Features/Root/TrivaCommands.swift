@@ -109,7 +109,7 @@ struct TrivaCommands: Commands {
         }
         CommandMenu(LocalizedStringResource(
             "Conversation",
-            comment: "Titre d'un menu de la barre de menus (Mac, iPad) qui regroupe les commandes de la conversation en cours (arrêter la réponse). Nom commun."
+            comment: "Nom commun. Trois usages : paramètre de l'action « Ouvrir une conversation » (la conversation à ouvrir), type « conversation » dans Raccourcis et Siri (une discussion passée avec Triva), titre d'un menu de la barre de menus (Mac, iPad) qui regroupe les commandes de la conversation en cours."
         )) {
             item(TrivaCommandID.stop, enabled: coordinator?.canStopGeneration ?? false) { coordinator?.stopGeneration() }
         }

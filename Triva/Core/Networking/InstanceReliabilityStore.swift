@@ -65,15 +65,15 @@ nonisolated enum InstanceFailureReason: String, Codable, Sendable, Equatable, Ca
     var userFacingMessage: String {
         switch self {
         case .timeout:
-            String(localized: "Délai dépassé", comment: "État d'une instance de recherche dans les Réglages de Triva : elle a mis trop de temps à répondre.")
+            String(localized: "Délai dépassé", comment: "Instance de recherche SearXNG : elle a mis trop de temps à répondre. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva.")
         case .network:
-            String(localized: "Injoignable", comment: "État d'une instance de recherche dans les Réglages de Triva : impossible de la joindre (réseau).")
+            String(localized: "Injoignable", comment: "Instance de recherche SearXNG : le serveur ne répond pas (réseau). Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva.")
         case .rateLimited:
-            String(localized: "Trop de requêtes (429)", comment: "État d'une instance de recherche dans les Réglages de Triva : le serveur limite le nombre de requêtes (code HTTP 429).")
+            String(localized: "Trop de requêtes (429)", comment: "Instance de recherche SearXNG : le serveur limite le nombre de requêtes. 429 est un code HTTP, à garder. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva.")
         case .accessDenied:
             String(localized: "Format JSON refusé (403)", comment: "État d'une instance de recherche dans les Réglages de Triva : le serveur refuse de répondre au format JSON (code HTTP 403).")
         case .notJSON:
-            String(localized: "Pas de réponse JSON (protection anti-robot ?)", comment: "État d'une instance de recherche dans les Réglages de Triva : la réponse n'est pas du JSON, sans doute une page de protection anti-robot.")
+            String(localized: "Pas de réponse JSON (protection anti-robot ?)", comment: "Instance de recherche SearXNG : la réponse n'est pas du JSON, souvent à cause d'une page de protection anti-robot. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva.")
         case .serverError:
             String(localized: "Erreur du serveur", comment: "État d'une instance de recherche dans les Réglages de Triva : le serveur a renvoyé une erreur.")
         case .httpError:
@@ -81,7 +81,7 @@ nonisolated enum InstanceFailureReason: String, Codable, Sendable, Equatable, Ca
         case .emptyResults:
             String(localized: "Répond, sans résultat", comment: "État d'une instance de recherche dans les Réglages de Triva : le serveur répond mais ne renvoie aucun résultat.")
         case .invalidAddress:
-            String(localized: "Adresse invalide", comment: "État d'une instance de recherche dans les Réglages de Triva : l'adresse saisie n'est pas valide.")
+            String(localized: "Adresse invalide", comment: "Instance de recherche SearXNG : l'adresse saisie n'est pas valide. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva.")
         case .unknown:
             String(localized: "Échec inconnu", comment: "État d'une instance de recherche dans les Réglages de Triva : échec dont la cause n'est pas connue.")
         }

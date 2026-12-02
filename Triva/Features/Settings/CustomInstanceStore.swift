@@ -440,12 +440,12 @@ nonisolated enum SearXNGInstanceFailure: Sendable, Equatable {
         case .timeout:
             String(
                 localized: "Délai dépassé",
-                comment: "Motif d'échec du test d'une instance de recherche SearXNG : elle a mis trop de temps à répondre."
+                comment: "Instance de recherche SearXNG : elle a mis trop de temps à répondre. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva."
             )
         case .httpStatus(429):
             String(
                 localized: "Trop de requêtes (429)",
-                comment: "Motif d'échec du test d'une instance de recherche SearXNG : trop de requêtes. 429 est un code HTTP, à garder."
+                comment: "Instance de recherche SearXNG : le serveur limite le nombre de requêtes. 429 est un code HTTP, à garder. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva."
             )
         case .httpStatus(403):
             String(
@@ -460,17 +460,17 @@ nonisolated enum SearXNGInstanceFailure: Sendable, Equatable {
         case .notJSON:
             String(
                 localized: "Pas de réponse JSON (protection anti-robot ?)",
-                comment: "Motif d'échec du test d'une instance de recherche SearXNG : la réponse n'est pas du JSON, souvent à cause d'une protection anti-robot."
+                comment: "Instance de recherche SearXNG : la réponse n'est pas du JSON, souvent à cause d'une page de protection anti-robot. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva."
             )
         case .network:
             String(
                 localized: "Injoignable",
-                comment: "Motif d'échec du test d'une instance de recherche SearXNG : le serveur ne répond pas (réseau)."
+                comment: "Instance de recherche SearXNG : le serveur ne répond pas (réseau). Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva."
             )
         case .invalidAddress:
             String(
                 localized: "Adresse invalide",
-                comment: "Motif d'échec du test d'une instance de recherche SearXNG : l'adresse n'est pas valable."
+                comment: "Instance de recherche SearXNG : l'adresse saisie n'est pas valide. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva."
             )
         }
     }

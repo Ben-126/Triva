@@ -50,7 +50,7 @@ enum QuickSearchWidgetText {
     static let newQuestion = LocalizedStringResource("Nouvelle question", comment: "Geste principal du widget Recherche rapide et de la commande du Centre de contrôle : ouvre Triva sur une question vide. Le nom du bouton, pas une question.")
     static let lastSearch = LocalizedStringResource("Dernière recherche", comment: "Petit titre, au-dessus du titre de la dernière conversation, dans le widget Recherche rapide.")
     static let noSearchYet = LocalizedStringResource("Aucune recherche pour l'instant", comment: "Phrase du widget Recherche rapide quand l'historique de Triva est vide.")
-    static let resume = LocalizedStringResource("Reprendre", comment: "Bouton du widget moyen : rouvre la dernière conversation. Verbe.")
+    static let resume = LocalizedStringResource("Reprendre", comment: "Verbe à l'infinitif. Deux usages : bouton du widget moyen qui rouvre la dernière conversation, et bouton sous la réponse de l'IA qui reprend la lecture à voix haute mise en pause.")
 }
 
 // MARK: - Pièces communes

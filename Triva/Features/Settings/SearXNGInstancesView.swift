@@ -60,7 +60,7 @@ struct SearXNGInstancesView: View {
         .navigationBarTitleDisplayMode(.inline)
         #endif
         .alert(actionError?.userFacingMessage ?? "", isPresented: isShowingActionError) {
-            Button(String(localized: "OK", comment: "Bouton qui ferme le message d'erreur de l'écran des instances SearXNG."), role: .cancel) {}
+            Button(String(localized: "OK", comment: "Bouton qui ferme un message ou une alerte d'erreur : écran des instances SearXNG, suppression d'un modèle d'IA local, autres alertes d'erreur."), role: .cancel) {}
         }
     }
 
@@ -81,7 +81,7 @@ struct SearXNGInstancesView: View {
                 #endif
                 .onSubmit(submit)
             // Style de bouton même désactivé : sinon, même gris que l'adresse d'exemple (finding 37).
-            Button(String(localized: "Ajouter", comment: "Bouton qui ajoute l'instance SearXNG dont l'adresse vient d'être saisie."), action: submit)
+            Button(String(localized: "Ajouter", comment: "Bouton de validation d'un formulaire d'ajout dans les Réglages de Triva. Deux usages : ajoute l'instance SearXNG dont l'adresse vient d'être saisie, ou enregistre le nouveau fournisseur d'IA personnalisé. Verbe à l'infinitif."), action: submit)
                 .buttonStyle(.glass)
                 .disabled(isAddressEmpty)
                 .confirmationDialog(
@@ -92,7 +92,7 @@ struct SearXNGInstancesView: View {
                 ) { candidate in
                     Button(String(localized: "Ajouter quand même", comment: "Bouton de la confirmation d'adresse locale : ajoute l'instance malgré tout.")) { commit(candidate) }
                     // Explicite : celui du système sortirait en anglais.
-                    Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'ajout d'une instance SearXNG à adresse locale."), role: .cancel) {}
+                    Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."), role: .cancel) {}
                 } message: { _ in
                     Text("Cette instance ne répondra que depuis ton réseau local ou ton VPN.", comment: "Message de la confirmation d'ajout d'une instance SearXNG dont l'adresse est locale : elle ne sera joignable que depuis le réseau local ou un VPN.")
                 }
@@ -119,7 +119,7 @@ struct SearXNGInstancesView: View {
         Section {
             instanceRows(store.defaultSectionInstances)
         } header: {
-            Text("Par défaut", comment: "Titre de la section des instances SearXNG fournies avec l'app (par opposition à celles de l'utilisateur).")
+            Text("Par défaut", comment: "Instances SearXNG fournies avec l'app (par opposition à celles de l'utilisateur). Sert de titre de section et de valeur de la ligne « Instances SearXNG » quand la liste n'a pas été modifiée.")
         } footer: {
             if store.hiddenDefaultCount > 0 {
                 Text(verbatim: hiddenCountText)
@@ -162,7 +162,7 @@ struct SearXNGInstancesView: View {
                     titleVisibility: .visible
                 ) {
                     Button(String(localized: "Rétablir la liste", comment: "Bouton destructif de la confirmation : rétablit la liste d'instances SearXNG par défaut."), role: .destructive) { store.resetToDefaults() }
-                    Button(String(localized: "Annuler", comment: "Bouton qui abandonne le rétablissement de la liste d'instances SearXNG par défaut."), role: .cancel) {}
+                    Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."), role: .cancel) {}
                 } message: {
                     Text("Tes instances seront retirées et les instances masquées reviendront.", comment: "Message de la confirmation de rétablissement de la liste d'instances SearXNG par défaut : les instances de l'utilisateur disparaissent, celles qu'il avait masquées reviennent.")
                 }
@@ -185,7 +185,7 @@ struct SearXNGInstancesView: View {
                 removeButton(for: instance)
             }
             .contextMenu {
-                Button(String(localized: "Tester", comment: "Action du menu contextuel d'une instance SearXNG : teste si ce serveur de recherche répond."), systemImage: "network") { test(instance) }
+                Button(String(localized: "Tester", comment: "Teste si un serveur de recherche SearXNG répond. Deux usages : bouton d'une ligne d'instance et action du menu contextuel d'une instance."), systemImage: "network") { test(instance) }
                 removeButton(for: instance)
             }
         }
@@ -201,7 +201,7 @@ struct SearXNGInstancesView: View {
             Button(role: .destructive) {
                 remove(instance)
             } label: {
-                Label(String(localized: "Retirer", comment: "Action d'une instance SearXNG (balayage, menu contextuel) : la retire de la liste. Pour une instance par défaut, c'est un masquage réversible."), systemImage: "minus.circle")
+                Label(String(localized: "Retirer", comment: "LÉGAL — Action courte qui retire un élément d'une liste ou retire un accord. Trois usages : retire une réponse des favoris (balayage et bouton rouge de la confirmation), retire une instance SearXNG (balayage, menu contextuel ; pour une instance par défaut, c'est un masquage réversible), bouton de confirmation qui retire l'accord d'envoi des questions à un fournisseur d'IA. Verbe à l'infinitif."), systemImage: "minus.circle")
             }
         }
     }
@@ -295,7 +295,7 @@ struct SearXNGInstancesView: View {
     private func report(inputError error: any Error) {
         let instanceError = (error as? CustomInstanceError) ?? .invalidAddress
         inputError = instanceError
-        AccessibilityNotification.Announcement(String(localized: "Erreur : \(instanceError.userFacingMessage)", comment: "Annonce VoiceOver d'une erreur à l'ajout d'une instance SearXNG ; %@ = explication déjà traduite.")).post()
+        AccessibilityNotification.Announcement(String(localized: "Erreur : \(instanceError.userFacingMessage)", comment: "Annonce VoiceOver ou bandeau d'erreur ; %@ = explication de l'erreur, déjà traduite. Quatre usages : échec de validation d'une clé API, erreur de validation, erreur à l'ajout d'une instance SearXNG, bandeau d'erreur sous la conversation.")).post()
     }
 
     private func remove(_ instance: URL) {
@@ -384,7 +384,7 @@ private struct SearXNGInstanceRow: View {
                 .controlSize(.small)
                 .accessibilityLabel(Text("Test de \(address) en cours", comment: "Libellé VoiceOver de l'indicateur de progression du test d'une instance SearXNG ; %@ = adresse de l'instance."))
         } else {
-            Button(String(localized: "Tester", comment: "Bouton d'une ligne d'instance SearXNG : teste si ce serveur de recherche répond."), action: onTest)
+            Button(String(localized: "Tester", comment: "Teste si un serveur de recherche SearXNG répond. Deux usages : bouton d'une ligne d'instance et action du menu contextuel d'une instance."), action: onTest)
                 .buttonStyle(.borderless)
                 .accessibilityLabel(Text("Tester \(address)", comment: "Libellé VoiceOver du bouton de test d'une instance SearXNG ; %@ = adresse de l'instance."))
         }

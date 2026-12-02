@@ -83,7 +83,7 @@ nonisolated enum HeadlessProgressStage: Sendable, Equatable {
                 ? String(localized: "Lecture d'une source", comment: "Étape de progression : Triva lit une seule page web.")
                 : String(localized: "Lecture de \(count) sources", comment: "Étape de progression : Triva lit plusieurs pages web. %lld est le nombre de sources (au moins 2).")
         case .writing:
-            String(localized: "Rédaction…", comment: "Étape de progression : Triva rédige la réponse.")
+            String(localized: "Rédaction…", comment: "Indicateur d'état affiché pendant que l'IA rédige la réponse (étape de progression).")
         }
     }
 

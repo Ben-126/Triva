@@ -54,7 +54,7 @@ struct FavoritesContentView: View {
         .accessibilityIdentifier("favorites.row")
         .listRowInsets(HistoryListLayout.rowInsets)
         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
-            removeButton(for: favorite, title: String(localized: "Retirer", comment: "Action courte qui retire une réponse des favoris : balayage d'une ligne des Favoris et bouton rouge de la confirmation."))
+            removeButton(for: favorite, title: String(localized: "Retirer", comment: "LÉGAL — Action courte qui retire un élément d'une liste ou retire un accord. Trois usages : retire une réponse des favoris (balayage et bouton rouge de la confirmation), retire une instance SearXNG (balayage, menu contextuel ; pour une instance par défaut, c'est un masquage réversible), bouton de confirmation qui retire l'accord d'envoi des questions à un fournisseur d'IA. Verbe à l'infinitif."))
         }
         .contextMenu {
             removeButton(for: favorite, title: String(localized: "Retirer des favoris", comment: "Action qui retire une réponse des favoris : bouton étoile sous une réponse, menu d'une ligne des Favoris et bouton du détail d'un favori (info-bulle et libellé VoiceOver compris)."))
@@ -99,7 +99,7 @@ struct FavoritesContentView: View {
             } actions: {
                 // Seule action de l'écran dans cet état : action principale
                 // (DESIGN.md), comme dans Découvrir.
-                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori."), action: onRetry)
+                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : liste des modèles d'IA, recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori, question restée sans réponse. Verbe à l'infinitif."), action: onRetry)
                     .buttonStyle(.glassProminent)
             }
         case .loaded(let snapshot) where snapshot.isEmpty:

@@ -59,17 +59,17 @@ struct AddCustomProviderView: View {
                 .padding(.horizontal, 20)
                 .padding(.top, 24)
             }
-            .navigationTitle(Text("Fournisseur personnalisé", comment: "Titre de la feuille d'ajout d'un fournisseur d'IA qui n'est pas dans la liste : « personnalisé » = ajouté par l'utilisateur."))
-            .macSheetTitleBar(String(localized: "Fournisseur personnalisé", comment: "Titre de la feuille d'ajout d'un fournisseur d'IA qui n'est pas dans la liste : « personnalisé » = ajouté par l'utilisateur."))
+            .navigationTitle(Text("Fournisseur personnalisé", comment: "Fournisseur d'IA qui n'est pas dans la liste : « personnalisé » = ajouté par l'utilisateur. Sert de bouton qui ouvre le formulaire d'ajout et de titre de la feuille d'ajout."))
+            .macSheetTitleBar(String(localized: "Fournisseur personnalisé", comment: "Fournisseur d'IA qui n'est pas dans la liste : « personnalisé » = ajouté par l'utilisateur. Sert de bouton qui ouvre le formulaire d'ajout et de titre de la feuille d'ajout."))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: {
-                        Text("Annuler", comment: "Bouton qui ferme la feuille sans enregistrer.")
+                        Text("Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif.")
                     }
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button { save() } label: {
-                        Text("Ajouter", comment: "Bouton qui enregistre le nouveau fournisseur d'IA personnalisé.")
+                        Text("Ajouter", comment: "Bouton de validation d'un formulaire d'ajout dans les Réglages de Triva. Deux usages : ajoute l'instance SearXNG dont l'adresse vient d'être saisie, ou enregistre le nouveau fournisseur d'IA personnalisé. Verbe à l'infinitif.")
                     }
                     .disabled(!isValid)
                 }
@@ -102,7 +102,7 @@ struct AddCustomProviderView: View {
         AccessibilityNotification.Announcement(
             String(
                 localized: "Erreur : \(description)",
-                comment: "Annonce VoiceOver d'une erreur de validation. L'espace réservé est le message d'erreur déjà traduit."
+                comment: "Annonce VoiceOver ou bandeau d'erreur ; %@ = explication de l'erreur, déjà traduite. Quatre usages : échec de validation d'une clé API, erreur de validation, erreur à l'ajout d'une instance SearXNG, bandeau d'erreur sous la conversation."
             )
         ).post()
     }

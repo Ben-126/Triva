@@ -213,7 +213,7 @@ struct CloudProviderModelPickerView: View {
                 Button {
                     Task { await viewModel.loadModels(forceRefresh: true) }
                 } label: {
-                    Text("Réessayer", comment: "Bouton qui relance le chargement de la liste des modèles d'IA après une erreur.")
+                    Text("Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : liste des modèles d'IA, recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori, question restée sans réponse. Verbe à l'infinitif.")
                 }
                 .buttonStyle(.glass)
             }

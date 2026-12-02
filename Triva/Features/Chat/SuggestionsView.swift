@@ -356,9 +356,9 @@ struct SuggestionsView: View {
 /// la preview, pour montrer qu'aucune section n'apparaît entre les deux.
 #Preview("Suggestions — liste vide") {
     VStack(alignment: .leading, spacing: 12) {
-        Text("Réponse terminée.")
+        Text(verbatim: "Réponse terminée.")
         SuggestionsView(suggestions: [], onSelect: { _ in })
-        Text("Fin du fil.")
+        Text(verbatim: "Fin du fil.")
             .foregroundStyle(.secondary)
     }
     .padding(20)

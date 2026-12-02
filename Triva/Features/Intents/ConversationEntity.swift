@@ -11,7 +11,7 @@ import Foundation
 
 nonisolated struct ConversationEntity: AppEntity {
     static var typeDisplayRepresentation: TypeDisplayRepresentation {
-        TypeDisplayRepresentation(name: LocalizedStringResource("Conversation", comment: "Nom du type « conversation » dans Raccourcis et Siri : une discussion passée avec Triva. Nom commun."))
+        TypeDisplayRepresentation(name: LocalizedStringResource("Conversation", comment: "Nom commun. Trois usages : paramètre de l'action « Ouvrir une conversation » (la conversation à ouvrir), type « conversation » dans Raccourcis et Siri (une discussion passée avec Triva), titre d'un menu de la barre de menus (Mac, iPad) qui regroupe les commandes de la conversation en cours."))
     }
 
     static var defaultQuery: ConversationQuery { ConversationQuery() }
@@ -46,7 +46,7 @@ nonisolated enum ConversationQueryError: Error, CustomLocalizedStringResourceCon
     case historyUnavailable
 
     var localizedStringResource: LocalizedStringResource {
-        "L'historique de Triva n'est pas lisible pour le moment."
+        LocalizedStringResource("L'historique de Triva n'est pas lisible pour le moment.", comment: "Message d'erreur de Raccourcis et de Siri : la liste des conversations passées de Triva ne peut pas être lue (base locale indisponible). « Triva » est le nom de l'app : ne pas le traduire.")
     }
 }
 

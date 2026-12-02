@@ -11,9 +11,9 @@ import AppIntents
 import Foundation
 
 struct SetResponseModeIntent: AppIntent {
-    static var title: LocalizedStringResource { "Choisir le mode de réponse" }
+    static var title: LocalizedStringResource { LocalizedStringResource("Choisir le mode de réponse", comment: "Titre de l'action Raccourcis et Siri qui change le mode de réponse de Triva (Rapide, Approfondie ou Fiable). Verbe à l'infinitif.") }
     static var description: IntentDescription {
-        IntentDescription("Change le mode de réponse de Triva : rapide, approfondie ou fiable.")
+        IntentDescription(LocalizedStringResource("Change le mode de réponse de Triva : rapide, approfondie ou fiable.", comment: "Description de l'action Raccourcis « Choisir le mode de réponse », affichée dans l'app Raccourcis. Rapide, approfondie et fiable sont les trois modes de réponse : garder les mêmes traductions que leurs noms. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."))
     }
 
     static var supportedModes: IntentModes { .background }

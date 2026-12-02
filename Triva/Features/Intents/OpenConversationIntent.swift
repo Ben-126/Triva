@@ -13,11 +13,11 @@ struct OpenConversationIntent: OpenIntent {
     static var title: LocalizedStringResource {
         LocalizedStringResource(
             "Ouvrir une conversation",
-            comment: "Nom de l'action Raccourcis et Siri qui ouvre une conversation passée dans Triva. Verbe à l'infinitif."
+            comment: "Ouvre une conversation passée dans Triva. Sert de nom court du raccourci Siri et Raccourcis et de nom de l'action. Verbe à l'infinitif."
         )
     }
     static var description: IntentDescription {
-        IntentDescription("Ouvre une conversation de ton historique dans Triva.")
+        IntentDescription(LocalizedStringResource("Ouvre une conversation de ton historique dans Triva.", comment: "Description de l'action Raccourcis « Ouvrir une conversation », affichée dans l'app Raccourcis. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."))
     }
 
     static var allowedExecutionTargets: IntentExecutionTargets { .main }
@@ -25,7 +25,7 @@ struct OpenConversationIntent: OpenIntent {
     static var authenticationPolicy: IntentAuthenticationPolicy { .requiresAuthentication }
 
     @Parameter(
-        title: LocalizedStringResource("Conversation", comment: "Nom du paramètre de l'action « Ouvrir une conversation » : la conversation à ouvrir. Nom commun."),
+        title: LocalizedStringResource("Conversation", comment: "Nom commun. Trois usages : paramètre de l'action « Ouvrir une conversation » (la conversation à ouvrir), type « conversation » dans Raccourcis et Siri (une discussion passée avec Triva), titre d'un menu de la barre de menus (Mac, iPad) qui regroupe les commandes de la conversation en cours."),
         requestValueDialog: IntentDialog(LocalizedStringResource("Quelle conversation ouvrir ?", comment: "Question posée par Siri pour savoir quelle conversation ouvrir. Tutoiement non nécessaire : formulation neutre."))
     )
     var target: ConversationEntity

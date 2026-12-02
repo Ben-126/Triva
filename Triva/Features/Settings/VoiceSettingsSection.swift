@@ -15,7 +15,7 @@
 import SwiftUI
 
 nonisolated enum VoiceSettingsText {
-    static let header = String(localized: "Voix", comment: "Titre de la section des Réglages sur la dictée de la question et la lecture à voix haute des réponses.")
+    static let header = String(localized: "Voix", comment: "Nom commun. Deux usages : mode de saisie d'une nouvelle question (on dicte à la voix) et titre de la section des Réglages sur la dictée de la question et la lecture à voix haute des réponses.")
 
     static let autoReadTitle = String(localized: "Lire les réponses aux questions dictées", comment: "Interrupteur des Réglages : lire automatiquement la réponse à voix haute quand la question a été dictée.")
     static let autoReadDetail = String(localized: "La réponse n'est lue que si tu as dicté ta question, et jamais quand VoiceOver est actif.", comment: "Explication sous l'interrupteur de lecture automatique des réponses. VoiceOver est le lecteur d'écran d'Apple (nom officiel).")

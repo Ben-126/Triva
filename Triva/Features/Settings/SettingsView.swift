@@ -146,7 +146,7 @@ struct SettingsView: View {
                 AboutSection()
             }
             .formStyle(.grouped)
-            .navigationTitle(Text("Réglages", comment: "Titre de l'écran des Réglages de Triva (pas l'app Réglages du système)."))
+            .navigationTitle(Text("Réglages", comment: "Les Réglages de Triva, pas l'app Réglages du système. Sert de destination (barre latérale, onglets) et de titre de l'écran."))
             .navigationDestination(for: SettingsRoute.self) { route in
                 destination(for: route)
             }
@@ -179,7 +179,7 @@ struct SettingsView: View {
                 AppleIntelligenceModelPicker(selection: $appleModel.effectivePreference)
             }
             if onSelectEngine != nil {
-                Button(String(localized: "Changer de moteur", comment: "Info-bulle et libellé VoiceOver du bouton qui permet de changer de moteur d'IA (Apple Intelligence, modèle local ou clé API).")) {
+                Button(String(localized: "Changer de moteur", comment: "Change de moteur d'IA (Apple Intelligence, modèle local ou clé API) en cours de conversation. Trois usages : info-bulle et libellé VoiceOver du bouton, titre de l'écran de choix, titre de la feuille de choix. « Moteur » = moteur d'IA.")) {
                     presentedSheet.wrappedValue = .engineSelection
                 }
                 .accessibilityIdentifier("settings.changeEngine")
@@ -208,10 +208,10 @@ struct SettingsView: View {
                 presentedSheet.wrappedValue = .apiKeys
             }
             .accessibilityIdentifier("settings.apiKeys")
-            NavigationLink(String(localized: "Fournisseur et modèle", comment: "Ligne des Réglages qui ouvre le choix du fournisseur d'IA en ligne et de son modèle (moteur « Clé API personnelle »)."), value: SettingsRoute.cloudModelPicker)
+            NavigationLink(String(localized: "Fournisseur et modèle", comment: "Choix du fournisseur d'IA en ligne et du modèle à utiliser avec la clé API (moteur « Clé API personnelle »). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran."), value: SettingsRoute.cloudModelPicker)
                 .accessibilityIdentifier("settings.cloudModel")
         } header: {
-            Text("Clé API personnelle", comment: "Titre de section des Réglages et nom d'un moteur d'IA : celui qui utilise la clé API personnelle de l'utilisateur chez un fournisseur en ligne.")
+            Text("Clé API personnelle", comment: "Nom d'un moteur d'IA en ligne : celui qui utilise la clé API personnelle de l'utilisateur chez un fournisseur. Sert de nom de carte dans le choix du moteur, de titre de section des Réglages et de titre du badge de confidentialité du moteur. « Clé » = clé API.")
         } footer: {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Ces réglages ne servent qu'avec le moteur «\u{00A0}Clé API personnelle\u{00A0}».", comment: "Pied de la section des clés API dans les Réglages. « Clé API personnelle » est le nom exact d'un moteur d'IA, à traduire comme dans le titre de cette section.")
@@ -235,17 +235,17 @@ struct SettingsView: View {
     /// chaque rendu (le piège décrit dans `BYOKProvidersView`). L'écran poussé
     /// le dit, source par source.
     private var searchSection: some View {
-        Section(String(localized: "Recherche", comment: "Titre de section des Réglages : tout ce qui décide où partent les recherches web (clés de recherche, instances).")) {
-            NavigationLink(String(localized: "Clés de recherche", comment: "Ligne des Réglages qui ouvre l'écran des clés des services de recherche web (Brave, Tavily). « Clé » = clé API."), value: SettingsRoute.searchKeys)
+        Section(String(localized: "Recherche", comment: "Nom commun, pas un verbe. Trois usages : destination où l'on pose des questions à Triva (barre latérale, onglets, menu Aller), paramètre de l'action « Chercher dans l'historique » (le texte à chercher), titre de section des Réglages (où partent les recherches web : clés de recherche, instances).")) {
+            NavigationLink(String(localized: "Clés de recherche", comment: "Clés API des services de recherche web (Brave, Tavily). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. « Clé » = clé API."), value: SettingsRoute.searchKeys)
                 .accessibilityIdentifier("settings.searchKeys")
-            NavigationLink(String(localized: "Avancé", comment: "Ligne des Réglages qui ouvre la page des réglages avancés de la recherche (instances SearXNG, filtre pour adultes)."), value: SettingsRoute.advanced)
+            NavigationLink(String(localized: "Avancé", comment: "Réglages avancés de la recherche (instances SearXNG, filtre pour adultes). Sert de ligne des Réglages qui ouvre la page, et de titre de cette page. « Réglages » = les Réglages de Triva."), value: SettingsRoute.advanced)
                 .accessibilityIdentifier("settings.advanced")
         }
     }
 
     private var storageSection: some View {
         Section(String(localized: "Stockage", comment: "Titre de section des Réglages : l'espace occupé sur l'appareil par les modèles d'IA locaux.")) {
-            NavigationLink(String(localized: "Modèles MLX", comment: "Ligne des Réglages qui ouvre la liste des modèles d'IA locaux (MLX) téléchargés et l'espace qu'ils occupent. MLX est un nom technique, il ne se traduit pas."), value: SettingsRoute.mlxStorage)
+            NavigationLink(String(localized: "Modèles MLX", comment: "Liste des modèles d'IA locaux (MLX) téléchargés et espace qu'ils occupent. Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. MLX est un nom technique, il ne se traduit pas."), value: SettingsRoute.mlxStorage)
                 .accessibilityIdentifier("settings.mlxStorage")
         }
     }
@@ -292,15 +292,15 @@ struct SettingsView: View {
             }
             // Un vrai titre de barre : sans lui, « Annuler » flottait sur le contenu, qui passait
             // dessous quand on défilait (AX3, Duo plié ; findings Q3 n°19 et 20).
-            .navigationTitle(Text("Changer de moteur", comment: "Titre de la feuille où l'utilisateur choisit un autre moteur d'IA (Apple Intelligence, modèle local ou clé API)."))
-            .macSheetTitleBar(String(localized: "Changer de moteur", comment: "Titre de la feuille où l'utilisateur choisit un autre moteur d'IA (Apple Intelligence, modèle local ou clé API)."))
+            .navigationTitle(Text("Changer de moteur", comment: "Change de moteur d'IA (Apple Intelligence, modèle local ou clé API) en cours de conversation. Trois usages : info-bulle et libellé VoiceOver du bouton, titre de l'écran de choix, titre de la feuille de choix. « Moteur » = moteur d'IA."))
+            .macSheetTitleBar(String(localized: "Changer de moteur", comment: "Change de moteur d'IA (Apple Intelligence, modèle local ou clé API) en cours de conversation. Trois usages : info-bulle et libellé VoiceOver du bouton, titre de l'écran de choix, titre de la feuille de choix. « Moteur » = moteur d'IA."))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     // Explicite : celui du système sortirait en anglais.
-                    Button(String(localized: "Annuler", comment: "Bouton qui ferme la feuille de choix du moteur d'IA sans rien changer.")) {
+                    Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif.")) {
                         presentedSheet.wrappedValue = nil
                     }
                     .keyboardShortcut(.cancelAction)
@@ -372,7 +372,7 @@ private struct AppleIntelligenceModelPicker: View {
     @Binding var selection: AppleIntelligenceModelKind
 
     var body: some View {
-        Picker(String(localized: "Modèle d'Apple Intelligence", comment: "Libellé VoiceOver du sélecteur qui choisit entre le cloud privé d'Apple et le modèle sur l'appareil. « Apple Intelligence » ne se traduit pas."), selection: $selection) {
+        Picker(String(localized: "Modèle d'Apple Intelligence", comment: "Libellé VoiceOver (non affiché à l'écran) du sélecteur qui choisit où tourne le modèle d'Apple Intelligence : cloud privé d'Apple ou modèle sur l'appareil. « Apple Intelligence » ne se traduit pas."), selection: $selection) {
             ForEach(AppleIntelligenceModelKind.allCases, id: \.self) { kind in
                 VStack(alignment: .leading, spacing: 4) {
                     Text(AppleIntelligenceModelCopy.title(for: kind))
@@ -418,7 +418,7 @@ private struct CloudModelPickerScreen: View {
         }
         // Vrai titre de barre, comme les autres écrans des Réglages : le titre posé dans le contenu
         // laissait la barre vide et ne s'alignait pas sur le bouton retour (finding Q3 n°21).
-        .navigationTitle(Text("Fournisseur et modèle", comment: "Titre de l'écran où l'utilisateur choisit son fournisseur d'IA en ligne et le modèle à utiliser avec sa clé API."))
+        .navigationTitle(Text("Fournisseur et modèle", comment: "Choix du fournisseur d'IA en ligne et du modèle à utiliser avec la clé API (moteur « Clé API personnelle »). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran."))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif

@@ -40,7 +40,7 @@ nonisolated enum AnswerShareText {
 
     // Validé par Ben le 2026-11-18 (texte légal) : libellés VoiceOver et infobulles.
     static let copyTitle = String(localized: "Copier la réponse",
-                                  comment: "Libellé VoiceOver et infobulle du bouton qui copie la réponse de l'IA dans le presse-papiers.")
+                                  comment: "Copie la réponse de l'IA dans le presse-papiers. Deux usages : libellé VoiceOver et info-bulle du bouton, et commande du menu Édition (Mac, iPad) pour la dernière réponse de Triva.")
     static let copiedTitle = String(localized: "Réponse copiée",
                                     comment: "Libellé VoiceOver du bouton Copier juste après la copie de la réponse.")
     static let shareTitle = String(localized: "Partager la réponse",

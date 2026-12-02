@@ -142,7 +142,7 @@ struct AIEngineSelectionView: View {
                 )
                 engineCard(
                     option: .cloudBYOK,
-                    title: String(localized: "Clé API personnelle", comment: "Nom de la carte du moteur d'IA en ligne dans le choix du moteur : l'utilisateur utilise sa propre clé API chez un fournisseur. « Clé » = clé API."),
+                    title: String(localized: "Clé API personnelle", comment: "Nom d'un moteur d'IA en ligne : celui qui utilise la clé API personnelle de l'utilisateur chez un fournisseur. Sert de nom de carte dans le choix du moteur, de titre de section des Réglages et de titre du badge de confidentialité du moteur. « Clé » = clé API."),
                     subtitle: Self.cloudKeyCardSubtitle
                 )
                 // Mention validée par Ben : payant chez le fournisseur, gratuit chez Triva.
@@ -168,7 +168,7 @@ struct AIEngineSelectionView: View {
             .accessibilityIdentifier("engine.continue")
 
             if let onCancel {
-                Button(String(localized: "Annuler", comment: "Bouton qui annule l'action en cours sans rien modifier."), action: onCancel)
+                Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."), action: onCancel)
                     .buttonStyle(.glass)
                     .keyboardShortcut(.cancelAction)
                     .frame(maxWidth: .infinity)

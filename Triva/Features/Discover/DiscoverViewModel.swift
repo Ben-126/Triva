@@ -427,7 +427,7 @@ final class DiscoverViewModel {
             }
             return String(localized: "Actualité chargée", comment: "Annonce VoiceOver, à la fin du premier chargement de l'écran Découvrir.")
         case .failed:
-            return String(localized: "Actualité indisponible", comment: "Annonce VoiceOver quand aucun article d'actualité n'a pu être chargé dans l'écran Découvrir.")
+            return String(localized: "Actualité indisponible", comment: "Message de l'écran Découvrir quand aucun article d'actualité n'a pu être chargé (aucune source n'a répondu alors que la connexion fonctionne). Sert de titre à l'écran et d'annonce VoiceOver.")
         case .idle, .loading:
             return nil
         }

@@ -234,7 +234,7 @@ private struct ImageResultTile: View {
         .accessibilityAddTraits(.isImage)
         .help(image.title)
         .contextMenu {
-            Button(String(localized: "Ouvrir la source", comment: "Bouton qui ouvre la page web d'où vient une image de résultat : menu contextuel de la grille et bouton sous l'image en grand."), systemImage: "arrow.up.right.square") {
+            Button(String(localized: "Ouvrir la source", comment: "Ouvre la page web d'origine. Deux usages : bouton de la fiche d'une source citée et bouton d'une image de résultat (menu contextuel de la grille, bouton sous l'image en grand)."), systemImage: "arrow.up.right.square") {
                 openURL(image.sourceURL)
             }
         }
@@ -320,7 +320,7 @@ private struct ImageResultsViewer: View {
             #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(String(localized: "Fermer", comment: "Bouton qui ferme la visionneuse d'images.")) { dismiss() }
+                    Button(String(localized: "Fermer", comment: "Bouton qui ferme un écran ou une feuille sans rien modifier : écran des clés API, feuille de choix du modèle local (Mac), visionneuse d'images, feuille ouverte. Verbe à l'infinitif.")) { dismiss() }
                 }
             }
         }
@@ -357,7 +357,7 @@ private struct ImageResultsViewer: View {
     private var pageButtons: some View {
         GlassEffectContainer(spacing: 8) {
             HStack(spacing: 8) {
-                Button(String(localized: "Image précédente", comment: "Bouton de la visionneuse d'images (Mac), icône seule : affiche l'image d'avant."), systemImage: "chevron.left") {
+                Button(String(localized: "Image précédente", comment: "Affiche l'image d'avant dans la visionneuse d'images. Deux usages : bouton à icône seule (Mac) et commande de menu avec la touche flèche gauche."), systemImage: "chevron.left") {
                     showNeighbor(offset: -1)
                 }
                 .keyboardShortcut(.leftArrow, modifiers: [])
@@ -365,7 +365,7 @@ private struct ImageResultsViewer: View {
 
                 Spacer()
 
-                Button(String(localized: "Image suivante", comment: "Bouton de la visionneuse d'images (Mac), icône seule : affiche l'image d'après."), systemImage: "chevron.right") {
+                Button(String(localized: "Image suivante", comment: "Affiche l'image d'après dans la visionneuse d'images. Deux usages : bouton à icône seule (Mac) et commande de menu avec la touche flèche droite."), systemImage: "chevron.right") {
                     showNeighbor(offset: 1)
                 }
                 .keyboardShortcut(.rightArrow, modifiers: [])
@@ -428,7 +428,7 @@ private struct ImageViewerPage: View {
             Button {
                 openURL(image.sourceURL)
             } label: {
-                Label(String(localized: "Ouvrir la source", comment: "Bouton qui ouvre la page web d'où vient une image de résultat : menu contextuel de la grille et bouton sous l'image en grand."), systemImage: "arrow.up.right.square")
+                Label(String(localized: "Ouvrir la source", comment: "Ouvre la page web d'origine. Deux usages : bouton de la fiche d'une source citée et bouton d'une image de résultat (menu contextuel de la grille, bouton sous l'image en grand)."), systemImage: "arrow.up.right.square")
             }
             .font(.subheadline)
             .buttonStyle(.glass)

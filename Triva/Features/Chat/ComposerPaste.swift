@@ -27,7 +27,7 @@ extension View {
         background(ComposerPasteMonitor(controller: controller, isFieldFocused: isFieldFocused))
         #else
         pasteDestination(for: DroppedItem.self) { items in
-            let named = PasteImport.uniquelyNamed(items, imagePrefix: String(localized: "Image collée", comment: "Début du nom donné à une image collée depuis le presse-papiers (suivi d'une date), p. ex. « Image collée 2026-11-18 14.32.05.png »."))
+            let named = PasteImport.uniquelyNamed(items, imagePrefix: String(localized: "Image collée", comment: "Début du nom donné à une image collée depuis le presse-papiers, suivi de la date et de l'heure, par exemple « Image collée 2026-11-18 14.32.05.png ». Pas de deux-points ni de barre oblique."))
             controller.receivePasted(named)
         } validator: { items in
             DropPlan.attachableOnly(items)

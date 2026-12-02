@@ -30,7 +30,7 @@ extension AIEngineOption {
         case .cloudBYOK:
             (
                 "key.fill",
-                String(localized: "Clé API personnelle", comment: "Titre de section des Réglages et nom d'un moteur d'IA : celui qui utilise la clé API personnelle de l'utilisateur chez un fournisseur en ligne. Sert aussi de titre au badge de confidentialité du moteur."),
+                String(localized: "Clé API personnelle", comment: "Nom d'un moteur d'IA en ligne : celui qui utilise la clé API personnelle de l'utilisateur chez un fournisseur. Sert de nom de carte dans le choix du moteur, de titre de section des Réglages et de titre du badge de confidentialité du moteur. « Clé » = clé API."),
                 String(localized: "Envoyé directement à ton fournisseur — jamais à un serveur Triva", comment: "Légende du badge de confidentialité du moteur d'IA en ligne : les données partent de l'appareil vers le fournisseur choisi par l'utilisateur ; Triva n'a aucun serveur.")
             )
         }

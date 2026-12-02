@@ -17,7 +17,7 @@ extension ChatViewModel {
     static let interruptedAnswerMessage = String(localized: "Réponse interrompue",
                                                  comment: "Note affichée à la place d'une réponse que l'IA n'a pas pu terminer (app fermée ou question restée sans réponse).")
     static let retryInterruptedTitle = String(localized: "Réessayer",
-                                              comment: "Bouton qui relance une question restée sans réponse.")
+                                              comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : liste des modèles d'IA, recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori, question restée sans réponse. Verbe à l'infinitif.")
 
     /// Le fil relu, avec une réponse interrompue (vide) après chaque question restée sans réponse. `isAnswerComing` : on
     /// est en train de répondre à la dernière (autre fenêtre, Siri), elle n'est donc pas interrompue.

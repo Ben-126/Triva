@@ -54,7 +54,7 @@ struct QuickSearchWidget: Widget {
             QuickSearchWidgetView(entry: entry)
         }
         .configurationDisplayName(LocalizedStringResource("Recherche rapide", comment: "Nom du widget dans la galerie des widgets : une nouvelle question en un toucher, et la dernière recherche."))
-        .description("Une nouvelle question en un toucher. Ta dernière recherche s'affiche si tu l'actives dans les Réglages de Triva.")
+        .description(LocalizedStringResource("Une nouvelle question en un toucher. Ta dernière recherche s'affiche si tu l'actives dans les Réglages de Triva.", comment: "Description du widget « Recherche rapide » dans la galerie des widgets. Tutoiement. « Réglages de Triva » = les réglages de l'app Triva, pas l'app Réglages du système."))
         .supportedFamilies(Self.families)
     }
 

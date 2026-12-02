@@ -210,7 +210,7 @@ nonisolated enum CloudAIConsentText {
     )
     static let cancel = String(
         localized: "Annuler",
-        comment: "Bouton qui refuse l'envoi des questions au fournisseur d'IA, dans l'écran de consentement."
+        comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."
     )
     static let cancelled = String(
         localized: "Rien n'a été envoyé. Tu peux choisir un autre moteur dans les Réglages.",
@@ -245,7 +245,7 @@ nonisolated enum CloudAIConsentText {
     }
     static let revokeConfirmAction = String(
         localized: "Retirer",
-        comment: "LÉGAL — Bouton de confirmation qui retire l'accord d'envoi des questions à un fournisseur d'IA."
+        comment: "LÉGAL — Action courte qui retire un élément d'une liste ou retire un accord. Trois usages : retire une réponse des favoris (balayage et bouton rouge de la confirmation), retire une instance SearXNG (balayage, menu contextuel ; pour une instance par défaut, c'est un masquage réversible), bouton de confirmation qui retire l'accord d'envoi des questions à un fournisseur d'IA. Verbe à l'infinitif."
     )
     static let revokeFooter = String(
         localized: "Avant le premier envoi à un fournisseur, Triva te demande ton accord. Tu peux le retirer ici.",

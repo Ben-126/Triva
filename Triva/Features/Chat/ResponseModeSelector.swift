@@ -23,7 +23,7 @@ import SwiftUI
 enum ResponseModeSelectorPresentation {
 
     /// Nom du contrôle pour VoiceOver, et titre de la liste des options.
-    static let controlTitle = String(localized: "Mode de réponse", comment: "Nom du sélecteur (barre de saisie) qui choisit comment l'IA répond : Rapide, Approfondie ou Fiable ; titre de sa liste et libellé VoiceOver.")
+    static let controlTitle = String(localized: "Mode de réponse", comment: "Manière dont Triva répond : Rapide, Approfondie ou Fiable. Trois usages : nom du paramètre dans les Réglages, nom du sélecteur de la barre de saisie (titre de sa liste et libellé VoiceOver), nom du type de choix dans Raccourcis.")
 
     /// Le titre du mode s'affiche-t-il à côté de son icône ?
     ///

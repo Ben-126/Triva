@@ -120,7 +120,7 @@ struct FavoritesView: View {
         // Sur la pile entière, pas sur la liste : un retrait demandé depuis le
         // détail doit pouvoir afficher son échec quand la liste est recouverte.
         .alert(removalErrorMessage ?? "", isPresented: isShowingRemovalError) {
-            Button(String(localized: "OK", comment: "Bouton qui ferme un message d'erreur."), role: .cancel) {}
+            Button(String(localized: "OK", comment: "Bouton qui ferme un message ou une alerte d'erreur : écran des instances SearXNG, suppression d'un modèle d'IA local, autres alertes d'erreur."), role: .cancel) {}
         }
     }
 
@@ -228,7 +228,7 @@ struct FavoritesView: View {
     /// la liste seule, ou autour des deux volets).
     private func listChrome<Content: View>(_ content: Content) -> some View {
         content
-            .navigationTitle(Text("Favoris", comment: "Titre de l'écran qui liste les réponses que l'utilisateur a marquées d'une étoile ; aussi le nom de l'onglet."))
+            .navigationTitle(Text("Favoris", comment: "Nom de l'espace qui liste les réponses que l'utilisateur a marquées d'une étoile : destination de la barre latérale, des onglets et du menu Aller, titre de l'écran et nom de l'onglet."))
             // Titre en ligne, comme Bibliothèque et Découvrir (finding Q3 n°30).
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
@@ -241,10 +241,10 @@ struct FavoritesView: View {
                 FavoritePresentation.removalTitle, isPresented: isConfirmingRemoval,
                 titleVisibility: .visible, presenting: pendingRemoval
             ) { favorite in
-                Button(String(localized: "Retirer", comment: "Action courte qui retire une réponse des favoris : balayage d'une ligne des Favoris et bouton rouge de la confirmation."), role: .destructive) { removeFavorite(messageID: favorite.messageID) }
+                Button(String(localized: "Retirer", comment: "LÉGAL — Action courte qui retire un élément d'une liste ou retire un accord. Trois usages : retire une réponse des favoris (balayage et bouton rouge de la confirmation), retire une instance SearXNG (balayage, menu contextuel ; pour une instance par défaut, c'est un masquage réversible), bouton de confirmation qui retire l'accord d'envoi des questions à un fournisseur d'IA. Verbe à l'infinitif."), role: .destructive) { removeFavorite(messageID: favorite.messageID) }
                 // Explicite : celui du système sortirait en anglais (aucune
                 // localisation fr dans le projet).
-                Button(String(localized: "Annuler", comment: "Bouton qui abandonne une action en attente de confirmation : suppression d'une conversation, retrait d'un favori."), role: .cancel) {}
+                Button(String(localized: "Annuler", comment: "Bouton qui abandonne l'action ou la confirmation en cours sans rien modifier : ajout d'une instance SearXNG à adresse locale, « Tout effacer », suppression d'un modèle d'IA local, d'une clé API, d'une conversation ou d'un favori, rétablissement de la liste d'instances par défaut, fermeture d'une feuille sans enregistrer, refus d'envoyer les questions à un fournisseur d'IA. Verbe à l'infinitif."), role: .cancel) {}
             } message: { _ in
                 Text(FavoritePresentation.removalMessage)
             }
@@ -280,7 +280,7 @@ struct FavoritesView: View {
         } catch FavoritesStoreError.storageUnavailable {
             phase = .failed(message: TrivaStorage.unavailableTitle, detail: TrivaStorage.unavailableDetail)
         } catch {
-            phase = .failed(message: (error as? FavoritesStoreError)?.userFacingMessage ?? String(localized: "Impossible de lire les favoris.", comment: "Message d'erreur des Favoris : la liste n'a pas pu être lue."))
+            phase = .failed(message: (error as? FavoritesStoreError)?.userFacingMessage ?? String(localized: "Impossible de lire les favoris.", comment: "Message d'erreur : la lecture de la liste des favoris a échoué. Affiché à l'écran et dans les Favoris."))
         }
     }
 
@@ -309,7 +309,7 @@ struct FavoritesView: View {
             try store.unmark(messageID: messageID)
         } catch {
             removalErrorMessage = (error as? FavoritesStoreError)?.userFacingMessage
-                ?? String(localized: "Impossible de modifier les favoris.", comment: "Message d'erreur affiché quand le retrait d'un favori a échoué.")
+                ?? String(localized: "Impossible de modifier les favoris.", comment: "Message d'erreur : l'écriture dans les favoris a échoué (par exemple le retrait d'un favori).")
             return
         }
         // Retrait immédiat, sans attendre le rechargement déclenché par

@@ -18,7 +18,7 @@ nonisolated enum PasteImport {
     /// Pas de `@concurrent` : le travail lourd (copie dans les dépôts) est fait par le système, dans la fermeture
     /// d'import de `DroppedItem`, hors du main actor ; ici on ne fait qu'attendre. Un `NSItemProvider` ne peut d'ailleurs
     /// pas changer d'acteur.
-    static func items(from providers: [NSItemProvider], imagePrefix: String = String(localized: "Image collée", comment: "Début du nom donné à une image collée depuis le presse-papiers (suivi d'une date), p. ex. « Image collée 2026-11-18 14.32.05.png ».")) async -> [DroppedItem] {
+    static func items(from providers: [NSItemProvider], imagePrefix: String = String(localized: "Image collée", comment: "Début du nom donné à une image collée depuis le presse-papiers, suivi de la date et de l'heure, par exemple « Image collée 2026-11-18 14.32.05.png ». Pas de deux-points ni de barre oblique.")) async -> [DroppedItem] {
         var loaded: [DroppedItem] = []
         for provider in providers {
             loaded.append(await load(provider))

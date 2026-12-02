@@ -20,6 +20,6 @@ struct NewQuestionControl: ControlWidget {
             }
         }
         .displayName(LocalizedStringResource("Nouvelle question Triva", comment: "Nom de la commande dans la galerie du Centre de contrôle : ouvre Triva sur une nouvelle question. « Triva » est le nom de l'app et ne se traduit pas."))
-        .description("Ouvre Triva, prêt à écrire ta question.")
+        .description(LocalizedStringResource("Ouvre Triva, prêt à écrire ta question.", comment: "Description de la commande « Nouvelle question Triva » dans la galerie du Centre de contrôle : ouvre l'app prête à écrire. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."))
     }
 }
