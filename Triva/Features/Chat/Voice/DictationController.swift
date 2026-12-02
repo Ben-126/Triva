@@ -21,6 +21,11 @@ final class DictationController {
 
     typealias Sleep = @MainActor (Duration) async throws -> Void
 
+    /// Revue R : délai maximal entre « Arrêter la dictée » et la fin des derniers résultats. Au-delà, on coupe en gardant
+    /// le texte : sinon l'état « finishing » pouvait rester pour toujours (bouton sans effet, envoi désactivé).
+    /// Plus long que la finalisation bornée du transcripteur système, pour lui laisser finir proprement.
+    nonisolated static let finishingTimeout: Duration = SystemSpeechTranscriber.finalizeTimeout + .seconds(2)
+
     /// Ce que `beginSend` retient avant un envoi, pour que `endSend` sache s'il s'agit d'une question dictée.
     struct SendTicket: Equatable {
         let wasDictated: Bool
@@ -83,7 +88,7 @@ final class DictationController {
     func start() {
         guard !state.isActive else { return }
         coordinator.register(self)
-        coordinator.microphoneWillOpen()
+        coordinator.microphoneWillOpen(by: self)
         generation += 1
         let run = generation
         let transcriber = transcriberFactory()
@@ -105,10 +110,12 @@ final class DictationController {
             abandonPreparation()
         case .listening:
             apply(.stopRequested)
-            watchdog?.cancel()
+            armFinishingDeadline()
             let transcriber = transcriber
             Task { await transcriber?.stop() }
         case .idle, .finishing, .failed:
+            // `.finishing` : un second arrêt (arrière-plan de l'app ET de la scène, autre fenêtre…) ne coupe pas la
+            // finalisation en cours ; l'échéance `finishingTimeout` garantit qu'elle ne dure pas (revue R).
             break
         }
     }
@@ -309,7 +316,21 @@ final class DictationController {
             if case .failed(let failure) = state { announce(failure.message) }
             Task { await transcriber?.cancel() }
         } else {
+            armFinishingDeadline()
             Task { await transcriber?.stop() }
+        }
+    }
+
+    /// Revue R : si les derniers résultats n'arrivent pas dans `finishingTimeout`, la dictée est coupée en gardant le
+    /// texte. Remplace la surveillance de fin automatique (devenue inutile une fois l'arrêt demandé).
+    private func armFinishingDeadline() {
+        watchdog?.cancel()
+        let run = generation
+        let sleep = sleep
+        watchdog = Task { [weak self] in
+            do { try await sleep(Self.finishingTimeout) } catch { return }
+            guard let self, self.isCurrent(run), self.state == .finishing else { return }
+            self.cancel()
         }
     }
 }

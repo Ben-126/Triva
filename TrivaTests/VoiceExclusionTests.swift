@@ -12,9 +12,10 @@ import Testing
 
 @Suite("Voix : règle d'exclusion")
 struct VoiceExclusionTests {
-    @Test("Le micro qui s'ouvre arrête la lecture")
+    // Revue R : la règle arrête aussi la dictée des AUTRES fenêtres (deux captures écoutaient la même voix).
+    @Test("Le micro qui s'ouvre arrête la lecture et la dictée des autres fenêtres")
     func microphoneStopsPlayback() {
-        #expect(VoiceExclusion.actions(for: .microphoneOpening) == [.stopPlayback])
+        #expect(VoiceExclusion.actions(for: .microphoneOpening) == [.stopPlayback, .stopOtherDictations])
     }
 
     @Test("Une lecture qui démarre arrête la dictée")

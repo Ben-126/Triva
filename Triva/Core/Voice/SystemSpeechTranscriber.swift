@@ -36,7 +36,28 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
     /// Incrémenté par `stop()` et `cancel()` : une demande d'écoute encore en cours de démarrage s'abandonne.
     private var abortCounter = 0
 
-    init() {}
+    /// Revue R : la capture de CETTE session compte dans `audioSessionLease` (rendue une seule fois).
+    private var holdsAudioSession = false
+    private let audioSessionLease: DictationAudioSessionLease
+    private let releaseAudioSession: @Sendable () -> Void
+
+    /// - Parameters:
+    ///   - audioSessionLease: captures ouvertes dans toute l'app (une session audio partagée par toutes les fenêtres).
+    ///   - releaseAudioSession: appelé quand la DERNIÈRE capture de l'app s'arrête, micro déjà coupé.
+    init(
+        audioSessionLease: DictationAudioSessionLease = .shared,
+        releaseAudioSession: @escaping @Sendable () -> Void = { DictationAudioSession.deactivate() }
+    ) {
+        self.audioSessionLease = audioSessionLease
+        self.releaseAudioSession = releaseAudioSession
+    }
+
+    /// Filet de sécurité (revue R) : si le transcripteur disparaît avant `sessionDidEnd` (la tâche des résultats ne le
+    /// retient que faiblement), sa capture est rendue quand même ; sinon le compteur de l'app resterait bloqué et la
+    /// session audio ne serait plus jamais rendue. Non testable sans micro.
+    deinit {
+        if holdsAudioSession, audioSessionLease.release() { releaseAudioSession() }
+    }
 
     // MARK: - Préparation
 
@@ -120,6 +141,8 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
             return Self.emptyStream()
         }
         // L'analyseur consomme déjà : on ouvre le micro maintenant.
+        holdsAudioSession = true
+        audioSessionLease.acquire()
         provider.captureSession.startRunning()
         return stream
     }
@@ -150,6 +173,7 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
         continuation?.finish()
         let analyzer = self.analyzer
         resetSession()
+        releaseAudioSessionIfHeld()
         await analyzer?.cancelAndFinishNow()
     }
 
@@ -159,6 +183,15 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
         guard id == sessionID else { return }
         captureSession?.stopRunning()
         resetSession()
+        releaseAudioSessionIfHeld()
+    }
+
+    /// Micro déjà coupé (`stopRunning()` est synchrone) : la session audio de l'app est rendue si c'était la dernière
+    /// capture de l'app (revue R : la musique de l'utilisateur reprend).
+    private func releaseAudioSessionIfHeld() {
+        guard holdsAudioSession else { return }
+        holdsAudioSession = false
+        if audioSessionLease.release() { releaseAudioSession() }
     }
 
     private func resetSession() {

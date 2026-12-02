@@ -78,9 +78,10 @@ final class VoiceCoordinator {
         startObservingPlaybackIfNeeded()
     }
 
-    /// Avant d'ouvrir le micro : la lecture en cours (même en pause) est coupée.
-    func microphoneWillOpen() {
-        perform(VoiceExclusion.actions(for: .microphoneOpening), dictation: nil)
+    /// Avant d'ouvrir le micro : la lecture en cours (même en pause) est coupée, et la dictée des AUTRES fenêtres
+    /// s'arrête en gardant son texte (`opener` n'est jamais arrêté).
+    func microphoneWillOpen(by opener: DictationController? = nil) {
+        perform(VoiceExclusion.actions(for: .microphoneOpening), dictation: nil, opener: opener)
     }
 
     /// La scène de `controller` passe en arrière-plan (iPhone et iPad ; sur Mac rien n'est suspendu).
@@ -98,7 +99,11 @@ final class VoiceCoordinator {
         perform(VoiceExclusion.actions(for: .playbackStarted), dictation: nil)
     }
 
-    private func perform(_ actions: [VoiceExclusion.Action], dictation single: DictationController?) {
+    private func perform(
+        _ actions: [VoiceExclusion.Action],
+        dictation single: DictationController?,
+        opener: DictationController? = nil
+    ) {
         for action in actions {
             switch action {
             case .stopPlayback: playback.stop()
@@ -109,6 +114,8 @@ final class VoiceCoordinator {
                 } else {
                     controllers.compactMap(\.controller).forEach { $0.stop() }
                 }
+            case .stopOtherDictations:
+                controllers.compactMap(\.controller).filter { $0 !== opener }.forEach { $0.stop() }
             }
         }
     }
