@@ -19,6 +19,7 @@
 import AVFoundation
 import Foundation
 import Synchronization
+import os
 
 final class SystemSpeechSynthesizer: SpeechSynthesizing {
     var onEvent: ((SpeechSynthesisEvent) -> Void)?
@@ -43,6 +44,7 @@ final class SystemSpeechSynthesizer: SpeechSynthesizing {
         active = (synthesizer, delegate)
 
         let voice = SpeechVoiceResolver.voice(forLanguage: request.languageCode, appLanguage: appLanguage)
+        Self.logChosenVoice(voice)
         for text in request.utterances {
             synthesizer.speak(makeUtterance(text, voice: voice))
         }
@@ -60,6 +62,18 @@ final class SystemSpeechSynthesizer: SpeechSynthesizing {
         guard let active else { return }
         self.active = nil
         _ = active.synthesizer.stopSpeaking(at: .immediate)
+    }
+
+    /// Journal (mission MV) : la voix choisie, jamais le texte lu. `prefersAssistiveTechnologySettings` peut la remplacer
+    /// par celle de VoiceOver quand il est actif.
+    private static func logChosenVoice(_ voice: AVSpeechSynthesisVoice?) {
+        guard let voice else {
+            VoiceLog.logger.notice("Lecture : aucune voix trouvée, voix par défaut du système")
+            return
+        }
+        VoiceLog.logger.notice(
+            "Lecture : voix \(voice.identifier, privacy: .public), langue \(voice.language, privacy: .public), qualité \(voice.quality.rawValue, privacy: .public)"
+        )
     }
 
     private func makeUtterance(_ text: String, voice: AVSpeechSynthesisVoice?) -> AVSpeechUtterance {

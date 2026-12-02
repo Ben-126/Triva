@@ -14,6 +14,7 @@
 import Foundation
 import AVFoundation
 import Speech
+import os
 
 actor SystemSpeechTranscriber: SpeechTranscribing {
 
@@ -38,6 +39,9 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
 
     /// Revue R : la capture de CETTE session compte dans `audioSessionLease` (rendue une seule fois).
     private var holdsAudioSession = false
+    /// Mission MV : `providerWithSession` a configuré la session audio de l'app pour cette dictée, micro ouvert ou non.
+    /// Une dictée abandonnée avant l'ouverture du micro doit la rendre aussi.
+    private var touchedAudioSession = false
     private let audioSessionLease: DictationAudioSessionLease
     private let releaseAudioSession: @Sendable () -> Void
 
@@ -56,7 +60,7 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
     /// retient que faiblement), sa capture est rendue quand même ; sinon le compteur de l'app resterait bloqué et la
     /// session audio ne serait plus jamais rendue. Non testable sans micro.
     deinit {
-        if holdsAudioSession, audioSessionLease.release() { releaseAudioSession() }
+        if touchedAudioSession, audioSessionLease.endCapture(wasRunning: holdsAudioSession) { releaseAudioSession() }
     }
 
     // MARK: - Préparation
@@ -112,9 +116,15 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
         do {
             provider = try await Self.makeProvider(modules: [transcriber])
         } catch {
+            VoiceLog.logger.notice("Dictée : micro indisponible (code \((error as NSError).code, privacy: .public))")
             throw DictationFailure.from(error)
         }
-        guard abortCounter == abortMark else { return Self.emptyStream() }
+        touchedAudioSession = true
+        guard abortCounter == abortMark else {
+            VoiceLog.logger.notice("Dictée : abandonnée avant l'ouverture du micro")
+            releaseAudioSessionIfHeld()
+            return Self.emptyStream()
+        }
 
         sessionID += 1
         let id = sessionID
@@ -144,6 +154,7 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
         holdsAudioSession = true
         audioSessionLease.acquire()
         provider.captureSession.startRunning()
+        Self.logMicrophoneOpened(provider.captureSession)
         return stream
     }
 
@@ -157,6 +168,7 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
         abortCounter += 1
         guard let analyzer, !isStopping else { return }
         isStopping = true
+        VoiceLog.logger.notice("Dictée : arrêt demandé, micro coupé, finalisation")
         captureSession?.stopRunning()
         captureSession = nil
         provider = nil
@@ -166,6 +178,7 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
     /// Coupe tout, sans attendre les derniers résultats. Le flux se termine sans erreur.
     func cancel() async {
         abortCounter += 1
+        if analyzer != nil { VoiceLog.logger.notice("Dictée : annulée, micro coupé") }
         captureSession?.stopRunning()
         captureSession = nil
         provider = nil
@@ -181,17 +194,37 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
 
     private func sessionDidEnd(id: Int) {
         guard id == sessionID else { return }
+        VoiceLog.logger.notice("Dictée : fin des résultats")
         captureSession?.stopRunning()
         resetSession()
         releaseAudioSessionIfHeld()
     }
 
-    /// Micro déjà coupé (`stopRunning()` est synchrone) : la session audio de l'app est rendue si c'était la dernière
-    /// capture de l'app (revue R : la musique de l'utilisateur reprend).
+    /// Micro déjà coupé (`stopRunning()` est synchrone) : la session audio de l'app est rendue si plus aucune capture
+    /// n'est ouverte dans l'app (revue R ; mission MV : aussi après un abandon avant l'ouverture du micro).
     private func releaseAudioSessionIfHeld() {
-        guard holdsAudioSession else { return }
+        guard touchedAudioSession else { return }
+        let wasRunning = holdsAudioSession
+        touchedAudioSession = false
         holdsAudioSession = false
-        if audioSessionLease.release() { releaseAudioSession() }
+        let isLast = audioSessionLease.endCapture(wasRunning: wasRunning)
+        VoiceLog.logger.notice(
+            "Dictée : session audio libérée par cette dictée (micro ouvert \(wasRunning, privacy: .public), dernière de l'app \(isLast, privacy: .public))"
+        )
+        if isLast { releaseAudioSession() }
+    }
+
+    /// Journal (mission MV) : réglages audio de la capture et de la session de l'app une fois le micro ouvert.
+    private nonisolated static func logMicrophoneOpened(_ captureSession: AVCaptureSession) {
+        #if os(iOS)
+        VoiceLog.logger.notice("""
+            Dictée : micro ouvert (réglage auto de la session \(captureSession.automaticallyConfiguresApplicationAudioSession, privacy: .public), \
+            mélange demandé à la capture \(captureSession.configuresApplicationAudioSessionToMixWithOthers, privacy: .public))
+            """)
+        DictationAudioSession.logConfiguration(stage: "micro ouvert")
+        #else
+        VoiceLog.logger.notice("Dictée : micro ouvert")
+        #endif
     }
 
     private func resetSession() {
@@ -221,14 +254,22 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
         of transcriber: DictationTranscriber,
         to continuation: AsyncThrowingStream<DictationChunk, any Error>.Continuation
     ) async {
+        // Journal : seulement des comptes, JAMAIS le texte reconnu.
+        var count = 0
+        var finals = 0
         do {
             for try await result in transcriber.results {
+                count += 1
+                if result.isFinal { finals += 1 }
                 continuation.yield(DictationChunk(result.text, isFinal: result.isFinal))
             }
+            VoiceLog.logger.notice("Dictée : \(count, privacy: .public) résultats reçus, dont \(finals, privacy: .public) définitifs")
             continuation.finish()
         } catch is CancellationError {
+            VoiceLog.logger.notice("Dictée : résultats interrompus après \(count, privacy: .public) résultats")
             continuation.finish()
         } catch {
+            VoiceLog.logger.notice("Dictée : erreur de reconnaissance (code \((error as NSError).code, privacy: .public))")
             continuation.finish(throwing: DictationFailure.from(error))
         }
     }

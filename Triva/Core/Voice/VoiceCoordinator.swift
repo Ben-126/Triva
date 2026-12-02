@@ -81,6 +81,7 @@ final class VoiceCoordinator {
     /// Avant d'ouvrir le micro : la lecture en cours (même en pause) est coupée, et la dictée des AUTRES fenêtres
     /// s'arrête en gardant son texte (`opener` n'est jamais arrêté).
     func microphoneWillOpen(by opener: DictationController? = nil) {
+        DictationAudioSessionMonitor.startIfNeeded()
         perform(VoiceExclusion.actions(for: .microphoneOpening), dictation: nil, opener: opener)
     }
 

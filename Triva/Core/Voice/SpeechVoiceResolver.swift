@@ -2,15 +2,50 @@
 //  SpeechVoiceResolver.swift
 //  Triva
 //
-//  Chantier 2.7 (mission B) : dans quelle langue et avec quelle voix une réponse est lue. Aucune voix n'est choisie
-//  dans Triva : on prend celle du système (`AVSpeechSynthesisVoice(language:)` renvoie la voix de meilleure qualité
-//  installée). La langue vient du texte lui-même (NaturalLanguage) ; texte trop court ou détection peu sûre :
-//  langue de l'appareil. Logique pure, détection et recherche de voix injectables pour les tests.
+//  Chantier 2.7 (mission B) : dans quelle langue et avec quelle voix une réponse est lue. La langue vient du texte
+//  lui-même (NaturalLanguage) ; texte trop court ou détection peu sûre : langue de l'appareil.
+//
+//  Mission MV (essai de Ben du 02/12, décision de Ben : la plus belle voix, choisie toute seule, sans réglage) :
+//  `AVSpeechSynthesisVoice(language:)` peut rendre la voix « compacte » même quand une voix améliorée ou premium est
+//  installée. Les voix Siri ne sont PAS proposées aux apps (vérifié dans le bac à sable de Triva sur le Mac : absentes de
+//  `speechVoices()`, `init(identifier:)` rend `nil`) ; seules les voix téléchargées dans « Contenu énoncé » comptent.
+//  On part du choix du système et on ne le remplace QUE par une voix de qualité strictement supérieure, de la même
+//  langue, jamais « fantaisie » ni personnelle. La région demandée (ou celle du choix du système) passe avant la qualité.
+//  Le choix d'une voix dans Réglages > Accessibilité > Contenu énoncé n'est exposé par aucune API publique ; quand
+//  VoiceOver est actif, `prefersAssistiveTechnologySettings` lui laisse sa voix. Logique pure, testée.
 //
 
 import AVFoundation
 import Foundation
 import NaturalLanguage
+
+/// Une voix installée, réduite à ce qui compte pour le choix (testable sans le vrai système).
+nonisolated struct SpeechVoiceCandidate: Equatable, Sendable {
+    let identifier: String
+    let language: String
+    /// `AVSpeechSynthesisVoiceQuality.rawValue` : 1 par défaut, 2 améliorée, 3 premium.
+    let quality: Int
+    let isNovelty: Bool
+    let isPersonal: Bool
+
+    init(identifier: String, language: String, quality: Int, isNovelty: Bool, isPersonal: Bool) {
+        self.identifier = identifier
+        self.language = language
+        self.quality = quality
+        self.isNovelty = isNovelty
+        self.isPersonal = isPersonal
+    }
+
+    init(_ voice: AVSpeechSynthesisVoice) {
+        self.init(
+            identifier: voice.identifier,
+            language: voice.language,
+            quality: voice.quality.rawValue,
+            isNovelty: voice.voiceTraits.contains(.isNoveltyVoice),
+            isPersonal: voice.voiceTraits.contains(.isPersonalVoice)
+        )
+    }
+}
 
 nonisolated enum SpeechVoiceResolver {
     /// En dessous, la détection n'est pas fiable (un « Oui. » est dans toutes les langues).
@@ -58,14 +93,47 @@ nonisolated enum SpeechVoiceResolver {
         lookup(language) ?? lookup(appLanguage)
     }
 
-    /// `AVSpeechSynthesisVoice(language:)` ; pour un code sans région (`en`), que le système peut refuser, la voix
-    /// installée de cette langue ayant la meilleure qualité.
+    /// La plus belle voix installée pour `language` (voir l'en-tête), ou `nil` si aucune voix de cette langue.
     static func systemVoice(for language: String) -> AVSpeechSynthesisVoice? {
-        if let voice = AVSpeechSynthesisVoice(language: language) { return voice }
+        let installed = AVSpeechSynthesisVoice.speechVoices()
+        let systemPick = AVSpeechSynthesisVoice(language: language) ?? regionalSystemPick(for: language, among: installed)
+        guard let identifier = bestVoiceIdentifier(
+            forLanguage: language,
+            systemPick: systemPick.map(SpeechVoiceCandidate.init),
+            installed: installed.map(SpeechVoiceCandidate.init)
+        ) else { return nil }
+        return installed.first { $0.identifier == identifier } ?? systemPick
+    }
+
+    /// Code sans région refusé par le système (`en`) : la voix du système pour la première région installée de cette langue,
+    /// pour que les égalités restent au choix d'Apple et jamais à une voix comme Grandma.
+    private static func regionalSystemPick(for language: String, among installed: [AVSpeechSynthesisVoice]) -> AVSpeechSynthesisVoice? {
         let base = baseLanguage(of: language)
-        return AVSpeechSynthesisVoice.speechVoices()
-            .filter { baseLanguage(of: $0.language) == base }
-            .max { $0.quality.rawValue < $1.quality.rawValue }
+        let regional = Set(installed.map(\.language).filter { baseLanguage(of: $0) == base }).sorted()
+        return regional.lazy.compactMap { AVSpeechSynthesisVoice(language: $0) }.first
+    }
+
+    /// Règle pure. `systemPick` : la voix que le système donne pour `language` (gagne toutes les égalités).
+    static func bestVoiceIdentifier(
+        forLanguage language: String,
+        systemPick: SpeechVoiceCandidate?,
+        installed: [SpeechVoiceCandidate]
+    ) -> String? {
+        let base = baseLanguage(of: language)
+        let pick = systemPick.flatMap { baseLanguage(of: $0.language) == base ? $0 : nil }
+        let preferredRegion = region(of: language) ?? pick.flatMap { region(of: $0.language) }
+        let floor = pick?.quality ?? 0
+        let better = installed.filter {
+            !$0.isNovelty && !$0.isPersonal && baseLanguage(of: $0.language) == base && $0.quality > floor
+        }
+        let ranked = better.sorted { lhs, rhs in
+            let lhsLocal = region(of: lhs.language) == preferredRegion
+            let rhsLocal = region(of: rhs.language) == preferredRegion
+            if lhsLocal != rhsLocal { return lhsLocal }
+            if lhs.quality != rhs.quality { return lhs.quality > rhs.quality }
+            return lhs.identifier < rhs.identifier
+        }
+        return ranked.first?.identifier ?? pick?.identifier
     }
 
     // MARK: - Aides
@@ -75,8 +143,15 @@ nonisolated enum SpeechVoiceResolver {
         return cleaned.isEmpty ? lastResortLanguage : cleaned
     }
 
+    private static let codeSeparators: Set<Character> = ["-", "_"]
+
     private static func baseLanguage(of code: String) -> String {
-        let separators: Set<Character> = ["-", "_"]
-        return String(code.prefix { !separators.contains($0) }).lowercased()
+        String(code.prefix { !codeSeparators.contains($0) }).lowercased()
+    }
+
+    /// La région d'un code (`fr-CA` → `ca`, `fr_fr` → `fr`), ou `nil` pour un code sans région.
+    private static func region(of code: String) -> String? {
+        let parts = code.split(whereSeparator: { codeSeparators.contains($0) })
+        return parts.count > 1 ? parts.last.map { $0.lowercased() } : nil
     }
 }
