@@ -13,9 +13,9 @@ struct TrivaHomeReferenceView: View {
     @State private var query = ""
 
     private let suggestions = [
-        "Résume l'actualité tech",
-        "Explique-moi un concept",
-        "Compare deux produits",
+        String(localized: "Résume l'actualité tech", comment: "Suggestion de question sur l'écran d'accueil de référence (puce à toucher) ; tutoiement voulu."),
+        String(localized: "Explique-moi un concept", comment: "Suggestion de question sur l'écran d'accueil de référence (puce à toucher) ; tutoiement voulu."),
+        String(localized: "Compare deux produits", comment: "Suggestion de question sur l'écran d'accueil de référence (puce à toucher) ; tutoiement voulu."),
     ]
 
     var body: some View {
@@ -38,10 +38,10 @@ struct TrivaHomeReferenceView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Bonjour")
+            Text("Bonjour", comment: "Salutation au-dessus du titre de l'écran d'accueil de référence.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
-            Text("Que veux-tu explorer ?")
+            Text("Que veux-tu explorer ?", comment: "Titre de l'écran d'accueil de référence ; tutoiement voulu.")
                 .screenTitleFont()
         }
     }
@@ -52,7 +52,7 @@ struct TrivaHomeReferenceView: View {
                 HStack(spacing: 10) {
                     Image(systemName: "magnifyingglass")
                         .foregroundStyle(.tint)
-                    TextField("Pose ta question…", text: $query)
+                    TextField(String(localized: "Pose ta question…", comment: "Texte indicatif du champ de saisie vide, avant d'écrire ou de dicter la question ; tutoiement voulu."), text: $query)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 14)
@@ -77,7 +77,7 @@ struct TrivaHomeReferenceView: View {
 
     private var suggestionsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("ESSAIE")
+            Text("ESSAIE", comment: "Intitulé en majuscules au-dessus des suggestions de questions : invite à essayer l'une d'elles ; tutoiement voulu.")
                 .font(.system(size: 11, weight: .medium))
                 .tracking(1.5)
                 .foregroundStyle(.tertiary)

@@ -196,6 +196,7 @@ struct LexicalSimilarityScorer: TextSimilarityScoring {
     /// requête dans une autre langue, la liste ne filtre rien — le score
     /// reste correct, juste un peu bruité par les mots outils, ce qui est un
     /// dégradé acceptable pour un chemin de repli.
+    // i18n: données linguistiques (mots vides), pas du texte d'interface : ne pas traduire
     static let stopWords: Set<String> = [
         // Français
         "a", "ai", "aime", "alors", "au", "aucun", "aussi", "autre", "aux",

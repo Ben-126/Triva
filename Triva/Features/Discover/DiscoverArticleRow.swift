@@ -119,7 +119,7 @@ nonisolated enum DiscoverArticlePresentation {
     /// « Par {auteur} », `nil` sans auteur.
     static func authorCredit(_ author: String?) -> String? {
         guard let name = author.map(displayText), !name.isEmpty else { return nil }
-        return "Par \(name)"
+        return String(localized: "Par \(name)", comment: "Mention de l'auteur d'un article d'actualité, au-dessus du titre ; %@ = nom de l'auteur. Le nom est exigé par la licence de certains médias, il ne doit pas disparaître.")
     }
 
     /// « ESPN · il y a 3 heures » : ligne d'identification d'un article, à l'écran.
@@ -232,7 +232,7 @@ struct DiscoverArticleRow: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(MediaResultsPresentation.accessibilityLabel(title: title, domain: spokenMeta))
-            .accessibilityHint("Ouvre l'article dans Triva")
+            .accessibilityHint(Text("Ouvre l'article dans Triva", comment: "Indication VoiceOver d'un article de l'écran Découvrir : l'ouvrir se fait dans le navigateur, depuis cette ligne."))
             .accessibilityIdentifier("discover.article")
             .accessibilityRemoveTraits(.isButton)
             .accessibilityAddTraits(.isLink)
@@ -326,7 +326,7 @@ struct DiscoverArticleRow: View {
                         .lineLimit(1)
                         .truncationMode(.tail)
                     if meta.trail != nil {
-                        Text(" · ").layoutPriority(1)
+                        Text(verbatim: " · ").layoutPriority(1)
                     }
                 }
                 if let trail = meta.trail {
@@ -347,15 +347,15 @@ struct DiscoverArticleRow: View {
     @ViewBuilder
     private func contextMenuItems(url: URL) -> some View {
         if let onSearch = aiAction {
-            Button("Chercher dans Triva", systemImage: "magnifyingglass") {
+            Button(String(localized: "Chercher dans Triva", comment: "Action d'un article de l'écran Découvrir : lance dans Triva une recherche sur cet article (menu contextuel). « Triva » est le nom de l'app."), systemImage: "magnifyingglass") {
                 onSearch(article)
             }
         }
-        Button("Ouvrir l'article", systemImage: "arrow.up.right.square") {
+        Button(String(localized: "Ouvrir l'article", comment: "Action d'un article de l'écran Découvrir : ouvre la page de l'article dans le navigateur (menu contextuel)."), systemImage: "arrow.up.right.square") {
             openURL(url)
         }
         ShareLink(item: url) {
-            Label("Partager", systemImage: "square.and.arrow.up")
+            Label(String(localized: "Partager", comment: "Action d'un article de l'écran Découvrir : ouvre la feuille de partage système avec le lien de l'article (menu contextuel)."), systemImage: "square.and.arrow.up")
         }
     }
 
@@ -364,7 +364,7 @@ struct DiscoverArticleRow: View {
     @ViewBuilder
     private var searchAccessibilityAction: some View {
         if let onSearch = aiAction {
-            Button("Chercher dans Triva") {
+            Button(String(localized: "Chercher dans Triva", comment: "Action d'un article de l'écran Découvrir : lance dans Triva une recherche sur cet article (menu contextuel). « Triva » est le nom de l'app.")) {
                 onSearch(article)
             }
         }
@@ -391,6 +391,7 @@ enum DiscoverPreviewData {
         "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAJCAIAAAC0SDtlAAAAE0lEQVR42mOISWogCTGMahgUGgAIb7Lh1f7whQAAAABJRU5ErkJggg==",
     ]
 
+    // i18n: données factices des previews, jamais montrées dans l'app : ne pas traduire.
     static let techArticles: [DiscoverArticle] = [
         article(.tech, 0, "Les batteries solides passent le cap de la production en série",
                 snippet: "Plusieurs constructeurs annoncent leurs premiers modèles équipés pour l'an prochain."),

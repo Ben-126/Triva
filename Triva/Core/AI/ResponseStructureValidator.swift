@@ -8,6 +8,11 @@
 import Foundation
 import NaturalLanguage
 
+// i18n: consigne IA, ne pas traduire
+// Retours de contrôle de la structure d'une réponse (`detail` des violations), rangés par la spec parmi les retours à l'IA.
+// Constaté : aucun usage en production hors de ce fichier (diagnostics pour les tests et le débogage, jamais affichés) :
+// ne pas les mettre dans un catalogue de textes.
+
 /// Une violation de structure repérée dans une réponse générée.
 ///
 /// Type structuré plutôt qu'un `Bool` ou une `[String]` : le plan (1.4)

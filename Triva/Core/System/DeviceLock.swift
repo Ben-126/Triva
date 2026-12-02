@@ -33,7 +33,7 @@ nonisolated enum LockedDeviceError: Error, Sendable, Equatable {
 enum DeviceLock {
     /// Texte « à valider par Ben ». `deviceName` : « iPhone », « iPad » ou « Mac ».
     nonisolated static func message(deviceName: String) -> String {
-        "Déverrouille ton \(deviceName) pour utiliser ce moteur."
+        String(localized: "Déverrouille ton \(deviceName) pour utiliser ce moteur.", comment: "Message affiché quand le moteur d'IA choisi ne peut pas répondre parce que l'appareil est verrouillé (par exemple une question posée à Siri écran verrouillé). « moteur » = moteur d'IA (le modèle qui répond), pas un moteur de recherche. L'espace réservé est le nom de l'appareil : iPhone, iPad ou Mac (noms de produits, jamais traduits). Tutoiement.")
     }
 
     /// Le mot de l'appareil : iPad sur iPad, Mac sur Mac, iPhone ailleurs (le Duo compte comme un iPhone).

@@ -67,16 +67,26 @@ nonisolated struct SearchActivityState: Codable, Hashable, Sendable {
         showing(question: nil)
     }
 
-    /// Texte de l'étape, tel qu'affiché (écran verrouillé et Dynamic Island).
+    /// Texte de l'étape, tel qu'affiché (écran verrouillé et Dynamic Island). Calculé dans le processus qui affiche
+    /// (l'extension Widgets), donc dans sa langue : table `Shared` de `TrivaShared`.
     var statusText: String {
         switch stage {
-        case .thinking: "Réflexion…"
-        case .searching: "Recherche des sources…"
-        case .reading: sourceCount == 1 ? "Lecture d'une source" : "Lecture de \(sourceCount) sources"
-        case .writing: "Rédaction…"
-        case .ready: "Réponse prête"
-        case .interrupted: "Recherche interrompue"
-        case .failed: "La recherche n'a pas abouti"
+        case .thinking:
+            String(localized: "Réflexion…", table: "Shared", comment: "Étape affichée par l'activité en direct (écran verrouillé, Dynamic Island) pendant que l'IA analyse la question ou réfléchit avant d'écrire.")
+        case .searching:
+            String(localized: "Recherche des sources…", table: "Shared", comment: "Étape de l'activité en direct : Triva cherche des sources sur le web.")
+        case .reading:
+            sourceCount == 1
+                ? String(localized: "Lecture d'une source", table: "Shared", comment: "Étape de l'activité en direct : Triva lit une seule page web.")
+                : String(localized: "Lecture de \(sourceCount) sources", table: "Shared", comment: "Étape de l'activité en direct : Triva lit plusieurs pages web. %lld est le nombre de sources (au moins 2).")
+        case .writing:
+            String(localized: "Rédaction…", table: "Shared", comment: "Étape de l'activité en direct : Triva rédige la réponse.")
+        case .ready:
+            String(localized: "Réponse prête", table: "Shared", comment: "Étape finale de l'activité en direct : la réponse est terminée et peut être lue dans l'app.")
+        case .interrupted:
+            String(localized: "Recherche interrompue", table: "Shared", comment: "Étape finale de l'activité en direct : la recherche s'est arrêtée avant la fin (annulée, ou l'app n'a plus la main).")
+        case .failed:
+            String(localized: "La recherche n'a pas abouti", table: "Shared", comment: "Étape finale de l'activité en direct : une erreur a empêché d'obtenir une réponse.")
         }
     }
 

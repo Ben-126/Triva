@@ -60,23 +60,34 @@ final class SpeechPlaybackCenter {
     }
 
     /// Lit une réponse (TL;DR puis corps, voir `SpokenAnswerText`). `false` si elle n'a rien à lire.
+    ///
+    /// La langue est détectée sur le texte de la réponse SANS les mots que la voix dit à la place d'un bloc de code
+    /// ou d'une adresse (ils sont dans la langue de l'interface, et fausseraient la détection) ; ces mots sont
+    /// ensuite demandés dans la langue détectée, celle de la voix.
     @discardableResult
     func play(answerID: UUID, tldr: String?, body: String) -> Bool {
-        play(answerID: answerID, utterances: SpokenAnswerText.utterances(tldr: tldr, body: body))
+        let languageCode = languageResolver(SpokenAnswerText.languageSample(tldr: tldr, body: body))
+        let utterances = SpokenAnswerText.utterances(tldr: tldr, body: body, language: languageCode)
+        return play(answerID: answerID, utterances: utterances, languageCode: languageCode)
     }
 
     /// Lit ces énoncés et remplace toute lecture en cours. `false`, sans toucher à la lecture en cours, s'il
     /// n'y a rien à lire.
     @discardableResult
     func play(answerID: UUID, utterances: [String]) -> Bool {
+        play(answerID: answerID, utterances: utterances, languageCode: nil)
+    }
+
+    /// `languageCode` : déjà détecté par l'appelant ; `nil` : détecté ici sur les énoncés.
+    private func play(answerID: UUID, utterances: [String], languageCode: String?) -> Bool {
         let spoken = utterances.filter { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
         guard !spoken.isEmpty else { return false }
         if current != nil { synthesizer.stop() }
         let playbackID = makePlaybackID()
         currentPlaybackID = playbackID
         current = PlaybackItem(answerID: answerID, state: .speaking)
-        let languageCode = languageResolver(spoken.joined(separator: "\n\n"))
-        synthesizer.speak(SpeechRequest(playbackID: playbackID, utterances: spoken, languageCode: languageCode))
+        let language = languageCode ?? languageResolver(spoken.joined(separator: "\n\n"))
+        synthesizer.speak(SpeechRequest(playbackID: playbackID, utterances: spoken, languageCode: language))
         return true
     }
 

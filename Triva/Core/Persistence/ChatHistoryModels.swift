@@ -409,7 +409,7 @@ nonisolated enum ConversationTitleBuilder {
     /// Titre utilisé quand la question ne contient aucun caractère visible.
     /// Un titre vide rendrait une ligne de la Library impossible à identifier
     /// et, surtout, impossible à annoncer en VoiceOver.
-    static let fallbackTitle = "Nouvelle conversation"
+    static let fallbackTitle = String(localized: "Nouvelle conversation", comment: "Titre donné à une conversation dont la question ne contient aucun caractère visible (enregistré avec la conversation). Même clé que le bouton « Nouvelle conversation » de la barre d'outils et du menu Fichier : une seule traduction pour les trois usages.")
 
     /// 60 grappes de graphèmes : assez pour une question complète courante,
     /// assez court pour tenir sur deux lignes d'une cellule de liste en

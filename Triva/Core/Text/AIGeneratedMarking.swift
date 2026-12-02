@@ -11,7 +11,10 @@ import Foundation
 
 nonisolated enum AIGeneratedMarking {
     /// Ligne finale ajoutée à tout texte de réponse copié ou partagé. Validé par Ben le 2026-11-18 (texte légal).
-    static let footer = "— Réponse générée par IA avec Triva"
+    static let footer = String(
+        localized: "— Réponse générée par IA avec Triva",
+        comment: "LÉGAL — Mention ajoutée à la fin de toute réponse copiée, partagée ou exportée (règlement européen 2024/1689, art. 50) : le texte a été généré par une IA (intelligence artificielle) avec l'app Triva. Commence par un tiret cadratin et une espace, à garder. « Triva » ne se traduit pas."
+    )
 
     /// Le texte suivi d'une ligne vide puis de la mention. Idempotent : un texte déjà marqué
     /// n'est pas marqué deux fois. Un texte vide reste vide (rien à marquer).

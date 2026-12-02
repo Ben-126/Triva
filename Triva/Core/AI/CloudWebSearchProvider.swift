@@ -213,6 +213,7 @@ nonisolated struct CloudWebSearchProvider: WebSearchProviding {
 
     /// Prompt commun aux deux fournisseurs à modèle (OpenAI, Anthropic) : court, et il interdit la rédaction longue.
     static func prompt(for query: String) -> String {
+        // i18n: consigne IA, ne pas traduire (envoyée au fournisseur, jamais affichée)
         "Recherche sur le web puis réponds en une seule phrase très courte. Question : \(query)"
     }
 

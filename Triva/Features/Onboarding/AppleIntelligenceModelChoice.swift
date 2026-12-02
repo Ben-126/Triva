@@ -19,36 +19,51 @@ nonisolated enum AppleIntelligenceModelCopy {
     /// Libellé complet (Réglages).
     static func title(for kind: AppleIntelligenceModelKind) -> String {
         switch kind {
-        case .privateCloud: "Cloud privé d'Apple"
-        case .onDevice: "Sur l'appareil"
+        case .privateCloud:
+            String(localized: "Cloud privé d'Apple", comment: "Option du modèle d'Apple Intelligence (libellé complet, dans les Réglages) : le cloud privé d'Apple (Private Cloud Compute), plus puissant, où Apple ne conserve rien.")
+        case .onDevice:
+            String(localized: "Sur l'appareil", comment: "Option du modèle d'Apple Intelligence : le modèle tourne sur l'appareil, sans Internet (libellé complet dans les Réglages, libellé court dans le sélecteur du choix du moteur).")
         }
     }
 
     /// Libellé court (sélecteur segmenté de l'écran de choix).
     static func shortTitle(for kind: AppleIntelligenceModelKind) -> String {
         switch kind {
-        case .privateCloud: "Cloud privé"
-        case .onDevice: "Sur l'appareil"
+        case .privateCloud:
+            String(localized: "Cloud privé", comment: "Option du modèle d'Apple Intelligence (libellé court, dans le sélecteur du choix du moteur) : le cloud privé d'Apple (Private Cloud Compute).")
+        case .onDevice:
+            String(localized: "Sur l'appareil", comment: "Option du modèle d'Apple Intelligence : le modèle tourne sur l'appareil, sans Internet (libellé complet dans les Réglages, libellé court dans le sélecteur du choix du moteur).")
         }
     }
 
     /// Une phrase par option.
     static func detail(for kind: AppleIntelligenceModelKind) -> String {
         switch kind {
-        case .privateCloud: "Plus puissant. Protégé par Apple : rien n'est conservé."
-        case .onDevice: "Marche sans Internet. Rien ne quitte ton appareil."
+        case .privateCloud:
+            String(localized: "Plus puissant. Protégé par Apple : rien n'est conservé.", comment: "Phrase qui décrit l'option « Cloud privé d'Apple » du modèle d'Apple Intelligence (Réglages).")
+        case .onDevice:
+            String(localized: "Marche sans Internet. Rien ne quitte ton appareil.", comment: "Phrase qui décrit l'option « Sur l'appareil » du modèle d'Apple Intelligence (Réglages).")
         }
     }
 
     /// Les deux options en deux phrases, sous le sélecteur de l'écran de choix.
-    static let comparison = "Cloud privé : plus puissant, protégé par Apple, rien n'est conservé. Sur l'appareil : marche sans Internet, rien ne quitte ton appareil."
+    static let comparison = String(
+        localized: "Cloud privé : plus puissant, protégé par Apple, rien n'est conservé. Sur l'appareil : marche sans Internet, rien ne quitte ton appareil.",
+        comment: "Deux phrases sous le sélecteur du choix du moteur : elles comparent les options « Cloud privé » et « Sur l'appareil » du modèle d'Apple Intelligence. Les deux libellés qui précèdent les deux-points sont ceux du sélecteur."
+    )
 
     /// Pied de section des Réglages : le repli automatique, dit une fois.
-    static let fallbackNote = "Sans connexion, ou une fois la limite du jour atteinte, Triva répond sur l'appareil."
+    static let fallbackNote = String(
+        localized: "Sans connexion, ou une fois la limite du jour atteinte, Triva répond sur l'appareil.",
+        comment: "Pied de section des Réglages : quand le cloud privé d'Apple n'est pas joignable ou que la limite quotidienne d'Apple est atteinte, l'app bascule sur le modèle de l'appareil. « Triva » est le nom de l'app."
+    )
 
     /// Sous-titre de la carte Apple Intelligence quand le cloud est proposé : « sur l'appareil »
     /// n'y serait plus vrai pour tout le monde.
-    static let engineCardSubtitle = "Gratuit. Nécessite un appareil compatible avec Apple Intelligence activé."
+    static let engineCardSubtitle = String(
+        localized: "Gratuit. Nécessite un appareil compatible avec Apple Intelligence activé.",
+        comment: "Description de la carte « Apple Intelligence » dans le choix du moteur d'IA quand le cloud privé d'Apple est proposé : gratuit, demande un appareil compatible. « Apple Intelligence » est un nom propre."
+    )
 }
 
 /// Sélecteur segmenté de l'écran de choix du moteur, sous la carte Apple Intelligence. Contrôle
@@ -58,10 +73,12 @@ struct AppleIntelligenceModelSegmentedChoice: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Picker("Modèle d'Apple Intelligence", selection: $selection) {
+            Picker(selection: $selection) {
                 ForEach(AppleIntelligenceModelKind.allCases, id: \.self) { kind in
                     Text(AppleIntelligenceModelCopy.shortTitle(for: kind)).tag(kind)
                 }
+            } label: {
+                Text("Modèle d'Apple Intelligence", comment: "Libellé VoiceOver du sélecteur (« cloud privé » ou « sur l'appareil ») qui choisit où tourne le modèle d'Apple Intelligence ; le libellé n'est pas affiché à l'écran.")
             }
             .pickerStyle(.segmented)
             .labelsHidden()

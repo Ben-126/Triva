@@ -40,6 +40,7 @@ struct ClaudeAPIKeyValidator: APIKeyValidating {
         do {
             try await languageModel.authenticateIfNeeded()
             let session = LanguageModelSession(model: languageModel)
+            // i18n: consigne IA, ne pas traduire (requête de test de la clé, jamais affichée)
             _ = try await session.respond(to: "Réponds uniquement par \"OK\".")
         } catch {
             throw APIKeyValidationError.invalidKey(description: String(describing: error))

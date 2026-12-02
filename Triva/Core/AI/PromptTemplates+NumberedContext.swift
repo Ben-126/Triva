@@ -7,6 +7,9 @@
 
 import Foundation
 
+// i18n: consigne IA, ne pas traduire
+// Tout le texte de ce fichier est envoyé à l'IA (décision Q1 : les consignes restent en français) : ne pas le mettre dans un catalogue.
+
 // Sorti de `PromptTemplates.swift` (mission A1), qui dépassait 800 lignes : tout
 // ce qui décide QUELS documents le rédacteur voit, et sous QUEL numéro. Membres
 // tous `nonisolated` : `PromptTemplates` n'est pas annoté (donc isolé au main

@@ -124,6 +124,7 @@ struct VideoSearchService: Sendable {
 
     /// Port du system prompt de `videoSearchPrompt` de la version web d'origine, même style condensé
     /// que `ImageSearchService.reformulationSystemPrompt`.
+    // i18n: consigne IA, ne pas traduire
     static let reformulationSystemPrompt = """
     Tu reformules la question d'un utilisateur en une courte requête de recherche vidéo, à partir de l'historique de conversation si besoin (ex. "Montre-moi des vidéos" après une question sur la photosynthèse -> "vidéo photosynthèse").
     Réponds UNIQUEMENT avec un objet JSON de la forme {"query": "..."}, sans aucun texte autour.

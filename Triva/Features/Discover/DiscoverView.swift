@@ -55,9 +55,12 @@ nonisolated enum DiscoverLayout {
     /// Libellé du bouton qui déplie un sujet dans « Tout ».
     static func showMoreLabel(hiddenCount: Int) -> String {
         switch hiddenCount {
-        case ...0: "Tout afficher"
-        case 1: "Afficher 1 autre article"
-        default: "Afficher les \(hiddenCount) autres articles"
+        case ...0:
+            String(localized: "Tout afficher", comment: "Bouton qui déplie toute la liste de résultats (images ou vidéos), quand il ne reste rien de caché à compter.")
+        case 1:
+            String(localized: "Afficher 1 autre article", comment: "Bouton qui déplie un sujet de l'écran Découvrir quand un seul article est caché (singulier ; le cas général est « Afficher les %lld autres articles »).")
+        default:
+            String(localized: "Afficher les \(hiddenCount) autres articles", comment: "Bouton qui déplie un sujet de l'écran Découvrir ; %lld = nombre d'articles encore cachés (2 ou plus).")
         }
     }
 }
@@ -152,7 +155,7 @@ struct DiscoverView: View {
                     proxy.scrollTo(Self.topAnchorID, anchor: .top)
                 }
             }
-            .navigationTitle("Découvrir")
+            .navigationTitle(Text("Découvrir", comment: "Titre de l'écran qui propose des articles d'actualité à découvrir ; aussi le nom de l'onglet. Nom de fonction, pas une action."))
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { backgroundUpdateToolbarItem }
@@ -235,7 +238,7 @@ struct DiscoverView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             GlassEffectContainer(spacing: 8) {
                 HStack(spacing: 8) {
-                    DiscoverTopicChip(title: "Tout", isSelected: model.selectedTopic == nil) {
+                    DiscoverTopicChip(title: String(localized: "Tout", comment: "Puce de filtre de l'écran Découvrir qui montre les articles de tous les sujets à la fois, au lieu d'un seul sujet (Tech, Finance…)."), isSelected: model.selectedTopic == nil) {
                         model.selectedTopic = nil
                     }
                     ForEach(DiscoverTopicCatalog.all) { definition in
@@ -255,7 +258,7 @@ struct DiscoverView: View {
         // à la marge, avec le fondu de bord de défilement du système.
         .scrollEdgeEffectStyle(.soft, for: .horizontal)
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("Sujets")
+        .accessibilityLabel(Text("Sujets", comment: "Libellé VoiceOver de la rangée de puces qui filtre l'écran Découvrir par sujet (Tech, Finance, Sport…)."))
     }
 
     private func staleNoticeLabel(_ notice: String) -> some View {
@@ -363,7 +366,9 @@ struct DiscoverView: View {
     private func languageNote(for topic: DiscoverTopic) -> some View {
         let language = DiscoverLanguage.device()
         if definition(for: topic)?.usesOtherLanguage(than: language) == true {
-            Text(language == .french ? "Articles en anglais pour ce sujet." : "Articles en français pour ce sujet.")
+            Text(language == .french
+                ? String(localized: "Articles en anglais pour ce sujet.", comment: "Note de l'écran Découvrir : faute de flux dans la langue de l'appareil (le français), les articles de ce sujet sont en anglais.")
+                : String(localized: "Articles en français pour ce sujet.", comment: "Note de l'écran Découvrir : faute de flux dans la langue de l'appareil (l'anglais ou une autre langue), les articles de ce sujet sont en français."))
                 .font(.footnote)
                 .foregroundStyle(.secondary)
         }
@@ -376,15 +381,17 @@ struct DiscoverView: View {
     private var failureView: some View {
         ContentUnavailableView {
             Label(
-                model.isShowingOfflineState ? "Hors connexion" : "Actualité indisponible",
+                model.isShowingOfflineState
+                    ? String(localized: "Hors connexion", comment: "Titre de l'écran Découvrir quand l'appareil n'a pas de connexion Internet.")
+                    : String(localized: "Actualité indisponible", comment: "Titre de l'écran Découvrir quand aucune source d'actualité n'a répondu alors que la connexion fonctionne."),
                 systemImage: model.isShowingOfflineState ? "wifi.slash" : "wifi.exclamationmark"
             )
         } description: {
             Text(model.isShowingOfflineState
-                ? "L'actualité a besoin d'Internet. Elle s'affichera au retour de la connexion."
-                : "Aucune source n'a répondu. Vérifie ta connexion, puis réessaie.")
+                ? String(localized: "L'actualité a besoin d'Internet. Elle s'affichera au retour de la connexion.", comment: "Explication de l'écran Découvrir quand l'appareil est hors connexion.")
+                : String(localized: "Aucune source n'a répondu. Vérifie ta connexion, puis réessaie.", comment: "Explication de l'écran Découvrir quand aucune source d'actualité n'a répondu."))
         } actions: {
-            Button("Réessayer") {
+            Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori.")) {
                 Task { await model.refresh() }
             }
             .buttonStyle(.glassProminent)
@@ -396,9 +403,9 @@ struct DiscoverView: View {
 
     private var emptyView: some View {
         ContentUnavailableView(
-            "Aucun article",
+            String(localized: "Aucun article", comment: "Titre de l'écran Découvrir quand le fil ne contient aucun article."),
             systemImage: "newspaper",
-            description: Text("Reviens un peu plus tard.")
+            description: Text("Reviens un peu plus tard.", comment: "Explication de l'écran Découvrir quand le fil ne contient aucun article : l'utilisateur est invité à repasser plus tard.")
         )
         .containerRelativeFrame([.horizontal, .vertical])
         .accessibilityIdentifier("discover.empty")
@@ -412,15 +419,15 @@ struct DiscoverView: View {
     /// est seulement grisé, pour ne jamais montrer deux indicateurs à la fois.
     private func topicEmptyState(_ topic: DiscoverTopic) -> some View {
         ContentUnavailableView {
-            Label("Aucun article", systemImage: definition(for: topic)?.systemImage ?? "newspaper")
+            Label(String(localized: "Aucun article", comment: "Titre de l'écran Découvrir quand le fil ne contient aucun article."), systemImage: definition(for: topic)?.systemImage ?? "newspaper")
         } description: {
-            Text("Aucun article récent, ou la source ne répond pas pour le moment.")
+            Text("Aucun article récent, ou la source ne répond pas pour le moment.", comment: "Explication affichée quand un sujet de l'écran Découvrir n'a aucun article.")
         } actions: {
             if isRetryingFromButton && model.isLoading {
                 ProgressView()
-                    .accessibilityLabel("Chargement en cours")
+                    .accessibilityLabel(Text("Chargement en cours", comment: "Libellé VoiceOver de l'indicateur de progression pendant que le fil Découvrir se recharge."))
             } else {
-                Button("Réessayer") {
+                Button(String(localized: "Réessayer", comment: "Bouton qui relance une action ou une lecture qui vient d'échouer : recherche d'images ou de vidéos, liste de la Bibliothèque ou des Favoris, détail d'un favori.")) {
                     Task {
                         isRetryingFromButton = true
                         await model.refresh()
@@ -446,7 +453,7 @@ struct DiscoverView: View {
             ToolbarItem(placement: .topBarTrailing) {
                 ProgressView()
                     .controlSize(.small)
-                    .accessibilityLabel("Actualisation en cours")
+                    .accessibilityLabel(Text("Actualisation en cours", comment: "Libellé VoiceOver de l'indicateur de progression pendant que l'écran Découvrir met ses articles à jour."))
             }
             .sharedBackgroundVisibility(.hidden)
         }
@@ -463,13 +470,13 @@ struct DiscoverView: View {
             if model.isLoading {
                 ProgressView()
                     .controlSize(.small)
-                    .accessibilityLabel("Actualisation en cours")
+                    .accessibilityLabel(Text("Actualisation en cours", comment: "Libellé VoiceOver de l'indicateur de progression pendant que l'écran Découvrir met ses articles à jour."))
             } else {
-                Button("Actualiser", systemImage: "arrow.clockwise") {
+                Button(String(localized: "Actualiser", comment: "Bouton de la barre d'outils du Mac qui recharge les articles de l'écran Découvrir (⌘R)."), systemImage: "arrow.clockwise") {
                     Task { await model.refresh() }
                 }
                 .keyboardShortcut("r", modifiers: .command)
-                .help("Actualiser (⌘R)")
+                .help(Text("Actualiser (⌘R)", comment: "Info-bulle du bouton qui recharge l'écran Découvrir sur Mac ; ⌘R est le raccourci clavier."))
             }
         }
     }
@@ -535,7 +542,7 @@ private struct DiscoverPendingSection: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(title), chargement en cours")
+        .accessibilityLabel(Text("\(title), chargement en cours", comment: "Libellé VoiceOver d'un sujet de l'écran Découvrir dont les articles arrivent ; %@ = nom du sujet (Tech, Finance, Sport…)."))
         .accessibilityIdentifier("discover.pending")
     }
 }

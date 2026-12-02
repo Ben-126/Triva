@@ -36,9 +36,11 @@ final class MLXModelSelectionCoordinator {
         case failed(description: String, isEnvironmentLimitation: Bool = false)
     }
 
+    /// Questions de démo : affichées à l'écran ET envoyées telles quelles au modèle d'essai, qui répond
+    /// dans leur langue. Elles suivent donc la langue de l'app.
     static let trialQuestions = [
-        "Explique en une phrase simple ce qu'est la photosynthèse.",
-        "Donne-moi 2 idées de sujets à approfondir sur l'espace.",
+        String(localized: "Explique en une phrase simple ce qu'est la photosynthèse.", comment: "Première question de démo posée au modèle d'IA local pendant le mode essai ; elle est aussi envoyée au modèle, qui répond dans la langue de la question."),
+        String(localized: "Donne-moi 2 idées de sujets à approfondir sur l'espace.", comment: "Seconde question de démo posée au modèle d'IA local pendant le mode essai ; elle est aussi envoyée au modèle, qui répond dans la langue de la question."),
     ]
 
     private(set) var phase: Phase = .idle
@@ -132,7 +134,7 @@ final class MLXModelSelectionCoordinator {
             } catch let error as MLXProviderError where error == .simulatorUnsupported {
                 guard let self, self.downloadGeneration == generation else { return }
                 self.phase = .failed(
-                    description: "Les modèles locaux (MLX) nécessitent un vrai appareil : le Simulateur n'a pas de vrai GPU Metal.",
+                    description: String(localized: "Les modèles locaux (MLX) nécessitent un vrai appareil : le Simulateur n'a pas de vrai GPU Metal.", comment: "Message affiché quand on essaie de télécharger un modèle d'IA local (MLX) dans le Simulateur Xcode. « Simulateur » = le Simulateur iOS de Xcode ; MLX et Metal sont des noms techniques."),
                     isEnvironmentLimitation: true
                 )
             } catch {

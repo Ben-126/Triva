@@ -160,9 +160,9 @@ struct RelativeDateLabelTests {
         #expect(RelativeDateLabel.longDate(referenceNow, calendar: parisCalendar) == "4 octobre 2026")
     }
 
-    @Test("Locale forcée en français")
-    func localeIsFrench() {
-        #expect(RelativeDateLabel.locale.identifier == "fr_FR")
+    @Test("La locale par défaut est celle de l'app (le français dans les tests)")
+    func localeIsTheAppLocale() {
+        #expect(RelativeDateLabel.locale.language.languageCode == .french)
     }
 }
 

@@ -46,6 +46,8 @@ private struct MacSheetTitleBarModifier: ViewModifier {
 extension View {
     /// Voir `MacSheetTitleBarModifier`. À poser sur le contenu d'une `NavigationStack` de feuille,
     /// à côté de son `navigationTitle` (qui reste, pour l'accessibilité).
+    /// `title` est un texte DÉJÀ traduit (`String(localized:)`) : il est affiché tel quel, sans recherche
+    /// dans le catalogue de textes.
     func macSheetTitleBar(_ title: String) -> some View {
         modifier(MacSheetTitleBarModifier(title: title))
     }

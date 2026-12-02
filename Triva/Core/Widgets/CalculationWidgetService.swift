@@ -10,15 +10,17 @@ import Foundation
 
 // MARK: - Formatage
 
-/// Met le résultat en forme pour l'affichage français. Le vrai problème
+/// Met le résultat en forme pour l'affichage, dans la langue de l'app. Le vrai problème
 /// résolu ici est le bruit binaire : `240 * 0.15` vaut `36.000000000000004`
 /// en `Double`, et l'afficher décrédibiliserait instantanément le widget.
 nonisolated enum CalculationResultFormatter {
-    /// Locale FIXE plutôt que `Locale.current` : toute l'interface est en
-    /// français (DESIGN.md). Sur un appareil réglé en anglais, `.current`
-    /// afficherait « 36.5 » au milieu d'une phrase française, avec un
-    /// séparateur décimal différent du reste de l'app.
-    static let displayLocale = Locale(identifier: "fr_FR")
+    // La langue du résultat est celle de l'app par défaut (`Locale.autoupdatingCurrent`) : « 36,5 » en français,
+    // « 36.5 » en anglais, avec le séparateur de milliers de la langue. Le paramètre `locale` de `format` permet
+    // à un test de ne dépendre de rien.
+    //
+    // ATTENTION : `CalculationWidgetPresentation` (la carte, `Features/Chat/Widgets`) garde des conventions
+    // françaises (point décimal remplacé par une virgule dans l'expression, espace fine U+202F des milliers).
+    // Elles doivent suivre la même locale (voir le rapport de la mission C7).
 
     /// 10 décimales maximum : c'est ce seuil, et lui seul, qui fait
     /// disparaître le bruit (`36.000000000000004` arrondi à 10 décimales vaut
@@ -41,7 +43,7 @@ nonisolated enum CalculationResultFormatter {
     /// `nil` si la valeur n'est pas finie. L'évaluateur garantit déjà la
     /// finitude : cette nullité est une ceinture de sécurité pour les
     /// appelants directs (et elle est testée), pas un chemin nominal.
-    static func format(_ value: Double, locale: Locale = displayLocale) -> String? {
+    static func format(_ value: Double, locale: Locale = .autoupdatingCurrent) -> String? {
         guard value.isFinite else { return nil }
         // `-0.0 == 0` est vrai, mais `NumberFormatter` en tire « -0 » :
         // normaliser ici est plus sûr que d'espérer qu'aucun zéro signé ne
@@ -173,6 +175,7 @@ struct CalculationWidgetService: CalculationWidgetServing {
     /// autant donner au modèle une phrase reprenable telle quelle plutôt qu'un
     /// objet à interpréter (la version web d'origine, lui, sérialise du JSON).
     static func llmContext(for data: CalculationWidgetData) -> String {
+        // i18n: consigne IA, ne pas traduire
         "Résultat du calcul « \(data.expression) » : \(data.formattedResult)."
     }
 
@@ -183,6 +186,7 @@ struct CalculationWidgetService: CalculationWidgetServing {
         chatHistory: [ClassifierChatMessage],
         maxHistoryMessages: Int = defaultMaxHistoryMessages
     ) -> String {
+        // i18n: consigne IA, ne pas traduire
         let history = chatHistory.suffix(max(0, maxHistoryMessages))
             .map { message in
                 switch message.role {
@@ -209,6 +213,7 @@ struct CalculationWidgetService: CalculationWidgetServing {
     /// contrepartie directe du choix d'un évaluateur maison. Chaque règle
     /// correspond à une limite réelle de `CalculationExpressionEvaluator`, et
     /// l'exemple du pourcentage est celui du plan (« 15% de 240 »).
+    // i18n: consigne IA, ne pas traduire
     private static let extractionSystemPrompt: String = """
     <role>
     Tu extrais une expression mathématique. Tu reçois la dernière question de l'utilisateur et l'historique de la conversation.

@@ -31,8 +31,8 @@ import Foundation
 /// demandé. Seule l'incise a changé, « si aucune autre source ne répond » devenant « si ni tes clés
 /// de recherche ni les instances SearXNG ne répondent », pour la raison ci-dessus (validé par Ben le 2026-11-18).
 nonisolated enum CloudWebSearchCostNotice {
-    static let sentence =
-        "Si ni tes clés de recherche ni les instances SearXNG ne répondent, Triva peut chercher sur le web "
-        + "via ton fournisseur IA. C'est facturé sur ton compte (environ 1\u{00A0}centime par recherche "
-        + "avec OpenAI)."
+    static let sentence = String(
+        localized: "Si ni tes clés de recherche ni les instances SearXNG ne répondent, Triva peut chercher sur le web via ton fournisseur IA. C'est facturé sur ton compte (environ 1\u{00A0}centime par recherche avec OpenAI).",
+        comment: "Avis de coût affiché dans les Réglages (clés de recherche, fournisseur et modèle) : sans clé de recherche ni instance SearXNG disponible, la recherche web est faite par le fournisseur d'IA de l'utilisateur, ce qui est facturé sur son compte (environ 1 centime par recherche avec OpenAI). SearXNG est un nom de logiciel, à ne pas traduire."
+    )
 }

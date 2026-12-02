@@ -38,12 +38,12 @@ nonisolated enum ChatHistoryStoreError: Error, Sendable, Equatable {
     var userFacingMessage: String {
         switch self {
         case .saveFailed:
-            return "Impossible d'enregistrer dans l'historique."
+            return String(localized: "Impossible d'enregistrer dans l'historique.", comment: "Message d'erreur affiché dans la discussion : l'écriture dans l'historique des conversations a échoué.")
         case .fetchFailed:
-            return "Impossible de lire l'historique."
+            return String(localized: "Impossible de lire l'historique.", comment: "Message d'erreur affiché dans la discussion : la lecture de l'historique des conversations a échoué.")
         case .storageUnavailable:
             // Validé par Ben le 2026-11-18. Affiché dans le chat quand un échange n'a pas pu être enregistré.
-            return "Tes conversations enregistrées sont inaccessibles : cet échange ne sera pas enregistré."
+            return String(localized: "Tes conversations enregistrées sont inaccessibles : cet échange ne sera pas enregistré.", comment: "Message d'erreur affiché dans la discussion : la base locale est indisponible, la conversation en cours ne sera pas sauvegardée.")
         }
     }
 

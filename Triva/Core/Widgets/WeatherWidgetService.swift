@@ -17,8 +17,10 @@ struct WeatherLocation: Sendable, Equatable {
     let longitude: Double
 }
 
-/// Condition météo lisible : libellé FRANÇAIS + SF Symbol, dérivés du code
-/// WMO (`weatherCode`) renvoyé par Open-Meteo. Zéro emoji (DESIGN.md).
+/// Condition météo lisible : libellé + SF Symbol, dérivés du code WMO
+/// (`weatherCode`) renvoyé par Open-Meteo. Zéro emoji (DESIGN.md). Le libellé
+/// est traduit à la source (`String(localized:)`) : la carte météo l'affiche
+/// en `Text(String)`, donc tel quel.
 struct WeatherCondition: Sendable, Equatable {
     let label: String
     let systemImageName: String
@@ -153,6 +155,7 @@ struct WeatherWidgetService: WeatherWidgetServing {
     /// structuré (aucun provider de Triva n'expose de sortie structurée
     /// fiable).
     static func buildExtractionPrompt(query: String, chatHistory: [ClassifierChatMessage], maxHistoryMessages: Int = 8) -> String {
+        // i18n: consigne IA, ne pas traduire
         let history = chatHistory.suffix(max(0, maxHistoryMessages))
             .map { message in
                 switch message.role {
@@ -175,6 +178,7 @@ struct WeatherWidgetService: WeatherWidgetServing {
         """
     }
 
+    // i18n: consigne IA, ne pas traduire
     private static let extractionSystemPrompt: String = """
     <role>
     Tu es un extracteur de lieu pour des requêtes météo. Tu reçois la dernière question de l'utilisateur et l'historique de la conversation.
@@ -474,7 +478,7 @@ struct WeatherWidgetService: WeatherWidgetServing {
         }
     }
 
-    // MARK: - Table des codes WMO -> condition FR + SF Symbol
+    // MARK: - Table des codes WMO -> condition + SF Symbol
 
     /// Table EXHAUSTIVE des codes "WMO Weather interpretation codes" tels que
     /// documentés par Open-Meteo (https://open-meteo.com/en/docs, section
@@ -484,35 +488,93 @@ struct WeatherWidgetService: WeatherWidgetServing {
     /// clé manquante (même principe de repli sûr que le reste du fichier).
     static func condition(forWMOCode code: Int) -> WeatherCondition {
         switch code {
-        case 0: return WeatherCondition(label: "Ciel dégagé", systemImageName: "sun.max")
-        case 1: return WeatherCondition(label: "Généralement dégagé", systemImageName: "sun.max")
-        case 2: return WeatherCondition(label: "Partiellement nuageux", systemImageName: "cloud.sun")
-        case 3: return WeatherCondition(label: "Couvert", systemImageName: "cloud")
-        case 45: return WeatherCondition(label: "Brouillard", systemImageName: "cloud.fog")
-        case 48: return WeatherCondition(label: "Brouillard givrant", systemImageName: "cloud.fog")
-        case 51: return WeatherCondition(label: "Bruine légère", systemImageName: "cloud.drizzle")
-        case 53: return WeatherCondition(label: "Bruine modérée", systemImageName: "cloud.drizzle")
-        case 55: return WeatherCondition(label: "Bruine dense", systemImageName: "cloud.drizzle")
-        case 56: return WeatherCondition(label: "Bruine verglaçante légère", systemImageName: "cloud.sleet")
-        case 57: return WeatherCondition(label: "Bruine verglaçante dense", systemImageName: "cloud.sleet")
-        case 61: return WeatherCondition(label: "Pluie faible", systemImageName: "cloud.rain")
-        case 63: return WeatherCondition(label: "Pluie modérée", systemImageName: "cloud.rain")
-        case 65: return WeatherCondition(label: "Pluie forte", systemImageName: "cloud.heavyrain")
-        case 66: return WeatherCondition(label: "Pluie verglaçante légère", systemImageName: "cloud.sleet")
-        case 67: return WeatherCondition(label: "Pluie verglaçante forte", systemImageName: "cloud.sleet")
-        case 71: return WeatherCondition(label: "Neige faible", systemImageName: "snow")
-        case 73: return WeatherCondition(label: "Neige modérée", systemImageName: "snow")
-        case 75: return WeatherCondition(label: "Neige forte", systemImageName: "snow")
-        case 77: return WeatherCondition(label: "Grains de neige", systemImageName: "snow")
-        case 80: return WeatherCondition(label: "Averses de pluie faibles", systemImageName: "cloud.rain")
-        case 81: return WeatherCondition(label: "Averses de pluie modérées", systemImageName: "cloud.rain")
-        case 82: return WeatherCondition(label: "Averses de pluie violentes", systemImageName: "cloud.heavyrain")
-        case 85: return WeatherCondition(label: "Averses de neige faibles", systemImageName: "cloud.snow")
-        case 86: return WeatherCondition(label: "Averses de neige fortes", systemImageName: "cloud.snow")
-        case 95: return WeatherCondition(label: "Orage", systemImageName: "cloud.bolt")
-        case 96: return WeatherCondition(label: "Orage avec grêle légère", systemImageName: "cloud.bolt.rain")
-        case 99: return WeatherCondition(label: "Orage avec grêle forte", systemImageName: "cloud.bolt.rain")
-        default: return WeatherCondition(label: "Conditions inconnues", systemImageName: "questionmark.circle")
+        case 0: return WeatherCondition(
+            label: String(localized: "Ciel dégagé", comment: "Condition météo (code WMO 0) : ciel sans nuage. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "sun.max")
+        case 1: return WeatherCondition(
+            label: String(localized: "Généralement dégagé", comment: "Condition météo (code WMO 1) : ciel le plus souvent dégagé, quelques nuages passagers. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "sun.max")
+        case 2: return WeatherCondition(
+            label: String(localized: "Partiellement nuageux", comment: "Condition météo (code WMO 2) : ciel partiellement nuageux. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.sun")
+        case 3: return WeatherCondition(
+            label: String(localized: "Couvert", comment: "Condition météo (code WMO 3) : ciel entièrement couvert de nuages (overcast), sans pluie. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud")
+        case 45: return WeatherCondition(
+            label: String(localized: "Brouillard", comment: "Condition météo (code WMO 45) : brouillard. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.fog")
+        case 48: return WeatherCondition(
+            label: String(localized: "Brouillard givrant", comment: "Condition météo (code WMO 48) : brouillard qui dépose du givre (rime fog). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.fog")
+        case 51: return WeatherCondition(
+            label: String(localized: "Bruine légère", comment: "Condition météo (code WMO 51) : bruine légère (fine pluie). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.drizzle")
+        case 53: return WeatherCondition(
+            label: String(localized: "Bruine modérée", comment: "Condition météo (code WMO 53) : bruine modérée. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.drizzle")
+        case 55: return WeatherCondition(
+            label: String(localized: "Bruine dense", comment: "Condition météo (code WMO 55) : bruine dense. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.drizzle")
+        case 56: return WeatherCondition(
+            label: String(localized: "Bruine verglaçante légère", comment: "Condition météo (code WMO 56) : bruine verglaçante légère (freezing drizzle). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.sleet")
+        case 57: return WeatherCondition(
+            label: String(localized: "Bruine verglaçante dense", comment: "Condition météo (code WMO 57) : bruine verglaçante dense (freezing drizzle). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.sleet")
+        case 61: return WeatherCondition(
+            label: String(localized: "Pluie faible", comment: "Condition météo (code WMO 61) : pluie faible. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.rain")
+        case 63: return WeatherCondition(
+            label: String(localized: "Pluie modérée", comment: "Condition météo (code WMO 63) : pluie modérée. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.rain")
+        case 65: return WeatherCondition(
+            label: String(localized: "Pluie forte", comment: "Condition météo (code WMO 65) : pluie forte. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.heavyrain")
+        case 66: return WeatherCondition(
+            label: String(localized: "Pluie verglaçante légère", comment: "Condition météo (code WMO 66) : pluie verglaçante légère (freezing rain). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.sleet")
+        case 67: return WeatherCondition(
+            label: String(localized: "Pluie verglaçante forte", comment: "Condition météo (code WMO 67) : pluie verglaçante forte (freezing rain). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.sleet")
+        case 71: return WeatherCondition(
+            label: String(localized: "Neige faible", comment: "Condition météo (code WMO 71) : chute de neige faible. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "snow")
+        case 73: return WeatherCondition(
+            label: String(localized: "Neige modérée", comment: "Condition météo (code WMO 73) : chute de neige modérée. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "snow")
+        case 75: return WeatherCondition(
+            label: String(localized: "Neige forte", comment: "Condition météo (code WMO 75) : chute de neige forte. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "snow")
+        case 77: return WeatherCondition(
+            label: String(localized: "Grains de neige", comment: "Condition météo (code WMO 77) : grains de neige (snow grains), de très petits grains de glace. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "snow")
+        case 80: return WeatherCondition(
+            label: String(localized: "Averses de pluie faibles", comment: "Condition météo (code WMO 80) : averses de pluie faibles (rain showers). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.rain")
+        case 81: return WeatherCondition(
+            label: String(localized: "Averses de pluie modérées", comment: "Condition météo (code WMO 81) : averses de pluie modérées (rain showers). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.rain")
+        case 82: return WeatherCondition(
+            label: String(localized: "Averses de pluie violentes", comment: "Condition météo (code WMO 82) : averses de pluie violentes (rain showers). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.heavyrain")
+        case 85: return WeatherCondition(
+            label: String(localized: "Averses de neige faibles", comment: "Condition météo (code WMO 85) : averses de neige faibles (snow showers). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.snow")
+        case 86: return WeatherCondition(
+            label: String(localized: "Averses de neige fortes", comment: "Condition météo (code WMO 86) : averses de neige fortes (snow showers). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.snow")
+        case 95: return WeatherCondition(
+            label: String(localized: "Orage", comment: "Condition météo (code WMO 95) : orage (thunderstorm). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.bolt")
+        case 96: return WeatherCondition(
+            label: String(localized: "Orage avec grêle légère", comment: "Condition météo (code WMO 96) : orage avec grêle légère (thunderstorm with slight hail). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.bolt.rain")
+        case 99: return WeatherCondition(
+            label: String(localized: "Orage avec grêle forte", comment: "Condition météo (code WMO 99) : orage avec grêle forte (thunderstorm with heavy hail). Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "cloud.bolt.rain")
+        default: return WeatherCondition(
+            label: String(localized: "Conditions inconnues", comment: "Condition météo : code météo que Triva ne connaît pas. Libellé de repli. Libellé court dans la carte météo, avec une icône."),
+            systemImageName: "questionmark.circle")
         }
     }
 
@@ -525,6 +587,8 @@ struct WeatherWidgetService: WeatherWidgetServing {
     /// `AIGenerating.generate` de Triva n'a qu'un seul canal `prompt` texte,
     /// autant lui donner une phrase déjà digestible).
     static func llmContext(for data: WeatherWidgetData) -> String {
+        // i18n: consigne IA, ne pas traduire
+        // (le libellé de la condition est dans la langue de l'app ; le reste de la phrase reste en français)
         "Météo actuelle à \(data.location.name) : \(data.condition.label.lowercased()), " +
         "\(Self.formattedTemperature(data.currentTemperatureCelsius)) (ressenti \(Self.formattedTemperature(data.apparentTemperatureCelsius))), " +
         "humidité \(data.relativeHumidityPercent)%, vent \(Self.formattedWindSpeed(data.windSpeedKmh)). " +

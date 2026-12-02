@@ -75,17 +75,17 @@ nonisolated enum CloudProviderFailure: Sendable, Equatable {
     func userFacingMessage(provider: String) -> String {
         switch self {
         case .apiKeyRejected:
-            "Clé API refusée par \(provider). Vérifie-la dans les Réglages."
+            String(localized: "Clé API refusée par \(provider). Vérifie-la dans les Réglages.", comment: "Message d'erreur affiché dans la discussion : le fournisseur d'IA a refusé la clé API. %@ = nom du fournisseur (OpenAI, Groq, Mistral…) ; « Réglages » = les réglages de Triva.")
         case .rateLimited:
-            "Limite de requêtes atteinte chez \(provider). Réessaie dans un instant, ou vérifie le crédit de ton compte \(provider)."
+            String(localized: "Limite de requêtes atteinte chez \(provider). Réessaie dans un instant, ou vérifie le crédit de ton compte \(provider).", comment: "Message d'erreur affiché dans la discussion : limite de requêtes ou crédit épuisé chez le fournisseur d'IA. %@ = nom du fournisseur (OpenAI, Groq, Mistral…), présent deux fois.")
         case .contextWindowExceeded:
-            "La conversation et ses sources sont trop longues pour \(provider). Commence une nouvelle conversation ou choisis un autre modèle dans les Réglages."
+            String(localized: "La conversation et ses sources sont trop longues pour \(provider). Commence une nouvelle conversation ou choisis un autre modèle dans les Réglages.", comment: "Message d'erreur affiché dans la discussion : la conversation dépasse la taille que le modèle peut traiter. %@ = nom du fournisseur d'IA ; « Réglages » = les réglages de Triva.")
         case .serverUnavailable:
-            "\(provider) est momentanément indisponible. Réessaie dans un instant."
+            String(localized: "\(provider) est momentanément indisponible. Réessaie dans un instant.", comment: "Message d'erreur affiché dans la discussion : le serveur du fournisseur d'IA est indisponible. %@ = nom du fournisseur (OpenAI, Groq, Mistral…).")
         case .unreachable:
-            "Impossible de joindre \(provider). Vérifie ta connexion et réessaie."
+            String(localized: "Impossible de joindre \(provider). Vérifie ta connexion et réessaie.", comment: "Message d'erreur affiché dans la discussion : impossible de joindre le fournisseur d'IA (réseau). %@ = nom du fournisseur (OpenAI, Groq, Mistral…).")
         case .requestRejected(let statusCode):
-            "\(provider) a refusé la requête (erreur \(statusCode)). Vérifie le modèle choisi dans les Réglages."
+            String(localized: "\(provider) a refusé la requête (erreur \(statusCode)). Vérifie le modèle choisi dans les Réglages.", comment: "Message d'erreur affiché dans la discussion : le fournisseur d'IA a refusé la requête. %@ = nom du fournisseur, puis %lld = code HTTP de l'erreur ; « Réglages » = les réglages de Triva.")
         }
     }
 

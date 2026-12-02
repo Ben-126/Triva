@@ -162,6 +162,7 @@ nonisolated struct HTTPFeedFetcher: FeedFetching {
             "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.8, */*;q=0.5",
             forHTTPHeaderField: "Accept"
         )
+        // i18n: en-tête réseau (User-Agent), jamais affiché : ne pas traduire
         request.setValue("Triva/1.0 (lecteur de flux)", forHTTPHeaderField: "User-Agent")
         if let known {
             if let etag = known.etag { request.setValue(etag, forHTTPHeaderField: "If-None-Match") }

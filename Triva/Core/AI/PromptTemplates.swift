@@ -7,6 +7,9 @@
 
 import Foundation
 
+// i18n: consigne IA, ne pas traduire
+// Tout le texte de ce fichier est envoyé à l'IA (décision Q1 : les consignes restent en français) : ne pas le mettre dans un catalogue.
+
 /// Deux niveaux de verbosité pour les instructions de rédaction. Même
 /// convention de nommage et même intention que `ClassifierPromptComplexity`
 /// (`Triva/Core/Search/QueryClassifier.swift`), mais type DISTINCT et non

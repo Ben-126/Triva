@@ -57,15 +57,15 @@ nonisolated enum CloudModelListError: Error, Sendable, Equatable {
     /// Message fixe en français, affiché tel quel sous le menu.
     var message: String {
         switch self {
-        case .invalidKey: "Clé refusée par le fournisseur. Vérifie-la dans les réglages des clés."
-        case .forbidden: "Cette clé n'a pas accès à la liste des modèles."
-        case .rateLimited: "Trop de requêtes pour le moment. Réessaie dans un instant."
-        case .serverUnavailable: "Le fournisseur ne répond pas correctement pour le moment."
-        case .unexpectedStatus(let code): "Réponse inattendue du fournisseur (code \(code))."
-        case .timeout: "Le fournisseur met trop de temps à répondre."
-        case .network: "Impossible de joindre le fournisseur. Vérifie ta connexion."
-        case .listUnavailable: "Ce fournisseur ne publie pas sa liste de modèles. Saisis le nom exact du modèle."
-        case .decoding: "La liste de modèles de ce fournisseur est dans un format inconnu. Saisis le nom exact du modèle."
+        case .invalidKey: String(localized: "Clé refusée par le fournisseur. Vérifie-la dans les réglages des clés.", comment: "Message affiché sous le menu des modèles (Réglages des clés API) : le fournisseur d'IA a refusé la clé API.")
+        case .forbidden: String(localized: "Cette clé n'a pas accès à la liste des modèles.", comment: "Message affiché sous le menu des modèles (Réglages des clés API) : la clé API n'a pas le droit de lister les modèles.")
+        case .rateLimited: String(localized: "Trop de requêtes pour le moment. Réessaie dans un instant.", comment: "Message affiché sous le menu des modèles (Réglages des clés API) : le fournisseur limite le nombre de requêtes.")
+        case .serverUnavailable: String(localized: "Le fournisseur ne répond pas correctement pour le moment.", comment: "Message affiché sous le menu des modèles (Réglages des clés API) : le serveur du fournisseur est en panne.")
+        case .unexpectedStatus(let code): String(localized: "Réponse inattendue du fournisseur (code \(code)).", comment: "Message affiché sous le menu des modèles (Réglages des clés API) : réponse inattendue du fournisseur ; %lld est le code de statut HTTP.")
+        case .timeout: String(localized: "Le fournisseur met trop de temps à répondre.", comment: "Message affiché sous le menu des modèles (Réglages des clés API) : le fournisseur a dépassé le délai de réponse.")
+        case .network: String(localized: "Impossible de joindre le fournisseur. Vérifie ta connexion.", comment: "Message affiché sous le menu des modèles (Réglages des clés API) : impossible de joindre le fournisseur (réseau).")
+        case .listUnavailable: String(localized: "Ce fournisseur ne publie pas sa liste de modèles. Saisis le nom exact du modèle.", comment: "Message affiché sous le menu des modèles (Réglages des clés API) : ce fournisseur n'offre pas de liste de modèles, l'utilisateur doit taper le nom du modèle.")
+        case .decoding: String(localized: "La liste de modèles de ce fournisseur est dans un format inconnu. Saisis le nom exact du modèle.", comment: "Message affiché sous le menu des modèles (Réglages des clés API) : la liste de modèles reçue est dans un format inconnu, l'utilisateur doit taper le nom du modèle.")
         }
     }
 }

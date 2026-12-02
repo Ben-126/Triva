@@ -7,6 +7,9 @@
 
 import Foundation
 
+// i18n: consigne IA, ne pas traduire
+// Tout le texte de ce fichier est envoyé à l'IA (décision Q1 : les consignes restent en français) : ne pas le mettre dans un catalogue.
+
 // Sorti de `PromptTemplates.swift` (mission E1c) : déplacement pur, aucun
 // changement de texte ni de comportement. Les sections de consignes du prompt
 // de rédaction détaillé (règles de base, citations, forme, cas particuliers,

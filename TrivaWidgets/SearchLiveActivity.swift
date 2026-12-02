@@ -202,7 +202,7 @@ private struct SearchActivityCompactTrailing: View {
                 .foregroundStyle(.secondary)
         case .thinking, .searching, .reading, .writing:
             if state.sourceCount > 0 {
-                Text("\(state.sourceCount)")
+                Text(state.sourceCount, format: .number)
                     .font(.footnote.weight(.semibold))
                     .monospacedDigit()
                     .foregroundStyle(.tint)

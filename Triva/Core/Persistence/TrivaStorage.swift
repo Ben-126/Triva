@@ -54,12 +54,12 @@ final class TrivaStorage {
     }
 
     /// Titre de l'écran d'erreur. Validé par Ben le 2026-11-18.
-    static let unavailableTitle = "Impossible d'ouvrir tes conversations enregistrées"
+    static let unavailableTitle = String(localized: "Impossible d'ouvrir tes conversations enregistrées", comment: "Titre de l'écran d'erreur affiché quand la base locale des conversations ne peut pas être ouverte.")
 
     /// Sous-titre de l'écran d'erreur : dit que la recherche reste possible et
     /// que rien n'est enregistré. Validé par Ben le 2026-11-18.
     static let unavailableDetail =
-        "Tes recherches restent possibles, mais rien n'est enregistré tant que ce problème dure."
+        String(localized: "Tes recherches restent possibles, mais rien n'est enregistré tant que ce problème dure.", comment: "Sous-titre de l'écran d'erreur de la base locale : les recherches fonctionnent encore, mais rien n'est sauvegardé.")
 
     /// Pauses, en millisecondes, entre les tentatives automatiques d'ouverture :
     /// quatre essais en moins d'une seconde au total.

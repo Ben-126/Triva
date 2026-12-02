@@ -77,7 +77,7 @@ nonisolated enum HandoffReceiveResult: Equatable, Sendable {
 @MainActor
 enum HandoffReceiver {
     /// « À valider par Ben ».
-    static let fallbackNotice = "La discussion n'a pas pu arriver depuis l'autre appareil. Seul le texte de ta question a été repris."
+    static let fallbackNotice = String(localized: "La discussion n'a pas pu arriver depuis l'autre appareil. Seul le texte de ta question a été repris.", comment: "Bandeau d'information après un Handoff (continuité entre appareils) : la conversation n'a pas pu être transférée depuis l'autre appareil de l'utilisateur, seul le texte de sa question est repris. « discussion » = la conversation avec Triva. Deux phrases, tutoiement.")
 
     /// Délai DUR de toute la réception (flux, transfert, enregistrement) : au-delà, le texte seul est repris. Mission HF :
     /// l'essai réel n'affichait RIEN parce qu'aucun délai ne tenait quand un flux restait bloqué.

@@ -15,17 +15,20 @@ import Observation
 nonisolated enum ShareMessages {
     /// Le bouton de la feuille. « Ajouter » et non « Envoyer » : rien ne part, la question et le fichier attendent dans
     /// Triva (décision de Ben, 25/11).
-    static let addButtonTitle = "Ajouter à Triva"
-    static let unreadable = "Triva n'a pas pu lire ce contenu."
-    static let unsupportedFile = "Triva ne lit pas ce type de fichier."
-    static let tooLarge = "Ce fichier est trop volumineux pour être joint."
-    static let cannotSave = "Triva n'a pas pu recevoir ce contenu. Ouvre Triva une fois, puis réessaie."
+    static let addButtonTitle = String(localized: "Ajouter à Triva", table: "Shared", comment: "Bouton de la feuille de partage : dépose la question ou le fichier dans Triva. Rien n'est envoyé ni recherché à ce moment-là, « Ajouter » et non « Envoyer ».")
+    static let unreadable = String(localized: "Triva n'a pas pu lire ce contenu.", table: "Shared", comment: "Erreur de la feuille de partage : le contenu partagé est illisible.")
+    static let unsupportedFile = String(localized: "Triva ne lit pas ce type de fichier.", table: "Shared", comment: "Erreur de la feuille de partage : le fichier partagé n'est ni un PDF, ni un document Word, ni une image.")
+    static let tooLarge = String(localized: "Ce fichier est trop volumineux pour être joint.", table: "Shared", comment: "Erreur de la feuille de partage : le fichier dépasse la taille maximale acceptée.")
+    static let cannotSave = String(localized: "Triva n'a pas pu recevoir ce contenu. Ouvre Triva une fois, puis réessaie.", table: "Shared", comment: "Erreur de la feuille de partage : le contenu n'a pas pu être déposé dans Triva (le dossier partagé avec l'app est indisponible).")
 
     static func confirmation(hasFile: Bool, hasQuestion: Bool) -> String {
         switch (hasFile, hasQuestion) {
-        case (false, _): "C'est prêt. Ouvre Triva : ta question t'attend dans la barre de saisie."
-        case (true, false): "C'est prêt. Ouvre Triva : ton fichier t'attend dans la barre de saisie."
-        case (true, true): "C'est prêt. Ouvre Triva : ton fichier et ta question t'attendent dans la barre de saisie."
+        case (false, _):
+            String(localized: "C'est prêt. Ouvre Triva : ta question t'attend dans la barre de saisie.", table: "Shared", comment: "Confirmation de la feuille de partage : seule une question a été déposée dans Triva.")
+        case (true, false):
+            String(localized: "C'est prêt. Ouvre Triva : ton fichier t'attend dans la barre de saisie.", table: "Shared", comment: "Confirmation de la feuille de partage : seul un fichier a été déposé dans Triva.")
+        case (true, true):
+            String(localized: "C'est prêt. Ouvre Triva : ton fichier et ta question t'attendent dans la barre de saisie.", table: "Shared", comment: "Confirmation de la feuille de partage : un fichier et une question ont été déposés dans Triva.")
         }
     }
 

@@ -28,25 +28,25 @@ nonisolated enum DictationFailure: Error, Equatable, Sendable, CaseIterable {
     var message: String {
         switch self {
         case .microphoneDenied:
-            "Triva n'a pas accès au micro. Tu peux l'autoriser dans Réglages."
+            String(localized: "Triva n'a pas accès au micro. Tu peux l'autoriser dans Réglages.", comment: "Message sous la barre de saisie quand la dictée est impossible : l'utilisateur a refusé l'accès au micro. « Réglages » est le nom de l'app Réglages du système (Settings sur iPhone et iPad, System Settings sur Mac), pas les réglages de Triva.")
         case .microphoneRestricted:
-            "Le micro est bloqué sur cet appareil."
+            String(localized: "Le micro est bloqué sur cet appareil.", comment: "Message sous la barre de saisie quand la dictée est impossible : le micro est interdit par une restriction de l'appareil (contrôle parental, profil de gestion).")
         case .microphoneUnavailable:
-            "Aucun micro n'est disponible sur cet appareil."
+            String(localized: "Aucun micro n'est disponible sur cet appareil.", comment: "Message sous la barre de saisie quand la dictée est impossible : l'appareil n'a aucun micro utilisable.")
         case .microphoneBusy:
-            "Le micro est utilisé par une autre app."
+            String(localized: "Le micro est utilisé par une autre app.", comment: "Message sous la barre de saisie quand la dictée est impossible : une autre application utilise déjà le micro (appel, enregistrement).")
         case .modelDownloadFailed:
-            "Pour dicter la première fois, ton appareil doit télécharger la reconnaissance vocale d'Apple. Connecte-toi à Internet puis réessaie."
+            String(localized: "Pour dicter la première fois, ton appareil doit télécharger la reconnaissance vocale d'Apple. Connecte-toi à Internet puis réessaie.", comment: "Message sous la barre de saisie quand la dictée est impossible : le modèle de reconnaissance vocale d'Apple n'est pas encore sur l'appareil et le téléchargement a échoué. Deux phrases, tutoiement.")
         case .localeUnsupported:
-            "La dictée n'est pas disponible dans la langue de ton appareil."
+            String(localized: "La dictée n'est pas disponible dans la langue de ton appareil.", comment: "Message sous la barre de saisie quand la dictée est impossible : la reconnaissance vocale d'Apple ne gère pas la langue de l'appareil. « Dictée » = saisie du texte à la voix.")
         case .noSpeechHeard:
-            "Je n'ai rien entendu."
+            String(localized: "Je n'ai rien entendu.", comment: "Message sous la barre de saisie quand la dictée s'est arrêtée sans avoir entendu de parole. C'est l'app qui parle (« je »).")
         case .anotherDictationRunning:
-            "Une dictée est déjà en cours dans une autre fenêtre."
+            String(localized: "Une dictée est déjà en cours dans une autre fenêtre.", comment: "Message sous la barre de saisie quand la dictée est impossible : une autre fenêtre de Triva (Mac, iPad) est déjà en train d'écouter. Une seule dictée à la fois.")
         case .speechRecognitionDenied:
-            "Triva n'a pas accès à la reconnaissance vocale. Tu peux l'autoriser dans Réglages."
+            String(localized: "Triva n'a pas accès à la reconnaissance vocale. Tu peux l'autoriser dans Réglages.", comment: "Message sous la barre de saisie quand la dictée est impossible : l'utilisateur a refusé la reconnaissance vocale. « Réglages » est le nom de l'app Réglages du système (Settings sur iPhone et iPad, System Settings sur Mac), pas les réglages de Triva.")
         case .unknown:
-            "La dictée n'a pas pu démarrer. Réessaie."
+            String(localized: "La dictée n'a pas pu démarrer. Réessaie.", comment: "Message sous la barre de saisie quand la dictée a échoué pour une raison inconnue. « Dictée » = saisie du texte à la voix.")
         }
     }
 

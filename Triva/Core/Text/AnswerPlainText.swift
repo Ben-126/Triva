@@ -12,7 +12,10 @@ import Foundation
 nonisolated enum AnswerPlainText {
     /// Longueur maximale de l'extrait lu à voix haute.
     static let maxSpokenLength = 400
-    static let completionSuffix = "La réponse complète est dans Triva."
+    static let completionSuffix = String(
+        localized: "La réponse complète est dans Triva.",
+        comment: "Phrase dite par Siri après un extrait de réponse coupé : la réponse entière est dans l'app Triva. Lue à voix haute, phrase complète, avec le point."
+    )
 
     /// Plus grand numéro de source reconnu comme marque (`CitationParser` en accepte 4 chiffres).
     private static let largestSourceNumber = 9_999

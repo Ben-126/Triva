@@ -422,10 +422,12 @@ final class DiscoverViewModel {
     static func announcement(from oldPhase: Phase, to newPhase: Phase) -> String? {
         switch newPhase {
         case .loaded:
-            if case .loaded = oldPhase { return "Actualité mise à jour" }
-            return "Actualité chargée"
+            if case .loaded = oldPhase {
+                return String(localized: "Actualité mise à jour", comment: "Annonce VoiceOver, à la fin d'un rechargement réussi de l'écran Découvrir dont les articles étaient déjà affichés.")
+            }
+            return String(localized: "Actualité chargée", comment: "Annonce VoiceOver, à la fin du premier chargement de l'écran Découvrir.")
         case .failed:
-            return "Actualité indisponible"
+            return String(localized: "Actualité indisponible", comment: "Annonce VoiceOver quand aucun article d'actualité n'a pu être chargé dans l'écran Découvrir.")
         case .idle, .loading:
             return nil
         }
@@ -434,7 +436,7 @@ final class DiscoverViewModel {
     /// Annonce de la fin du dernier chargement.
     var completionAnnouncement: String? {
         refreshDidFail
-            ? "Actualisation impossible"
+            ? String(localized: "Actualisation impossible", comment: "Annonce VoiceOver quand le rechargement de l'écran Découvrir a échoué.")
             : Self.announcement(from: phaseBeforeLoad, to: phase)
     }
 
@@ -493,23 +495,25 @@ nonisolated enum DiscoverStaleNotice {
     ) -> String? {
         let failure: String
         if refreshDidFail, isOffline {
-            failure = "Hors connexion."
+            failure = String(localized: "Hors connexion.", comment: "Début de l'avertissement de l'écran Découvrir : l'appareil n'a pas de connexion Internet, les articles affichés sont anciens.")
         } else if refreshDidFail {
-            failure = "Actualisation impossible."
+            failure = String(localized: "Actualisation impossible.", comment: "Début de l'avertissement de l'écran Découvrir : le rechargement a échoué, les articles affichés sont anciens.")
         } else if staleTitles.count == 1, let title = staleTitles.first {
-            failure = "\(title) n'a pas pu être actualisé."
+            failure = String(localized: "\(title) n'a pas pu être actualisé.", comment: "Début de l'avertissement de l'écran Découvrir ; %@ = nom d'un seul sujet dont les articles n'ont pas pu être rechargés (Tech, Finance, Sport…).")
         } else if staleTitles.count > 1 {
             let titles = staleTitles.formatted(.list(type: .and).locale(RelativeDateLabel.locale))
-            failure = "\(titles) n'ont pas pu être actualisés."
+            failure = String(localized: "\(titles) n'ont pas pu être actualisés.", comment: "Début de l'avertissement de l'écran Découvrir ; %@ = liste de plusieurs sujets dont les articles n'ont pas pu être rechargés (par exemple « Tech et Sport »).")
         } else {
             return nil
         }
         guard let oldestDate, now.timeIntervalSince(oldestDate) >= minimumMeaningfulAge else {
-            return refreshDidFail && !isOffline ? "\(failure) Vérifie ta connexion." : failure
+            return refreshDidFail && !isOffline
+                ? String(localized: "\(failure) Vérifie ta connexion.", comment: "Avertissement de l'écran Découvrir ; %@ = phrase qui précède, par exemple « Actualisation impossible. ». La phrase ajoutée invite à vérifier la connexion Internet.")
+                : failure
         }
         let age = RelativeDateLabel.text(for: oldestDate, relativeTo: now, calendar: calendar)
             .lowercased(with: RelativeDateLabel.locale)
             .replacingOccurrences(of: " ", with: nonBreakingSpace)
-        return "\(failure) Dernière mise à jour\(nonBreakingSpace): \(age)."
+        return String(localized: "\(failure) Dernière mise à jour\u{00A0}: \(age).", comment: "Avertissement de l'écran Découvrir ; le premier %@ = phrase qui précède (par exemple « Hors connexion. »), le second = ancienneté des articles (par exemple « il y a 3 heures »). L'espace avant « : » est insécable (typographie française) : à retirer dans les autres langues.")
     }
 }

@@ -36,6 +36,7 @@ nonisolated enum MediaRelevance {
 
     /// Mots du FORMAT demandé et verbes de consigne propres aux médias, déjà normalisés (`LexicalRelevance.tokens`) :
     /// sans accents, au singulier.
+    // i18n: mots d'analyse (comparaison, jamais affichés) : ne pas traduire
     static let formatWords: Set<String> = Set([
         "photo", "photograph", "photographie", "image", "picture", "pic", "video", "vid", "clip", "gif", "wallpaper",
         "fond", "ecran", "hd", "4k", "voir", "regarder", "regarde", "cherche", "chercher", "recherche", "rechercher",

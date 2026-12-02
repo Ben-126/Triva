@@ -29,10 +29,16 @@ nonisolated enum QuickSearchContent: Equatable, Sendable {
         self = .conversation(id: conversation.id, title: conversation.title)
     }
 
-    /// Titre de la dernière conversation, s'il y en a une.
+    /// Titre de la dernière conversation, prêt à afficher, s'il y en a une. Un titre enregistré vide donne le texte de
+    /// remplacement, choisi ici (dans le widget) et non par l'app qui a écrit le fichier.
     var lastTitle: String? {
         guard case .conversation(_, let title) = self else { return nil }
-        return title
+        return Self.displayedTitle(title)
+    }
+
+    /// Le titre enregistré dans l'instantané, ou le texte de remplacement (langue du widget) s'il est vide.
+    static func displayedTitle(_ stored: String) -> String {
+        stored.isEmpty ? WidgetSnapshot.untitledFallback : stored
     }
 
     /// `triva://new` : recherche vide, clavier ouvert.

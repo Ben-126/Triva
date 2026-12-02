@@ -166,6 +166,7 @@ struct OpenAICompatibleAPIKeyValidator: APIKeyValidating {
                 baseURL: baseURL,
                 apiKey: apiKey,
                 model: model,
+                // i18n: consigne IA, ne pas traduire (requête de test de la clé, jamais affichée)
                 prompt: "Réponds uniquement par \"OK\"."
             )
         } catch {

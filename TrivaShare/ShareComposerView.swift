@@ -16,12 +16,17 @@ struct ShareComposerView: View {
 
     @FocusState private var isQuestionFocused: Bool
 
+    // Deux `String` (et non un ternaire de littéraux, qui ne serait pas traduit) : une chaîne passée à `TextField` est
+    // affichée telle quelle, elle est donc traduite ici, à la source.
+    private static let questionPrompt = String(localized: "Ta question", comment: "Texte indicatif du champ où la personne écrit sa question dans la feuille de partage, quand rien d'autre n'est partagé qu'un texte ou une page.")
+    private static let optionalQuestionPrompt = String(localized: "Ta question (facultatif)", comment: "Texte indicatif du champ de question dans la feuille de partage quand un fichier est partagé : écrire une question est facultatif, le fichier suffit.")
+
     var body: some View {
         NavigationStack {
             content
                 .padding(.horizontal, 20)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .navigationTitle("Rechercher avec Triva")
+                .navigationTitle(Text("Rechercher avec Triva", comment: "Titre de la feuille de partage de Triva : la personne partage un texte, une page web, un PDF ou une image, pour en faire une question. « Triva » est le nom de l'app et ne se traduit pas."))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { toolbar }
         }
@@ -52,7 +57,7 @@ struct ShareComposerView: View {
                 ShareFileRow(file: file)
             }
             TextField(
-                model.file == nil ? "Ta question" : "Ta question (facultatif)",
+                model.file == nil ? Self.questionPrompt : Self.optionalQuestionPrompt,
                 text: $model.question,
                 axis: .vertical
             )
@@ -60,7 +65,7 @@ struct ShareComposerView: View {
             .focused($isQuestionFocused)
             .textFieldStyle(.roundedBorder)
             if model.file != nil {
-                Text("Rien n'est envoyé : le fichier sera joint dans Triva, à toi de valider.")
+                Text("Rien n'est envoyé : le fichier sera joint dans Triva, à toi de valider.", comment: "Note sous le champ de question de la feuille de partage quand un fichier est partagé : rien ne part tant que la personne n'a pas validé dans l'app Triva. « Triva » est le nom de l'app.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -76,11 +81,11 @@ struct ShareComposerView: View {
         switch model.phase {
         case .done, .failed:
             ToolbarItem(placement: .confirmationAction) {
-                Button("Terminé", action: onDone)
+                Button(String(localized: "Terminé", comment: "Bouton de la feuille de partage qui la ferme une fois le message de confirmation ou d'erreur lu."), action: onDone)
             }
         default:
             ToolbarItem(placement: .cancellationAction) {
-                Button("Annuler", action: onCancel)
+                Button(String(localized: "Annuler", comment: "Bouton qui annule l'action en cours sans rien modifier."), action: onCancel)
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button(ShareMessages.addButtonTitle) { Task { await model.send() } }
@@ -132,6 +137,7 @@ private struct ShareFileRow: View {
 
     private var detail: String {
         let size = file.byteCount.formatted(.byteCount(style: .file))
+        // i18n: « · » est un séparateur universel, volontairement hors du catalogue ; la taille suit la langue du système.
         return "\(file.type.kindLabel) · \(size)"
     }
 }

@@ -69,10 +69,10 @@ nonisolated struct DiscoverTopicDefinition: Sendable, Equatable, Identifiable {
 /// Catalogue statique des 5 sujets Discover (les flux sont dans `DiscoverFeedCatalog`).
 nonisolated enum DiscoverTopicCatalog {
     static let all: [DiscoverTopicDefinition] = [
-        DiscoverTopicDefinition(topic: .tech, title: "Tech", systemImage: "cpu"),
-        DiscoverTopicDefinition(topic: .finance, title: "Finance", systemImage: "chart.line.uptrend.xyaxis"),
-        DiscoverTopicDefinition(topic: .art, title: "Art & Culture", systemImage: "paintpalette"),
-        DiscoverTopicDefinition(topic: .sports, title: "Sport", systemImage: "sportscourt"),
-        DiscoverTopicDefinition(topic: .entertainment, title: "Divertissement", systemImage: "film"),
+        DiscoverTopicDefinition(topic: .tech, title: String(localized: "Tech", comment: "Nom d'un sujet d'actualité de l'écran Découvrir : technologie et numérique. Aussi le texte de sa puce de filtre."), systemImage: "cpu"),
+        DiscoverTopicDefinition(topic: .finance, title: String(localized: "Finance", comment: "Nom d'un sujet d'actualité de l'écran Découvrir : économie et argent. Aussi le texte de sa puce de filtre."), systemImage: "chart.line.uptrend.xyaxis"),
+        DiscoverTopicDefinition(topic: .art, title: String(localized: "Art & Culture", comment: "Nom d'un sujet d'actualité de l'écran Découvrir : arts, expositions, livres, spectacles. Aussi le texte de sa puce de filtre."), systemImage: "paintpalette"),
+        DiscoverTopicDefinition(topic: .sports, title: String(localized: "Sport", comment: "Nom d'un sujet d'actualité de l'écran Découvrir : actualité sportive. Aussi le texte de sa puce de filtre."), systemImage: "sportscourt"),
+        DiscoverTopicDefinition(topic: .entertainment, title: String(localized: "Divertissement", comment: "Nom d'un sujet d'actualité de l'écran Découvrir : cinéma, séries, musique, jeux. Aussi le texte de sa puce de filtre."), systemImage: "film"),
     ]
 }

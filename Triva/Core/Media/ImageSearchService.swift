@@ -126,6 +126,7 @@ struct ImageSearchService: Sendable {
     /// instruction unique n'a pas besoin de la distinction `.full`/`.concise`
     /// des prompts de classification/rédaction : c'est déjà la version la
     /// plus courte possible d'une consigne à un seul champ de sortie.
+    // i18n: consigne IA, ne pas traduire
     static let reformulationSystemPrompt = """
     Tu reformules la question d'un utilisateur en une courte requête de recherche d'images, à partir de l'historique de conversation si besoin (ex. "Montre-moi des photos" après une question sur le Japon -> "photos Japon").
     Réponds UNIQUEMENT avec un objet JSON de la forme {"query": "..."}, sans aucun texte autour.
@@ -182,6 +183,7 @@ nonisolated enum MediaSearchQueryReformulator {
         systemPrompt: String,
         maxHistoryMessages: Int
     ) -> String {
+        // i18n: consigne IA, ne pas traduire
         let history = chatHistory.suffix(max(0, maxHistoryMessages))
             .map { message in
                 switch message.role {

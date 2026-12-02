@@ -17,8 +17,11 @@ nonisolated struct WidgetSnapshot: Codable, Equatable, Sendable {
     /// Longueur maximale du titre affiché, « … » compris.
     static let maxTitleLength = 80
     static let fileName = "widget-snapshot.json"
-    /// Texte quand une conversation n'a pas de titre exploitable.
-    static let untitledFallback = "Conversation sans titre"
+    /// Texte quand une conversation n'a pas de titre exploitable. Choisi au moment d'AFFICHER, dans la langue du
+    /// processus qui affiche (widget, Spotlight) : jamais écrit dans le fichier de l'App Group (le titre y reste vide).
+    static var untitledFallback: String {
+        String(localized: "Conversation sans titre", table: "Shared", comment: "Titre de remplacement d'une conversation qui n'a pas de titre : dernière recherche du widget, résultat Spotlight.")
+    }
 
     struct Conversation: Codable, Equatable, Sendable {
         let id: UUID
@@ -38,21 +41,28 @@ nonisolated struct WidgetSnapshot: Codable, Equatable, Sendable {
         self.conversation = conversation
     }
 
-    /// Titre nettoyé (`displayTitle`) ; date arrondie à la seconde, précision du fichier JSON : sans cet arrondi,
+    /// Titre nettoyé (`cleanTitle`, VIDE si la conversation n'a pas de titre : c'est le widget qui choisit alors le
+    /// texte, `QuickSearchContent.displayedTitle`) ; date arrondie à la seconde, précision du fichier JSON : sans cet arrondi,
     /// un instantané relu ne serait jamais égal à celui qu'on vient de calculer et on réécrirait pour rien.
     init(conversationID: UUID, title: String, updatedAt: Date) {
         let wholeSeconds = Date(timeIntervalSince1970: updatedAt.timeIntervalSince1970.rounded(.down))
         self.init(
             version: Self.currentVersion,
-            conversation: Conversation(id: conversationID, title: Self.displayTitle(title), updatedAt: wholeSeconds)
+            conversation: Conversation(id: conversationID, title: Self.cleanTitle(title), updatedAt: wholeSeconds)
         )
     }
 
-    /// Titre prêt à afficher : espaces et retours à la ligne ramenés à un seul espace, bords retirés, coupé à
-    /// `maxTitleLength` caractères (« … » compris, jamais au milieu d'un caractère), repli si vide.
+    /// Titre prêt à afficher : celui de `cleanTitle`, ou le texte de repli (`untitledFallback`) s'il est vide.
     static func displayTitle(_ raw: String) -> String {
+        let clean = cleanTitle(raw)
+        return clean.isEmpty ? untitledFallback : clean
+    }
+
+    /// Titre nettoyé : espaces et retours à la ligne ramenés à un seul espace, bords retirés, coupé à
+    /// `maxTitleLength` caractères (« … » compris, jamais au milieu d'un caractère). Chaîne VIDE si rien ne reste.
+    static func cleanTitle(_ raw: String) -> String {
         let collapsed = raw.split(whereSeparator: \.isWhitespace).joined(separator: " ")
-        guard !collapsed.isEmpty else { return untitledFallback }
+        guard !collapsed.isEmpty else { return "" }
         let scalarBudget = maxTitleLength * 8
         let whole = clip(collapsed, maxCharacters: maxTitleLength, maxScalars: scalarBudget)
         guard whole.wasClipped else { return collapsed }

@@ -16,10 +16,10 @@ struct NewQuestionControl: ControlWidget {
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: TrivaWidgetKind.newQuestionControl) {
             ControlWidgetButton(action: OpenComposerIntent(target: .keyboard)) {
-                Label("Nouvelle question", systemImage: "square.and.pencil")
+                Label(QuickSearchWidgetText.newQuestion, systemImage: "square.and.pencil")
             }
         }
-        .displayName("Nouvelle question Triva")
+        .displayName(LocalizedStringResource("Nouvelle question Triva", comment: "Nom de la commande dans la galerie du Centre de contrôle : ouvre Triva sur une nouvelle question. « Triva » est le nom de l'app et ne se traduit pas."))
         .description("Ouvre Triva, prêt à écrire ta question.")
     }
 }

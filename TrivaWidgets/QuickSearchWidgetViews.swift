@@ -41,12 +41,24 @@ struct QuickSearchWidgetView: View {
     }
 }
 
+// MARK: - Textes
+
+/// Les textes du widget et de la commande « Nouvelle question », définis UNE fois chacun (un seul commentaire pour
+/// les traducteurs). Des `LocalizedStringResource` : `Text`, `Label` et `accessibilityLabel` les traduisent à
+/// l'affichage, dans la langue du système.
+enum QuickSearchWidgetText {
+    static let newQuestion = LocalizedStringResource("Nouvelle question", comment: "Geste principal du widget Recherche rapide et de la commande du Centre de contrôle : ouvre Triva sur une question vide. Le nom du bouton, pas une question.")
+    static let lastSearch = LocalizedStringResource("Dernière recherche", comment: "Petit titre, au-dessus du titre de la dernière conversation, dans le widget Recherche rapide.")
+    static let noSearchYet = LocalizedStringResource("Aucune recherche pour l'instant", comment: "Phrase du widget Recherche rapide quand l'historique de Triva est vide.")
+    static let resume = LocalizedStringResource("Reprendre", comment: "Bouton du widget moyen : rouvre la dernière conversation. Verbe.")
+}
+
 // MARK: - Pièces communes
 
 /// Le geste principal : toujours le même libellé et le même symbole.
 private struct NewQuestionLabel: View {
     var body: some View {
-        Label("Nouvelle question", systemImage: "square.and.pencil")
+        Label(QuickSearchWidgetText.newQuestion, systemImage: "square.and.pencil")
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(.tint)
     }
@@ -59,19 +71,20 @@ private struct LastSearchText: View {
 
     var body: some View {
         switch content {
-        case .conversation(_, let title):
+        case .conversation(_, let stored):
             VStack(alignment: .leading, spacing: 4) {
-                Text("Dernière recherche")
+                Text(QuickSearchWidgetText.lastSearch)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                Text(title)
+                // Titre vide enregistré : le texte de remplacement est choisi ICI, dans la langue du widget.
+                Text(QuickSearchContent.displayedTitle(stored))
                     .font(.subheadline)
                     .foregroundStyle(.primary)
                     .lineLimit(lineLimit)
                     .privacySensitive()
             }
         case .noHistory:
-            Text("Aucune recherche pour l'instant")
+            Text(QuickSearchWidgetText.noSearchYet)
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         case .neutral:
@@ -92,7 +105,7 @@ struct QuickSearchSmallView: View {
                     .font(.title2)
                     .foregroundStyle(.tint)
                 Spacer(minLength: 0)
-                Text("Nouvelle question")
+                Text(QuickSearchWidgetText.newQuestion)
                     .font(.headline)
             } else {
                 LastSearchText(content: content)
@@ -130,7 +143,7 @@ struct QuickSearchMediumView: View {
         VStack(alignment: .leading, spacing: 8) {
             LastSearchText(content: content, lineLimit: 4)
             Spacer(minLength: 0)
-            Label("Reprendre", systemImage: "arrow.uturn.forward")
+            Label(QuickSearchWidgetText.resume, systemImage: "arrow.uturn.forward")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(.tint)
         }
@@ -146,7 +159,7 @@ struct QuickSearchMediumView: View {
                         .font(.title2)
                         .foregroundStyle(.tint)
                     Spacer(minLength: 0)
-                    Text("Nouvelle question")
+                    Text(QuickSearchWidgetText.newQuestion)
                         .font(.headline)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
@@ -169,7 +182,7 @@ struct QuickSearchCircularView: View {
                 .widgetAccentable()
         }
         .widgetURL(content.newQuestionURL)
-        .accessibilityLabel("Nouvelle question")
+        .accessibilityLabel(Text(QuickSearchWidgetText.newQuestion))
     }
 }
 
@@ -178,7 +191,7 @@ struct QuickSearchRectangularView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Label("Nouvelle question", systemImage: "square.and.pencil")
+            Label(QuickSearchWidgetText.newQuestion, systemImage: "square.and.pencil")
                 .font(.headline)
                 .widgetAccentable()
             if let title = content.lastTitle {

@@ -13,7 +13,7 @@ nonisolated struct MenuBarRecentConversation: Identifiable, Equatable, Sendable 
     /// Nombre de conversations proposées.
     static let maxCount = 5
     /// Titre quand la conversation n'en a pas.
-    static let untitled = "Conversation sans titre"
+    static let untitled = String(localized: "Conversation sans titre", comment: "Titre affiché dans la liste des recherches récentes du panneau de la barre des menus (Mac) quand la conversation n'a pas de titre.")
 
     let id: UUID
     let title: String

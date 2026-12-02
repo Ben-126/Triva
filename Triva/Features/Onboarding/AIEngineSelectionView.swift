@@ -130,19 +130,19 @@ struct AIEngineSelectionView: View {
                     title: "Apple Intelligence",
                     subtitle: appleModel.isPrivateCloudOffered
                         ? AppleIntelligenceModelCopy.engineCardSubtitle
-                        : "Gratuit, sur l'appareil. Nécessite un appareil compatible avec Apple Intelligence activé."
+                        : String(localized: "Gratuit, sur l'appareil. Nécessite un appareil compatible avec Apple Intelligence activé.", comment: "Description de la carte « Apple Intelligence » dans le choix du moteur d'IA : gratuit, tourne sur l'appareil, demande un appareil compatible. « Apple Intelligence » est un nom propre.")
                 )
                 if showsAppleModelChoice {
                     AppleIntelligenceModelSegmentedChoice(selection: $appleModelChoice)
                 }
                 engineCard(
                     option: .mlxLocal,
-                    title: "Modèle local (MLX)",
-                    subtitle: "Gratuit, sur l'appareil. Un modèle adapté à la puissance de ton appareil te sera proposé au choix."
+                    title: String(localized: "Modèle local (MLX)", comment: "Nom de la carte du moteur d'IA qui tourne sur l'appareil dans le choix du moteur. MLX est un nom technique, il ne se traduit pas."),
+                    subtitle: String(localized: "Gratuit, sur l'appareil. Un modèle adapté à la puissance de ton appareil te sera proposé au choix.", comment: "Description de la carte « Modèle local (MLX) » dans le choix du moteur d'IA : gratuit, tourne sur l'appareil ; l'app propose ensuite un modèle selon la puissance de l'appareil.")
                 )
                 engineCard(
                     option: .cloudBYOK,
-                    title: "Clé API personnelle",
+                    title: String(localized: "Clé API personnelle", comment: "Nom de la carte du moteur d'IA en ligne dans le choix du moteur : l'utilisateur utilise sa propre clé API chez un fournisseur. « Clé » = clé API."),
                     subtitle: Self.cloudKeyCardSubtitle
                 )
                 // Mention validée par Ben : payant chez le fournisseur, gratuit chez Triva.
@@ -155,7 +155,9 @@ struct AIEngineSelectionView: View {
     /// « Continuer » (ou « Utiliser ce moteur ») et « Annuler ». Mesurée à part : voir `OnboardingActionPlacement`.
     private var actions: some View {
         VStack(spacing: 32) {
-            Button(isFirstLaunch ? "Continuer" : "Utiliser ce moteur") {
+            Button(isFirstLaunch
+                ? String(localized: "Continuer", comment: "Bouton qui valide le moteur d'IA choisi au premier lancement et passe à l'étape suivante.")
+                : String(localized: "Utiliser ce moteur", comment: "Bouton qui valide le nouveau moteur d'IA choisi, quand on change de moteur depuis les Réglages. « Moteur » = moteur d'IA.")) {
                 if showsAppleModelChoice {
                     appleModel.preference = appleModelChoice
                 }
@@ -166,7 +168,7 @@ struct AIEngineSelectionView: View {
             .accessibilityIdentifier("engine.continue")
 
             if let onCancel {
-                Button("Annuler", action: onCancel)
+                Button(String(localized: "Annuler", comment: "Bouton qui annule l'action en cours sans rien modifier."), action: onCancel)
                     .buttonStyle(.glass)
                     .keyboardShortcut(.cancelAction)
                     .frame(maxWidth: .infinity)
@@ -182,9 +184,10 @@ struct AIEngineSelectionView: View {
     /// Ce texte dit les deux : où vont les questions, et où reste la clé. Il n'y a aucun serveur de
     /// Triva entre les deux. Le coût est dit par la mention `PaidKeyNotice` affichée juste dessous
     /// (doublon « Payant » retiré, décision de Ben du 2026-11-18, Q-C5).
-    static let cloudKeyCardSubtitle =
-        "Le plus puissant. Tes questions lui sont envoyées "
-        + "directement\u{00A0}; ta clé reste dans le Trousseau de cet appareil."
+    static let cloudKeyCardSubtitle = String(
+        localized: "Le plus puissant. Tes questions lui sont envoyées directement\u{00A0}; ta clé reste dans le Trousseau de cet appareil.",
+        comment: "Description de la carte « Clé API personnelle » dans le choix du moteur d'IA : les questions partent directement chez le fournisseur choisi, la clé reste dans le Trousseau (Keychain) de l'appareil. L'espace avant « ; » est insécable (typographie française) : à retirer dans les autres langues."
+    )
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -194,9 +197,9 @@ struct AIEngineSelectionView: View {
                 .frame(height: 32)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text("Choisis ton moteur IA")
+                Text("Choisis ton moteur IA", comment: "Titre de l'écran d'accueil où l'on choisit le moteur d'IA (Apple Intelligence, modèle local ou clé API). « Moteur » = moteur d'IA.")
                     .screenTitleFont()
-                Text("Tu pourras en changer à tout moment depuis les Réglages.")
+                Text("Tu pourras en changer à tout moment depuis les Réglages.", comment: "Phrase sous le titre du choix du moteur d'IA ; « en » = du moteur ; « Réglages » = les Réglages de Triva (pas l'app Réglages du système).")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -212,7 +215,7 @@ struct AIEngineSelectionView: View {
             selection = option
         } label: {
             VStack(alignment: .leading, spacing: 6) {
-                CardTitleRow(title: title, badge: isRecommended ? "Recommandé" : nil) {
+                CardTitleRow(title: title, badge: isRecommended ? String(localized: "Recommandé", comment: "Pastille sur la carte du moteur d'IA ou du modèle local que l'app conseille pour cet appareil.") : nil) {
                     Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                         .foregroundStyle(isSelected ? Color.accentColor : .secondary)
                         .accessibilityHidden(true)

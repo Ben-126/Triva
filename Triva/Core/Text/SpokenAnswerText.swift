@@ -9,22 +9,69 @@
 //  adresse nue -> « lien » ; tableau -> cellules séparées par des virgules, une ligne par phrase ; bloc de code ->
 //  « (bloc de code) ». Pas de plafond de longueur : ce n'est pas l'extrait de Siri. Logique pure.
 //
+//  Chantier 2.6 : ces deux mots suivent la langue de la RÉPONSE (celle que détecte le centre de lecture, et dont la
+//  voix parle), pas celle de l'interface. `placeholder(_:forLanguage:)` les cherche dans cette langue.
+//
 
 import Foundation
 
 nonisolated enum SpokenAnswerText {
-    /// Ce que dit la voix à la place d'un bloc de code.
-    static let codeBlockPlaceholder = "(bloc de code)"
-    /// Ce que dit la voix à la place d'une adresse.
-    static let linkPlaceholder = "lien"
+    /// Les deux mots que la voix dit à la place d'un contenu qui ne se lit pas.
+    enum Placeholder: Sendable {
+        /// À la place d'un bloc de code.
+        case codeBlock
+        /// À la place d'une adresse.
+        case link
+    }
+
+    /// Le mot de remplacement dans la langue `language` (code BCP 47 : « fr », « en-US », « es_ES »…). `nil` ou
+    /// vide : la langue de l'app. Une langue sans traduction retombe sur le français (la clé).
+    ///
+    /// `LocalizedStringResource.locale` est la langue de recherche ; `String(localized:locale:)`, lui, ne change PAS
+    /// la langue utilisée (doc Apple), d'où le passage par une ressource.
+    static func placeholder(_ kind: Placeholder, forLanguage language: String?) -> String {
+        let locale = language.flatMap { $0.isEmpty ? nil : Locale(identifier: $0) } ?? .current
+        let resource = switch kind {
+        case .codeBlock:
+            LocalizedStringResource("(bloc de code)", locale: locale, comment: "Ce que la voix dit à la place d'un bloc de code quand elle lit une réponse à voix haute. Court, entre parenthèses, comme une indication. Dans la langue de la réponse.")
+        case .link:
+            LocalizedStringResource("lien", locale: locale, comment: "Un seul mot : ce que la voix dit à la place d'une adresse web (https://…) quand elle lit une réponse à voix haute, par exemple « Voir lien pour le détail ». Nom commun, singulier, sans article. Dans la langue de la réponse.")
+        }
+        return String(localized: resource)
+    }
+
+    /// Ce qui remplace un bloc de code et une adresse. `nil` : on les retire (échantillon de détection de la langue).
+    private struct Replacements {
+        let codeBlock: String?
+        let link: String
+
+        static func spoken(language: String?) -> Replacements {
+            Replacements(
+                codeBlock: SpokenAnswerText.placeholder(.codeBlock, forLanguage: language),
+                link: SpokenAnswerText.placeholder(.link, forLanguage: language)
+            )
+        }
+
+        static let removed = Replacements(codeBlock: nil, link: "")
+    }
 
     private static let fenceMarkers = ["```", "~~~"]
     /// Ponctuation qui suit une adresse sans en faire partie.
     private static let trailingPunctuation: Set<Character> = [".", ",", ";", ":", "!", "?"]
 
     /// Les énoncés à lire, dans l'ordre : TL;DR d'abord, puis le corps. Aucun énoncé vide.
-    static func utterances(tldr: String?, body: String) -> [String] {
-        [tldr ?? "", body].flatMap { utterances(in: $0) }
+    /// - Parameter language: langue de la réponse, pour les mots de remplacement (voir `placeholder`) ; `nil` : celle de l'app.
+    static func utterances(tldr: String?, body: String, language: String? = nil) -> [String] {
+        let replacements = Replacements.spoken(language: language)
+        return [tldr ?? "", body].flatMap { utterances(in: $0, replacements: replacements) }
+    }
+
+    /// Le texte de la réponse qui sert à DÉTECTER sa langue : les énoncés sans bloc de code ni adresse (ni les mots
+    /// qui les remplacent, qui fausseraient la détection). Vide s'il ne reste rien.
+    static func languageSample(tldr: String?, body: String) -> String {
+        [tldr ?? "", body]
+            .flatMap { utterances(in: $0, replacements: .removed) }
+            .joined(separator: "\n\n")
     }
 
     // MARK: - Découpage
@@ -34,11 +81,11 @@ nonisolated enum SpokenAnswerText {
         case code
     }
 
-    private static func utterances(in text: String) -> [String] {
+    private static func utterances(in text: String, replacements: Replacements) -> [String] {
         blocks(in: text).compactMap { block in
             switch block {
-            case .code: codeBlockPlaceholder
-            case .text(let paragraph): spoken(paragraph: paragraph)
+            case .code: replacements.codeBlock
+            case .text(let paragraph): spoken(paragraph: paragraph, linkReplacement: replacements.link)
             }
         }
     }
@@ -88,9 +135,9 @@ nonisolated enum SpokenAnswerText {
     // MARK: - Un paragraphe
 
     /// Le paragraphe lisible, ou `nil` s'il ne reste rien à dire (filet, marque seule, ponctuation seule).
-    private static func spoken(paragraph: String) -> String? {
+    private static func spoken(paragraph: String, linkReplacement: String) -> String? {
         let plain = AnswerPlainText.plain(from: tableRowsFlattened(in: paragraph))
-        let text = replacingAddresses(in: plain)
+        let text = replacingAddresses(in: plain, with: linkReplacement)
         return text.contains(where: { $0.isLetter || $0.isNumber }) ? text : nil
     }
 
@@ -124,14 +171,14 @@ nonisolated enum SpokenAnswerText {
 
     // MARK: - Adresses
 
-    /// `https://…` (avec ou sans chevrons) devient « lien » ; la ponctuation qui suit l'adresse reste.
-    private static func replacingAddresses(in text: String) -> String {
+    /// `https://…` (avec ou sans chevrons) devient « lien » (`replacement`) ; la ponctuation qui suit l'adresse reste.
+    private static func replacingAddresses(in text: String, with replacement: String) -> String {
         guard text.contains("http") else { return text }
         let pattern = /<?https?:\/\/[^\s<>)\]]+>?/
         return text.replacing(pattern) { match in
             let matched = String(match.output)
             let punctuation = matched.reversed().prefix(while: { trailingPunctuation.contains($0) })
-            return linkPlaceholder + String(punctuation.reversed())
+            return replacement + String(punctuation.reversed())
         }
     }
 }

@@ -93,17 +93,17 @@ nonisolated enum AppleIntelligenceGenerationError: Error, Sendable, Equatable, C
     var userFacingMessage: String {
         switch self {
         case .contextWindowExceeded:
-            "La conversation et ses sources sont trop longues pour Apple Intelligence. Commence une nouvelle conversation ou choisis un autre moteur dans les Réglages."
+            String(localized: "La conversation et ses sources sont trop longues pour Apple Intelligence. Commence une nouvelle conversation ou choisis un autre moteur dans les Réglages.", comment: "Message d'erreur affiché dans la discussion : la conversation et ses sources dépassent la taille que peut traiter Apple Intelligence. « moteur » = moteur d'IA ; « Réglages » = les réglages de Triva.")
         case .guardrailViolation:
-            "Les garde-fous d'Apple Intelligence ont bloqué cette réponse. Reformule ta question ou choisis un autre moteur dans les Réglages."
+            String(localized: "Les garde-fous d'Apple Intelligence ont bloqué cette réponse. Reformule ta question ou choisis un autre moteur dans les Réglages.", comment: "Message d'erreur affiché dans la discussion : les filtres de sécurité d'Apple Intelligence ont bloqué la réponse. « moteur » = moteur d'IA ; « Réglages » = les réglages de Triva.")
         case .refusal:
-            "Apple Intelligence a refusé de répondre. Reformule ta question ou choisis un autre moteur dans les Réglages."
+            String(localized: "Apple Intelligence a refusé de répondre. Reformule ta question ou choisis un autre moteur dans les Réglages.", comment: "Message d'erreur affiché dans la discussion : Apple Intelligence a refusé de répondre. « moteur » = moteur d'IA ; « Réglages » = les réglages de Triva.")
         case .rateLimited:
-            "Apple Intelligence limite temporairement les requêtes. Réessaie dans un instant."
+            String(localized: "Apple Intelligence limite temporairement les requêtes. Réessaie dans un instant.", comment: "Message d'erreur affiché dans la discussion : Apple Intelligence limite temporairement le nombre de requêtes.")
         case .unsupportedLanguage:
-            "Apple Intelligence ne prend pas en charge la langue de cette demande. Écris dans une autre langue ou choisis un autre moteur dans les Réglages."
+            String(localized: "Apple Intelligence ne prend pas en charge la langue de cette demande. Écris dans une autre langue ou choisis un autre moteur dans les Réglages.", comment: "Message d'erreur affiché dans la discussion : Apple Intelligence ne gère pas la langue de la question. « moteur » = moteur d'IA ; « Réglages » = les réglages de Triva.")
         case .timeout:
-            "Apple Intelligence a mis trop de temps à répondre. Réessaie."
+            String(localized: "Apple Intelligence a mis trop de temps à répondre. Réessaie.", comment: "Message d'erreur affiché dans la discussion : Apple Intelligence a dépassé le délai de réponse.")
         }
     }
 }

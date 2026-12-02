@@ -47,6 +47,9 @@ struct MLXModelSelectionView: View {
         _coordinator = State(initialValue: MLXModelSelectionCoordinator(pool: pool, onValidated: onValidated))
     }
 
+    /// Titre de la feuille, posé deux fois (barre de navigation et, sur Mac, tête du contenu).
+    private static let sheetTitle = String(localized: "Modèle local", comment: "Titre de la feuille où l'on choisit le modèle d'IA qui tourne sur l'appareil (MLX). « Modèle » = modèle d'IA.")
+
     /// `NavigationStack` ET non une seconde feuille pour « Voir tous les modèles » : deux feuilles
     /// empilées se voyaient l'une derrière l'autre et, en fermant la seconde, on retombait sur la
     /// première sans repère (finding Q3 n°23, HIG sheets.md : « Display only one sheet at a time »).
@@ -54,8 +57,8 @@ struct MLXModelSelectionView: View {
     var body: some View {
         NavigationStack {
             content
-                .navigationTitle("Modèle local")
-                .macSheetTitleBar("Modèle local")
+                .navigationTitle(Self.sheetTitle)
+                .macSheetTitleBar(Self.sheetTitle)
                 #if os(iOS)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -63,7 +66,7 @@ struct MLXModelSelectionView: View {
                     // de glissement la fermait, sans que rien ne l'indique (finding Q3 n°22). Sur Mac,
                     // la barre du bas de `EngineStatusView` porte déjà « Fermer ».
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Fermer") { dismiss() }
+                        Button(String(localized: "Fermer", comment: "Bouton qui ferme la feuille ouverte sans rien modifier.")) { dismiss() }
                             .accessibilityIdentifier("mlx.selection.close")
                     }
                 }
@@ -125,12 +128,18 @@ struct MLXModelSelectionView: View {
             if let milestone = milestones.last(where: { percent >= $0 }),
                milestone != lastAnnouncedProgressMilestone {
                 lastAnnouncedProgressMilestone = milestone
-                AccessibilityNotification.Announcement("Téléchargement : \(milestone) %").post()
+                AccessibilityNotification.Announcement(
+                    String(localized: "Téléchargement : \(milestone) %", comment: "Annonce VoiceOver de l'avancement du téléchargement d'un modèle d'IA local ; %lld = pourcentage (25, 50, 75 ou 100).")
+                ).post()
             }
         case .trial:
-            AccessibilityNotification.Announcement("Téléchargement terminé. Mode essai.").post()
+            AccessibilityNotification.Announcement(
+                String(localized: "Téléchargement terminé. Mode essai.", comment: "Annonce VoiceOver : le modèle d'IA local est téléchargé ; l'écran passe au mode essai, où l'on pose quelques questions de démo.")
+            ).post()
         case .ready:
-            AccessibilityNotification.Announcement("Modèle prêt.").post()
+            AccessibilityNotification.Announcement(
+                String(localized: "Modèle prêt.", comment: "Annonce VoiceOver : le modèle d'IA local est validé et devient le choix par défaut.")
+            ).post()
         case .failed(let description, _):
             AccessibilityNotification.Announcement(description).post()
         }
@@ -141,9 +150,9 @@ struct MLXModelSelectionView: View {
     @ViewBuilder
     private var choosingContent: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Choisis ton modèle local")
+            Text("Choisis ton modèle local", comment: "Titre de l'écran où l'on choisit le modèle d'IA qui tourne sur l'appareil (MLX). « Modèle » = modèle d'IA.")
                 .screenTitleFont()
-            Text("Basé sur la puissance de ton appareil. Tu pourras en changer à tout moment.")
+            Text("Basé sur la puissance de ton appareil. Tu pourras en changer à tout moment.", comment: "Phrase sous le titre du choix du modèle local : les modèles proposés dépendent de la puissance de l'appareil ; « en » = du modèle.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -152,20 +161,20 @@ struct MLXModelSelectionView: View {
             GlassEffectContainer(spacing: 12) {
                 VStack(alignment: .leading, spacing: 12) {
                     if let fasterLessPerformant = recommendation.fasterLessPerformant {
-                        modelCard(fasterLessPerformant, badge: "Plus rapide")
+                        modelCard(fasterLessPerformant, badge: String(localized: "Plus rapide", comment: "Pastille sur la carte du modèle d'IA local qui répond plus vite mais est moins performant que le modèle recommandé."))
                     }
-                    modelCard(recommendation.recommended, badge: "Recommandé")
+                    modelCard(recommendation.recommended, badge: String(localized: "Recommandé", comment: "Pastille sur la carte du moteur d'IA ou du modèle local que l'app conseille pour cet appareil."))
                     if let morePerformantSlower = recommendation.morePerformantSlower {
-                        modelCard(morePerformantSlower, badge: "Plus performant")
+                        modelCard(morePerformantSlower, badge: String(localized: "Plus performant", comment: "Pastille sur la carte du modèle d'IA local plus performant que le modèle recommandé, mais plus lent."))
                     }
                 }
             }
         } else {
-            Text("Aucun modèle disponible pour le moment.")
+            Text("Aucun modèle disponible pour le moment.", comment: "Message affiché quand la liste des modèles d'IA locaux proposés pour cet appareil est vide.")
                 .foregroundStyle(.secondary)
         }
 
-        Button("Voir tous les modèles") {
+        Button(String(localized: "Voir tous les modèles", comment: "Bouton qui ouvre la liste complète des modèles d'IA locaux, au-delà des trois modèles conseillés.")) {
             showingFullCatalog = true
         }
         .buttonStyle(.glass)
@@ -202,9 +211,9 @@ struct MLXModelSelectionView: View {
     private func downloadingContent(fractionCompleted: Double) -> some View {
         if let entry = coordinator.selectedEntry {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Téléchargement de \(entry.displayName)")
+                Text("Téléchargement de \(entry.displayName)", comment: "Titre de l'écran pendant le téléchargement d'un modèle d'IA local ; %@ = nom du modèle.")
                     .screenTitleFont()
-                Text("\(Self.formattedSize(entry.downloadSizeBytes)) • Wi-Fi requis")
+                Text("\(Self.formattedSize(entry.downloadSizeBytes)) • Wi-Fi requis", comment: "Sous-titre pendant le téléchargement d'un modèle d'IA local ; %@ = taille du téléchargement (par exemple « 2,1 Go »). Le téléchargement exige une connexion Wi-Fi.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -212,12 +221,12 @@ struct MLXModelSelectionView: View {
             VStack(alignment: .leading, spacing: 8) {
                 ProgressView(value: fractionCompleted)
                     .tint(.accentColor)
-                Text("\(Int(fractionCompleted * 100)) %")
+                Text("\(Int(fractionCompleted * 100)) %", comment: "Pourcentage d'avancement du téléchargement d'un modèle d'IA local ; %lld = nombre entre 0 et 100.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }
 
-            Button("Annuler", role: .destructive) {
+            Button(String(localized: "Annuler", comment: "Bouton qui annule l'action en cours sans rien modifier."), role: .destructive) {
                 coordinator.cancelDownload()
             }
             .buttonStyle(.glass)
@@ -230,9 +239,9 @@ struct MLXModelSelectionView: View {
     private var trialContent: some View {
         if let entry = coordinator.selectedEntry {
             VStack(alignment: .leading, spacing: 4) {
-                Text("Mode essai — \(entry.displayName)")
+                Text("Mode essai — \(entry.displayName)", comment: "Titre de l'écran où l'on essaie un modèle d'IA local avec quelques questions de démo avant de le valider ; %@ = nom du modèle.")
                     .screenTitleFont()
-                Text("Pose quelques questions de démo avant de valider ce modèle par défaut.")
+                Text("Pose quelques questions de démo avant de valider ce modèle par défaut.", comment: "Phrase sous le titre du mode essai : l'utilisateur teste le modèle d'IA local avant d'en faire son choix par défaut.")
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -261,9 +270,9 @@ struct MLXModelSelectionView: View {
                 } label: {
                     if coordinator.isGeneratingTrialAnswer {
                         ProgressView()
-                            .accessibilityLabel("Génération de la réponse en cours")
+                            .accessibilityLabel(Text("Génération de la réponse en cours", comment: "Libellé VoiceOver de l'indicateur de progression pendant que le modèle d'IA local répond à une question de démo."))
                     } else {
-                        Text("Poser cette question")
+                        Text("Poser cette question", comment: "Bouton du mode essai qui envoie au modèle d'IA local la question de démo affichée au-dessus.")
                     }
                 }
                 .buttonStyle(.glassProminent)
@@ -271,7 +280,7 @@ struct MLXModelSelectionView: View {
             }
 
             if coordinator.hasCompletedTrial {
-                Button("Valider comme modèle par défaut") {
+                Button(String(localized: "Valider comme modèle par défaut", comment: "Bouton qui fait du modèle d'IA local essayé le modèle utilisé par défaut par l'app.")) {
                     coordinator.validateAsDefault()
                 }
                 .buttonStyle(.glassProminent)
@@ -279,14 +288,14 @@ struct MLXModelSelectionView: View {
             } else {
                 // L'essai reste proposé mais jamais imposé (demande de Ben,
                 // 2026-10-04) : le modèle est déjà téléchargé et fonctionnel.
-                Button("Passer l'essai et valider") {
+                Button(String(localized: "Passer l'essai et valider", comment: "Bouton qui valide le modèle d'IA local comme modèle par défaut sans poser les questions de démo.")) {
                     coordinator.validateAsDefault()
                 }
                 .buttonStyle(.glass)
                 .disabled(coordinator.isGeneratingTrialAnswer)
             }
 
-            Button("Choisir un autre modèle") {
+            Button(String(localized: "Choisir un autre modèle", comment: "Bouton qui abandonne le modèle d'IA local en cours d'essai ou de téléchargement et revient à la liste des modèles.")) {
                 coordinator.chooseAnotherModel()
             }
             .buttonStyle(.glass)
@@ -299,9 +308,9 @@ struct MLXModelSelectionView: View {
     private var readyContent: some View {
         if let entry = coordinator.selectedEntry {
             VStack(alignment: .leading, spacing: 4) {
-                Text("\(entry.displayName) est prêt")
+                Text("\(entry.displayName) est prêt", comment: "Titre affiché quand un modèle d'IA local est validé ; %@ = nom du modèle.")
                     .screenTitleFont()
-                Text("Ce modèle est maintenant ton choix par défaut.")
+                Text("Ce modèle est maintenant ton choix par défaut.", comment: "Phrase sous le titre affiché quand un modèle d'IA local vient d'être validé.")
                     .foregroundStyle(.secondary)
             }
         }
@@ -313,13 +322,15 @@ struct MLXModelSelectionView: View {
             // "Le téléchargement a échoué" serait factuellement faux pour une
             // limitation d'environnement (ex. Simulateur sans GPU Metal
             // complet) : rien n'a jamais été téléchargé dans ce cas.
-            Text(isEnvironmentLimitation ? "Indisponible dans cet environnement" : "Le téléchargement a échoué")
+            Text(isEnvironmentLimitation
+                ? String(localized: "Indisponible dans cet environnement", comment: "Titre affiché quand le modèle d'IA local ne peut pas tourner dans l'environnement actuel (le Simulateur Xcode, sans vrai GPU) ; rien n'a été téléchargé.")
+                : String(localized: "Le téléchargement a échoué", comment: "Titre affiché quand le téléchargement d'un modèle d'IA local a échoué."))
                 .screenTitleFont()
             Text(description)
                 .font(.caption)
                 .foregroundStyle(.secondary)
         }
-        Button("Choisir un autre modèle") {
+        Button(String(localized: "Choisir un autre modèle", comment: "Bouton qui abandonne le modèle d'IA local en cours d'essai ou de téléchargement et revient à la liste des modèles.")) {
             coordinator.chooseAnotherModel()
         }
         .buttonStyle(.glassProminent)
@@ -346,7 +357,7 @@ struct MLXModelSelectionView: View {
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel(
-                        "\(entry.displayName), \(Self.formattedSize(entry.downloadSizeBytes)), \(entry.summary)"
+                        Text(verbatim: "\(entry.displayName), \(Self.formattedSize(entry.downloadSizeBytes)), \(entry.summary)")
                     )
 
                     if !entry.strengths.isEmpty {
@@ -358,7 +369,7 @@ struct MLXModelSelectionView: View {
                             }
                         }
                         .accessibilityElement(children: .combine)
-                        .accessibilityLabel("Points forts : \(entry.strengths.joined(separator: ", "))")
+                        .accessibilityLabel(Text("Points forts : \(entry.strengths.joined(separator: ", "))", comment: "Libellé VoiceOver de la liste des qualités d'un modèle d'IA local ; %@ = qualités séparées par des virgules."))
                     }
 
                     if !entry.tradeoffs.isEmpty {
@@ -370,14 +381,14 @@ struct MLXModelSelectionView: View {
                             }
                         }
                         .accessibilityElement(children: .combine)
-                        .accessibilityLabel("Compromis : \(entry.tradeoffs.joined(separator: ", "))")
+                        .accessibilityLabel(Text("Compromis : \(entry.tradeoffs.joined(separator: ", "))", comment: "Libellé VoiceOver de la liste des inconvénients d'un modèle d'IA local (ce qu'il faut accepter en échange) ; %@ = inconvénients séparés par des virgules."))
                     }
                 }
                 .padding(.vertical, 4)
             }
             .buttonStyle(.plain)
         }
-        .navigationTitle("Tous les modèles")
+        .navigationTitle(Text("Tous les modèles", comment: "Titre de la liste complète des modèles d'IA locaux disponibles."))
         #if os(iOS)
         // Titre en ligne : le grand titre était tronqué à AX3 (« Tous les modè… », finding Q3 n°15).
         .navigationBarTitleDisplayMode(.inline)

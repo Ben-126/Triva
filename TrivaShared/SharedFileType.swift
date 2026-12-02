@@ -32,12 +32,13 @@ nonisolated enum SharedFileType: String, Codable, Sendable, CaseIterable {
         }
     }
 
-    /// Nature affichée dans la feuille de partage (« PDF · 2 Mo »).
+    /// Nature affichée dans la feuille de partage (« PDF · 2 Mo »). « PDF » et « Word » sont des noms de format et de
+    /// produit : ils ne se traduisent pas.
     var kindLabel: String {
         switch self {
         case .pdf: "PDF"
         case .docx: "Word"
-        default: "Image"
+        default: String(localized: "Image", table: "Shared", comment: "Nature d'un fichier image partagé, affichée dans la feuille de partage avant sa taille (« Image · 2 Mo »).")
         }
     }
 
@@ -128,7 +129,10 @@ nonisolated enum SharedFileName {
     private static let forbidden: Set<Character> = ["/", "\\", ":", "*", "?", "\"", "<", ">", "|"]
 
     static func sanitized(_ raw: String?, type: SharedFileType) -> String {
-        let fallback = type.isImage ? "Image" : "Document"
+        // Nom par défaut d'un fichier partagé qui n'en a pas : affiché dans la feuille de partage, puis devenu le nom de la pièce jointe.
+        let fallback = type.isImage
+            ? String(localized: "Image", table: "Shared", comment: "Nom de fichier par défaut d'une image partagée sans nom ; l'extension (« .png ») est ajoutée après.")
+            : String(localized: "Document", table: "Shared", comment: "Nom de fichier par défaut d'un PDF ou d'un document Word partagé sans nom ; l'extension (« .pdf ») est ajoutée après.")
         let lastComponent = (raw ?? "").replacingOccurrences(of: "\\", with: "/").split(separator: "/", omittingEmptySubsequences: true).last.map(String.init) ?? ""
         let withoutExtension = (lastComponent as NSString).deletingPathExtension
         let cleaned = clean(withoutExtension)

@@ -204,25 +204,23 @@ nonisolated enum AnswerExcerpt {
 
 // MARK: - Dates (partagé avec FavoritesView)
 
-/// Libellés de date en français, pour les listes et le détail d'un favori.
+/// Libellés de date, dans la langue de l'app, pour les listes et le détail d'un favori.
 ///
-/// ## Pourquoi forcer `fr_FR` plutôt que `Locale.current`
-/// Toute l'interface est écrite en dur en français, mais le projet déclare
-/// `developmentRegion = en` et aucune localisation française. La langue de
-/// l'app, et donc celle de `Locale.current`, risque alors d'être l'anglais
-/// même sur un appareil réglé en français : une date formatée avec elle
-/// sortirait en « 2 hours ago » au milieu d'écrans en français. Le jour où
-/// l'app sera réellement localisée (catalogue de chaînes), cette constante
-/// devra redevenir `.autoupdatingCurrent`.
+/// ## La langue
+/// Chaque fonction prend une `locale`, `Locale.autoupdatingCurrent` par défaut : la langue de l'app
+/// (français, anglais ou espagnol selon le réglage du système). Les tests passent une locale explicite
+/// pour ne dépendre de rien. `locale` (sans paramètre) est cette valeur par défaut, pour les appelants qui
+/// formatent autre chose (liste de titres, minuscules) dans la même langue que le libellé.
 ///
 /// Le CALENDRIER, lui, reste celui de l'utilisateur (`@Environment(\.calendar)`
 /// côté vue) : premier jour de la semaine et fuseau horaire sont des
 /// conventions de sa région, pas de la langue de l'interface.
 nonisolated enum RelativeDateLabel {
-    static let locale = Locale(identifier: "fr_FR")
+    /// La langue de l'app, relue à chaque appel (elle peut changer pendant que l'app tourne).
+    static var locale: Locale { .autoupdatingCurrent }
 
     /// « Maintenant », « Il y a 5 minutes », « Hier », « Avant-hier »,
-    /// « La semaine dernière », « L'année dernière »…
+    /// « La semaine dernière », « L'année dernière »… (« Now », « 5 minutes ago »…)
     ///
     /// `AnchoredRelativeFormatStyle` plutôt que `RelativeFormatStyle` : il
     /// formate par rapport à une date FOURNIE et non à l'horloge. La date de
@@ -234,7 +232,7 @@ nonisolated enum RelativeDateLabel {
     /// Une date future (horloge de l'appareil reculée depuis) est ramenée à
     /// `now` : « Maintenant » plutôt qu'un « Dans 2 heures » absurde pour une
     /// conversation passée.
-    static func text(for date: Date, relativeTo now: Date, calendar: Calendar) -> String {
+    static func text(for date: Date, relativeTo now: Date, calendar: Calendar, locale: Locale = RelativeDateLabel.locale) -> String {
         Date.AnchoredRelativeFormatStyle(
             anchor: min(date, now),
             presentation: .named,
@@ -246,8 +244,8 @@ nonisolated enum RelativeDateLabel {
         .format(now)
     }
 
-    /// « 3 octobre 2026 ».
-    static func longDate(_ date: Date, calendar: Calendar) -> String {
+    /// « 3 octobre 2026 » (« October 3, 2026 », « 3 de octubre de 2026 »).
+    static func longDate(_ date: Date, calendar: Calendar, locale: Locale = RelativeDateLabel.locale) -> String {
         Date.FormatStyle(date: .long, time: .omitted, locale: locale, calendar: calendar, timeZone: calendar.timeZone)
             .format(date)
     }

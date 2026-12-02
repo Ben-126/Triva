@@ -16,13 +16,16 @@ struct VoiceQuestionControl: ControlWidget {
     /// Mode de saisie demandé : la voix.
     private static let entry: ComposerEntryAppEnum = .voice
 
+    /// Libellé de la commande : on dicte sa question au lieu de l'écrire.
+    private static let title = LocalizedStringResource("Question à la voix", comment: "Libellé de la commande du Centre de contrôle et du bouton Action : ouvre Triva et démarre la dictée de la question.")
+
     var body: some ControlWidgetConfiguration {
         StaticControlConfiguration(kind: TrivaWidgetKind.voiceQuestionControl) {
             ControlWidgetButton(action: OpenComposerIntent(target: Self.entry)) {
-                Label("Question à la voix", systemImage: "mic")
+                Label(Self.title, systemImage: "mic")
             }
         }
-        .displayName("Question à la voix Triva")
+        .displayName(LocalizedStringResource("Question à la voix Triva", comment: "Nom de la commande dans la galerie du Centre de contrôle : ouvre Triva et démarre la dictée. « Triva » est le nom de l'app et ne se traduit pas."))
         .description("Ouvre Triva, prêt à écouter ta question.")
     }
 }

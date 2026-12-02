@@ -16,11 +16,23 @@ extension AIEngineOption {
     var privacyBadge: (icon: String, text: String, caption: String) {
         switch self {
         case .appleIntelligence:
-            ("lock.fill", "Apple Intelligence · Sur l'appareil", "Aucune IA cloud utilisée")
+            (
+                "lock.fill",
+                String(localized: "Apple Intelligence · Sur l'appareil", comment: "Titre du badge de confidentialité du moteur d'IA Apple Intelligence : le traitement se fait sur l'appareil, rien ne part sur Internet. « moteur » = moteur d'IA."),
+                String(localized: "Aucune IA cloud utilisée", comment: "Légende du badge de confidentialité d'un moteur d'IA local : aucun service d'IA en ligne n'est utilisé.")
+            )
         case .mlxLocal:
-            ("lock.fill", "Modèle local (MLX) · Sur l'appareil", "Aucune IA cloud utilisée")
+            (
+                "lock.fill",
+                String(localized: "Modèle local (MLX) · Sur l'appareil", comment: "Titre du badge de confidentialité du moteur d'IA local (modèle MLX téléchargé) : le traitement se fait sur l'appareil. MLX est un nom de technologie, à ne pas traduire."),
+                String(localized: "Aucune IA cloud utilisée", comment: "Légende du badge de confidentialité d'un moteur d'IA local : aucun service d'IA en ligne n'est utilisé.")
+            )
         case .cloudBYOK:
-            ("key.fill", "Clé API personnelle", "Envoyé directement à ton fournisseur — jamais à un serveur Triva")
+            (
+                "key.fill",
+                String(localized: "Clé API personnelle", comment: "Titre de section des Réglages et nom d'un moteur d'IA : celui qui utilise la clé API personnelle de l'utilisateur chez un fournisseur en ligne. Sert aussi de titre au badge de confidentialité du moteur."),
+                String(localized: "Envoyé directement à ton fournisseur — jamais à un serveur Triva", comment: "Légende du badge de confidentialité du moteur d'IA en ligne : les données partent de l'appareil vers le fournisseur choisi par l'utilisateur ; Triva n'a aucun serveur.")
+            )
         }
     }
 
@@ -39,9 +51,17 @@ extension AIEngineOption {
         guard self == .appleIntelligence, let appleRoute else { return privacyBadge }
         switch (appleRoute.kind, appleRoute.fallback) {
         case (.privateCloud, _):
-            return ("lock.icloud.fill", "Apple · Cloud privé", "Envoyé au cloud privé d'Apple, rien n'y est conservé")
+            return (
+                "lock.icloud.fill",
+                String(localized: "Apple · Cloud privé", comment: "Titre du badge de confidentialité : Apple Intelligence utilise le « Private Cloud Compute » d'Apple (cloud privé d'Apple)."),
+                String(localized: "Envoyé au cloud privé d'Apple, rien n'y est conservé", comment: "Légende du badge de confidentialité du cloud privé d'Apple : la demande part chez Apple, qui ne conserve rien.")
+            )
         case (.onDevice, .quotaReached):
-            return (privacyBadge.icon, privacyBadge.text, "Limite du cloud privé atteinte : réponses sur l'appareil")
+            return (
+                privacyBadge.icon,
+                privacyBadge.text,
+                String(localized: "Limite du cloud privé atteinte : réponses sur l'appareil", comment: "Légende du badge de confidentialité : le quota du cloud privé d'Apple est atteint, les réponses sont donc calculées sur l'appareil.")
+            )
         case (.onDevice, _):
             return privacyBadge
         }

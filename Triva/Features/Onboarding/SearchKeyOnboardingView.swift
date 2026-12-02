@@ -40,17 +40,17 @@ struct SearchKeyOnboardingView: View {
                 header
 
                 VStack(alignment: .leading, spacing: 12) {
-                    Text("Sans clé, Triva cherche sur des instances SearXNG publiques, parfois lentes ou en panne. Avec une clé Brave ou Tavily, tes recherches passent d'abord par ce service : les résultats sont plus fiables.")
-                    Text("Ta clé reste dans le Trousseau de cet appareil et ne part que vers ce service. Tu pourras l'ajouter plus tard dans les Réglages.")
+                    Text("Sans clé, Triva cherche sur des instances SearXNG publiques, parfois lentes ou en panne. Avec une clé Brave ou Tavily, tes recherches passent d'abord par ce service : les résultats sont plus fiables.", comment: "Explication de l'étape facultative « clé de recherche » du premier lancement : sans clé, la recherche web passe par des instances SearXNG publiques, parfois lentes ; avec une clé Brave ou Tavily, ces services sont utilisés en premier. SearXNG, Brave et Tavily sont des noms propres.")
+                    Text("Ta clé reste dans le Trousseau de cet appareil et ne part que vers ce service. Tu pourras l'ajouter plus tard dans les Réglages.", comment: "Précision de l'étape « clé de recherche » du premier lancement : la clé reste dans le Trousseau (Keychain) de l'appareil et n'est envoyée qu'au service choisi ; « Réglages » = les Réglages de Triva ; « l' » = la clé.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
 
                 VStack(spacing: 12) {
-                    Button("Commencer", action: onStart)
+                    Button(String(localized: "Commencer", comment: "Bouton qui termine l'étape « clé de recherche » du premier lancement sans ajouter de clé et ouvre l'app."), action: onStart)
                         .buttonStyle(.glassProminent)
                         .accessibilityIdentifier("onboarding.searchKey.start")
-                    Button("Ajouter une clé") {
+                    Button(String(localized: "Ajouter une clé", comment: "Bouton du premier lancement qui ouvre l'écran où l'on enregistre une clé API de recherche (Brave ou Tavily). « Clé » = clé API.")) {
                         isAddingKey = true
                     }
                     .buttonStyle(.glass)
@@ -71,9 +71,9 @@ struct SearchKeyOnboardingView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text("Une clé de recherche ?")
+            Text("Une clé de recherche ?", comment: "Titre de l'étape facultative du premier lancement qui propose d'ajouter une clé API de recherche web (Brave ou Tavily). « Clé » = clé API.")
                 .screenTitleFont()
-            Text("Facultatif. Tu peux passer cette étape.")
+            Text("Facultatif. Tu peux passer cette étape.", comment: "Phrase sous le titre de l'étape « clé de recherche » du premier lancement : l'étape n'est pas obligatoire.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
         }
@@ -82,11 +82,11 @@ struct SearchKeyOnboardingView: View {
     private var keySheet: some View {
         NavigationStack {
             SearchKeysView()
-                .macSheetTitleBar("Clés de recherche")
+                .macSheetTitleBar(String(localized: "Clés de recherche", comment: "Titre de l'écran où l'utilisateur enregistre les clés API des services de recherche web (Brave, Tavily). « Clé » = clé API."))
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         // Explicite : le libellé du système sortirait en anglais.
-                        Button("Fermer") { isAddingKey = false }
+                        Button(String(localized: "Fermer", comment: "Bouton qui ferme la feuille ouverte sans rien modifier.")) { isAddingKey = false }
                             .accessibilityIdentifier("onboarding.searchKey.close")
                     }
                 }

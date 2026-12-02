@@ -22,6 +22,7 @@ nonisolated struct AppGroupFileStore: Sendable {
         case readFailed(String)
         case removeFailed(String)
 
+        // i18n: texte de journal, jamais affiché à l'utilisateur (voir `WidgetSnapshotPublisher.failure`) : ne pas traduire.
         var description: String {
             switch self {
             case .invalidPath: "chemin refusé"

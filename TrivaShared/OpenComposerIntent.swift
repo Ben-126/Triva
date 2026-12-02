@@ -16,13 +16,13 @@ nonisolated enum ComposerEntryAppEnum: String, AppEnum {
     case voice
 
     static var typeDisplayRepresentation: TypeDisplayRepresentation {
-        TypeDisplayRepresentation(name: "Mode de saisie")
+        TypeDisplayRepresentation(name: LocalizedStringResource("Mode de saisie", comment: "Nom du paramètre qui choisit comment on commence la question : au clavier ou à la voix (Raccourcis, Siri)."))
     }
 
     static var caseDisplayRepresentations: [ComposerEntryAppEnum: DisplayRepresentation] {
         [
-            .keyboard: DisplayRepresentation(title: "Clavier"),
-            .voice: DisplayRepresentation(title: "Voix"),
+            .keyboard: DisplayRepresentation(title: LocalizedStringResource("Clavier", comment: "Mode de saisie d'une nouvelle question : on écrit au clavier.")),
+            .voice: DisplayRepresentation(title: LocalizedStringResource("Voix", comment: "Mode de saisie d'une nouvelle question : on dicte à la voix.")),
         ]
     }
 
@@ -36,7 +36,9 @@ nonisolated enum ComposerEntryAppEnum: String, AppEnum {
 }
 
 struct OpenComposerIntent: OpenIntent {
-    static var title: LocalizedStringResource { "Ouvrir une nouvelle recherche" }
+    static var title: LocalizedStringResource {
+        LocalizedStringResource("Ouvrir une nouvelle recherche", comment: "Nom de l'action Raccourcis, Siri et bouton Action qui ouvre Triva sur une recherche vide.")
+    }
     static var description: IntentDescription {
         IntentDescription("Ouvre Triva sur une nouvelle recherche, prête à écrire.")
     }
@@ -45,7 +47,7 @@ struct OpenComposerIntent: OpenIntent {
     static var allowedExecutionTargets: IntentExecutionTargets { .main }
 
     /// Valeur par défaut : sans elle, Raccourcis et Siri demanderaient quel mode choisir à chaque fois.
-    @Parameter(title: "Saisie", default: .keyboard)
+    @Parameter(title: LocalizedStringResource("Saisie", comment: "Nom du paramètre de l'action « Ouvrir une nouvelle recherche » : le mode de saisie (clavier ou voix)."), default: .keyboard)
     var target: ComposerEntryAppEnum
 
     init() {}

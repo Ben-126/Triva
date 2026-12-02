@@ -20,10 +20,12 @@ nonisolated struct QuickSearchEntry: TimelineEntry {
 
 nonisolated struct QuickSearchProvider: TimelineProvider {
     /// Exemple montré dans la galerie des widgets : jamais une vraie question de l'utilisateur.
-    private static let gallerySample = QuickSearchContent.conversation(
-        id: UUID(uuidString: "00000000-0000-0000-0000-000000000000") ?? UUID(),
-        title: "Quelle est la capitale de l'Australie ?"
-    )
+    private static var gallerySample: QuickSearchContent {
+        .conversation(
+            id: UUID(uuidString: "00000000-0000-0000-0000-000000000000") ?? UUID(),
+            title: String(localized: "Quelle est la capitale de l'Australie ?", comment: "Exemple de question montré dans la galerie des widgets (jamais une vraie question de l'utilisateur).")
+        )
+    }
 
     func placeholder(in context: Context) -> QuickSearchEntry {
         QuickSearchEntry(date: .now, content: Self.gallerySample)
@@ -51,7 +53,7 @@ struct QuickSearchWidget: Widget {
         StaticConfiguration(kind: TrivaWidgetKind.quickSearch, provider: QuickSearchProvider()) { entry in
             QuickSearchWidgetView(entry: entry)
         }
-        .configurationDisplayName("Recherche rapide")
+        .configurationDisplayName(LocalizedStringResource("Recherche rapide", comment: "Nom du widget dans la galerie des widgets : une nouvelle question en un toucher, et la dernière recherche."))
         .description("Une nouvelle question en un toucher. Ta dernière recherche s'affiche si tu l'actives dans les Réglages de Triva.")
         .supportedFamilies(Self.families)
     }

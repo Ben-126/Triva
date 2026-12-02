@@ -44,15 +44,15 @@ nonisolated enum PerplexityAgentError: Error, Sendable, Equatable, LocalizedErro
 
     var errorDescription: String? {
         switch self {
-        case .missingAPIKey: "Aucune clé API Perplexity n'est enregistrée. Ajoute-la dans les Réglages."
-        case .keychainUnavailable: "Impossible de lire la clé API Perplexity dans le trousseau."
-        case .invalidKey: "Perplexity a refusé la clé API. Vérifie-la dans les réglages."
-        case .rateLimited: "Perplexity limite temporairement les requêtes. Réessaie dans un instant."
-        case .requestRejected: "Perplexity a refusé la requête. Vérifie le niveau d'effort choisi dans les Réglages."
-        case .serverError: "Perplexity est momentanément indisponible. Réessaie plus tard."
-        case .transportError: "Connexion à Perplexity impossible. Vérifie ta connexion."
-        case .decodingFailed: "La réponse de Perplexity est illisible. Réessaie."
-        case .generationFailed: "Perplexity n'a pas pu terminer la réponse. Réessaie."
+        case .missingAPIKey: String(localized: "Aucune clé API Perplexity n'est enregistrée. Ajoute-la dans les Réglages.", comment: "Message d'erreur affiché dans la discussion : aucune clé API Perplexity n'est enregistrée. « Réglages » = les réglages de Triva.")
+        case .keychainUnavailable: String(localized: "Impossible de lire la clé API Perplexity dans le trousseau.", comment: "Message d'erreur affiché dans la discussion : la clé API Perplexity est illisible dans le trousseau (Keychain) de l'appareil.")
+        case .invalidKey: String(localized: "Perplexity a refusé la clé API. Vérifie-la dans les réglages.", comment: "Message d'erreur affiché dans la discussion : Perplexity a refusé la clé API. « réglages » = les réglages de Triva.")
+        case .rateLimited: String(localized: "Perplexity limite temporairement les requêtes. Réessaie dans un instant.", comment: "Message d'erreur affiché dans la discussion : Perplexity limite temporairement le nombre de requêtes.")
+        case .requestRejected: String(localized: "Perplexity a refusé la requête. Vérifie le niveau d'effort choisi dans les Réglages.", comment: "Message d'erreur affiché dans la discussion : Perplexity a refusé la requête ; « niveau d'effort » est le réglage du modèle Perplexity (fast, low, medium, high). « Réglages » = les réglages de Triva.")
+        case .serverError: String(localized: "Perplexity est momentanément indisponible. Réessaie plus tard.", comment: "Message d'erreur affiché dans la discussion : le serveur Perplexity est indisponible.")
+        case .transportError: String(localized: "Connexion à Perplexity impossible. Vérifie ta connexion.", comment: "Message d'erreur affiché dans la discussion : impossible de joindre Perplexity (réseau).")
+        case .decodingFailed: String(localized: "La réponse de Perplexity est illisible. Réessaie.", comment: "Message d'erreur affiché dans la discussion : la réponse reçue de Perplexity n'a pas pu être lue.")
+        case .generationFailed: String(localized: "Perplexity n'a pas pu terminer la réponse. Réessaie.", comment: "Message d'erreur affiché dans la discussion : Perplexity a échoué pendant la génération de la réponse.")
         }
     }
 }
