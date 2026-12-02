@@ -4,6 +4,22 @@
     "Cherche dans l'historique de ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Search ${applicationName}’s history"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Busca en el historial de ${applicationName}"
+            ]
+          }
+        },
         "fr" : {
           "stringSet" : {
             "state" : "new",
@@ -18,6 +34,24 @@
     "Demande à ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Ask ${applicationName}",
+              "Ask ${applicationName} a question"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Pídele a ${applicationName}",
+              "Hazle una pregunta a ${applicationName}"
+            ]
+          }
+        },
         "fr" : {
           "stringSet" : {
             "state" : "new",
@@ -33,6 +67,22 @@
     "Nouvelle recherche dans ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "New search in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Nueva búsqueda en ${applicationName}"
+            ]
+          }
+        },
         "fr" : {
           "stringSet" : {
             "state" : "new",
@@ -47,6 +97,22 @@
     "Ouvre une conversation ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Open a conversation in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Abre una conversación en ${applicationName}"
+            ]
+          }
+        },
         "fr" : {
           "stringSet" : {
             "state" : "new",
@@ -61,6 +127,22 @@
     "Question à la voix dans ${applicationName}" : {
       "extractionState" : "extracted_with_value",
       "localizations" : {
+        "en" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Voice question in ${applicationName}"
+            ]
+          }
+        },
+        "es" : {
+          "stringSet" : {
+            "state" : "needs_review",
+            "values" : [
+              "Pregunta por voz en ${applicationName}"
+            ]
+          }
+        },
         "fr" : {
           "stringSet" : {
             "state" : "new",

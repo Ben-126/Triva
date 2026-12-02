@@ -38,10 +38,10 @@ struct SpokenAnswerTextLocaleTests {
         #expect(SpokenAnswerText.placeholder(.link, forLanguage: "") == "lien")
     }
 
-    @Test("Langue sans traduction : repli sur le français, jamais un texte vide", arguments: ["xx", "ja-JP", "pt-BR"])
-    func unknownLanguageFallsBackToSource(language: String) {
-        #expect(SpokenAnswerText.placeholder(.codeBlock, forLanguage: language) == "(bloc de code)")
-        #expect(SpokenAnswerText.placeholder(.link, forLanguage: language) == "lien")
+    @Test("Langue sans traduction : repli sur l'anglais (comme le système), jamais un texte vide", arguments: ["xx", "ja-JP", "pt-BR"])
+    func unknownLanguageFallsBackToEnglish(language: String) {
+        #expect(SpokenAnswerText.placeholder(.codeBlock, forLanguage: language) == "(code block)")
+        #expect(SpokenAnswerText.placeholder(.link, forLanguage: language) == "link")
     }
 
     @Test("Les codes de langue de la détection sont tous acceptés", arguments: ["en", "en-US", "en_GB", "es", "es-ES", "es_MX"])

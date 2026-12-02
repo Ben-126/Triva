@@ -2,58 +2,310 @@
   "sourceLanguage" : "fr",
   "strings" : {
     "Aucune recherche pour l'instant" : {
-      "comment" : "Phrase du widget Recherche rapide quand l'historique de Triva est vide."
+      "comment" : "Phrase du widget Recherche rapide quand l'historique de Triva est vide.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No searches at this time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No hay búsquedas por el momento"
+          }
+        }
+      }
     },
     "Clavier" : {
-      "comment" : "Mode de saisie d'une nouvelle question : on écrit au clavier."
+      "comment" : "Mode de saisie d'une nouvelle question : on écrit au clavier.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keyboard"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Teclado"
+          }
+        }
+      }
     },
     "Dernière recherche" : {
-      "comment" : "Petit titre, au-dessus du titre de la dernière conversation, dans le widget Recherche rapide."
+      "comment" : "Petit titre, au-dessus du titre de la dernière conversation, dans le widget Recherche rapide.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Last search"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Última búsqueda"
+          }
+        }
+      }
     },
     "Mode de saisie" : {
-      "comment" : "Nom du paramètre qui choisit comment on commence la question : au clavier ou à la voix (Raccourcis, Siri)."
+      "comment" : "Nom du paramètre qui choisit comment on commence la question : au clavier ou à la voix (Raccourcis, Siri).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Input mode"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modo de introducción"
+          }
+        }
+      }
     },
     "Nouvelle question" : {
-      "comment" : "Geste principal du widget Recherche rapide et de la commande du Centre de contrôle : ouvre Triva sur une question vide. Le nom du bouton, pas une question."
+      "comment" : "Geste principal du widget Recherche rapide et de la commande du Centre de contrôle : ouvre Triva sur une question vide. Le nom du bouton, pas une question.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "New question"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nueva pregunta"
+          }
+        }
+      }
     },
     "Nouvelle question Triva" : {
-      "comment" : "Nom de la commande dans la galerie du Centre de contrôle : ouvre Triva sur une nouvelle question. « Triva » est le nom de l'app et ne se traduit pas."
+      "comment" : "Nom de la commande dans la galerie du Centre de contrôle : ouvre Triva sur une nouvelle question. « Triva » est le nom de l'app et ne se traduit pas.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "New Triva question"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nueva pregunta de Triva"
+          }
+        }
+      }
     },
     "Ouvre Triva sur une nouvelle recherche, prête à écrire." : {
-      "comment" : "Description de l'action Raccourcis « Ouvrir une nouvelle recherche », affichée dans l'app Raccourcis. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."
+      "comment" : "Description de l'action Raccourcis « Ouvrir une nouvelle recherche », affichée dans l'app Raccourcis. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opens Triva with a new search, ready to type."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre Triva en una nueva búsqueda, lista para escribir."
+          }
+        }
+      }
     },
     "Ouvre Triva, prêt à écouter ta question." : {
-      "comment" : "Description de la commande « Question à la voix Triva » dans la galerie du Centre de contrôle : ouvre l'app prête à dicter. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."
+      "comment" : "Description de la commande « Question à la voix Triva » dans la galerie du Centre de contrôle : ouvre l'app prête à dicter. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opens Triva, ready to listen to your question."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre Triva, lista para escuchar tu pregunta."
+          }
+        }
+      }
     },
     "Ouvre Triva, prêt à écrire ta question." : {
-      "comment" : "Description de la commande « Nouvelle question Triva » dans la galerie du Centre de contrôle : ouvre l'app prête à écrire. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire."
+      "comment" : "Description de la commande « Nouvelle question Triva » dans la galerie du Centre de contrôle : ouvre l'app prête à écrire. Tutoiement. « Triva » est le nom de l'app : ne pas le traduire.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opens Triva, ready for you to write your question."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre Triva, lista para que escribas tu pregunta."
+          }
+        }
+      }
     },
     "Ouvrir une nouvelle recherche" : {
-      "comment" : "Nom de l'action Raccourcis, Siri et bouton Action qui ouvre Triva sur une recherche vide."
+      "comment" : "Nom de l'action Raccourcis, Siri et bouton Action qui ouvre Triva sur une recherche vide.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open a new search"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir una nueva búsqueda"
+          }
+        }
+      }
     },
     "Quelle est la capitale de l'Australie ?" : {
-      "comment" : "Exemple de question montré dans la galerie des widgets (jamais une vraie question de l'utilisateur)."
+      "comment" : "Exemple de question montré dans la galerie des widgets (jamais une vraie question de l'utilisateur).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "What is the capital of Australia?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Cuál es la capital de Australia?"
+          }
+        }
+      }
     },
     "Question à la voix" : {
-      "comment" : "Ouvre Triva et démarre la dictée d'une question. Sert de libellé de la commande du Centre de contrôle et du bouton Action, et de nom court du raccourci Siri et Raccourcis."
+      "comment" : "Ouvre Triva et démarre la dictée d'une question. Sert de libellé de la commande du Centre de contrôle et du bouton Action, et de nom court du raccourci Siri et Raccourcis.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voice Question"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pregunta por voz"
+          }
+        }
+      }
     },
     "Question à la voix Triva" : {
-      "comment" : "Nom de la commande dans la galerie du Centre de contrôle : ouvre Triva et démarre la dictée. « Triva » est le nom de l'app et ne se traduit pas."
+      "comment" : "Nom de la commande dans la galerie du Centre de contrôle : ouvre Triva et démarre la dictée. « Triva » est le nom de l'app et ne se traduit pas.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva Voice Question"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pregunta por voz a Triva"
+          }
+        }
+      }
     },
     "Recherche rapide" : {
-      "comment" : "Nom du widget dans la galerie des widgets : une nouvelle question en un toucher, et la dernière recherche."
+      "comment" : "Nom du widget dans la galerie des widgets : une nouvelle question en un toucher, et la dernière recherche.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quick Search"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Búsqueda rápida"
+          }
+        }
+      }
     },
     "Reprendre" : {
-      "comment" : "Verbe à l'infinitif. Deux usages : bouton du widget moyen qui rouvre la dernière conversation, et bouton sous la réponse de l'IA qui reprend la lecture à voix haute mise en pause."
+      "comment" : "Verbe à l'infinitif. Deux usages : bouton du widget moyen qui rouvre la dernière conversation, et bouton sous la réponse de l'IA qui reprend la lecture à voix haute mise en pause.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Resume"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reanudar"
+          }
+        }
+      }
     },
     "Saisie" : {
-      "comment" : "Nom du paramètre de l'action « Ouvrir une nouvelle recherche » : le mode de saisie (clavier ou voix)."
+      "comment" : "Nom du paramètre de l'action « Ouvrir une nouvelle recherche » : le mode de saisie (clavier ou voix).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Input"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Introducción"
+          }
+        }
+      }
     },
     "Une nouvelle question en un toucher. Ta dernière recherche s'affiche si tu l'actives dans les Réglages de Triva." : {
-      "comment" : "Description du widget « Recherche rapide » dans la galerie des widgets. Tutoiement. « Réglages de Triva » = les réglages de l'app Triva, pas l'app Réglages du système."
+      "comment" : "Description du widget « Recherche rapide » dans la galerie des widgets. Tutoiement. « Réglages de Triva » = les réglages de l'app Triva, pas l'app Réglages du système.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A new question with a single tap. Your last search appears if you enable it in Triva Settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una nueva pregunta con un solo toque. Tu última búsqueda aparecerá si la activas en los Ajustes de Triva."
+          }
+        }
+      }
     },
     "Voix" : {
-      "comment" : "Nom commun. Deux usages : mode de saisie d'une nouvelle question (on dicte à la voix) et titre de la section des Réglages sur la dictée de la question et la lecture à voix haute des réponses."
+      "comment" : "Nom commun. Deux usages : mode de saisie d'une nouvelle question (on dicte à la voix) et titre de la section des Réglages sur la dictée de la question et la lecture à voix haute des réponses.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voice"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voz"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

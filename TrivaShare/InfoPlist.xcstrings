@@ -5,6 +5,18 @@
       "comment" : "Nom de l'extension de partage, affiché dans la feuille de partage d'iOS (verbe + nom de l'app). « Triva » est le nom de l'app : ne pas le traduire.",
       "extractionState" : "manual",
       "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Search with Triva"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscar con Triva"
+          }
+        },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",

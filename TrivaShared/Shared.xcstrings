@@ -2,61 +2,327 @@
   "sourceLanguage" : "fr",
   "strings" : {
     "Ajouter à Triva" : {
-      "comment" : "Bouton de la feuille de partage : dépose la question ou le fichier dans Triva. Rien n'est envoyé ni recherché à ce moment-là, « Ajouter » et non « Envoyer »."
+      "comment" : "Bouton de la feuille de partage : dépose la question ou le fichier dans Triva. Rien n'est envoyé ni recherché à ce moment-là, « Ajouter » et non « Envoyer ».",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add to Triva"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Añadir a Triva"
+          }
+        }
+      }
     },
     "C'est prêt. Ouvre Triva : ta question t'attend dans la barre de saisie." : {
-      "comment" : "Confirmation de la feuille de partage : seule une question a été déposée dans Triva."
+      "comment" : "Confirmation de la feuille de partage : seule une question a été déposée dans Triva.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "It’s ready. Open Triva: your question is waiting for you in the input bar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya está listo. Abre Triva: tu pregunta te espera en la barra de entrada."
+          }
+        }
+      }
     },
     "C'est prêt. Ouvre Triva : ton fichier et ta question t'attendent dans la barre de saisie." : {
-      "comment" : "Confirmation de la feuille de partage : un fichier et une question ont été déposés dans Triva."
+      "comment" : "Confirmation de la feuille de partage : un fichier et une question ont été déposés dans Triva.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "It’s ready. Open Triva: your file and your question are waiting for you in the input bar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya está listo. Abre Triva: tu archivo y tu pregunta te esperan en la barra de entrada."
+          }
+        }
+      }
     },
     "C'est prêt. Ouvre Triva : ton fichier t'attend dans la barre de saisie." : {
-      "comment" : "Confirmation de la feuille de partage : seul un fichier a été déposé dans Triva."
+      "comment" : "Confirmation de la feuille de partage : seul un fichier a été déposé dans Triva.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "It’s ready. Open Triva: your file is waiting for you in the input bar."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya está listo. Abre Triva: tu archivo te está esperando en la barra de entrada."
+          }
+        }
+      }
     },
     "Ce fichier est trop volumineux pour être joint." : {
-      "comment" : "Erreur de la feuille de partage : le fichier dépasse la taille maximale acceptée."
+      "comment" : "Erreur de la feuille de partage : le fichier dépasse la taille maximale acceptée.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This file is too large to be attached."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este archivo es demasiado grande para adjuntarlo."
+          }
+        }
+      }
     },
     "Conversation sans titre" : {
-      "comment" : "Titre de remplacement d'une conversation qui n'a pas de titre : dernière recherche du widget, résultat Spotlight."
+      "comment" : "Titre de remplacement d'une conversation qui n'a pas de titre : dernière recherche du widget, résultat Spotlight.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Untitled conversation"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conversación sin título"
+          }
+        }
+      }
     },
     "Document" : {
-      "comment" : "Nom de fichier par défaut d'un PDF ou d'un document Word partagé sans nom ; l'extension (« .pdf ») est ajoutée après."
+      "comment" : "Nom de fichier par défaut d'un PDF ou d'un document Word partagé sans nom ; l'extension (« .pdf ») est ajoutée après.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Document"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Documento"
+          }
+        }
+      }
     },
     "Image" : {
-      "comment" : "Nature d'un fichier image partagé, affichée avant sa taille (« Image · 2 Mo ») dans la feuille de partage, et nom de fichier par défaut d'une image partagée sans nom (l'extension, « .png », est ajoutée après). Nom commun."
+      "comment" : "Nature d'un fichier image partagé, affichée avant sa taille (« Image · 2 Mo ») dans la feuille de partage, et nom de fichier par défaut d'une image partagée sans nom (l'extension, « .png », est ajoutée après). Nom commun.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Image"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Imagen"
+          }
+        }
+      }
     },
     "La recherche n'a pas abouti" : {
-      "comment" : "Étape finale de l'activité en direct : une erreur a empêché d'obtenir une réponse."
+      "comment" : "Étape finale de l'activité en direct : une erreur a empêché d'obtenir une réponse.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "The search was unsuccessful"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La búsqueda no ha dado resultado"
+          }
+        }
+      }
     },
     "Lecture d'une source" : {
-      "comment" : "Étape de l'activité en direct : Triva lit une seule page web."
+      "comment" : "Étape de l'activité en direct : Triva lit une seule page web.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reading a source"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lectura de una fuente"
+          }
+        }
+      }
     },
     "Lecture de %lld sources" : {
-      "comment" : "Étape de l'activité en direct : Triva lit plusieurs pages web. %lld est le nombre de sources (au moins 2)."
+      "comment" : "Étape de l'activité en direct : Triva lit plusieurs pages web. %lld est le nombre de sources (au moins 2).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reading %lld sources"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lectura de %lld fuentes"
+          }
+        }
+      }
     },
     "Recherche des sources…" : {
-      "comment" : "Étape de l'activité en direct : Triva cherche des sources sur le web."
+      "comment" : "Étape de l'activité en direct : Triva cherche des sources sur le web.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Searching for sources…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscando fuentes…"
+          }
+        }
+      }
     },
     "Recherche interrompue" : {
-      "comment" : "Étape finale de l'activité en direct : la recherche s'est arrêtée avant la fin (annulée, ou l'app n'a plus la main)."
+      "comment" : "Étape finale de l'activité en direct : la recherche s'est arrêtée avant la fin (annulée, ou l'app n'a plus la main).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Search interrupted"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Búsqueda interrumpida"
+          }
+        }
+      }
     },
     "Rédaction…" : {
-      "comment" : "Étape de l'activité en direct : Triva rédige la réponse."
+      "comment" : "Étape de l'activité en direct : Triva rédige la réponse.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Drafting…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Redactando…"
+          }
+        }
+      }
     },
     "Réflexion…" : {
-      "comment" : "Étape affichée par l'activité en direct (écran verrouillé, Dynamic Island) pendant que l'IA analyse la question ou réfléchit avant d'écrire."
+      "comment" : "Étape affichée par l'activité en direct (écran verrouillé, Dynamic Island) pendant que l'IA analyse la question ou réfléchit avant d'écrire.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Thinking…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reflexión…"
+          }
+        }
+      }
     },
     "Réponse prête" : {
-      "comment" : "Étape finale de l'activité en direct : la réponse est terminée et peut être lue dans l'app."
+      "comment" : "Étape finale de l'activité en direct : la réponse est terminée et peut être lue dans l'app.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Answer ready"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Respuesta lista"
+          }
+        }
+      }
     },
     "Triva n'a pas pu lire ce contenu." : {
-      "comment" : "Erreur de la feuille de partage : le contenu partagé est illisible."
+      "comment" : "Erreur de la feuille de partage : le contenu partagé est illisible.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva was unable to read this content."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva no ha podido leer este contenido."
+          }
+        }
+      }
     },
     "Triva n'a pas pu recevoir ce contenu. Ouvre Triva une fois, puis réessaie." : {
-      "comment" : "Erreur de la feuille de partage : le contenu n'a pas pu être déposé dans Triva (le dossier partagé avec l'app est indisponible)."
+      "comment" : "Erreur de la feuille de partage : le contenu n'a pas pu être déposé dans Triva (le dossier partagé avec l'app est indisponible).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva was unable to receive this content. Open Triva once, then try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva no ha podido recibir este contenido. Abre Triva una vez y vuelve a intentarlo."
+          }
+        }
+      }
     },
     "Triva ne lit pas ce type de fichier." : {
-      "comment" : "Erreur de la feuille de partage : le fichier partagé n'est ni un PDF, ni un document Word, ni une image."
+      "comment" : "Erreur de la feuille de partage : le fichier partagé n'est ni un PDF, ni un document Word, ni une image.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva does not support this file type."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva no lee este tipo de archivo."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"
