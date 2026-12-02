@@ -221,6 +221,8 @@ struct EngineStatusView: View {
                     // démontage de `ChatView` et reçoit le texte de
                     // Découvrir > « Chercher dans Triva ».
                     .environment(session.draft)
+                    // Dictée de la session (chantier 2.7), pour la même raison.
+                    .environment(session.dictation)
                     // Position de lecture de la session (mission I1), pour la même raison.
                     .environment(session.transcriptScroll)
             }

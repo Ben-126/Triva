@@ -50,6 +50,8 @@ struct ChatView: View {
     /// aperçus n'en injectent pas, une lecture non optionnelle les ferait
     /// planter — repli sur `localDraft`.
     @Environment(SearchDraft.self) private var sessionDraft: SearchDraft?
+    /// Dictée de la session (chantier 2.7), lecture OPTIONNELLE comme le brouillon (aperçus sans injection).
+    @Environment(DictationController.self) private var dictation: DictationController?
     @State private var localDraft = ""
     // La `Task` de la génération n'est PAS ici : `ChatViewModel.startSend` la garde (voir « La
     // génération appartient au modèle »). Cette vue est démontée à chaque bascule de classe de taille
@@ -107,7 +109,7 @@ struct ChatView: View {
     }
 
     private var isSendDisabled: Bool {
-        draftText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || viewModel.isGenerating
+        draftText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || viewModel.isGenerating || dictation?.isActive == true
     }
 
     /// Suggestions de la DERNIÈRE réponse, une fois sa génération terminée
@@ -139,12 +141,14 @@ struct ChatView: View {
                 onAllow: {
                     // L'accord repart avec l'envoi interrompu (porté par le modèle) ; seul le brouillon,
                     // qui appartient à la session, est vidé ici.
-                    if case .send? = viewModel.allowPendingConsent() { clearDraft() }
+                    let ticket = dictation?.beginSend(in: viewModel)
+                    if case .send? = viewModel.allowPendingConsent() { clearDraft(); dictation?.endSend(ticket, in: viewModel) }
                 },
                 onCancel: { viewModel.declinePendingConsent() }
             )
         }
         .onChange(of: viewModel.userNewConversationCount) { honorPendingFocusRequest() }
+        .chatVoiceBehavior(viewModel: viewModel, dictation: dictation, draftText: draftText)
         // Demande de clavier faite AVANT que la vue existe (lancement à froid depuis un widget, arrivée d'une autre
         // destination, iPad, Mac, iPhone Duo) : personne n'observait le compteur, elle attend ici.
         .task { await honorFocusRequestPendingAtAppearance() }
@@ -471,7 +475,8 @@ struct ChatView: View {
             onSend: send,
             onStop: { viewModel.stop() },
             engineAccessory: engineAccessory,
-            showsKeyboardDismissButton: showsKeyboardDismissButton
+            showsKeyboardDismissButton: showsKeyboardDismissButton,
+            dictation: dictation
         )
     }
 
@@ -486,6 +491,8 @@ struct ChatView: View {
     // MARK: Actions
 
     private func send() {
+        // « Retour » pendant la dictée l'arrête sans envoyer : la question n'est jamais envoyée toute seule.
+        if dictation?.stopIfActive() == true { return }
         guard !isSendDisabled else { return }
         // Avant de vider le brouillon : si l'utilisateur annule la feuille, sa saisie reste.
         request(.send(query: draftText))
@@ -505,9 +512,11 @@ struct ChatView: View {
     private func request(_ action: PendingSendAction) {
         if case .send(let query) = action, query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return }
         if viewModel.requestConsent(resuming: action) { return }
+        let ticket = dictation?.beginSend(in: viewModel)
         if case .send = action { clearDraft() }
         // `Task.immediate` pour `.send` dans `startSend` (pourquoi : son commentaire).
         viewModel.start(action)
+        if case .send = action { dictation?.endSend(ticket, in: viewModel) }
     }
 
     private var pendingConsentBinding: Binding<PendingCloudConsent?> {

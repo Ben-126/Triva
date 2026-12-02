@@ -65,6 +65,10 @@ final class SearchSession {
     /// longtemps que la conversation, pas que la vue qui l'affiche.
     let draft: SearchDraft
 
+    /// Dictée de cette fenêtre (chantier 2.7) : écrit dans `draft`, n'envoie jamais. Détenue ici comme le brouillon, pour
+    /// survivre au remontage de `ChatView` (iPhone Duo). Rien ne s'ouvre avant le premier toucher du micro.
+    let dictation: DictationController
+
     /// Position de lecture du fil (mission I1) : détenue ici, comme le brouillon, pour survivre au
     /// remontage de `ChatView` quand l'iPhone Duo se plie ou se déplie. Voir `TranscriptScrollState`.
     let transcriptScroll = TranscriptScrollState()
@@ -146,7 +150,10 @@ final class SearchSession {
     ) {
         self.engine = engine
         self.stores = stores
-        self.draft = SearchDraft()
+        let draft = SearchDraft()
+        self.draft = draft
+        self.dictation = DictationController(draft: draft)
+        VoiceCoordinator.activate()
         self.searchKeyStore = searchKeyStore
         self.connectivity = connectivity
         self.hasMLXWeights = hasMLXWeights
@@ -166,6 +173,8 @@ final class SearchSession {
     isolated deinit {
         // Aussi les réponses laissées en arrière-plan : plus personne ne les attend.
         chatViewModel?.stopEverything()
+        // Le micro ne reste jamais ouvert pour une session qui n'existe plus.
+        dictation.tearDown()
         // Dernière fenêtre MLX fermée (ou moteur changé) : le pool libère le modèle (mission M3).
         stores.mlxProviderPool.unregister(mlxRequesterID)
     }

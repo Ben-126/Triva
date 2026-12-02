@@ -99,6 +99,9 @@ nonisolated enum TrivaShortcutCatalog {
         // Restés dans les vues.
         entry("discover.refresh", "Actualiser Découvrir", "r", .command,
               platforms: [.mac, .iPad, .iPhone], context: .discover, source: .view),
+        // Chantier 2.7 (Q5) : dicter la question. Mac et iPad (clavier matériel), déclaré dans la barre de saisie.
+        entry("composer.dictate", "Dicter la question", "d", [.command, .shift],
+              platforms: [.mac, .iPad], context: .composer, source: .view),
         entry("composer.stopGeneration", "Arrêter la génération", "escape", [],
               platforms: [.mac, .iPad, .iPhone], context: .composer, source: .view),
         entry("images.previous", "Image précédente", "leftArrow", [],

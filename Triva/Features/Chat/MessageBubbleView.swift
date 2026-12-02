@@ -256,14 +256,18 @@ private struct AnswerBubble: View {
                 AnswerSourcesSection(message: message, answer: answer)
             }
 
-            // Copier / Partager (mission C5) : texte marqué « généré par IA », réponse terminée seulement.
+            // Copier / Partager (mission C5) et Écouter (2.7) : texte marqué « généré par IA », réponse terminée seulement.
             let shareText = AnswerShareText.isOffered(state: answer.state, hasText: segments.tldr != nil || !segments.body.isEmpty)
                 ? AnswerShareText.text(tldr: segments.tldr, body: segments.body, sources: message.sources)
                 : nil
             if canToggleFavorite || shareText != nil {
                 HStack(spacing: 0) {
                     if let shareText {
-                        AnswerActionsRow(text: shareText)
+                        // Lecture à voix haute (chantier 2.7) : même règle d'affichage que Copier et Partager.
+                        AnswerActionsRow(
+                            text: shareText,
+                            speech: SpeakableAnswer(answerID: message.id, tldr: segments.tldr, body: segments.body)
+                        )
                     }
                     Spacer(minLength: 0)
                     if canToggleFavorite {

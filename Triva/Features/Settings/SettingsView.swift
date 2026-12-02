@@ -128,6 +128,10 @@ struct SettingsView: View {
                 storageSection
                 // Recherche de l'appareil, widget, activité en direct, Raccourcis (chantier 2.1).
                 SystemIntegrationsSection()
+                // Lecture à voix haute (chantier 2.7) : cachée tant que la dictée n'est pas proposée.
+                if VoiceSettingsPresentation.isVisible(voiceInputOffered: TrivaFeatureFlags.voiceInput) {
+                    VoiceSettingsSection()
+                }
                 // Synchronisation iCloud (chantier 2.3, K3) : cachée tant qu'il n'y a pas de conteneur CloudKit.
                 if CloudSyncSectionPresentation.isVisible(containerIdentifier: CloudSyncConfiguration.containerIdentifier) {
                     CloudSyncSection()

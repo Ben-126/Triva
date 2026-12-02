@@ -130,6 +130,7 @@ struct LocalDataEraser {
     private let systemIntegrations: (any SystemIntegrationsErasing)?
     private let exportWaiter: (any CloudExportWaiting)?
     private let exportTimeout: Duration
+    private let stopSpeech: @MainActor () -> Void
 
     /// - Parameters:
     ///   - storage: stockage à effacer d'un coup (`deleteAllData()` puis
@@ -138,6 +139,9 @@ struct LocalDataEraser {
     ///     génération en cours et attend sa fin.
     ///   - exportWaiter: confirmation de l'envoi des suppressions à iCloud (synchronisation allumée seulement).
     ///     `nil` avec la synchronisation allumée : l'effacement est déclaré incomplet, jamais « partout ».
+    ///   - stopSpeech: arrête la lecture à voix haute (chantier 2.7) : le texte lu fait partie de ce qui est
+    ///     effacé. Appelée en PREMIER, avant toute suppression, que l'effacement réussisse ou non. Par défaut, le
+    ///     centre de lecture de l'app ; les tests passent un espion.
     ///   - attachmentVaultRoot: dossier des copies temporaires de pièces jointes
     ///     (Coup d'œil, glisser-déposer), vidé en entier. `nil` : rien n'est
     ///     touché (tests : ne jamais effacer le vrai coffre de la machine).
@@ -154,7 +158,8 @@ struct LocalDataEraser {
         vaultPurgeCenter: NotificationCenter = .default,
         systemIntegrations: (any SystemIntegrationsErasing)? = nil,
         exportWaiter: (any CloudExportWaiting)? = CloudSyncEventMonitor.shared,
-        exportTimeout: Duration = CloudSyncConfiguration.exportTimeout
+        exportTimeout: Duration = CloudSyncConfiguration.exportTimeout,
+        stopSpeech: @escaping @MainActor () -> Void = { SpeechPlaybackCenter.shared.stop() }
     ) {
         self.chatHistory = chatHistory
         self.favorites = favorites
@@ -169,6 +174,7 @@ struct LocalDataEraser {
         self.systemIntegrations = systemIntegrations
         self.exportWaiter = exportWaiter
         self.exportTimeout = exportTimeout
+        self.stopSpeech = stopSpeech
     }
 
     /// « Tout effacer » efface-t-il PARTOUT (ici, iCloud, autres appareils) ? Vrai seulement quand la synchronisation
@@ -178,6 +184,8 @@ struct LocalDataEraser {
     /// Joue toutes les étapes puis lève `LocalDataEraseError.incomplete` si une
     /// suppression en base a échoué (jamais d'erreur avalée).
     func eraseAll() async throws(LocalDataEraseError) {
+        // La réponse lue à voix haute vient de l'historique qui va disparaître : on la coupe d'abord.
+        stopSpeech()
         await beforeErase?()
         await announceVaultPurge()
         var failed = await eraseDatabase()

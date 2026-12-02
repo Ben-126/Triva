@@ -1,0 +1,77 @@
+//
+//  VoiceSettingsSection.swift
+//  Triva
+//
+//  Chantier 2.7 (mission D) : section « Voix » des Réglages, juste après « Intégrations ». Un seul réglage :
+//  lire toute seule la réponse à une question DICTÉE (éteint par défaut, choix de Ben). Pas de choix de voix ni
+//  de débit : c'est le système qui décide (spec §4.4).
+//
+//  Composants système (`Form`, `Toggle`), pas de verre, comme le reste de l'écran. Le réglage est le même que
+//  `VoicePreferences` (même clé, même défaut) : `AutoReadPolicy` le lit par là.
+//
+//  Tous les textes sont « à valider par Ben ».
+//
+
+import SwiftUI
+
+nonisolated enum VoiceSettingsText {
+    static let header = "Voix"
+
+    static let autoReadTitle = "Lire les réponses aux questions dictées"
+    static let autoReadDetail = "La réponse n'est lue que si tu as dicté ta question, et jamais quand VoiceOver est actif."
+
+    /// Volontairement limité à la lecture : la phrase de la spec (§4.4) y ajoutait que « la dictée se fait sur ton
+    /// appareil », ce que l'essai en mode Avion (spec §7) n'a pas encore prouvé. À rétablir après cet essai.
+    static let footer = "La lecture se fait sur ton appareil, avec la voix choisie dans les réglages de ton appareil."
+
+    static let autoReadStorageKey = VoicePreferences.autoReadKey
+    static let autoReadDefault = VoicePreferences.autoReadDefault
+    static let autoReadIdentifier = "settings.voice.autoRead"
+}
+
+nonisolated enum VoiceSettingsPresentation {
+    /// Tant que la dictée n'est pas proposée (`TrivaFeatureFlags.voiceInput`, mission E), ce réglage ne ferait
+    /// rien : la section reste cachée plutôt que de montrer un interrupteur sans effet.
+    static func isVisible(voiceInputOffered: Bool) -> Bool {
+        voiceInputOffered
+    }
+}
+
+struct VoiceSettingsSection: View {
+    @AppStorage private var autoRead: Bool
+
+    /// - Parameter defaults: les réglages de l'app (`.standard`) ; une suite jetable dans les aperçus.
+    init(defaults: UserDefaults = .standard) {
+        _autoRead = AppStorage(
+            wrappedValue: VoiceSettingsText.autoReadDefault,
+            VoiceSettingsText.autoReadStorageKey,
+            store: defaults
+        )
+    }
+
+    var body: some View {
+        Section {
+            Toggle(isOn: $autoRead) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(VoiceSettingsText.autoReadTitle)
+                    Text(VoiceSettingsText.autoReadDetail)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .accessibilityIdentifier(VoiceSettingsText.autoReadIdentifier)
+        } header: {
+            Text(VoiceSettingsText.header)
+        } footer: {
+            Text(VoiceSettingsText.footer)
+        }
+    }
+}
+
+#Preview("Voix") {
+    Form {
+        VoiceSettingsSection(defaults: UserDefaults(suiteName: "TrivaPreviews") ?? .standard)
+    }
+    .formStyle(.grouped)
+}

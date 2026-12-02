@@ -89,11 +89,27 @@ struct ChatComposerView: View {
     /// et pas en `ToolbarItem(placement: .keyboard)` : sur iOS 27 le système pose cet élément en pastille
     /// flottante sur le bord du clavier, qui recouvrait le bouton d'envoi (constaté sur le Duo plié).
     var showsKeyboardDismissButton = false
+    /// Dictée (chantier 2.7) : `nil` dans les aperçus. Tant que `voiceEnabled` est faux, rien ne change à l'écran.
+    var dictation: DictationController?
+    var voiceEnabled = TrivaFeatureFlags.voiceInput
 
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     #if os(iOS)
     @Environment(\.verticalSizeClass) private var verticalSizeClass
     #endif
+
+    private var dictationState: DictationState { dictation?.state ?? .idle }
+    private var voiceIsAvailable: Bool { voiceEnabled && dictation != nil }
+
+    private var primaryAction: ComposerPrimaryAction {
+        ComposerPrimaryAction.resolve(
+            draftIsEmpty: draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+            isGenerating: isGenerating,
+            isDictating: dictationState.isActive,
+            voiceEnabled: voiceIsAvailable
+        )
+    }
 
     private var stacksField: Bool {
         #if os(iOS)
@@ -124,6 +140,14 @@ struct ChatComposerView: View {
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
             }
+
+            if voiceIsAvailable, DictationPresentation.statusContent(for: dictationState) != nil {
+                DictationStatusLine(state: dictationState)
+                    .frame(maxWidth: contentMaxWidth)
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 8)
+            }
         }
     }
 
@@ -144,7 +168,7 @@ struct ChatComposerView: View {
                     secondaryActions
                     Spacer(minLength: 0)
                     dismissKeyboardButton
-                    sendButton
+                    primaryButton
                 }
             }
         } else {
@@ -153,7 +177,7 @@ struct ChatComposerView: View {
                 secondaryActions
                 field
                 dismissKeyboardButton
-                sendButton
+                primaryButton
             }
         }
     }
@@ -202,7 +226,7 @@ struct ChatComposerView: View {
     private var field: some View {
         Group {
             if stacksField {
-                TextField("Pose ta question…", text: $draft, axis: .vertical)
+                TextField(placeholder, text: $draft, axis: .vertical)
                     .lineLimit(ChatComposerPresentation.accessibilityLineLimit)
                     .onChange(of: draft) { oldValue, newValue in
                         guard let submitted = ChatComposerPresentation.submittedText(old: oldValue, new: newValue) else { return }
@@ -215,7 +239,7 @@ struct ChatComposerView: View {
                         onSend()
                     }
             } else {
-                TextField("Pose ta question…", text: $draft)
+                TextField(placeholder, text: $draft)
             }
         }
         .textFieldStyle(.plain)
@@ -223,27 +247,74 @@ struct ChatComposerView: View {
         .acceptsComposerPaste(controller: attachmentController, isFieldFocused: { isDraftFocused.wrappedValue })
         .onSubmit(onSend)
         .accessibilityIdentifier("chat.input")
+        .overlay(alignment: .trailing) { listeningWaveform }
         .padding(.horizontal, 16)
         .padding(.vertical, 14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .glassEffect(.regular.interactive(), in: .rect(cornerRadius: 20))
     }
 
-    private var sendButton: some View {
-        Button {
-            // Affordance d'annulation : sans elle, une génération qui ne répond plus (ex.
-            // connexion BYOK qui pend) tourne jusqu'au timeout réseau par défaut.
-            if isGenerating { onStop() } else { onSend() }
+    private var placeholder: String {
+        voiceIsAvailable ? DictationPresentation.placeholder(for: dictationState) : DictationPresentation.idlePlaceholder
+    }
+
+    /// Vague animée pendant l'écoute (spec §4.1) : symbole seul, couleur d'accent pleine, sans halo. Sans mouvement quand
+    /// « Réduire les animations » est actif. Ignorée par VoiceOver : le bouton annonce déjà « J'écoute ».
+    @ViewBuilder
+    private var listeningWaveform: some View {
+        if voiceIsAvailable, DictationPresentation.showsWaveform(for: dictationState) {
+            Image(systemName: "waveform")
+                .foregroundStyle(.tint)
+                .symbolEffect(.variableColor.iterative, isActive: !reduceMotion)
+                .accessibilityHidden(true)
+                .allowsHitTesting(false)
+        }
+    }
+
+    /// Envoyer, Arrêter la génération, Dicter ou Arrêter la dictée (`ComposerPrimaryAction`).
+    private var primaryButton: some View {
+        let action = primaryAction
+        return Button {
+            perform(action)
         } label: {
-            Image(systemName: isGenerating ? "stop.fill" : "arrow.up")
+            Image(systemName: action.symbolName)
         }
         .buttonStyle(.glassProminent)
-        .disabled(isGenerating ? false : isSendDisabled)
-        .accessibilityLabel(isGenerating ? "Arrêter la génération" : "Envoyer")
-        .accessibilityIdentifier("chat.send")
+        .disabled(action == .send && isSendDisabled)
+        .accessibilityLabel(action.accessibilityLabel)
+        .accessibilityValue(voiceIsAvailable ? DictationPresentation.accessibilityValue(for: dictationState) : "")
+        .accessibilityIdentifier(action.accessibilityIdentifier)
         // Échap arrête la génération (clavier matériel, Mac et iPad) ; rien le reste du temps,
         // pour ne jamais envoyer par accident.
-        .keyboardShortcut(isGenerating ? KeyboardShortcut.cancelAction : nil)
+        .keyboardShortcut(action == .stop ? KeyboardShortcut.cancelAction : nil)
+        .background { dictationShortcut }
+    }
+
+    private func perform(_ action: ComposerPrimaryAction) {
+        switch action {
+        // Affordance d'annulation : sans elle, une génération qui ne répond plus (ex.
+        // connexion BYOK qui pend) tourne jusqu'au timeout réseau par défaut.
+        case .stop: onStop()
+        case .send: onSend()
+        case .dictate: dictation?.start()
+        case .stopDictation: dictation?.stop()
+        }
+    }
+
+    /// ⇧⌘D « Dicter la question » (Mac et iPad), même quand le bouton principal est « Envoyer » parce que le brouillon a du
+    /// texte. Bouton invisible, hors de l'arbre d'accessibilité : le vrai bouton garde ses libellés. Jamais sur « Envoyer ».
+    @ViewBuilder
+    private var dictationShortcut: some View {
+        if voiceIsAvailable, !isGenerating {
+            Button("Dicter la question") {
+                if dictationState.isActive { dictation?.stop() } else { dictation?.start() }
+            }
+            .keyboardShortcut("d", modifiers: [.command, .shift])
+            .frame(width: 0, height: 0)
+            .opacity(0)
+            .accessibilityHidden(true)
+            .allowsHitTesting(false)
+        }
     }
 }
 
