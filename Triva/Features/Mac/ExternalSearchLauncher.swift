@@ -65,9 +65,15 @@ final class ExternalSearchLauncher {
         return true
     }
 
-    /// Une fenêtre de recherche vide (menu du Dock, barre des menus).
-    func requestNewSearch() {
-        enqueue(TrivaWindowTarget.freshSearch())
+    /// Une fenêtre de recherche vide (menu du Dock, barre des menus, « Question à la voix »).
+    /// - Parameter startDictation: la fenêtre neuve démarre la dictée en s'ouvrant (Centre de contrôle, Siri,
+    ///   Raccourcis). Jamais envoyé : la dictée n'envoie rien.
+    func requestNewSearch(startDictation: Bool = false) {
+        let target = TrivaWindowTarget.freshSearch()
+        if startDictation, case .newSearch(let id) = target {
+            inbox.noteDictationRequested(id)
+        }
+        enqueue(target)
     }
 
     /// Une conversation de l'historique ; si une fenêtre l'affiche déjà, SwiftUI la ramène au premier plan.

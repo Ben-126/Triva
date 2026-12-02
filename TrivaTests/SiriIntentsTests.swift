@@ -112,10 +112,10 @@ struct SiriIntentsTests {
 
     // MARK: - Raccourcis proposés
 
-    @Test("Quatre raccourcis proposés (poser une question, nouvelle recherche, historique, conversation), sous la limite de 10 d'Apple")
+    @Test("Cinq raccourcis proposés (poser une question, nouvelle recherche, question à la voix, historique, conversation), sous la limite de 10 d'Apple")
     func shortcuts() {
         let shortcuts = TrivaShortcuts.appShortcuts
-        #expect(shortcuts.count == 4)
+        #expect(shortcuts.count == 5)
     }
 
     @Test("Textes de la spec : titres des intents")

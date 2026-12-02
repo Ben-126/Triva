@@ -32,6 +32,9 @@ final class ExternalQueryInbox {
     /// Conversations dont une route extérieure (widget, Spotlight, raccourci) a demandé l'ouverture, avec l'heure.
     @ObservationIgnored private var requestedConversations: [(id: UUID, at: Date)] = []
 
+    /// Fenêtres neuves dont l'ouverture a été demandée par « Question à la voix » (chantier 2.7), avec l'heure.
+    @ObservationIgnored private var requestedDictations: [(id: UUID, at: Date)] = []
+
     /// Durée pendant laquelle une demande d'ouverture reste valable : la fenêtre s'ouvre dans la seconde, une demande
     /// plus ancienne (fenêtre déjà ouverte, ramenée sans passer par ici) ne doit pas se confondre avec une restauration
     /// au relancement.
@@ -86,8 +89,27 @@ final class ExternalQueryInbox {
         return found
     }
 
+    /// « Question à la voix » : la fenêtre neuve de cette cible doit démarrer la dictée. Mémoire seulement.
+    func noteDictationRequested(_ id: UUID, at now: Date = Date()) {
+        requestedDictations.removeAll { $0.id == id }
+        requestedDictations.append((id, now))
+        if requestedDictations.count > capacity {
+            requestedDictations.removeFirst(requestedDictations.count - capacity)
+        }
+    }
+
+    /// `true` UNE seule fois si la dictée de cette fenêtre a été demandée il y a moins de `requestLifetime` : une fenêtre
+    /// restaurée au relancement n'a jamais de demande, le micro ne s'ouvre pas sans geste de l'utilisateur.
+    func takeDictationRequest(_ id: UUID, at now: Date = Date()) -> Bool {
+        let live = requestedDictations.filter { now.timeIntervalSince($0.at) <= Self.requestLifetime }
+        let found = live.contains { $0.id == id }
+        requestedDictations = live.filter { $0.id != id }
+        return found
+    }
+
     func discardAll() {
         entries.removeAll()
         requestedConversations.removeAll()
+        requestedDictations.removeAll()
     }
 }

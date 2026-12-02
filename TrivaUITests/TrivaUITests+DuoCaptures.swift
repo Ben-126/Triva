@@ -178,7 +178,7 @@ extension TrivaUITests {
         duoShot("recherche-reponse-sources")
         duoScrollDown()
         duoShot("recherche-reponse-sources-p2")
-        duoLog("réponse : sources=\(elements("source.link").count) envoi=\(send.label)")
+        duoLog("réponse : sources=\(elements("source.link").count) bouton principal=\(send.exists ? send.label : element("chat.dictate").label)")
 
         if duoTap(element("chat.favorite"), "étoile favori") {
             duoShot("recherche-reponse_favori-actif")

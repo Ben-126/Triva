@@ -10,22 +10,27 @@
 import AppIntents
 import Foundation
 
-/// Mode de saisie proposé par l'intent. `.keyboard` seul en 2.1 ; le cas `.voice` s'ajoutera avec le chantier 2.7.
+/// Mode de saisie proposé par l'intent : le clavier (2.1) ou la voix (2.7, « Question à la voix »).
 nonisolated enum ComposerEntryAppEnum: String, AppEnum {
     case keyboard
+    case voice
 
     static var typeDisplayRepresentation: TypeDisplayRepresentation {
         TypeDisplayRepresentation(name: "Mode de saisie")
     }
 
     static var caseDisplayRepresentations: [ComposerEntryAppEnum: DisplayRepresentation] {
-        [.keyboard: DisplayRepresentation(title: "Clavier")]
+        [
+            .keyboard: DisplayRepresentation(title: "Clavier"),
+            .voice: DisplayRepresentation(title: "Voix"),
+        ]
     }
 
     /// Le mode de saisie correspondant dans les routes.
     var kind: ComposerEntryKind {
         switch self {
         case .keyboard: .keyboard
+        case .voice: .voice
         }
     }
 }

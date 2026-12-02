@@ -8,7 +8,7 @@
 import Foundation
 
 nonisolated enum TrivaFeatureFlags {
-    /// Saisie vocale (chantier 2.7). Faux : la route `.newQuestion(.voice)` ouvre simplement le clavier.
-    /// Passer à `true` seulement quand le micro est branché.
-    static let voiceInput = false
+    /// Saisie vocale (chantier 2.7) : micro dans la barre de saisie, route `.newQuestion(.voice)` qui démarre la dictée,
+    /// section « Voix » des Réglages. Branchée (mission E). Faux : le micro est caché et `.voice` ouvre le clavier.
+    static let voiceInput = true
 }

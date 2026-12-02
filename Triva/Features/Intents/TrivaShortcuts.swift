@@ -28,6 +28,14 @@ nonisolated struct TrivaShortcuts: AppShortcutsProvider {
             systemImageName: "square.and.pencil"
         )
         AppShortcut(
+            intent: OpenComposerIntent(target: .voice),
+            phrases: [
+                "Question à la voix dans \(.applicationName)",
+            ],
+            shortTitle: "Question à la voix",
+            systemImageName: "mic"
+        )
+        AppShortcut(
             intent: SearchHistoryIntent(),
             phrases: [
                 "Cherche dans l'historique de \(.applicationName)",

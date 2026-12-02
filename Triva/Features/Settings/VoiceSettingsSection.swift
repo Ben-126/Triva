@@ -20,9 +20,9 @@ nonisolated enum VoiceSettingsText {
     static let autoReadTitle = "Lire les réponses aux questions dictées"
     static let autoReadDetail = "La réponse n'est lue que si tu as dicté ta question, et jamais quand VoiceOver est actif."
 
-    /// Volontairement limité à la lecture : la phrase de la spec (§4.4) y ajoutait que « la dictée se fait sur ton
-    /// appareil », ce que l'essai en mode Avion (spec §7) n'a pas encore prouvé. À rétablir après cet essai.
-    static let footer = "La lecture se fait sur ton appareil, avec la voix choisie dans les réglages de ton appareil."
+    /// La phrase sur la dictée ne dit PAS qu'elle se fait « sur ton appareil » : l'essai en mode Avion (spec §7) n'est
+    /// pas fait. À compléter après cet essai (spec §4.4 : « La dictée et la lecture se font sur ton appareil »).
+    static let footer = "La dictée écrit ta question dans la barre de saisie sans l'envoyer. La lecture se fait sur ton appareil, avec la voix choisie dans les réglages de ton appareil."
 
     static let autoReadStorageKey = VoicePreferences.autoReadKey
     static let autoReadDefault = VoicePreferences.autoReadDefault

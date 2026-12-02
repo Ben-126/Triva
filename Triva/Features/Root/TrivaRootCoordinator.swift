@@ -120,6 +120,10 @@ final class TrivaRootCoordinator {
     @ObservationIgnored let presentationDismissal = PresentationDismissal()
 
     /// Identité de CETTE fenêtre dans le registre des conversations affichées.
+    /// Démarre la dictée de la fenêtre quand une route du système la demande (« Question à la voix », chantier 2.7).
+    /// Les tests y mettent un faux : le vrai ouvrirait le micro.
+    @ObservationIgnored var dictationStarter: @MainActor (DictationController) -> Void = { $0.startFromSystem() }
+
     @ObservationIgnored let windowID = UUID()
     @ObservationIgnored let windowRegistry: WindowConversationRegistry
 

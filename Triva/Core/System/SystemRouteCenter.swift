@@ -164,9 +164,9 @@ final class SystemRouteCenter {
 
     private func forward(_ route: SystemRoute, to launcher: ExternalSearchLauncher) {
         switch route {
-        case .newQuestion:
+        case .newQuestion(let kind):
             guard !isRapidRepeat(route) else { return }
-            launcher.requestNewSearch()
+            launcher.requestNewSearch(startDictation: kind == .voice && TrivaFeatureFlags.voiceInput)
         case .draft(let text):
             // Origine `.draft` EXPLICITE : seul le panneau de la barre des menus a le droit de faire envoyer.
             launcher.requestSearch(question: text, origin: .draft)

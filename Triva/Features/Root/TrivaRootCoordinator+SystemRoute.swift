@@ -50,8 +50,8 @@ extension TrivaRootCoordinator {
     ) -> SystemRouteOutcome {
         let outcome: SystemRouteOutcome
         switch route {
-        case .newQuestion:
-            outcome = applyNewQuestion()
+        case .newQuestion(let kind):
+            outcome = applyNewQuestion(kind)
         case .draft(let text):
             outcome = applyDraft(text)
         case .conversation(let id):
@@ -99,12 +99,42 @@ extension TrivaRootCoordinator {
 
     // MARK: - Privé
 
-    private func applyNewQuestion() -> SystemRouteOutcome {
+    private func applyNewQuestion(_ kind: ComposerEntryKind) -> SystemRouteOutcome {
         selection = .search
         session.ensureChatViewModel()
         session.chatViewModel?.startNewConversationFromSystem()
         syncWindowTarget()
+        if launchDictationIfNeeded(for: kind) {
+            // « Je t'écoute… » : le clavier ne doit pas s'ouvrir par-dessus (la demande de clavier du chemin
+            // « nouvelle conversation » est marquée servie).
+            _ = session.chatViewModel?.consumePendingFocusRequest()
+        }
         return .newQuestion
+    }
+
+    /// Démarre la dictée de cette fenêtre si la route le demande (règle : `SystemVoiceLaunch`). Elle n'envoie jamais.
+    /// L'invite du micro s'affiche à ce moment-là si l'autorisation n'a jamais été donnée.
+    @discardableResult
+    private func launchDictationIfNeeded(for kind: ComposerEntryKind) -> Bool {
+        guard SystemVoiceLaunch.shouldStartDictation(
+            for: kind,
+            voiceEnabled: TrivaFeatureFlags.voiceInput,
+            setupReady: session.setupRequirement == nil
+        ) else { return false }
+        dictationStarter(session.dictation)
+        return true
+    }
+
+    /// Mac : une fenêtre neuve ouverte par « Question à la voix » démarre sa dictée (une seule fois, jamais à la
+    /// restauration d'un relancement : la demande est gardée en mémoire par `ExternalQueryInbox`, avec une durée de vie).
+    /// - Returns: `true` si la dictée a démarré.
+    @discardableResult
+    func startDictationIfRequested(from inbox: ExternalQueryInbox?) -> Bool {
+        guard let inbox,
+              case .newSearch(let id) = windowTarget,
+              inbox.takeDictationRequest(id) else { return false }
+        selection = .search
+        return launchDictationIfNeeded(for: .voice)
     }
 
     /// Le texte partagé s'AJOUTE au brouillon en cours (décision de Ben, QUESTIONS-BEN 54 : rien n'est perdu), comme un

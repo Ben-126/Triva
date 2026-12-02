@@ -253,7 +253,9 @@ final class TrivaUITests: XCTestCase {
         capture("03-2 Réponse terminée")
         scrollKeyboardAway()
         capture("03-2b Réponse lisible, clavier fermé")
-        XCTAssertEqual(send.label, "Envoyer", "La fin de réponse doit rendre le bouton d'envoi.")
+        // Chantier 2.7 : champ vide, le bouton principal est le micro (`chat.dictate`), plus « Envoyer ».
+        XCTAssertEqual(element("chat.dictate").label, "Dicter la question", "La fin de réponse doit rendre le bouton micro (champ vide).")
+        XCTAssertFalse(send.exists, "« Envoyer » ne doit pas exister quand le champ est vide.")
         XCTAssertFalse(element("chat.error").exists, "Bandeau d'erreur sur une réponse réussie.")
 
         let sources = elements("source.link")
@@ -435,12 +437,12 @@ final class TrivaUITests: XCTestCase {
 
         var lengths: [Int] = []
         let deadline = Date.now.addingTimeInterval(Timeout.answer)
-        while Set(lengths).count < 2, send.label == "Arrêter la génération", Date.now < deadline {
+        while Set(lengths).count < 2, isGenerating(send), Date.now < deadline {
             if answer.exists {
                 lengths.append(answer.label.count)
             }
         }
-        let isStillWriting = send.label == "Arrêter la génération"
+        let isStillWriting = isGenerating(send)
         if !isStillWriting, answer.exists {
             lengths.append(answer.label.count)
         }
@@ -456,9 +458,17 @@ final class TrivaUITests: XCTestCase {
         capture("03-6 Après Stop, en pleine écriture")
     }
 
+    /// Vrai tant que le bouton principal est « Arrêter la génération ». Chantier 2.7 : la génération finie, `chat.send`
+    /// n'existe plus (champ vide : micro `chat.dictate`) ; lire `label` d'un élément absent ferait échouer le test.
+    private func isGenerating(_ send: XCUIElement) -> Bool {
+        send.exists && send.label == "Arrêter la génération"
+    }
+
     private func stopGeneration(with send: XCUIElement) {
         send.tap()
-        XCTAssertTrue(waitUntil(send, "label == %@", "Envoyer", timeout: Timeout.stop), "Stop n'a pas rendu la main en \(Timeout.stop) s.")
+        // Chantier 2.7 : l'envoi a vidé le champ, le bouton principal redevient le micro (`chat.dictate`), pas « Envoyer ».
+        let dictate = element("chat.dictate")
+        XCTAssertTrue(waitUntil(dictate, "label == %@", "Dicter la question", timeout: Timeout.stop), "Stop n'a pas rendu la main en \(Timeout.stop) s.")
         XCTAssertFalse(element("chat.error").exists, "Un arrêt volontaire n'est pas une erreur : \(element("chat.error").label)")
     }
 

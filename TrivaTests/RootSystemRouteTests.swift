@@ -92,16 +92,26 @@ struct RootSystemRouteTests {
         #expect(chat.consumePendingFocusRequest() == true)
     }
 
-    @Test("Saisie vocale : ouvre le clavier tant que le drapeau est éteint")
-    func voiceOpensKeyboardWhileFlagOff() throws {
-        #expect(TrivaFeatureFlags.voiceInput == false)
+    @Test("Saisie vocale : la route repart à neuf (+1) ET démarre la dictée de la fenêtre, sans rien envoyer")
+    func voiceStartsDictation() throws {
+        #expect(TrivaFeatureFlags.voiceInput == true)
         let window = try readyWindow()
         window.session.ensureChatViewModel()
         let chat = try #require(window.session.chatViewModel)
         let before = chat.userNewConversationCount
+        // Démarreur factice : le vrai ouvrirait le micro (invite système interdite sous test).
+        var started = 0
+        let expected = window.session.dictation
+        window.dictationStarter = { controller in
+            #expect(controller === expected)
+            started += 1
+        }
 
         #expect(window.apply(.newQuestion(.voice)) == .newQuestion)
         #expect(chat.userNewConversationCount == before + 1)
+        #expect(started == 1)
+        #expect(chat.messages.isEmpty)
+        #expect(!chat.isGenerating)
     }
 
     // MARK: Brouillon

@@ -43,9 +43,17 @@ struct VoiceSettingsSectionTests {
         #expect(!VoiceSettingsText.footer.isEmpty)
     }
 
-    @Test("Le pied de section ne promet rien sur la dictée tant que l'essai en mode Avion n'est pas fait")
-    func footerMakesNoUnprovenClaim() {
-        #expect(!VoiceSettingsText.footer.localizedCaseInsensitiveContains("dictée"))
+    @Test("Le pied de section parle de la dictée SANS promettre « sur ton appareil » tant que l'essai en mode Avion n'est pas fait")
+    func footerMentionsDictationWithoutUnprovenClaim() {
+        let footer = VoiceSettingsText.footer
+        #expect(footer.localizedCaseInsensitiveContains("dictée"))
+        let sentences = footer.split(separator: ".").map(String.init)
+        let dictationSentences = sentences.filter { $0.localizedCaseInsensitiveContains("dictée") }
+        #expect(!dictationSentences.isEmpty)
+        for sentence in dictationSentences {
+            #expect(!sentence.localizedCaseInsensitiveContains("appareil"))
+            #expect(!sentence.localizedCaseInsensitiveContains("local"))
+        }
     }
 
     @Test("Aucun texte de la section ne mentionne l'IA à l'oral et aucun ne contient d'emoji")

@@ -488,6 +488,7 @@ private struct TrivaRootShell: View {
         }
         restoration.noteHeld(coordinator.windowTarget)
         coordinator.receiveExternalQuery(from: externalQueryInbox)
+        coordinator.startDictationIfRequested(from: externalQueryInbox)
         #if DEBUG
         Self.restorationLogger.debug("Première apparition : cible lue \(initial.map(Self.describe) ?? "aucune", privacy: .public), valeur de scène \(Self.describe(windowTarget.wrappedValue), privacy: .public), cible prise \(Self.describe(coordinator.windowTarget), privacy: .public)")
         #endif
