@@ -108,7 +108,7 @@ extension SearchOrchestrator {
     ///    déjà tentées, puis `pagesBackedBySources` : invariant des citations
     ///    garanti en un seul point, quelle que soit l'origine d'une page.
     ///
-    /// Tâche 2.4 : avec un enquêteur (Apple Intelligence, drapeau allumé, hors mode Rapide), il prend la
+    /// Tâche 2.4 : avec un enquêteur (Apple Intelligence, mode Fiable ; les autres modes seulement forcés en DEBUG ; jamais en Rapide), il prend la
     /// main juste après le tour seedé (`attemptAgenticResearch`, `SearchOrchestrator+Agentic.swift`) ; s'il
     /// échoue ou ne trouve rien, les étapes 2 à 4 reprennent sur ce MÊME tour seedé.
     private nonisolated func webResearch(

@@ -99,17 +99,30 @@ struct AgenticResearcherConfigurationTests {
         #expect(researcher.sampling == .greedy)
     }
 
-    // MARK: - Drapeau
+    // MARK: - Règle par mode (décision M5 de Ben, 02/12)
 
-    @Test("Drapeau : éteint par défaut, allumé seulement par la clé de débogage")
-    func flagDefaultsOff() throws {
+    @Test("Règle par mode : Fiable allumé sans rien régler, Rapide et Approfondie éteints", arguments: ResponseMode.allCases)
+    func ruleByModeWithoutDebugArgument(mode: ResponseMode) throws {
         let defaults = try #require(TestDefaults.suite(named: "test.agentic.\(UUID().uuidString)"))
-        #expect(!AgenticResearchSetting.isEnabled(in: defaults))
-        #expect(!AgenticResearchSetting.isEnabled)
-        defaults.set(true, forKey: AgenticResearchSetting.defaultsKey)
-        #expect(AgenticResearchSetting.isEnabled(in: defaults))
+        #expect(AgenticResearchSetting.isEnabled(for: mode, in: defaults) == (mode == .reliable))
         #expect(AgenticResearchSetting.defaultsKey == "research.agentic")
     }
+
+    #if DEBUG
+    @Test("Argument DEBUG -research.agentic : force aussi Rapide et Approfondie", arguments: ResponseMode.allCases)
+    func debugArgumentForcesEveryMode(mode: ResponseMode) throws {
+        let defaults = try #require(TestDefaults.suite(named: "test.agentic.\(UUID().uuidString)"))
+        defaults.set(true, forKey: AgenticResearchSetting.defaultsKey)
+        #expect(AgenticResearchSetting.isEnabled(for: mode, in: defaults))
+    }
+    #else
+    @Test("Release : l'argument de débogage est sans effet, seul Fiable est allumé", arguments: ResponseMode.allCases)
+    func releaseIgnoresDebugArgument(mode: ResponseMode) throws {
+        let defaults = try #require(TestDefaults.suite(named: "test.agentic.\(UUID().uuidString)"))
+        defaults.set(true, forKey: AgenticResearchSetting.defaultsKey)
+        #expect(AgenticResearchSetting.isEnabled(for: mode, in: defaults) == (mode == .reliable))
+    }
+    #endif
 
     // MARK: - Session
 
@@ -119,18 +132,20 @@ struct AgenticResearcherConfigurationTests {
         #expect(SearchSession.usesAgenticResearch(engine: engine, isEnabled: true) == (engine == .appleIntelligence))
     }
 
-    @Test("Session : MLX et clés cloud jamais d'enquêteur ; Apple Intelligence seulement drapeau allumé, sur l'appareil")
+    @Test("Session : MLX et clés cloud jamais d'enquêteur ; Apple Intelligence seulement en Fiable, sur l'appareil")
     func sessionBuildsResearcherOnlyForAppleIntelligence() throws {
         let stores = try Self.makeStores()
         let coordinator = AppleIntelligenceModelCoordinator(
             probe: FixedPrivateCloudProbe(status: .unavailable),
             preferenceStore: AppleIntelligenceModelPreference(userDefaults: try #require(TestDefaults.suite(named: "test.agentic.model.\(UUID().uuidString)")))
         )
-        #expect(SearchSession(engine: .mlxLocal, stores: stores, appleModel: coordinator).agenticResearcherForSending(isEnabled: true) == nil)
-        #expect(SearchSession(engine: .cloudBYOK, stores: stores, appleModel: coordinator).agenticResearcherForSending(isEnabled: true) == nil)
+        let defaults = try #require(TestDefaults.suite(named: "test.agentic.session.\(UUID().uuidString)"))
+        #expect(SearchSession(engine: .mlxLocal, stores: stores, appleModel: coordinator).agenticResearcherForSending(mode: .reliable, defaults: defaults) == nil)
+        #expect(SearchSession(engine: .cloudBYOK, stores: stores, appleModel: coordinator).agenticResearcherForSending(mode: .reliable, defaults: defaults) == nil)
         let apple = SearchSession(engine: .appleIntelligence, stores: stores, appleModel: coordinator)
-        #expect(apple.agenticResearcherForSending(isEnabled: false) == nil)
-        let researcher = try #require(apple.agenticResearcherForSending(isEnabled: true) as? AppleAgenticResearcher)
+        #expect(apple.agenticResearcherForSending(mode: .quick, defaults: defaults) == nil)
+        #expect(apple.agenticResearcherForSending(mode: .deep, defaults: defaults) == nil)
+        let researcher = try #require(apple.agenticResearcherForSending(mode: .reliable, defaults: defaults) as? AppleAgenticResearcher)
         #expect(researcher.model is SystemLanguageModel)
         #expect(researcher.onPrivateCloudFailure == nil)
     }

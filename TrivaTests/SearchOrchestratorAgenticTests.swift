@@ -163,7 +163,7 @@ struct SearchOrchestratorAgenticTests {
         #expect(result.artifacts.researchPath == .classic)
     }
 
-    @Test("Sans enquêteur (MLX, clés cloud, drapeau éteint) : chemin .classic, comportement d'avant")
+    @Test("Sans enquêteur (MLX, clés cloud, modes éteints) : chemin .classic, comportement d'avant")
     func nilResearcherKeepsClassicPath() async throws {
         let client = routedClient()
         let provider = PipelineMockAIGenerating()

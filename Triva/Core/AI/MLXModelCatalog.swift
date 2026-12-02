@@ -39,14 +39,16 @@ enum MLXModelCatalogError: Error, Sendable, Equatable {
 }
 
 /// Charge le catalogue statique de modèles MLX depuis `Resources/mlx-models.json`,
-/// trié par capacité croissante.
+/// trié par capacité croissante, avec les textes affichés dans la langue de l'app
+/// (`MLXModelCatalogText`).
 enum MLXModelCatalog {
     static func load(bundle: Bundle = .main, resourceName: String = "mlx-models") throws -> [MLXModelCatalogEntry] {
         guard let fileURL = bundle.url(forResource: resourceName, withExtension: "json") else {
             throw MLXModelCatalogError.resourceMissing
         }
 
-        return try parse(Data(contentsOf: fileURL))
+        // Les textes du JSON sont remplacés par leur version traduisible (voir `MLXModelCatalogText`).
+        return try parse(Data(contentsOf: fileURL)).map(MLXModelCatalogText.localized)
     }
 
     /// Logique de décodage/tri pure, isolée du chargement depuis un bundle pour

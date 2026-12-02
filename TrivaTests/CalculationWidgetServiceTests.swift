@@ -46,15 +46,18 @@ private func digitsOnly(_ text: String) -> String {
 @MainActor
 @Suite("CalculationResultFormatter")
 struct CalculationResultFormatterTests {
+    /// Langue explicite (§3.2 du chantier 2.6) : ces tests ne dépendent plus de la langue du Mac.
+    private let french = Locale(identifier: "fr_FR")
+
     /// LE test de la mission : le bruit binaire ne doit jamais atteindre
     /// l'écran. `4.35 * 100` vaut `434.99999999999994` en `Double`.
     @Test("Le bruit binaire disparaît")
     func removesBinaryNoise() throws {
-        #expect(CalculationResultFormatter.format(434.99999999999994) == "435")
-        #expect(CalculationResultFormatter.format(36.000000000000004) == "36")
-        #expect(CalculationResultFormatter.format(0.30000000000000004) == "0,3")
-        #expect(CalculationResultFormatter.format(3.3000000000000003) == "3,3")
-        #expect(CalculationResultFormatter.format(0.09999999999999998) == "0,1")
+        #expect(CalculationResultFormatter.format(434.99999999999994, locale: french) == "435")
+        #expect(CalculationResultFormatter.format(36.000000000000004, locale: french) == "36")
+        #expect(CalculationResultFormatter.format(0.30000000000000004, locale: french) == "0,3")
+        #expect(CalculationResultFormatter.format(3.3000000000000003, locale: french) == "3,3")
+        #expect(CalculationResultFormatter.format(0.09999999999999998, locale: french) == "0,1")
     }
 
     /// Le trajet complet demandé par le plan : expression -> valeur -> texte.
@@ -72,7 +75,7 @@ struct CalculationResultFormatterTests {
     )
     func formatsEvaluatedExpressions(expression: String, expected: String) throws {
         let value = try CalculationExpressionEvaluator.evaluate(expression)
-        let formatted = try #require(CalculationResultFormatter.format(value))
+        let formatted = try #require(CalculationResultFormatter.format(value, locale: french))
         // On compare la projection en chiffres et le séparateur décimal, pas
         // l'espace de milliers (voir `digitsOnly`).
         #expect(digitsOnly(formatted) == digitsOnly(expected))
@@ -82,7 +85,7 @@ struct CalculationResultFormatterTests {
 
     @Test("Le séparateur décimal est la virgule, jamais le point")
     func usesFrenchDecimalSeparator() {
-        let formatted = CalculationResultFormatter.format(2.5)
+        let formatted = CalculationResultFormatter.format(2.5, locale: french)
         #expect(formatted == "2,5")
         #expect(formatted?.contains(".") == false)
     }
@@ -92,7 +95,7 @@ struct CalculationResultFormatterTests {
     /// séparateurs, pas lesquels.
     @Test("Les milliers sont groupés")
     func groupsThousands() throws {
-        let formatted = try #require(CalculationResultFormatter.format(1_234_567))
+        let formatted = try #require(CalculationResultFormatter.format(1_234_567, locale: french))
         #expect(digitsOnly(formatted) == "1234567")
         #expect(formatted.count == 9)  // 7 chiffres + 2 séparateurs
         #expect(!formatted.contains(","))
@@ -100,8 +103,8 @@ struct CalculationResultFormatterTests {
 
     @Test("Zéro et zéro négatif s'affichent tous les deux « 0 »")
     func zeroIsNeverSigned() {
-        #expect(CalculationResultFormatter.format(0) == "0")
-        #expect(CalculationResultFormatter.format(-0.0) == "0")
+        #expect(CalculationResultFormatter.format(0, locale: french) == "0")
+        #expect(CalculationResultFormatter.format(-0.0, locale: french) == "0")
     }
 
     /// Au-delà de 1e15, les chiffres d'un `Double` deviennent du bruit et une
@@ -117,27 +120,27 @@ struct CalculationResultFormatterTests {
         ]
     )
     func switchesToScientificNotation(value: Double, expected: String) {
-        #expect(CalculationResultFormatter.format(value) == expected)
+        #expect(CalculationResultFormatter.format(value, locale: french) == expected)
     }
 
     @Test("Juste sous le seuil, on reste en décimal")
     func staysDecimalJustBelowTheThreshold() throws {
-        let formatted = try #require(CalculationResultFormatter.format(999_999_999_999_999))
+        let formatted = try #require(CalculationResultFormatter.format(999_999_999_999_999, locale: french))
         #expect(digitsOnly(formatted) == "999999999999999")
         #expect(!formatted.contains("e"))
     }
 
     @Test("Une valeur non finie ne se formate pas")
     func rejectsNonFiniteValues() {
-        #expect(CalculationResultFormatter.format(.nan) == nil)
-        #expect(CalculationResultFormatter.format(.infinity) == nil)
-        #expect(CalculationResultFormatter.format(-.infinity) == nil)
+        #expect(CalculationResultFormatter.format(.nan, locale: french) == nil)
+        #expect(CalculationResultFormatter.format(.infinity, locale: french) == nil)
+        #expect(CalculationResultFormatter.format(-.infinity, locale: french) == nil)
     }
 
     @Test("Au plus 10 décimales")
     func capsFractionDigits() throws {
         let value = try CalculationExpressionEvaluator.evaluate("1 / 3")
-        #expect(CalculationResultFormatter.format(value) == "0,3333333333")
+        #expect(CalculationResultFormatter.format(value, locale: french) == "0,3333333333")
     }
 }
 

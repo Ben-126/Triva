@@ -142,22 +142,24 @@ struct AnswerExcerptTests {
 
 @Suite("RelativeDateLabel")
 struct RelativeDateLabelTests {
+    /// Langue explicite (§3.2 du chantier 2.6) : ces tests ne dépendent plus de la langue du Mac.
+    private let french = Locale(identifier: "fr_FR")
 
     @Test("Il y a 2 heures")
     func twoHoursAgo() {
-        let text = RelativeDateLabel.text(for: referenceNow.addingTimeInterval(-2 * 3600), relativeTo: referenceNow, calendar: parisCalendar)
+        let text = RelativeDateLabel.text(for: referenceNow.addingTimeInterval(-2 * 3600), relativeTo: referenceNow, calendar: parisCalendar, locale: french)
         #expect(text == "Il y a 2 heures")
     }
 
     @Test("Date future ramenée à « Maintenant »")
     func futureDateIsNow() {
-        let text = RelativeDateLabel.text(for: referenceNow.addingTimeInterval(7200), relativeTo: referenceNow, calendar: parisCalendar)
+        let text = RelativeDateLabel.text(for: referenceNow.addingTimeInterval(7200), relativeTo: referenceNow, calendar: parisCalendar, locale: french)
         #expect(text == "Maintenant")
     }
 
     @Test("Date longue : « 4 octobre 2026 »")
     func longDate() {
-        #expect(RelativeDateLabel.longDate(referenceNow, calendar: parisCalendar) == "4 octobre 2026")
+        #expect(RelativeDateLabel.longDate(referenceNow, calendar: parisCalendar, locale: french) == "4 octobre 2026")
     }
 
     @Test("La locale par défaut est celle de l'app (le français dans les tests)")

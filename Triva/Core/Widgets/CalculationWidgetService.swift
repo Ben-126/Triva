@@ -18,9 +18,8 @@ nonisolated enum CalculationResultFormatter {
     // « 36.5 » en anglais, avec le séparateur de milliers de la langue. Le paramètre `locale` de `format` permet
     // à un test de ne dépendre de rien.
     //
-    // ATTENTION : `CalculationWidgetPresentation` (la carte, `Features/Chat/Widgets`) garde des conventions
-    // françaises (point décimal remplacé par une virgule dans l'expression, espace fine U+202F des milliers).
-    // Elles doivent suivre la même locale (voir le rapport de la mission C7).
+    // `CalculationWidgetPresentation` (la carte, `Features/Chat/Widgets`) lit le séparateur décimal et celui des
+    // milliers dans la même `Locale` : les deux doivent rester d'accord (un test le vérifie).
 
     /// 10 décimales maximum : c'est ce seuil, et lui seul, qui fait
     /// disparaître le bruit (`36.000000000000004` arrondi à 10 décimales vaut

@@ -26,8 +26,15 @@ import SwiftUI
 /// l'air d'une ligne de code au milieu d'une interface française.
 /// `displayExpression` remplace donc chaque symbole par son équivalent
 /// typographique (`*` → `×`, `/` → `÷`, `-` → `−`, `sqrt` → `√`, point
-/// décimal → virgule, espace insécable avant `%`), et rien d'autre : ni
+/// décimal → séparateur décimal de la langue, espace insécable avant `%`), et rien d'autre : ni
 /// réévaluation, ni reformatage des nombres.
+///
+/// ## La langue de l'app (chantier 2.6)
+/// Le point décimal et le séparateur de milliers suivent la même `Locale` que `CalculationResultFormatter`
+/// (par défaut `.autoupdatingCurrent`, la langue de l'app) : « 1,5 × 4 » en français et en espagnol,
+/// « 1.5 × 4 » en anglais, toujours à l'unisson du résultat affiché dessous. La `locale` est un paramètre pour
+/// qu'un test n'en dépende pas. Les symboles (`× ÷ − √`), les mots lus par VoiceOver (qui passent par le
+/// catalogue de chaînes) et l'espace insécable avant `%` ne changent pas avec la langue.
 ///
 /// Écarté : re-tokeniser avec `CalculationExpressionEvaluator.tokenize` puis
 /// reformater chaque opérande avec `CalculationResultFormatter`. Ce formateur
@@ -41,11 +48,11 @@ import SwiftUI
 /// `CalculationWidgetService.makeResult`) : l'expression respecte donc la
 /// grammaire de l'évaluateur, et chaque remplacement est un synonyme strict.
 /// - La virgule est REFUSÉE par l'évaluateur (`allowedSymbols`) : tout point
-///   d'une expression valide est un séparateur décimal. Le remplacer par une
-///   virgule ne crée aucune ambiguïté à l'AFFICHAGE — celle qui justifie le
-///   refus ne concerne que l'ANALYSE d'une virgule écrite par un modèle — et
-///   aligne l'expression sur le résultat, déjà formaté en fr_FR (« 1,5 × 4 »
-///   au-dessus de « 6 », pas « 1.5 × 4 »).
+///   d'une expression valide est un séparateur décimal. Le remplacer par le
+///   séparateur de la langue ne crée aucune ambiguïté à l'AFFICHAGE — celle qui
+///   justifie le refus ne concerne que l'ANALYSE d'une virgule écrite par un
+///   modèle — et aligne l'expression sur le résultat, formaté dans la même
+///   langue (« 1,5 × 4 » au-dessus de « 6 » en français, « 1.5 × 4 » en anglais).
 /// - `**` passe AVANT `*`, sinon `2**10` deviendrait « 2××10 ».
 /// - Le moins devient le signe moins typographique U+2212, celui que la police
 ///   dessine à la largeur de `+` et `×`. Le signe d'un résultat NÉGATIF reste,
@@ -66,12 +73,18 @@ nonisolated enum CalculationWidgetPresentation {
     /// Signe moins typographique (U+2212), distinct du trait d'union-moins.
     static let minusSign = "\u{2212}"
 
-    /// Séparateur de milliers de `CalculationResultFormatter` en fr_FR :
-    /// l'espace fine INSÉCABLE (U+202F, mesuré : « 1 500 000 »).
-    static let groupingSeparator = "\u{202F}"
-
-    /// Même largeur que `groupingSeparator`, mais sécable : voir `displayResult`.
+    /// Même largeur que le séparateur de milliers français (espace fine INSÉCABLE U+202F, mesuré :
+    /// « 1 500 000 »), mais sécable : voir `displayResult`.
     static let breakableGroupingSeparator = "\u{2009}"
+
+    /// Séparateurs de milliers qui ne laissent aucun point de coupure : U+202F (français) et U+00A0 (d'autres
+    /// langues). Ceux de l'anglais (« , ») et de l'espagnol (« . ») n'en font pas partie : on ne les touche pas.
+    private static let nonBreakingGroupingSeparators: Set<String> = ["\u{202F}", "\u{00A0}"]
+
+    /// Le séparateur décimal de la langue (« . » si elle n'en déclare pas).
+    private static func decimalSeparator(for locale: Locale) -> String {
+        locale.decimalSeparator ?? "."
+    }
 
     /// Un `struct` nommé plutôt qu'un tuple, comme les `Replacement` de
     /// `CalculationExpressionEvaluator` : `$0.0` / `$0.1` se relisent mal.
@@ -95,7 +108,6 @@ nonisolated enum CalculationWidgetPresentation {
         Substitution(source: "-", target: minusSign),
         Substitution(source: "\u{2013}", target: minusSign),  // – → −
         Substitution(source: "\u{2014}", target: minusSign),  // — → −
-        Substitution(source: ".", target: ","),
     ]
 
     /// Mots lus par VoiceOver à la place de chaque symbole. Écrits en toutes
@@ -131,14 +143,16 @@ nonisolated enum CalculationWidgetPresentation {
 
     /// L'expression du modèle, typographiée (voir la documentation du type).
     /// « 15% * 240 » → « 15 % × 240 », « sqrt(16)+2**10 » → « √(16)+2^10 ».
-    static func displayExpression(_ expression: String) -> String {
+    static func displayExpression(_ expression: String, locale: Locale = .autoupdatingCurrent) -> String {
         let collapsed = expression
             .replacingOccurrences(of: #"\s+"#, with: " ", options: .regularExpression)
             .trimmingCharacters(in: .whitespacesAndNewlines)
         let substituted = typographicSubstitutions.reduce(collapsed) { text, substitution in
             text.replacingOccurrences(of: substitution.source, with: substitution.target)
         }
-        return substituted
+        // Le point décimal en dernier : aucun autre remplacement ne produit ni ne consomme de point.
+        let localized = substituted.replacingOccurrences(of: ".", with: decimalSeparator(for: locale))
+        return localized
             // `sqrt` quelle que soit la casse : l'évaluateur passe tout en
             // minuscules, `SQRT(16)` est donc une expression valide.
             .replacingOccurrences(of: "sqrt", with: "\u{221A}", options: .caseInsensitive)
@@ -150,8 +164,8 @@ nonisolated enum CalculationWidgetPresentation {
             .replacingOccurrences(of: #"\s*%"#, with: percentSeparator + "%", options: .regularExpression)
     }
 
-    /// Le résultat tel que `CalculationResultFormatter` l'a écrit, à un
-    /// caractère près : son séparateur de milliers insécable devient une
+    /// Le résultat tel que `CalculationResultFormatter` l'a écrit (dans la même `locale`), à un
+    /// caractère près : son séparateur de milliers insécable (U+202F en français) devient une
     /// espace fine sécable de même largeur.
     ///
     /// Sans cela, un résultat à 15 chiffres (« 123 456 789 012 345 ») ne
@@ -162,8 +176,11 @@ nonisolated enum CalculationWidgetPresentation {
     /// résultat faux, et une police réduite annule Dynamic Type. Aucun effet
     /// visible quand le nombre tient sur une ligne, c'est-à-dire presque
     /// toujours. VoiceOver, lui, reçoit la valeur intacte (`accessibilityLabel`).
-    static func displayResult(_ formattedResult: String) -> String {
-        formattedResult.replacingOccurrences(of: groupingSeparator, with: breakableGroupingSeparator)
+    static func displayResult(_ formattedResult: String, locale: Locale = .autoupdatingCurrent) -> String {
+        guard let grouping = locale.groupingSeparator, nonBreakingGroupingSeparators.contains(grouping) else {
+            return formattedResult
+        }
+        return formattedResult.replacingOccurrences(of: grouping, with: breakableGroupingSeparator)
     }
 
     // MARK: VoiceOver
@@ -181,15 +198,20 @@ nonisolated enum CalculationWidgetPresentation {
     /// 4. les blancs multiples créés par les mots sont ramenés à une espace.
     ///    L'espace fine insécable U+202F n'y est PAS comptée : c'est le
     ///    séparateur de milliers d'un résultat (« 1 500 000 »), la remplacer
-    ///    par une espace ordinaire ferait entendre trois nombres.
-    static func spokenText(_ text: String) -> String {
+    ///    par une espace ordinaire ferait entendre trois nombres. (Une langue
+    ///    dont le séparateur de milliers serait l'espace insécable U+00A0 ne
+    ///    serait pas protégée ici : le français, l'anglais et l'espagnol n'en
+    ///    ont pas.)
+    static func spokenText(_ text: String, locale: Locale = .autoupdatingCurrent) -> String {
+        // Le séparateur décimal de la langue (« , » ou « . ») entre dans deux motifs : il est échappé pour le motif.
+        let decimal = NSRegularExpression.escapedPattern(for: decimalSeparator(for: locale))
         let withRoots = text.replacingOccurrences(
-            of: #"\x{221A}\(([0-9]+(?:,[0-9]+)?)\)(?!\s*[%^])"#,
+            of: #"\x{221A}\(([0-9]+(?:"# + decimal + #"[0-9]+)?)\)(?!\s*[%^])"#,
             with: "\(rootWord) $1",
             options: .regularExpression
         )
         let withExponents = withRoots.replacingOccurrences(
-            of: #"(?<=[0-9,])[eE]\+?(?=[\x{2212}\-]?[0-9])"#,
+            of: #"(?<=[0-9"# + decimal + #"])[eE]\+?(?=[\x{2212}\-]?[0-9])"#,
             with: spaced(String(localized: "fois 10 puissance", comment: "Mots lus par VoiceOver pour l'exposant d'une notation scientifique : « 1,5e3 » se lit « 1,5 fois 10 puissance 3 ».")),
             options: .regularExpression
         )
@@ -202,21 +224,21 @@ nonisolated enum CalculationWidgetPresentation {
     }
 
     /// « 15 pour cent fois 240 ».
-    static func spokenExpression(_ expression: String) -> String {
-        spokenText(displayExpression(expression))
+    static func spokenExpression(_ expression: String, locale: Locale = .autoupdatingCurrent) -> String {
+        spokenText(displayExpression(expression, locale: locale), locale: locale)
     }
 
     /// « moins 1,5 », « 1,152921505 fois 10 puissance 18 ».
-    static func spokenResult(_ formattedResult: String) -> String {
-        spokenText(formattedResult)
+    static func spokenResult(_ formattedResult: String, locale: Locale = .autoupdatingCurrent) -> String {
+        spokenText(formattedResult, locale: locale)
     }
 
     /// Libellé unique de la carte pour VoiceOver : la même information que
     /// l'écran, dans le même ordre. « Calcul. » en tête annonce de quoi il
     /// s'agit, comme « Météo à Paris. » sur la carte météo.
-    static func accessibilityLabel(expression: String, formattedResult: String) -> String {
-        let spokenCalculation = Self.spokenExpression(expression)
-        let spokenValue = Self.spokenResult(formattedResult)
+    static func accessibilityLabel(expression: String, formattedResult: String, locale: Locale = .autoupdatingCurrent) -> String {
+        let spokenCalculation = Self.spokenExpression(expression, locale: locale)
+        let spokenValue = Self.spokenResult(formattedResult, locale: locale)
         guard !spokenCalculation.isEmpty else { return String(localized: "Calcul. Résultat \(spokenValue).", comment: "Libellé VoiceOver de la carte calculatrice quand l'expression est vide ; %@ = résultat lu en toutes lettres.") }
         return String(localized: "Calcul. \(spokenCalculation) égale \(spokenValue).", comment: "Libellé VoiceOver de la carte calculatrice ; %1$@ = expression lue en toutes lettres, %2$@ = résultat lu en toutes lettres. « égale » = est égal à.")
     }

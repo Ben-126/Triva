@@ -176,7 +176,7 @@ nonisolated struct SearchOrchestrator: Sendable {
     ///     (défaut) : SearXNG seul, comportement d'avant la chaîne.
     ///   - isOffline: `false` (défaut) = comportement d'avant la tâche 1.16. `true` : l'appareil est hors
     ///     connexion, le pipeline répond sans recherche web ni météo (voir `SearchOrchestrator+Offline.swift`).
-    ///   - agenticResearcher: enquêteur de la tâche 2.4 (Apple Intelligence, drapeau `AgenticResearchSetting`),
+    ///   - agenticResearcher: enquêteur de la tâche 2.4 (Apple Intelligence, règle par mode `AgenticResearchSetting` : Fiable),
     ///     consulté après le tour seedé hors mode Rapide. `nil` (défaut) : comportement d'avant la tâche 2.4.
     ///
     /// Budget des fichiers joints : `min(UploadsSearchResultBuilder.defaultMaxTotalCharacters,

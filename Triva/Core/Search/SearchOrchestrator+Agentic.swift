@@ -10,7 +10,8 @@ import os
 
 /// Aiguillage de la recherche menée par l'IA (tâche 2.4, spec §2 et §2.6), appelé par `webResearch`
 /// juste après le tour seedé :
-/// - pas d'enquêteur (`agenticResearcher == nil`, cas de MLX, des clés cloud et du drapeau éteint) ou budget
+/// - pas d'enquêteur (`agenticResearcher == nil`, cas de MLX, des clés cloud et des modes où la règle de
+///   `AgenticResearchSetting` est éteinte : Rapide et Approfondie) ou budget
 ///   nul (mode Rapide) : `.notAttempted`, la boucle actuelle tourne exactement comme avant ;
 /// - enquête aboutie avec des trouvailles : sources et pages assemblées par `AgenticSourceSelection`, SANS
 ///   `preRead` ni planner (l'enquêteur a choisi), rédacteur inchangé ;

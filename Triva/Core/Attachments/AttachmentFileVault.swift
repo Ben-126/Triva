@@ -260,7 +260,10 @@ nonisolated struct AttachmentFileVault: Sendable {
     /// Nom de fichier sûr : jamais vide, jamais un chemin.
     private static func safeName(_ name: String) -> String {
         let last = (name as NSString).lastPathComponent
-        return last.isEmpty || last == "." || last == ".." ? "Document" : last
+        guard !last.isEmpty, last != ".", last != ".." else {
+            return String(localized: "Document", comment: "Nom de fichier par défaut d'un document joint dont le nom est vide ou inutilisable (copie dans le coffre des pièces jointes) ; l'extension éventuelle n'est pas ajoutée ici.")
+        }
+        return last
     }
 
     // MARK: - Purge au lancement

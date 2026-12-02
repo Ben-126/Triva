@@ -242,15 +242,20 @@ final class SearchSession {
                 return self.resolveWebSearchChain(failoverManager: failoverManager)
             },
             resolveOfflinePlan: { [weak self] in self?.resolveOfflinePlan() },
-            // Tâche 2.4 : `nil` sauf Apple Intelligence avec le drapeau `AgenticResearchSetting` allumé.
-            resolveAgenticResearcher: { [weak self] in self?.agenticResearcherForSending() },
+            // Tâche 2.4 : `nil` sauf Apple Intelligence dans un mode où `AgenticResearchSetting` l'allume (Fiable).
+            // Le mode est relu ici comme par `readResponseMode` ; un mode différent à l'envoi (relance en Rapide)
+            // reste couvert : le budget de l'orchestrateur est nul en Rapide.
+            resolveAgenticResearcher: { [weak self] in
+                guard let self else { return nil }
+                return self.agenticResearcherForSending(mode: self.responseModeForSending)
+            },
             // Session disparue : l'envoi a déjà échoué sur `resolveProvider`,
             // ce repli (le budget le plus serré) n'est jamais utilisé.
             resolvePipelineConfiguration: { [weak self] in
                 self?.pipelineConfigurationForSending() ?? .appleIntelligence
             },
             // Mode imposé à cette session (Raccourcis), sinon le mode mémorisé, relu à chaque envoi.
-            readResponseMode: { [weak self] in self?.responseModeOverride ?? ChatViewModel.persistedResponseMode() },
+            readResponseMode: { [weak self] in self?.responseModeForSending ?? ChatViewModel.persistedResponseMode() },
             historyStore: stores.chatHistory,
             favoritesStore: stores.favorites,
             // Une session sans fenêtre (Siri) ne génère pas de pistes : personne ne les lirait.
