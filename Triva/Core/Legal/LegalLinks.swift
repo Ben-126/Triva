@@ -55,7 +55,7 @@ nonisolated enum LegalLinks {
                 case .privacy: "es/privacidad.html"
                 case .terms: "es/terminos.html"
                 case .legalNotice: "es/aviso-legal.html"
-                case .support: "es/asistencia.html"
+                case .support: "es/soporte.html"
                 case .licenses: "es/licencias.html"
                 }
             }

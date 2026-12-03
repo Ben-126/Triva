@@ -82,7 +82,7 @@ struct LegalLinksLocaleTests {
             .privacy: "es/privacidad.html",
             .terms: "es/terminos.html",
             .legalNotice: "es/aviso-legal.html",
-            .support: "es/asistencia.html",
+            .support: "es/soporte.html",
             .licenses: "es/licencias.html",
         ]
         for (page, file) in expected {
@@ -121,7 +121,7 @@ struct LegalLinksLocaleTests {
     func reportFallbackFollowsTheLanguage() {
         #expect(LegalLinks.reportDestination(supportEmail: "", base: base, language: .french).absoluteString == "https://exemple.test/Triva/assistance.html")
         #expect(LegalLinks.reportDestination(supportEmail: " ", base: base, language: .english).absoluteString == "https://exemple.test/Triva/en/support.html")
-        #expect(LegalLinks.reportDestination(supportEmail: "\n", base: base, language: .spanish).absoluteString == "https://exemple.test/Triva/es/asistencia.html")
+        #expect(LegalLinks.reportDestination(supportEmail: "\n", base: base, language: .spanish).absoluteString == "https://exemple.test/Triva/es/soporte.html")
     }
 
     @Test("Avec une adresse de support, le signalement reste un e-mail, quelle que soit la langue")
