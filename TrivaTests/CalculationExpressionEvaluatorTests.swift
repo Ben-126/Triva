@@ -234,10 +234,9 @@ struct CalculationEvaluatorRejectionTests {
     @Test(
         "La liste blanche arrête les caractères étrangers à l'arithmétique",
         arguments: [
-            ("1,5", Character(",")),
             ("$5", Character("$")),
             ("2;3", Character(";")),
-            ("1 + FUNCTION(1,2)", Character(",")),
+            ("1 + FUNCTION(1;2)", Character(";")),
             ("2 & 3", Character("&")),
             ("2 | 3", Character("|")),
             ("#", Character("#")),
@@ -425,6 +424,8 @@ struct CalculationEvaluatorStageTests {
         #expect(CalculationFunction(rawValue: "log") == nil)
     }
 
+    /// La virgule d'un nombre (« 1,5 ») est lue avant la liste blanche (chantier 2.6, `CalculationNumberSeparators`) ;
+    /// la liste blanche, elle, ne l'admet toujours pas comme symbole.
     @Test("La virgule n'est pas dans la liste blanche")
     func commaIsNotAllowed() {
         #expect(!CalculationExpressionEvaluator.isAllowed(","))

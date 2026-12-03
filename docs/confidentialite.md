@@ -124,7 +124,7 @@ Les liens s'ouvrent dans le **navigateur intégré** de Triva (Safari intégré 
 
 ### 3.6 Quand tu ouvres l'onglet Découvrir
 
-Triva télécharge les flux d'actualité de ces éditeurs : Numerama, Frandroid, The Conversation, ESPN, Variety, Deadline, The Hollywood Reporter, ARTnews. Ils reçoivent la demande du flux (et ton adresse IP). Les **images des articles** (sauf pour The Conversation) sont aussi téléchargées depuis les serveurs de ces éditeurs, ou ceux qui hébergent leurs images, qui reçoivent alors ton adresse IP.
+Triva télécharge les flux d'actualité de ces éditeurs : Numerama, Frandroid, The Conversation, ESPN, Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard. Ils reçoivent la demande du flux (et ton adresse IP). Les **images des articles** (sauf pour The Conversation) sont aussi téléchargées depuis les serveurs de ces éditeurs, ou ceux qui hébergent leurs images, qui reçoivent alors ton adresse IP.
 
 ### 3.7 Quand tu utilises Siri ou Raccourcis
 

@@ -39,10 +39,16 @@ nonisolated struct FeedSource: Sendable, Equatable, Identifiable {
     /// article, ni son titre, à un moteur d'IA : l'article reste lisible et ouvrable dans
     /// le navigateur. Les conditions sont lues dans `termsURL`.
     let allowsAIUse: Bool
+    /// Langue dans laquelle la source annonce écrire. Seulement quand un flux mêle d'autres
+    /// langues à la sienne (The Conversation España republie parfois un article resté en
+    /// anglais) : `FeedLanguageGuard` écarte alors les articles d'une autre langue. `nil` : aucun
+    /// filtre, c'est le cas de tous les autres flux.
+    let expectedLanguage: DiscoverLanguage?
 
     init(
         id: String, name: String, url: URL, termsURL: URL,
-        usesThumbnails: Bool = true, allowsAIUse: Bool = true
+        usesThumbnails: Bool = true, allowsAIUse: Bool = true,
+        expectedLanguage: DiscoverLanguage? = nil
     ) {
         self.id = id
         self.name = name
@@ -50,5 +56,6 @@ nonisolated struct FeedSource: Sendable, Equatable, Identifiable {
         self.termsURL = termsURL
         self.usesThumbnails = usesThumbnails
         self.allowsAIUse = allowsAIUse
+        self.expectedLanguage = expectedLanguage
     }
 }

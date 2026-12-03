@@ -75,10 +75,14 @@ nonisolated enum CalculationExpressionEvaluator {
     static let unaryMinusPrecedence = 3
 
     /// Symboles acceptés en plus des chiffres et lettres ASCII. La virgule en
-    /// est ABSENTE volontairement : elle est ambiguë (décimale en français
-    /// dans `1,5`, milliers en anglais dans `1,500`) et se tromper change le
-    /// résultat d'un facteur 1000. Un widget absent vaut mieux qu'un widget
-    /// faux ; le prompt exige donc le point décimal.
+    /// est ABSENTE volontairement : elle n'est jamais un opérateur ni un
+    /// symbole de la grammaire. Les virgules qui appartiennent à un nombre
+    /// (`1,5`, `1.234,5`) sont lues AVANT ce filtre par
+    /// `CalculationNumberSeparators` (chantier 2.6) et réécrites avec le point ;
+    /// celles qui sont ambiguës (`1,500` : décimale en français, milliers en
+    /// anglais, un facteur 1000 d'écart) sont refusées. Un widget absent vaut
+    /// mieux qu'un widget faux. Le prompt d'extraction exige, lui, toujours
+    /// le point décimal.
     static let allowedSymbols: Set<Character> = [".", "+", "-", "*", "/", "^", "(", ")", "%", " "]
 
     /// Point d'entrée unique. Les étapes restent visibles pour être testées
@@ -86,13 +90,15 @@ nonisolated enum CalculationExpressionEvaluator {
     static func evaluate(_ rawExpression: String) throws -> Double {
         let normalized = normalize(rawExpression)
         guard !normalized.isEmpty else { throw CalculationExpressionError.emptyExpression }
-        guard normalized.count <= maximumExpressionLength else {
-            throw CalculationExpressionError.expressionTooLong(length: normalized.count)
+        // Virgules et séparateurs de milliers des nombres : réécrits avant la liste blanche (voir `allowedSymbols`).
+        let canonical = try CalculationNumberSeparators.canonicalize(normalized)
+        guard canonical.count <= maximumExpressionLength else {
+            throw CalculationExpressionError.expressionTooLong(length: canonical.count)
         }
-        if let offending = normalized.first(where: { !isAllowed($0) }) {
+        if let offending = canonical.first(where: { !isAllowed($0) }) {
             throw CalculationExpressionError.invalidCharacter(offending)
         }
-        return try evaluateRPN(shuntingYard(tokenize(normalized)))
+        return try evaluateRPN(shuntingYard(tokenize(canonical)))
     }
 
     static func isAllowed(_ character: Character) -> Bool {

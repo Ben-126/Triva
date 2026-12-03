@@ -30,9 +30,9 @@ Triva affiche les flux d'actualité de ces éditeurs, en respectant leurs règle
 |---|---|
 | Numerama | [Mentions légales](https://www.numerama.com/mentions-legales/). Les articles de Numerama affichés dans Découvrir ne sont jamais envoyés à une IA par Triva. |
 | Frandroid | [Mentions légales](https://www.frandroid.com/mentions-legales) |
-| The Conversation | Articles sous licence [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) ([règles de republication](https://theconversation.com/fr/republishing-guidelines)) : auteur et site cités, texte non modifié. |
-| ESPN | [Conditions des flux RSS](https://www.espn.com/espn/news/story?page=rssinfo) |
-| Variety, Deadline, The Hollywood Reporter, ARTnews (Penske Media) | [Conditions d'utilisation](https://pmc.com/terms-of-use), § 19 « Content Feeds » |
+| The Conversation | Articles sous licence [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) ([règles de republication](https://theconversation.com/fr/republishing-guidelines), [en espagnol](https://theconversation.com/es/republishing-guidelines)) : auteur et site cités, texte non modifié. |
+| ESPN, ESPN Deportes | [Conditions des flux RSS](https://www.espn.com/espn/news/story?page=rssinfo) |
+| Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard (Penske Media) | [Conditions d'utilisation](https://pmc.com/terms-of-use), § 19 « Content Feeds » |
 
 ## 4. Modèles d'IA locaux (MLX)
 

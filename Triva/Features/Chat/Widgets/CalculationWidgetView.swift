@@ -47,8 +47,9 @@ import SwiftUI
 /// Une `CalculationWidgetData` n'existe que si `evaluate` a réussi (voir
 /// `CalculationWidgetService.makeResult`) : l'expression respecte donc la
 /// grammaire de l'évaluateur, et chaque remplacement est un synonyme strict.
-/// - La virgule est REFUSÉE par l'évaluateur (`allowedSymbols`) : tout point
-///   d'une expression valide est un séparateur décimal. Le remplacer par le
+/// - L'expression conservée n'a que des points décimaux : `CalculationNumberSeparators`
+///   réécrit la saisie (virgule ou point) et refuse les virgules ambiguës. Tout point
+///   d'une expression valide est donc un séparateur décimal. Le remplacer par le
 ///   séparateur de la langue ne crée aucune ambiguïté à l'AFFICHAGE — celle qui
 ///   justifie le refus ne concerne que l'ANALYSE d'une virgule écrite par un
 ///   modèle — et aligne l'expression sur le résultat, formaté dans la même

@@ -462,17 +462,17 @@
       "name": "The Conversation",
       "terms": "https://theconversation.com/fr/republishing-guidelines",
       "license": "CC-BY-ND-4.0",
-      "rule": "Licence Creative Commons Attribution / Pas de modification (CC BY-ND 4.0, lien lu le 2026-11-17) : citer l'auteur et le site, ne pas modifier ; seul le résumé est repris, sans images."
+      "rule": "Licence Creative Commons Attribution / Pas de modification (CC BY-ND 4.0, lien lu le 2026-11-17) : citer l'auteur et le site, ne pas modifier ; seul le résumé est repris, sans images. Édition espagnole : https://theconversation.com/es/republishing-guidelines (mêmes règles)."
     },
     {
       "id": "espn",
-      "name": "ESPN",
+      "name": "ESPN, ESPN Deportes",
       "terms": "https://www.espn.com/espn/news/story?page=rssinfo",
       "rule": "Contenu affiché tel quel, lien vers l'article, mention d'ESPN, sans publicité."
     },
     {
       "id": "pmc",
-      "name": "Variety, Deadline, The Hollywood Reporter, ARTnews (Penske Media)",
+      "name": "Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard (Penske Media)",
       "terms": "https://pmc.com/terms-of-use",
       "rule": "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média."
     }

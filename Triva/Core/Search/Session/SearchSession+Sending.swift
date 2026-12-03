@@ -71,10 +71,10 @@ extension SearchSession {
     }
 
     /// Langue de la recherche quand celle de la question n'est pas reconnue (noms propres, mots
-    /// isolés, voir « LANGUE » de `WebSearchChain`) : la langue de l'appareil, avec la règle FR/EN de
-    /// Découvrir (`DiscoverLanguage.preferred`). `Locale.preferredLanguages`, jamais
-    /// `Locale.current` : sans localisation française dans le projet, cette dernière peut valoir
-    /// l'anglais sur un appareil réglé en français (voir `AnswerExcerpt.swift`).
+    /// isolés, voir « LANGUE » de `WebSearchChain`) : la langue de l'appareil, avec la règle de
+    /// Découvrir (`DiscoverLanguage.preferred` : fr, en ou es, anglais sinon, chantier 2.6).
+    /// `Locale.preferredLanguages` plutôt que `Locale.current` : c'est la langue de l'appareil qui
+    /// compte ici, pas la région.
     static func fallbackSearchLanguage(preferredLanguages: [String] = Locale.preferredLanguages) -> String {
         DiscoverLanguage.preferred(for: Locale(identifier: preferredLanguages.first ?? "en")).rawValue
     }

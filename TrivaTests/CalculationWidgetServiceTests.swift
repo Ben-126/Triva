@@ -328,7 +328,7 @@ struct CalculationWidgetResultTests {
     /// réponse principale.
     @Test(
         "Toute expression inexploitable ne produit aucun widget",
-        arguments: ["", "   ", "1/0", "sqrt(-1)", "(1+2", "1,5", "9^9^9", "2(3+4)", "bonjour"]
+        arguments: ["", "   ", "1/0", "sqrt(-1)", "(1+2", "1,500", "9^9^9", "2(3+4)", "bonjour"]
     )
     func producesNoWidgetForUnusableExpressions(expression: String) {
         #expect(CalculationWidgetService.makeResult(forExpression: expression) == nil)

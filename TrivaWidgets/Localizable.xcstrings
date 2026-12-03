@@ -58,7 +58,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Input mode"
+            "value" : "Input Mode"
           }
         },
         "es" : {
@@ -92,7 +92,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "New Triva question"
+            "value" : "New Triva Question"
           }
         },
         "es" : {
@@ -160,7 +160,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open a new search"
+            "value" : "Open a New Search"
           }
         },
         "es" : {
@@ -285,7 +285,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una nueva pregunta con un solo toque. Tu última búsqueda aparecerá si la activas en los Ajustes de Triva."
+            "value" : "Una nueva pregunta con un solo toque. Tu última búsqueda aparecerá si la activas en los ajustes de Triva."
           }
         }
       }

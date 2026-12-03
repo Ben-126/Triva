@@ -20,6 +20,14 @@ Triva cherche sur le web et te répond avec des sources, sur iPhone, iPad et Mac
 - [Legal Notice](en/legal-notice.md)
 - [Licenses & Attributions](en/licenses.md)
 
+## En español
+
+- [Asistencia y preguntas frecuentes](es/soporte.md)
+- [Política de privacidad](es/privacidad.md)
+- [Condiciones de uso](es/terminos.md)
+- [Aviso legal](es/aviso-legal.md)
+- [Licencias y atribuciones](es/licencias.md)
+
 ## Contact
 
 **benpodro@gmail.com**

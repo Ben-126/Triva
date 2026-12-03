@@ -238,6 +238,112 @@ struct PlaceholderCheckerTests {
 
 // MARK: - Tests des 8 catalogues du dépôt
 
+// MARK: - Lexique de Ben (03/12)
+
+/// Un terme français et ce que ses traductions doivent (ou ne doivent surtout pas) contenir.
+/// Lexique validé par Ben le 03/12 : modèle → model / modelo, Réglages → Settings / Ajustes,
+/// Trousseau → Keychain / Llavero, moteur → engine / motor. Les motifs ignorent la casse (« MODÈLE »).
+nonisolated struct LexiconRule: Sendable {
+    let name: String
+    /// Motif du terme dans le texte français.
+    let french: String
+    /// Par langue : motif obligatoire dans la traduction, motif interdit (faux ami déjà vu : « template »…).
+    let required: [String: String]
+    let forbidden: [String: String]
+}
+
+nonisolated enum LexiconChecker {
+    static let rules: [LexiconRule] = [
+        LexiconRule(
+            name: "modèle",
+            french: #"\bmod[èe]les?\b"#,
+            required: ["en": #"\bmodels?\b"#, "es": #"\bmodelos?\b"#],
+            forbidden: ["en": #"\b(templates?|locales?)\b"#, "es": #"\bplantillas?\b"#]
+        ),
+        LexiconRule(
+            name: "Réglages",
+            french: #"\br[ée]glages?\b"#,
+            required: ["en": #"\bsettings?\b"#, "es": #"\bajustes?\b"#],
+            forbidden: ["en": #"\b(preferences|configuration)\b"#, "es": #"\bconfiguraci[oó]n(es)?\b"#]
+        ),
+        LexiconRule(
+            name: "Trousseau",
+            french: #"\btrousseau\b"#,
+            required: ["en": #"\bkeychain\b"#, "es": #"\bllavero\b"#],
+            forbidden: ["en": #"\b(trousseau|key ?rings?)\b"#, "es": #"\btrousseau\b"#]
+        ),
+        LexiconRule(
+            name: "moteur",
+            french: #"\bmoteurs?\b"#,
+            required: ["en": #"\bengines?\b"#, "es": #"\bmotor(es)?\b"#],
+            forbidden: ["en": #"\b(motors?|moteurs?)\b"#, "es": #"\b(engines?|moteurs?)\b"#]
+        ),
+    ]
+
+    private static func matches(_ pattern: String, in text: String) -> Bool {
+        text.range(of: pattern, options: [.regularExpression, .caseInsensitive]) != nil
+    }
+
+    /// Écarts d'une traduction avec le lexique ; vide si le français ne contient aucun terme du lexique.
+    static func problems(french: String, translation: String, language: String) -> [String] {
+        var found: [String] = []
+        for rule in rules where matches(rule.french, in: french) {
+            if let required = rule.required[language], !matches(required, in: translation) {
+                found.append("« \(rule.name) » absent de la traduction")
+            }
+            if let forbidden = rule.forbidden[language], matches(forbidden, in: translation) {
+                found.append("« \(rule.name) » mal traduit (mot interdit)")
+            }
+        }
+        return found
+    }
+}
+
+@Suite("Catalogues : lexique, vérificateur")
+struct LexiconCheckerTests {
+
+    @Test("Les mots du lexique sont acceptés dans les deux langues")
+    func lexiconWordsAreAccepted() {
+        #expect(LexiconChecker.problems(french: "Choisis un modèle dans les Réglages.", translation: "Choose a model in Settings.", language: "en").isEmpty)
+        #expect(LexiconChecker.problems(french: "Choisis un modèle dans les Réglages.", translation: "Elige un modelo en Ajustes.", language: "es").isEmpty)
+        #expect(LexiconChecker.problems(french: "Dans le Trousseau, avec ce moteur.", translation: "In the Keychain, with this engine.", language: "en").isEmpty)
+        #expect(LexiconChecker.problems(french: "Dans le Trousseau, avec ce moteur.", translation: "En el Llavero, con este motor.", language: "es").isEmpty)
+    }
+
+    @Test("« template » et « locale » pour « modèle » sont refusés en anglais", arguments: [
+        "Check the template selected in Settings.", "The selected locale is no longer available.",
+    ])
+    func englishFalseFriends(translation: String) {
+        #expect(!LexiconChecker.problems(french: "Vérifie le modèle choisi dans les Réglages.", translation: translation, language: "en").isEmpty)
+    }
+
+    @Test("« plantilla » pour « modèle » et « configuración » pour « réglages » sont refusés en espagnol", arguments: [
+        "Comprueba la plantilla elegida en Ajustes.", "Compruébala en la configuración de claves.",
+    ])
+    func spanishFalseFriends(translation: String) {
+        let french = "Vérifie le modèle dans les réglages des clés."
+        #expect(!LexiconChecker.problems(french: french, translation: translation, language: "es").isEmpty)
+    }
+
+    @Test("Un terme absent de la traduction est signalé, quelle que soit la casse")
+    func missingTermIsReported() {
+        #expect(!LexiconChecker.problems(french: "MODÈLE", translation: "TEMPLATE", language: "en").isEmpty)
+        #expect(LexiconChecker.problems(french: "MODÈLE", translation: "MODEL", language: "en").isEmpty)
+        #expect(!LexiconChecker.problems(french: "Ouvrir Réglages", translation: "Abrir", language: "es").isEmpty)
+    }
+
+    @Test("« moteur de recherche » se traduit par « search engine » et « motor de búsqueda »")
+    func searchEngine() {
+        #expect(LexiconChecker.problems(french: "Ton moteur de recherche", translation: "Your search engine", language: "en").isEmpty)
+        #expect(LexiconChecker.problems(french: "Ton moteur de recherche", translation: "Tu motor de búsqueda", language: "es").isEmpty)
+    }
+
+    @Test("Un texte sans mot du lexique n'a rien à vérifier")
+    func unrelatedText() {
+        #expect(LexiconChecker.problems(french: "Annuler", translation: "Cancel", language: "en").isEmpty)
+    }
+}
+
 @Suite("Catalogues : traductions anglaise et espagnole")
 struct LocalizationCatalogTests {
 
@@ -350,6 +456,26 @@ struct LocalizationCatalogTests {
         }
         #expect(legalCount > 0, "Aucune clé « LÉGAL — » trouvée : le test ne prouverait rien.")
         #expect(problems.isEmpty, Self.report(problems))
+    }
+
+    @Test("Le lexique de Ben est respecté (modèle, Réglages, Trousseau, moteur), clés légales comprises", arguments: CatalogFile.allCases)
+    func lexiconIsRespected(file: CatalogFile) throws {
+        var problems: [String] = []
+        var checked = 0
+        for entry in try CatalogReader.entries(of: file) where entry.needsTranslation {
+            let french = entry.french.joined(separator: "\n")
+            for language in CatalogEntry.targetLanguages {
+                let translation = (entry.values[language] ?? []).joined(separator: "\n")
+                for issue in LexiconChecker.problems(french: french, translation: translation, language: language) {
+                    problems.append("[\(language)] « \(entry.key) » : \(issue)")
+                }
+            }
+            if LexiconChecker.rules.contains(where: { french.range(of: $0.french, options: [.regularExpression, .caseInsensitive]) != nil }) {
+                checked += 1
+            }
+        }
+        #expect(problems.isEmpty, Self.report(problems))
+        if file == .triva { #expect(checked > 50, "Le test ne vérifie presque rien (\(checked) clés avec un mot du lexique).") }
     }
 
     @Test("Chaque phrase Siri garde ${applicationName}, dans les deux langues, une valeur par phrase")

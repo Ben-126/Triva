@@ -361,12 +361,13 @@ struct DiscoverView: View {
     }
 
     /// Dit que les articles d'un sujet ne sont pas dans la langue de l'appareil, faute de flux
-    /// utilisable dans celle-ci (Sport en français, voir `DiscoverFeedCatalog`).
+    /// utilisable dans celle-ci (Sport en français, voir `DiscoverFeedCatalog`). Le repli est
+    /// l'anglais pour toute langue autre que l'anglais, d'où le test `!= .english`.
     @ViewBuilder
     private func languageNote(for topic: DiscoverTopic) -> some View {
         let language = DiscoverLanguage.device()
         if definition(for: topic)?.usesOtherLanguage(than: language) == true {
-            Text(language == .french
+            Text(language != .english
                 ? String(localized: "Articles en anglais pour ce sujet.", comment: "Note de l'écran Découvrir : faute de flux dans la langue de l'appareil (le français), les articles de ce sujet sont en anglais.")
                 : String(localized: "Articles en français pour ce sujet.", comment: "Note de l'écran Découvrir : faute de flux dans la langue de l'appareil (l'anglais ou une autre langue), les articles de ce sujet sont en français."))
                 .font(.footnote)

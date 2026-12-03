@@ -37,6 +37,8 @@ struct DiscoverFeedCatalogTests {
             "arstechnica.com", "techcrunch.com", "theverge.com", "npr.org", "radio-canada.ca",
             "beauxarts.com", "connaissancedesarts.com", "telerama.fr", "franceinfo.fr", "allocine.fr",
             "hyperallergic.com", "theartnewspaper.com", "maxifoot", "ecranlarge.com",
+            // Espagnol (mission DISC, voir `DiscoverSpanishTests` pour la liste détaillée).
+            "xataka.com", "genbeta.com", "infobae.com", "maldita.es", "eldiario.es", "rtve.es",
         ]
         for source in DiscoverFeedCatalog.allSources {
             let host = source.url.host() ?? ""

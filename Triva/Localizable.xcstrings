@@ -99,13 +99,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ rejected the request (error %2$lld). Check the template selected in Settings."
+            "value" : "%1$@ rejected the request (error %2$lld). Check the selected model in Settings."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ ha rechazado la solicitud (error %2$lld). Comprueba la plantilla elegida en Ajustes."
+            "value" : "%1$@ ha rechazado la solicitud (error %2$lld). Comprueba el modelo elegido en Ajustes."
           }
         },
         "fr" : {
@@ -908,7 +908,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Live Activity during a search"
+            "value" : "Live Activity During a Search"
           }
         },
         "es" : {
@@ -1044,7 +1044,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "News Unavailable"
+            "value" : "News unavailable"
           }
         },
         "es" : {
@@ -1129,7 +1129,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Local address"
+            "value" : "Local Address"
           }
         },
         "es" : {
@@ -1180,7 +1180,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Show 1 more article"
+            "value" : "Show 1 More Article"
           }
         },
         "es" : {
@@ -1197,7 +1197,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Show 1 more image"
+            "value" : "Show 1 More Image"
           }
         },
         "es" : {
@@ -1214,7 +1214,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Show 1 more video"
+            "value" : "Show 1 More Video"
           }
         },
         "es" : {
@@ -1231,7 +1231,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Show Triva in the menu bar"
+            "value" : "Show Triva in the Menu Bar"
           }
         },
         "es" : {
@@ -1248,7 +1248,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Display the question"
+            "value" : "Display the Question"
           }
         },
         "es" : {
@@ -1265,7 +1265,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Show the %lld other articles"
+            "value" : "Show the %lld Other Articles"
           }
         },
         "es" : {
@@ -1282,7 +1282,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Show the %lld other images"
+            "value" : "Show the %lld Other Images"
           }
         },
         "es" : {
@@ -1299,7 +1299,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Show the %lld other videos"
+            "value" : "Show the %lld Other Videos"
           }
         },
         "es" : {
@@ -1350,7 +1350,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add to favorites"
+            "value" : "Add to Favorites"
           }
         },
         "es" : {
@@ -1367,7 +1367,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add anyway"
+            "value" : "Add Anyway"
           }
         },
         "es" : {
@@ -1384,7 +1384,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add a key"
+            "value" : "Add a Key"
           }
         },
         "es" : {
@@ -1401,7 +1401,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add an API key"
+            "value" : "Add an API Key"
           }
         },
         "es" : {
@@ -1418,7 +1418,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add a search key"
+            "value" : "Add a Search Key"
           }
         },
         "es" : {
@@ -1435,7 +1435,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add an instance"
+            "value" : "Add an Instance"
           }
         },
         "es" : {
@@ -1452,7 +1452,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Added automatically"
+            "value" : "Added Automatically"
           }
         },
         "es" : {
@@ -1560,7 +1560,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence se ha negado a responder. Reformula tu pregunta o elige otro motor en Ajustes."
+            "value" : "Apple Intelligence se ha negado a responder. Reformula tu pregunta o elige otro motor en los Ajustes."
           }
         }
       }
@@ -1673,7 +1673,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence does not support the language of this request. Write in another language or choose a different engine in Settings."
+            "value" : "Apple Intelligence does not support the language of this request. Type in another language or choose a different engine in Settings."
           }
         },
         "es" : {
@@ -1707,7 +1707,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple Intelligence · On-device"
+            "value" : "Apple Intelligence · On-Device"
           }
         },
         "es" : {
@@ -1741,7 +1741,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In-depth"
+            "value" : "In-Depth"
           }
         },
         "es" : {
@@ -1792,7 +1792,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Stop reading"
+            "value" : "Stop Reading"
           }
         },
         "es" : {
@@ -1809,7 +1809,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Stop the reply"
+            "value" : "Stop the Reply"
           }
         },
         "es" : {
@@ -1826,7 +1826,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Stop syncing"
+            "value" : "Stop Syncing"
           }
         },
         "es" : {
@@ -1928,7 +1928,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No articles"
+            "value" : "No Articles"
           }
         },
         "es" : {
@@ -1979,7 +1979,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No favorites"
+            "value" : "No Favorites"
           }
         },
         "es" : {
@@ -2013,7 +2013,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No provider configured. Go to Settings to select one."
+            "value" : "No provider configured. Go to Settings to choose one."
           }
         },
         "es" : {
@@ -2081,7 +2081,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No models downloaded"
+            "value" : "No Models Downloaded"
           }
         },
         "es" : {
@@ -2115,7 +2115,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No results"
+            "value" : "No Results"
           }
         },
         "es" : {
@@ -2251,7 +2251,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No conversation"
+            "value" : "No Conversation"
           }
         },
         "es" : {
@@ -2489,7 +2489,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Allow multiple models in memory"
+            "value" : "Allow Multiple Models in Memory"
           }
         },
         "es" : {
@@ -3249,7 +3249,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este modelo es ahora tu opción por defecto."
+            "value" : "Este modelo es ahora tu opción predeterminada."
           }
         }
       }
@@ -3566,7 +3566,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Change MLX model"
+            "value" : "Switch MLX Models"
           }
         },
         "es" : {
@@ -3702,7 +3702,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose the response mode"
+            "value" : "Choose the Response Mode"
           }
         },
         "es" : {
@@ -3719,7 +3719,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose another model"
+            "value" : "Choose Another Model"
           }
         },
         "es" : {
@@ -3736,7 +3736,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Select an MLX model"
+            "value" : "Select an MLX Model"
           }
         },
         "es" : {
@@ -3770,7 +3770,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose your local model"
+            "value" : "Choose Your Local Model"
           }
         },
         "es" : {
@@ -3787,7 +3787,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose your AI engine"
+            "value" : "Choose Your AI Engine"
           }
         },
         "es" : {
@@ -3906,7 +3906,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple’s private cloud"
+            "value" : "Apple’s Private Cloud"
           }
         },
         "es" : {
@@ -3957,7 +3957,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Personal API key"
+            "value" : "Personal API Key"
           }
         },
         "es" : {
@@ -3991,7 +3991,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Key Registered"
+            "value" : "Key registered"
           }
         },
         "es" : {
@@ -4031,7 +4031,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clave rechazada por el proveedor. Compruébala en la configuración de claves."
+            "value" : "Clave rechazada por el proveedor. Compruébala en los ajustes de claves."
           }
         }
       }
@@ -4076,7 +4076,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "API keys"
+            "value" : "API Keys"
           }
         },
         "es" : {
@@ -4331,7 +4331,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Set up an API key"
+            "value" : "Set Up an API Key"
           }
         },
         "es" : {
@@ -4399,7 +4399,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continue on my other devices"
+            "value" : "Continue on My Other Devices"
           }
         },
         "es" : {
@@ -4433,7 +4433,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untitled conversation"
+            "value" : "Untitled Conversation"
           }
         },
         "es" : {
@@ -4535,7 +4535,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Last modified"
+            "value" : "Last Modified"
           }
         },
         "es" : {
@@ -4552,7 +4552,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Last question in the widget"
+            "value" : "Last Question in the Widget"
           }
         },
         "es" : {
@@ -4637,7 +4637,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untitled document"
+            "value" : "Untitled Document"
           }
         },
         "es" : {
@@ -4960,7 +4960,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In service"
+            "value" : "In Service"
           }
         },
         "es" : {
@@ -5232,7 +5232,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Your key remains in this device’s Keychain and is only sent to this service. Each test uses up one request from your quota."
+            "value" : "Optional. Your key remains in this device’s Keychain and is only sent to this service. Each test consumes one request from your quota."
           }
         },
         "es" : {
@@ -5283,7 +5283,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Favorite not found"
+            "value" : "Favorite Not Found"
           }
         },
         "es" : {
@@ -5436,7 +5436,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Filter adult content"
+            "value" : "Filter Adult Content"
           }
         },
         "es" : {
@@ -5640,7 +5640,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free, on the device. You’ll be offered a model tailored to your device’s processing power to choose from."
+            "value" : "Free, on-device. A model tailored to your device’s processing power will be offered for you to choose from."
           }
         },
         "es" : {
@@ -5844,7 +5844,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Offline: The template responds without a search, meaning without a source."
+            "value" : "Offline: The model responds without a search, meaning without a source."
           }
         },
         "es" : {
@@ -6099,7 +6099,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Unable to open your saved conversations"
+            "value" : "Unable to Open Your Saved Conversations"
           }
         },
         "es" : {
@@ -6337,7 +6337,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Unavailable in this environment"
+            "value" : "Unavailable in This Environment"
           }
         },
         "es" : {
@@ -6371,7 +6371,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "SearXNG instances"
+            "value" : "SearXNG Instances"
           }
         },
         "es" : {
@@ -6422,7 +6422,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I understand"
+            "value" : "I Understand"
           }
         },
         "es" : {
@@ -6507,7 +6507,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Attach files…"
+            "value" : "Attach Files…"
           }
         },
         "es" : {
@@ -6802,7 +6802,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El dictado escribe tu pregunta en la barra de entrada sin enviarla. La lectura se hace en tu dispositivo, con la voz que hayas elegido en los ajustes de tu dispositivo."
+            "value" : "El dictado escribe tu pregunta en la barra de entrada sin enviarla. La lectura se realiza en tu dispositivo, con la voz elegida en los ajustes de tu dispositivo."
           }
         }
       }
@@ -7187,7 +7187,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The AI provider was unable to respond. Try again in a moment; if the problem persists, check your API key in Settings."
+            "value" : "The AI provider was unable to respond. Please try again in a moment; if the issue persists, check your API key in Settings."
           }
         },
         "es" : {
@@ -7357,7 +7357,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The active model cannot be deleted: choose another one or switch engines first."
+            "value" : "The model currently in use cannot be deleted: choose another one or switch engines first."
           }
         },
         "es" : {
@@ -7374,7 +7374,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The selected locale is no longer available. Choose another one in Settings."
+            "value" : "The selected local model is no longer available. Choose another one in Settings."
           }
         },
         "es" : {
@@ -7391,7 +7391,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The local model is already in use. Your question will be sent right after that."
+            "value" : "The local model is already in use. Your question will be sent right after."
           }
         },
         "es" : {
@@ -7448,7 +7448,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El más potente. Tus consultas se le envían directamente; tu clave se queda en el Llavero de este dispositivo."
+            "value" : "El más potente. Tus consultas se envían directamente a él; tu clave se queda en el Llavero de este dispositivo."
           }
         }
       }
@@ -7527,7 +7527,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The download failed"
+            "value" : "The Download Failed"
           }
         },
         "es" : {
@@ -7544,13 +7544,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The local template download failed. Check your connection and try again."
+            "value" : "The local model download failed. Check your connection and try again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha podido descargar la plantilla local. Comprueba tu conexión y vuelve a intentarlo."
+            "value" : "No se ha podido descargar el modelo local. Comprueba tu conexión y vuelve a intentarlo."
           }
         }
       }
@@ -7612,7 +7612,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Unable to read"
+            "value" : "Unable to Read"
           }
         },
         "es" : {
@@ -7703,7 +7703,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los controles de seguridad de Apple Intelligence han bloqueado esta respuesta. Reformula tu pregunta o elige otro motor en Ajustes."
+            "value" : "Los controles de seguridad de Apple Intelligence han bloqueado esta respuesta. Reformula tu pregunta o elige otro motor en «Ajustes»."
           }
         }
       }
@@ -7754,7 +7754,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los modelos locales (MLX) requieren un dispositivo real: el Simulador no tiene una GPU Metal real."
+            "value" : "Los modelos locales (MLX) necesitan un dispositivo real: el Simulador no tiene una GPU Metal real."
           }
         }
       }
@@ -7901,7 +7901,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Source links"
+            "value" : "Source Links"
           }
         },
         "es" : {
@@ -8166,13 +8166,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Best quality-to-speed ratio in the catalog: as fast as a small model, with the quality of a much larger one."
+            "value" : "Best quality-to-speed ratio in the catalog: as fast as a small model, with the quality of a much larger model."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La mejor relación calidad-velocidad del catálogo: tan rápido como un modelo pequeño, pero con la calidad de uno mucho más grande."
+            "value" : "La mejor relación calidad/velocidad del catálogo: tan rápido como un modelo pequeño, pero con la calidad de uno mucho más grande."
           }
         }
       }
@@ -8342,7 +8342,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Input mode"
+            "value" : "Input Mode"
           }
         },
         "es" : {
@@ -8359,7 +8359,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Test mode — %@"
+            "value" : "Test Mode — %@"
           }
         },
         "es" : {
@@ -8444,7 +8444,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Local model"
+            "value" : "Local Model"
           }
         },
         "es" : {
@@ -8478,7 +8478,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Local model (MLX) · On-device"
+            "value" : "Local Model (MLX) · On-Device"
           }
         },
         "es" : {
@@ -8580,7 +8580,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "AI engine"
+            "value" : "AI Engine"
           }
         },
         "es" : {
@@ -8767,7 +8767,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "New search"
+            "value" : "New Search"
           }
         },
         "es" : {
@@ -9107,7 +9107,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open in a new window"
+            "value" : "Open in a New Window"
           }
         },
         "es" : {
@@ -9124,7 +9124,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open the article"
+            "value" : "Open the Article"
           }
         },
         "es" : {
@@ -9141,7 +9141,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open the conversation"
+            "value" : "Open the Conversation"
           }
         },
         "es" : {
@@ -9158,7 +9158,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open the source"
+            "value" : "Open the Source"
           }
         },
         "es" : {
@@ -9175,7 +9175,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open a conversation"
+            "value" : "Open a Conversation"
           }
         },
         "es" : {
@@ -9192,7 +9192,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open a new search"
+            "value" : "Open a New Search"
           }
         },
         "es" : {
@@ -9402,7 +9402,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pass the test and confirm"
+            "value" : "Pass the Test and Confirm"
           }
         },
         "es" : {
@@ -9442,7 +9442,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perplexity ha rechazado la solicitud. Comprueba el nivel de esfuerzo elegido en los Ajustes."
+            "value" : "Perplexity ha rechazado la solicitud. Comprueba el nivel de esfuerzo seleccionado en «Ajustes»."
           }
         }
       }
@@ -9708,7 +9708,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "More powerful"
+            "value" : "More Powerful"
           }
         },
         "es" : {
@@ -9878,7 +9878,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask this question"
+            "value" : "Ask This Question"
           }
         },
         "es" : {
@@ -9895,7 +9895,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask a question"
+            "value" : "Ask a Question"
           }
         },
         "es" : {
@@ -9912,7 +9912,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ask Triva a question"
+            "value" : "Ask Triva a Question"
           }
         },
         "es" : {
@@ -10252,7 +10252,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Question not saved"
+            "value" : "Question Not Saved"
           }
         },
         "es" : {
@@ -10473,7 +10473,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Search via your AI provider"
+            "value" : "Search via Your AI Provider"
           }
         },
         "es" : {
@@ -10558,7 +10558,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Search for images"
+            "value" : "Search for Images"
           }
         },
         "es" : {
@@ -10575,7 +10575,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Search for videos"
+            "value" : "Search for Videos"
           }
         },
         "es" : {
@@ -10626,7 +10626,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restart in Quick mode"
+            "value" : "Restart in Quick Mode"
           }
         },
         "es" : {
@@ -10643,7 +10643,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Resubmit my question"
+            "value" : "Resubmit My Question"
           }
         },
         "es" : {
@@ -10898,7 +10898,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Return to the default list"
+            "value" : "Return to the Default List"
           }
         },
         "es" : {
@@ -11051,7 +11051,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Try again"
+            "value" : "Try Again"
           }
         },
         "es" : {
@@ -11204,7 +11204,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reply without a source"
+            "value" : "Reply Without a Source"
           }
         },
         "es" : {
@@ -11255,7 +11255,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Triva response"
+            "value" : "Triva Response"
           }
         },
         "es" : {
@@ -11493,7 +11493,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restore the list"
+            "value" : "Restore the List"
           }
         },
         "es" : {
@@ -11999,7 +11999,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untitled source"
+            "value" : "Untitled Source"
           }
         },
         "es" : {
@@ -12169,7 +12169,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cannot be deleted"
+            "value" : "Cannot Be Deleted"
           }
         },
         "es" : {
@@ -12186,7 +12186,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deletes conversations and favorites on all your devices and in your iCloud, as well as caches and what Triva displays in the widget and in Spotlight. API keys, downloaded local templates, and the selected engine are retained."
+            "value" : "Deletes conversations and favorites on all your devices and in your iCloud, as well as caches and what Triva displays in the widget and in Spotlight. API keys, downloaded local models, and the selected engine are retained."
           }
         },
         "es" : {
@@ -12339,7 +12339,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "On the device"
+            "value" : "On the Device"
           }
         },
         "es" : {
@@ -12453,7 +12453,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu clave se queda en el Llavero de este dispositivo y solo se envía a ese servicio. Podrás añadirla más tarde en los Ajustes."
+            "value" : "Tu clave se queda en el Llavero de este dispositivo y solo se envía a este servicio. Podrás añadirla más tarde en los Ajustes."
           }
         }
       }
@@ -12600,7 +12600,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your conversations and favorites will be permanently deleted here, in your iCloud, and on your other devices. Search caches, the widget, and Spotlight will also be cleared. Your API keys, downloaded local models, and AI engine selection will remain unchanged."
+            "value" : "Your conversations and favorites will be deleted here, in your iCloud, and on your other devices, and cannot be recovered. Search caches, the widget, and Spotlight will also be cleared. Your API keys, downloaded local models, and your choice of AI engine will remain unchanged."
           }
         },
         "es" : {
@@ -12702,7 +12702,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your instances"
+            "value" : "Your Instances"
           }
         },
         "es" : {
@@ -12821,7 +12821,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Test and register"
+            "value" : "Test and Register"
           }
         },
         "es" : {
@@ -12838,7 +12838,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Test the key"
+            "value" : "Test the Key"
           }
         },
         "es" : {
@@ -12855,7 +12855,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Test all instances"
+            "value" : "Test All Instances"
           }
         },
         "es" : {
@@ -12923,7 +12923,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Source titles"
+            "value" : "Source Titles"
           }
         },
         "es" : {
@@ -12991,7 +12991,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All models"
+            "value" : "All Models"
           }
         },
         "es" : {
@@ -13229,7 +13229,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Triva does not have access to voice recognition. You can grant permission in Settings."
+            "value" : "Triva does not have access to voice recognition. You can enable it in Settings."
           }
         },
         "es" : {
@@ -13711,13 +13711,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A Brave or Tavily key routes your searches through that service first: this yields more reliable results than public instances, regardless of your AI engine."
+            "value" : "A Brave or Tavily key routes your searches through that service first: this provides more reliable results than public instances, regardless of your AI engine."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una clave Brave o Tavily hace que tus búsquedas pasen primero por este servicio: los resultados son más fiables que los de las instancias públicas, sea cual sea tu motor de IA."
+            "value" : "Una clave Brave o Tavily hace que tus búsquedas pasen primero por ese servicio: resultados más fiables que los de las instancias públicas, sea cual sea tu motor de IA."
           }
         }
       }
@@ -13813,7 +13813,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use this engine"
+            "value" : "Use This Engine"
           }
         },
         "es" : {
@@ -13864,13 +13864,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Set as default model"
+            "value" : "Set as Default Model"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Confirmar como modelo por defecto"
+            "value" : "Confirmar como modelo predeterminado"
           }
         }
       }
@@ -14006,7 +14006,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "See all models"
+            "value" : "See All Models"
           }
         },
         "es" : {
@@ -14040,7 +14040,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check the search keys"
+            "value" : "Check the Search Keys"
           }
         },
         "es" : {
@@ -14686,7 +14686,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Listen to the response"
+            "value" : "Listen to the Response"
           }
         },
         "es" : {
@@ -14726,7 +14726,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuando está apagado, Triva solo guarda un modelo en la memoria a la vez: si pruebas otro, se libera el que suele responder, que se recarga con tu siguiente pregunta. Cuando está encendido, los dos se quedan en la memoria mientras lo pruebas, lo que puede ralentizar tu dispositivo si la memoria está llena."
+            "value" : "Si está desactivado, Triva solo guarda un modelo en memoria a la vez: probar otro libera al que suele responder, que se recarga para tu siguiente pregunta. Si está activado, los dos permanecen en memoria durante la prueba, lo que puede ralentizar tu dispositivo si la memoria es escasa."
           }
         }
       }

@@ -161,12 +161,21 @@ struct CalculationWidgetService: CalculationWidgetServing {
     /// zéro, caractère interdit et parenthèse orpheline ont exactement la même
     /// conséquence. Le motif reste accessible en appelant l'évaluateur
     /// directement, ce que font les tests.
-    static func makeResult(forExpression expression: String) -> CalculationWidgetResult? {
+    ///
+    /// `locale` est la langue du résultat (par défaut celle de l'app) ; elle ne sert PAS à lire l'entrée : « 1,5 »
+    /// et « 1.5 » valent 1,5 partout, « 1,500 » est refusé partout (voir `CalculationNumberSeparators`).
+    ///
+    /// L'expression conservée est celle du modèle, détourée, avec pour seule retouche ses séparateurs de
+    /// nombres réécrits au point (« 1,234.5 » devient « 1234.5 ») : la carte
+    /// (`CalculationWidgetPresentation.displayExpression`) remplace chaque point par le séparateur de la langue
+    /// et n'attend donc jamais de virgule ; elle affiche ainsi exactement ce qui a été calculé.
+    static func makeResult(forExpression expression: String, locale: Locale = .autoupdatingCurrent) -> CalculationWidgetResult? {
         let trimmed = expression.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let value = try? CalculationExpressionEvaluator.evaluate(trimmed) else { return nil }
-        guard let formatted = CalculationResultFormatter.format(value) else { return nil }
+        guard let canonical = try? CalculationNumberSeparators.canonicalize(trimmed) else { return nil }
+        guard let value = try? CalculationExpressionEvaluator.evaluate(canonical) else { return nil }
+        guard let formatted = CalculationResultFormatter.format(value, locale: locale) else { return nil }
 
-        let data = CalculationWidgetData(expression: trimmed, result: value, formattedResult: formatted)
+        let data = CalculationWidgetData(expression: canonical, result: value, formattedResult: formatted)
         return CalculationWidgetResult(data: data, llmContext: llmContext(for: data))
     }
 

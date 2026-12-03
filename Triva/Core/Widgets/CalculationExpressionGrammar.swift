@@ -24,8 +24,12 @@ enum CalculationExpressionError: Error, Sendable, Equatable {
     case expressionTooLong(length: Int)
     /// Porte le caractère fautif pour que le test vérifie LEQUEL a été refusé.
     case invalidCharacter(Character)
-    /// Littéral illisible : `1.2.3`, `.`, `1e+`.
+    /// Littéral illisible : `1.2.3`, `.`, `1e+`, `1,`, `1,23,456`.
     case malformedNumber(String)
+    /// Séparateur dont la lecture n'est pas unique : `1,500` (1,5 en français, 1 500 en anglais), ou une
+    /// même virgule lue tantôt comme milliers tantôt comme décimale dans une expression. Voir
+    /// `CalculationNumberSeparators`. Porte le nombre fautif tel qu'écrit.
+    case ambiguousSeparator(String)
     /// Suite de lettres qui n'est pas une fonction connue : `foo(2)`.
     case unknownFunction(String)
     /// Jeton impossible à cet endroit : `2 + * 3`, `10 % 3`, `2 +`.

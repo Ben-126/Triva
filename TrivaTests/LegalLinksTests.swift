@@ -13,12 +13,12 @@ import Testing
 struct LegalLinksTests {
     private let base = URL(string: "https://exemple.test/Triva/")!
 
-    @Test("Les quatre pages publiques sont sous la base, en .html")
+    @Test("Les pages publiques françaises sont sous la base, en .html (les autres langues : LegalLinksLocaleTests)")
     func pageURLs() {
-        #expect(LegalLinks.url(for: .privacy, base: base).absoluteString == "https://exemple.test/Triva/confidentialite.html")
-        #expect(LegalLinks.url(for: .terms, base: base).absoluteString == "https://exemple.test/Triva/conditions.html")
-        #expect(LegalLinks.url(for: .legalNotice, base: base).absoluteString == "https://exemple.test/Triva/mentions-legales.html")
-        #expect(LegalLinks.url(for: .support, base: base).absoluteString == "https://exemple.test/Triva/assistance.html")
+        #expect(LegalLinks.url(for: .privacy, base: base, language: .french).absoluteString == "https://exemple.test/Triva/confidentialite.html")
+        #expect(LegalLinks.url(for: .terms, base: base, language: .french).absoluteString == "https://exemple.test/Triva/conditions.html")
+        #expect(LegalLinks.url(for: .legalNotice, base: base, language: .french).absoluteString == "https://exemple.test/Triva/mentions-legales.html")
+        #expect(LegalLinks.url(for: .support, base: base, language: .french).absoluteString == "https://exemple.test/Triva/assistance.html")
     }
 
     @Test("La base réelle est une adresse https qui se termine par une barre")
@@ -38,8 +38,8 @@ struct LegalLinksTests {
 
     @Test("Sans e-mail de support, « Signaler un problème » ouvre la page d'assistance")
     func reportFallsBackToSupportPage() {
-        #expect(LegalLinks.reportDestination(supportEmail: "", base: base) == LegalLinks.url(for: .support, base: base))
-        #expect(LegalLinks.reportDestination(supportEmail: "   \n", base: base) == LegalLinks.url(for: .support, base: base))
+        #expect(LegalLinks.reportDestination(supportEmail: "", base: base, language: .french) == LegalLinks.url(for: .support, base: base, language: .french))
+        #expect(LegalLinks.reportDestination(supportEmail: "   \n", base: base, language: .french) == LegalLinks.url(for: .support, base: base, language: .french))
     }
 
     @Test("Avec un e-mail de support, un mailto: avec sujet et consigne, sans rien de la conversation")

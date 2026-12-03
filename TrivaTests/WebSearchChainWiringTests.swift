@@ -542,10 +542,11 @@ struct SearchSessionWebSearchChainTests {
         ])
     }
 
-    @Test("Langue de repli : première langue préférée de l'appareil, règle FR/EN de Découvrir")
+    @Test("Langue de repli : première langue préférée de l'appareil, règle de Découvrir (fr, en, es)")
     func fallbackLanguageFollowsPreferredLanguages() {
         #expect(SearchSession.fallbackSearchLanguage(preferredLanguages: ["fr-FR", "en-US"]) == "fr")
         #expect(SearchSession.fallbackSearchLanguage(preferredLanguages: ["en-FR", "fr-FR"]) == "en")
+        #expect(SearchSession.fallbackSearchLanguage(preferredLanguages: ["es-ES", "fr-FR"]) == "es")
         #expect(SearchSession.fallbackSearchLanguage(preferredLanguages: ["de-DE"]) == "en")
         #expect(SearchSession.fallbackSearchLanguage(preferredLanguages: []) == "en")
     }

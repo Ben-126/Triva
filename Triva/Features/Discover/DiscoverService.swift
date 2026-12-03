@@ -279,7 +279,8 @@ nonisolated struct DiscoverService: Sendable {
         return items.compactMap { item -> DiscoverArticle? in
             guard let date = item.publishedAt, !item.link.isEmpty,
                   date >= now.addingTimeInterval(-maximumArticleAge),
-                  date <= now.addingTimeInterval(Self.futureTolerance)
+                  date <= now.addingTimeInterval(Self.futureTolerance),
+                  FeedLanguageGuard.accepts(item, expected: result.source.expectedLanguage)
             else { return nil }
             return DiscoverArticle(topic: topic, item: item, source: result.source)
         }.sorted(by: Self.isNewer)

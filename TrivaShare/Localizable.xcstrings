@@ -41,7 +41,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Input mode"
+            "value" : "Input Mode"
           }
         },
         "es" : {
@@ -75,7 +75,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open a new search"
+            "value" : "Open a New Search"
           }
         },
         "es" : {

@@ -320,16 +320,26 @@ struct WeatherWidgetService: WeatherWidgetServing {
 
     /// Géocodage direct : nom de lieu -> coordonnées. `count=1` : on ne veut
     /// que le meilleur résultat, pas de désambiguïsation UI ici (V1, comme
-    /// la version web d'origine qui prend aussi `data[0]` sans autre choix). `language=fr` :
-    /// nom de lieu renvoyé en français quand une traduction existe
-    /// (cohérent avec le ton français de tout Triva, DESIGN.md), Open-Meteo
-    /// retombe silencieusement sur le nom natif sinon.
+    /// la version web d'origine qui prend aussi `data[0]` sans autre choix). `language` :
+    /// nom de lieu renvoyé dans la langue de l'app (fr, en, es ; anglais sinon, chantier 2.6),
+    /// Open-Meteo retombe silencieusement sur le nom natif quand il n'a pas de traduction.
+    /// Langue demandée au géocodage : celle de l'interface si Triva la gère, sinon l'anglais
+    /// (même repli que le système, décision de Ben du 2026-12-03).
+    static func geocodingLanguage(
+        preferred: [String] = Bundle.main.preferredLocalizations
+    ) -> String {
+        let supported: Set<String> = ["fr", "en", "es"]
+        let code = preferred.first.map { Locale(identifier: $0).language.languageCode?.identifier ?? $0 }
+        guard let code, supported.contains(code) else { return "en" }
+        return code
+    }
+
     func geocode(locationName: String) async throws -> WeatherLocation {
         var components = URLComponents(string: "https://geocoding-api.open-meteo.com/v1/search")
         components?.queryItems = [
             URLQueryItem(name: "name", value: locationName),
             URLQueryItem(name: "count", value: "1"),
-            URLQueryItem(name: "language", value: "fr"),
+            URLQueryItem(name: "language", value: Self.geocodingLanguage()),
             URLQueryItem(name: "format", value: "json"),
         ]
         // `+` littéral -> `%2B`, sinon le serveur le lit comme une espace (même

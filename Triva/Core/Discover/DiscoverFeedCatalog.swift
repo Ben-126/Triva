@@ -32,6 +32,22 @@ import Foundation
 /// L'Équipe, Ouest-France, RFI et France 24 : conditions inaccessibles (403), non retenus.
 /// The Conversation France n'a pas de rubrique sport.
 ///
+/// ## Espagnol (relevé du 2026-12-03, mission DISC)
+/// Même règle d'entrée, même méthode : chaque flux lu et mesuré (réponse 200, XML valide, articles
+/// des derniers jours). Retenus : The Conversation España (CC BY-ND), ESPN Deportes (mêmes règles
+/// RSS qu'ESPN), Billboard Español (Penske Media, mêmes règles que Variety). Écartés, avec la
+/// raison : Xataka et Genbeta (Webedia : aucune clause de reprise), Hipertextual et MuyComputer
+/// (conditions muettes), Infobae (reproduction interdite), Maldita.es (non commercial, IA exclue),
+/// elDiario.es (CC BY-NC), Europa Press et La Vanguardia (usage personnel, IA exclue), BBC Mundo
+/// (BBC), DW (conditions introuvables), RTVE (conditions de reprise correctes, mais flux gelés
+/// depuis 2022), Rolling Stone en Español (403 sans navigateur), Variety Latino (flux vide),
+/// Noticias ONU (flux vide). Agencia SINC (CC BY 4.0) serait éligible, mais ses flux pèsent 2,7 à
+/// 3,1 Mo pour 150 entrées (limite de l'app : 4 Mo) dont quatre articles récents en Tecnología.
+///
+/// ## Repli
+/// Une langue sans flux pour un sujet prend les flux anglais (`fallbackLanguage(for:)`), comme le
+/// système pour une langue qu'il ne gère pas. Aujourd'hui seul le sport en français en a besoin.
+///
 /// ## Usage par une IA
 /// Numerama interdit l'usage de ses articles par une IA pour générer du contenu :
 /// `FeedSource.allowsAIUse == false`, et l'interface ne propose aucune action IA dessus.
@@ -74,12 +90,34 @@ nonisolated enum DiscoverFeedCatalog {
         )
     }
 
+    /// Édition espagnole de The Conversation : même licence (CC BY-ND, « Normas de republicación »),
+    /// mêmes limites (extrait du flux seulement, aucune image).
+    private static func conversationES(_ id: String, path: String) -> FeedSource {
+        FeedSource(
+            id: "conversation-\(id)", name: "The Conversation",
+            url: url("https://theconversation.com/es/\(path)/articles.atom"),
+            termsURL: url("https://theconversation.com/es/republishing-guidelines"),
+            usesThumbnails: false,
+            expectedLanguage: .spanish
+        )
+    }
+
     /// Règles de reprise des flux d'ESPN : afficher uniquement le contenu fourni, lier vers
     /// l'article, indiquer qu'il vient d'ESPN, aucune publicité, aucune modification.
     private static func espn(_ id: String, path: String) -> FeedSource {
         FeedSource(
             id: "espn-\(id)", name: "ESPN",
             url: url("https://www.espn.com/espn/rss/\(path)"),
+            termsURL: url("https://www.espn.com/espn/news/story?page=rssinfo")
+        )
+    }
+
+    /// Même règles que `espn(_:path:)`, sur le site espagnol d'ESPN : les flux d'ESPN Deportes
+    /// sont publiés par ESPN Inc., sous les mêmes conditions de reprise (page « rssinfo »).
+    private static func espnDeportes(_ id: String, path: String) -> FeedSource {
+        FeedSource(
+            id: "espn-deportes-\(id)", name: "ESPN Deportes",
+            url: url("https://espndeportes.espn.com/espn/rss/\(path)"),
             termsURL: url("https://www.espn.com/espn/news/story?page=rssinfo")
         )
     }
@@ -118,6 +156,16 @@ nonisolated enum DiscoverFeedCatalog {
             [espn("news", path: "news"), espn("soccer", path: "soccer/news")]
         case (.entertainment, .french):
             [numerama("pop-culture", path: "pop-culture/")]
+        case (.tech, .spanish):
+            [conversationES("es-tech", path: "ciencia")]
+        case (.finance, .spanish):
+            [conversationES("es-finance", path: "economia")]
+        case (.art, .spanish):
+            [conversationES("es-art", path: "arte-humanidades")]
+        case (.sports, .spanish):
+            [espnDeportes("news", path: "news"), espnDeportes("soccer", path: "soccer/news")]
+        case (.entertainment, .spanish):
+            [pmc("billboard-espanol", name: "Billboard Español", feed: "https://www.billboard.com/espanol/feed/")]
         case (.entertainment, .english):
             [pmc("variety", name: "Variety", feed: "https://variety.com/feed/"),
              pmc("deadline", name: "Deadline", feed: "https://deadline.com/feed/"),
@@ -132,16 +180,26 @@ nonisolated enum DiscoverFeedCatalog {
         }
     }
 
+    /// Langue dont les flux prennent le relais quand `language` n'en a aucun pour un sujet :
+    /// l'anglais, la langue de repli du système. L'anglais lui-même n'a pas de repli.
+    static func fallbackLanguage(for language: DiscoverLanguage) -> DiscoverLanguage {
+        .english
+    }
+
     /// Sources utilisées pour `topic` sur un appareil dans `language`. Quand la langue n'a
-    /// aucun flux pour ce sujet, l'autre langue prend le relais : un sujet affiché vaut mieux
+    /// aucun flux pour ce sujet, l'anglais prend le relais : un sujet affiché vaut mieux
     /// qu'une puce vide, et la vue signale la langue (`isFallback`).
+    ///
+    /// - Parameter provider: où lire les flux d'une langue (le catalogue, sauf dans les tests
+    ///   qui simulent un sujet sans flux).
     static func resolvedSources(
         for topic: DiscoverTopic,
-        language: DiscoverLanguage
+        language: DiscoverLanguage,
+        provider: (DiscoverTopic, DiscoverLanguage) -> [FeedSource] = { sources(for: $0, language: $1) }
     ) -> (sources: [FeedSource], isFallback: Bool) {
-        let own = sources(for: topic, language: language)
-        if !own.isEmpty { return (own, false) }
-        let otherLanguage = DiscoverLanguage.allCases.first { $0 != language } ?? language
-        return (sources(for: topic, language: otherLanguage), true)
+        let own = provider(topic, language)
+        let fallback = fallbackLanguage(for: language)
+        if !own.isEmpty || fallback == language { return (own, false) }
+        return (provider(topic, fallback), true)
     }
 }

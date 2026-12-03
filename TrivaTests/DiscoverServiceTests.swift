@@ -75,12 +75,13 @@ func feedItem(_ name: String, hoursAgo: Double?, summary: String? = "Extrait", i
     )
 }
 
-func testSource(_ id: String, usesThumbnails: Bool = true) -> FeedSource {
+func testSource(_ id: String, usesThumbnails: Bool = true, expectedLanguage: DiscoverLanguage? = nil) -> FeedSource {
     FeedSource(
         id: id, name: "Éditeur \(id)",
         url: URL(string: "https://feeds.example.test/\(id).xml") ?? URL(filePath: "/"),
         termsURL: URL(string: "https://example.test/terms") ?? URL(filePath: "/"),
-        usesThumbnails: usesThumbnails
+        usesThumbnails: usesThumbnails,
+        expectedLanguage: expectedLanguage
     )
 }
 
@@ -100,7 +101,7 @@ func makeService(
 @MainActor
 @Suite("DiscoverTopicCatalog")
 struct DiscoverTopicCatalogTests {
-    @Test("chaque sujet a un titre, un symbole et au moins un flux, dans les deux langues (repli compris)")
+    @Test("chaque sujet a un titre, un symbole et au moins un flux, dans les trois langues (repli compris)")
     func catalogIsFullyPopulated() {
         #expect(DiscoverTopicCatalog.all.count == DiscoverTopic.allCases.count)
 
@@ -126,6 +127,7 @@ struct DiscoverTopicCatalogTests {
     func onlySportsFallsBackToEnglish() {
         for definition in DiscoverTopicCatalog.all {
             #expect(!definition.usesOtherLanguage(than: .english))
+            #expect(!definition.usesOtherLanguage(than: .spanish))
             #expect(definition.usesOtherLanguage(than: .french) == (definition.topic == .sports))
         }
     }
@@ -139,7 +141,7 @@ struct DiscoverLanguageTests {
         #expect(DiscoverLanguage.preferred(for: Locale(identifier: "fr_FR")) == .french)
     }
 
-    @Test("une locale non française sélectionne l'anglais (repli)")
+    @Test("une locale ni française ni espagnole sélectionne l'anglais (repli)")
     func nonFrenchLocaleFallsBackToEnglish() {
         #expect(DiscoverLanguage.preferred(for: Locale(identifier: "en_US")) == .english)
         #expect(DiscoverLanguage.preferred(for: Locale(identifier: "de_DE")) == .english)
