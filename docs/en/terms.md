@@ -4,7 +4,7 @@
 
 *Last updated: 18 November 2026*
 
-*This is a translation. The [French version](../conditions.md) is the authoritative one. Triva's screens are in French: the names of screens and buttons are given in English, followed by the French label in brackets the first time.*
+*This is a translation. The [French version](../conditions.md) is the authoritative one. Triva's screens are in French, English and Spanish: the names of screens and buttons are given in English, followed by the French label in brackets the first time.*
 
 These rules explain how to use Triva. They are short and written in plain words. By using Triva, you accept them. If you are under 15, read them with one of your parents.
 
