@@ -33,6 +33,8 @@ Triva shows news feeds from these publishers, following their reuse rules: a lin
 | Numerama | [Legal notice](https://www.numerama.com/mentions-legales/). Numerama articles shown in Discover are never sent to an AI by Triva. |
 | Frandroid | [Legal notice](https://www.frandroid.com/mentions-legales) |
 | The Conversation | Articles under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) ([republishing guidelines](https://theconversation.com/fr/republishing-guidelines), [in Spanish](https://theconversation.com/es/republishing-guidelines)): author and site credited, text not modified. |
+| elDiario.es | Articles under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) ([legal notice](https://www.eldiario.es/aviso-legal-eldiario-es/), § 3.2, in Spanish): non-commercial use only (Triva is free and ad-free), author and outlet credited; only a short excerpt from the feed (shortened to 300 characters) is used, no images. |
+| SINC (Agencia SINC) | Articles under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([SINC licence](https://www.agenciasinc.es/Sobre-SINC/Licencia-CC), in Spanish): SINC and the author credited, link to agenciasinc.es; only the summary from the feed is used, no images. |
 | ESPN, ESPN Deportes | [RSS feed terms](https://www.espn.com/espn/news/story?page=rssinfo) |
 | Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard (Penske Media) | [Terms of use](https://pmc.com/terms-of-use), § 19 "Content Feeds" |
 

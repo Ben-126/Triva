@@ -4,7 +4,7 @@
 
 *Last updated: 2 December 2026*
 
-*This is a translation. The [French version](../confidentialite.md) is the authoritative one. Triva's screens are in French: the names of screens and buttons are given in English, followed by the French label in brackets the first time.*
+*This is a translation. The [French version](../confidentialite.md) is the authoritative one. Triva's screens are in French, English and Spanish: the names of screens and buttons are given in English, followed by the French label in brackets the first time.*
 
 This page explains, in plain words, what Triva does with your data. It is written so that anyone can understand it, including a middle-school student.
 
@@ -126,7 +126,7 @@ Links open in Triva's **built-in browser** (built-in Safari on iPhone and iPad, 
 
 ### 3.6 When you open the Discover tab (« Découvrir »)
 
-Triva downloads the news feeds of these publishers: Numerama, Frandroid, The Conversation, ESPN, Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard. They receive the request for the feed (and your IP address). The **article images** (except for The Conversation) are also downloaded from the servers of these publishers, or of those hosting their images, which then receive your IP address.
+Triva downloads the news feeds of these publishers: Numerama, Frandroid, The Conversation, ESPN, Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard, elDiario.es, SINC. They receive the request for the feed (and your IP address). The **article images** (except for The Conversation, elDiario.es and SINC) are also downloaded from the servers of these publishers, or of those hosting their images, which then receive your IP address.
 
 ### 3.7 When you use Siri or Shortcuts
 

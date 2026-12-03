@@ -32,17 +32,20 @@ import Foundation
 /// L'Équipe, Ouest-France, RFI et France 24 : conditions inaccessibles (403), non retenus.
 /// The Conversation France n'a pas de rubrique sport.
 ///
-/// ## Espagnol (relevé du 2026-12-03, mission DISC)
+/// ## Espagnol (relevés du 2026-12-03, missions DISC et DISC2)
 /// Même règle d'entrée, même méthode : chaque flux lu et mesuré (réponse 200, XML valide, articles
-/// des derniers jours). Retenus : The Conversation España (CC BY-ND), ESPN Deportes (mêmes règles
-/// RSS qu'ESPN), Billboard Español (Penske Media, mêmes règles que Variety). Écartés, avec la
-/// raison : Xataka et Genbeta (Webedia : aucune clause de reprise), Hipertextual et MuyComputer
-/// (conditions muettes), Infobae (reproduction interdite), Maldita.es (non commercial, IA exclue),
-/// elDiario.es (CC BY-NC), Europa Press et La Vanguardia (usage personnel, IA exclue), BBC Mundo
-/// (BBC), DW (conditions introuvables), RTVE (conditions de reprise correctes, mais flux gelés
-/// depuis 2022), Rolling Stone en Español (403 sans navigateur), Variety Latino (flux vide),
-/// Noticias ONU (flux vide). Agencia SINC (CC BY 4.0) serait éligible, mais ses flux pèsent 2,7 à
-/// 3,1 Mo pour 150 entrées (limite de l'app : 4 Mo) dont quatre articles récents en Tecnología.
+/// des derniers jours, langue vérifiée). Retenus : The Conversation España (CC BY-ND), ESPN Deportes
+/// (mêmes règles RSS qu'ESPN), Billboard Español (Penske Media, mêmes règles que Variety), Agencia SINC
+/// (CC BY 4.0) et elDiario.es (CC BY-NC 4.0 : Triva étant gratuite, sans publicité ni abonnement,
+/// l'usage n'est pas commercial ; sources marquées `isNonCommercialLicence`, à retirer si l'app
+/// devenait payante). Écartés, avec la raison : Xataka et Genbeta (Webedia : aucune clause de reprise),
+/// Hipertextual et MuyComputer (conditions muettes), Infobae (reproduction interdite), Maldita.es (IA
+/// exclue), Europa Press et La Vanguardia (usage personnel, IA exclue), 20minutos / Computer Hoy et
+/// Mundo Deportivo (reproduction, minería de textos et IA réservées), Euronews (« usage personnel,
+/// non commercial » seulement), BBC Mundo (BBC), DW (conditions introuvables), RTVE (flux gelés depuis
+/// 2022), Rolling Stone en Español (403 sans navigateur), Variety Latino et Noticias ONU (flux vides),
+/// La Marea (CC BY-SA mais généraliste, usage par une IA interdit), Global Voices (aucun flux par sujet).
+/// Le sport espagnol n'a qu'un média (ESPN Deportes, deux flux) : aucun autre ne l'autorise.
 ///
 /// ## Repli
 /// Une langue sans flux pour un sujet prend les flux anglais (`fallbackLanguage(for:)`), comme le
@@ -60,7 +63,8 @@ nonisolated enum DiscoverFeedCatalog {
 
     // MARK: Éditeurs
 
-    /// « Les flux RSS de Numerama peuvent être reproduits librement » (mentions légales),
+    /// « Les flux RSS de Numerama peuvent être reproduits librement » (mentions légales), image
+    /// du flux comprise : le flux ne la déclare plus que dans le corps HTML (`usesBodyImage`),
     /// mais l'utilisation de ses articles par une IA pour générer du contenu est interdite
     /// sans autorisation : `allowsAIUse: false`, donc aucune action IA sur ces articles.
     private static func numerama(_ id: String, path: String) -> FeedSource {
@@ -68,15 +72,18 @@ nonisolated enum DiscoverFeedCatalog {
             id: "numerama-\(id)", name: "Numerama",
             url: url("https://www.numerama.com/\(path)feed/"),
             termsURL: url("https://www.numerama.com/mentions-legales/"),
-            allowsAIUse: false
+            allowsAIUse: false,
+            usesBodyImage: true
         )
     }
 
-    /// « Les flux RSS de Frandroid peuvent être reproduits librement » (mentions légales).
+    /// « Les flux RSS de Frandroid peuvent être reproduits librement » (mentions légales), image
+    /// du flux comprise (`usesBodyImage`, comme Numerama).
     static let frandroid = FeedSource(
         id: "frandroid", name: "Frandroid",
         url: url("https://www.frandroid.com/feed"),
-        termsURL: url("https://www.frandroid.com/mentions-legales")
+        termsURL: url("https://www.frandroid.com/mentions-legales"),
+        usesBodyImage: true
     )
 
     /// Licence Creative Commons Attribution / Pas de modification : reprise libre en citant
@@ -122,6 +129,39 @@ nonisolated enum DiscoverFeedCatalog {
         )
     }
 
+    /// Nombre maximal de caractères de l'extrait d'elDiario.es, dont le flux contient l'article entier.
+    static let elDiarioSummaryLimit = 300
+
+    /// elDiario.es : « los contenidos publicados pasan a formar parte de una licencia "creative
+    /// commons atribución-no comercial" » (aviso legal, § 3.2) ; le pied de page renvoie à CC BY-NC 4.0.
+    /// Triva étant gratuite, sans publicité ni abonnement, l'usage n'est pas commercial : la source
+    /// est marquée `isNonCommercialLicence`, à retirer si l'app devenait payante. Le flux met
+    /// l'article ENTIER dans `description` : extrait limité (`elDiarioSummaryLimit`). Aucune image :
+    /// l'aviso legal ne dit rien des photos d'agence (`usesThumbnails: false`, comme The Conversation).
+    private static func eldiario(_ id: String, path: String) -> FeedSource {
+        FeedSource(
+            id: "eldiario-\(id)", name: "elDiario.es",
+            url: url("https://www.eldiario.es/rss/\(path)/"),
+            termsURL: url("https://www.eldiario.es/aviso-legal-eldiario-es/"),
+            usesThumbnails: false,
+            isNonCommercialLicence: true,
+            summaryLimit: elDiarioSummaryLimit
+        )
+    }
+
+    /// Agencia SINC (FECYT) : CC BY 4.0, usage commercial permis, à condition de citer SINC et
+    /// l'auteur et de lier agenciasinc.es (page « Licencia CC »). Photos et graphiques peuvent avoir
+    /// une autre licence : aucune image (`usesThumbnails: false`). Le flux pèse 2,7 Mo (4 Mo de limite
+    /// de l'app), 150 entrées dont 5 de moins de 20 jours, sans ETag : 450 Ko compressés à chaque lecture.
+    private static func sinc(_ id: String, path: String) -> FeedSource {
+        FeedSource(
+            id: "sinc-\(id)", name: "SINC",
+            url: url("https://www.agenciasinc.es/feed/\(path)"),
+            termsURL: url("https://www.agenciasinc.es/Sobre-SINC/Licencia-CC"),
+            usesThumbnails: false
+        )
+    }
+
     /// Penske Media (Variety, Deadline, The Hollywood Reporter, ARTnews), conditions
     /// d'utilisation §19 « Content Feeds » : flux à reprendre tels quels, avec un lien direct
     /// vers l'article complet et la mention du média.
@@ -157,15 +197,18 @@ nonisolated enum DiscoverFeedCatalog {
         case (.entertainment, .french):
             [numerama("pop-culture", path: "pop-culture/")]
         case (.tech, .spanish):
-            [conversationES("es-tech", path: "ciencia")]
+            [conversationES("es-tech", path: "ciencia"), eldiario("tecnologia", path: "tecnologia"),
+             sinc("tecnologia", path: "Tecnologia")]
         case (.finance, .spanish):
-            [conversationES("es-finance", path: "economia")]
+            [conversationES("es-finance", path: "economia"), eldiario("economia", path: "economia")]
         case (.art, .spanish):
-            [conversationES("es-art", path: "arte-humanidades")]
+            [conversationES("es-art", path: "arte-humanidades"), eldiario("arte", path: "cultura/arte"),
+             eldiario("libros", path: "cultura/libros")]
         case (.sports, .spanish):
             [espnDeportes("news", path: "news"), espnDeportes("soccer", path: "soccer/news")]
         case (.entertainment, .spanish):
-            [pmc("billboard-espanol", name: "Billboard Español", feed: "https://www.billboard.com/espanol/feed/")]
+            [pmc("billboard-espanol", name: "Billboard Español", feed: "https://www.billboard.com/espanol/feed/"),
+             eldiario("cine", path: "cultura/cine"), eldiario("musica", path: "cultura/musica")]
         case (.entertainment, .english):
             [pmc("variety", name: "Variety", feed: "https://variety.com/feed/"),
              pmc("deadline", name: "Deadline", feed: "https://deadline.com/feed/"),

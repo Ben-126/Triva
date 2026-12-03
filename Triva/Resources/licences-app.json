@@ -465,6 +465,20 @@
       "rule": "Licence Creative Commons Attribution / Pas de modification (CC BY-ND 4.0, lien lu le 2026-11-17) : citer l'auteur et le site, ne pas modifier ; seul le résumé est repris, sans images. Édition espagnole : https://theconversation.com/es/republishing-guidelines (mêmes règles)."
     },
     {
+      "id": "eldiario",
+      "name": "elDiario.es",
+      "terms": "https://www.eldiario.es/aviso-legal-eldiario-es/",
+      "license": "CC-BY-NC-4.0",
+      "rule": "Licence Creative Commons Attribution / Pas d'utilisation commerciale (mentions légales § 3.2, lien de licence du pied de page, lus le 2026-12-03) : usage non commercial uniquement, Triva étant gratuite et sans publicité ; auteur et média cités ; seul un court extrait du flux (raccourci à 300 caractères) est repris, sans images."
+    },
+    {
+      "id": "sinc",
+      "name": "SINC (Agencia SINC)",
+      "terms": "https://www.agenciasinc.es/Sobre-SINC/Licencia-CC",
+      "license": "CC-BY-4.0",
+      "rule": "Licence Creative Commons Attribution (CC BY 4.0, page « Licencia CC » lue le 2026-12-03) : citer SINC et l'auteur, lien vers agenciasinc.es ; seul le résumé du flux est repris, sans images."
+    },
+    {
       "id": "espn",
       "name": "ESPN, ESPN Deportes",
       "terms": "https://www.espn.com/espn/news/story?page=rssinfo",

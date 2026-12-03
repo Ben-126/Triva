@@ -85,13 +85,33 @@ struct DiscoverSpanishTests {
         }
     }
 
-    @Test("les flux espagnols lisent The Conversation (sans vignette) et les règles d'ESPN et de PMC")
+    @Test("chaque sujet espagnol a au moins deux sources (le sport : deux flux d'un seul média)")
+    func everyTopicHasTwoSources() {
+        for topic in DiscoverTopic.allCases {
+            let own = DiscoverFeedCatalog.sources(for: topic, language: .spanish)
+            #expect(own.count >= 2, "\(topic) : \(own.count) source(s)")
+        }
+        #expect(DiscoverFeedCatalog.sources(for: .tech, language: .spanish).count == 3)
+        #expect(DiscoverFeedCatalog.sources(for: .finance, language: .spanish).count == 2)
+        #expect(DiscoverFeedCatalog.sources(for: .art, language: .spanish).count == 3)
+        #expect(DiscoverFeedCatalog.sources(for: .entertainment, language: .spanish).count == 3)
+        // Sport : ESPN Deportes seulement (aucun autre média espagnol n'autorise la reprise).
+        let sports = DiscoverFeedCatalog.sources(for: .sports, language: .spanish)
+        #expect(sports.count == 2)
+        #expect(Set(sports.map(\.name)) == ["ESPN Deportes"])
+    }
+
+    @Test("les flux espagnols : éditeurs, règles de reprise et images de chacun")
     func spanishPublishersAndTheirRules() {
         let spanish = DiscoverTopic.allCases.flatMap { DiscoverFeedCatalog.sources(for: $0, language: .spanish) }
-        #expect(Set(spanish.map(\.name)) == ["The Conversation", "ESPN Deportes", "Billboard Español"])
+        #expect(Set(spanish.map(\.name)) == [
+            "The Conversation", "ESPN Deportes", "Billboard Español", "elDiario.es", "SINC",
+        ])
         for source in spanish {
-            #expect(source.usesThumbnails == (source.name != "The Conversation"), "\(source.id)")
+            let withoutImages = ["The Conversation", "elDiario.es", "SINC"].contains(source.name)
+            #expect(source.usesThumbnails == !withoutImages, "\(source.id)")
             #expect(source.allowsAIUse, "\(source.id)")
+            #expect(!source.usesBodyImage, "\(source.id)")
         }
         let conversation = spanish.filter { $0.name == "The Conversation" }
         #expect(conversation.allSatisfy { $0.url.path.hasPrefix("/es/") && $0.url.path.hasSuffix("/articles.atom") })
@@ -101,13 +121,26 @@ struct DiscoverSpanishTests {
         #expect(espn.allSatisfy { $0.termsURL.absoluteString == "https://www.espn.com/espn/news/story?page=rssinfo" })
         let billboard = spanish.filter { $0.name == "Billboard Español" }
         #expect(billboard.allSatisfy { $0.termsURL.absoluteString == "https://pmc.com/terms-of-use" })
+        let elDiario = spanish.filter { $0.name == "elDiario.es" }
+        #expect(elDiario.count == 6)
+        #expect(elDiario.allSatisfy { $0.url.host() == "www.eldiario.es" && $0.url.path.hasPrefix("/rss/") })
+        #expect(elDiario.allSatisfy { $0.summaryLimit == DiscoverFeedCatalog.elDiarioSummaryLimit })
+        let sinc = spanish.filter { $0.name == "SINC" }
+        #expect(sinc.map(\.url.absoluteString) == ["https://www.agenciasinc.es/feed/Tecnologia"])
+        #expect(sinc.allSatisfy { $0.termsURL.absoluteString == "https://www.agenciasinc.es/Sobre-SINC/Licencia-CC" })
+    }
+
+    @Test("un même flux n'alimente jamais deux sujets (aucun article en double entre les sections)")
+    func noFeedSharedBetweenTopics() {
+        let urls = DiscoverTopic.allCases.flatMap { DiscoverFeedCatalog.sources(for: $0, language: .spanish) }.map(\.url)
+        #expect(Set(urls).count == urls.count)
     }
 
     @Test("les éditeurs dont les conditions n'autorisent pas la reprise ne sont pas dans les flux espagnols")
     func excludedSpanishPublishersAreAbsent() {
         let excluded = [
             "xataka.com", "genbeta.com", "hipertextual.com", "muycomputer.com", "infobae.com",
-            "maldita.es", "eldiario.es", "europapress.es", "lavanguardia.com", "elpais.com",
+            "maldita.es", "europapress.es", "lavanguardia.com", "elpais.com",
             "rtve.es", "dw.com", "bbc.co", "rollingstone.com",
         ]
         for topic in DiscoverTopic.allCases {

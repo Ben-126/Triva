@@ -25,8 +25,9 @@ nonisolated struct FeedItem: Sendable, Equatable {
     var link: String
     /// `description` (RSS) ou `summary` (Atom) en texte brut, `nil` s'il est vide.
     var summary: String?
-    /// Vignette déclarée par l'éditeur (`media:content`, `media:thumbnail`, `enclosure`),
-    /// jamais une image devinée dans le corps de l'article.
+    /// Vignette déclarée par l'éditeur (`media:content`, `media:thumbnail`, `enclosure`) ; pour une
+    /// source qui l'autorise (`FeedSource.usesBodyImage`), à défaut, la première image du corps HTML
+    /// de l'article, jamais pour une autre source.
     var imageURL: String?
     /// Date de publication réelle, `nil` si le flux n'en donne pas ou si elle est illisible.
     var publishedAt: Date?

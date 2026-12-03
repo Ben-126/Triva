@@ -28,9 +28,35 @@ nonisolated enum FeedText {
     private static let namedEntities: [String: String] = [
         "amp": "&", "lt": "<", "gt": ">", "quot": "\"", "apos": "'", "nbsp": " ",
         "hellip": "…", "rsquo": "’", "lsquo": "‘", "rdquo": "”", "ldquo": "“",
-        "ndash": "–", "mdash": "—", "laquo": "«", "raquo": "»", "eacute": "é",
-        "egrave": "è", "agrave": "à", "ccedil": "ç", "euro": "€", "copy": "©",
-    ]
+        "ndash": "–", "mdash": "—", "laquo": "«", "raquo": "»", "euro": "€", "copy": "©",
+    ].merging(latinEntities) { first, _ in first }
+
+    /// Lettres accentuées et signes du bloc Latin-1 (« &oacute; », « &ntilde; », « &iquest; »).
+    /// elDiario.es écrit ainsi tout son espagnol dans le CDATA : sans cette table, Découvrir
+    /// afficherait « c&oacute;piale ». Écrite par paires « nom + caractère » pour rester lisible.
+    private static let latinEntities: [String: String] = {
+        let pairs: [(String, String)] = [
+            ("iexcl", "¡"), ("iquest", "¿"), ("ordf", "ª"), ("ordm", "º"), ("deg", "°"),
+            ("middot", "·"), ("sect", "§"), ("para", "¶"), ("cent", "¢"), ("pound", "£"),
+            ("yen", "¥"), ("reg", "®"), ("plusmn", "±"), ("times", "×"), ("divide", "÷"),
+            ("szlig", "ß"), ("AElig", "Æ"), ("aelig", "æ"), ("Oslash", "Ø"), ("oslash", "ø"),
+            ("Ccedil", "Ç"), ("ccedil", "ç"), ("Ntilde", "Ñ"), ("ntilde", "ñ"), ("yuml", "ÿ"),
+        ]
+        // Voyelles accentuées : « &{lettre}{accent}; » pour chaque accent latin courant.
+        let accents: [(String, [Character: Character])] = [
+            ("grave", ["A": "À", "E": "È", "I": "Ì", "O": "Ò", "U": "Ù", "a": "à", "e": "è", "i": "ì", "o": "ò", "u": "ù"]),
+            ("acute", ["A": "Á", "E": "É", "I": "Í", "O": "Ó", "U": "Ú", "Y": "Ý", "a": "á", "e": "é", "i": "í", "o": "ó", "u": "ú", "y": "ý"]),
+            ("circ", ["A": "Â", "E": "Ê", "I": "Î", "O": "Ô", "U": "Û", "a": "â", "e": "ê", "i": "î", "o": "ô", "u": "û"]),
+            ("uml", ["A": "Ä", "E": "Ë", "I": "Ï", "O": "Ö", "U": "Ü", "a": "ä", "e": "ë", "i": "ï", "o": "ö", "u": "ü"]),
+            ("tilde", ["A": "Ã", "O": "Õ", "a": "ã", "o": "õ"]),
+            ("ring", ["A": "Å", "a": "å"]),
+        ]
+        var table = Dictionary(uniqueKeysWithValues: pairs.map { ($0.0, $0.1) })
+        for (accent, letters) in accents {
+            for (letter, accented) in letters { table["\(letter)\(accent)"] = String(accented) }
+        }
+        return table
+    }()
 
     /// Balises qui séparent deux blocs de texte : remplacées par une espace, sinon
     /// `<p>Un</p><p>Deux</p>` donnerait « UnDeux ».
@@ -52,6 +78,20 @@ nonisolated enum FeedText {
         guard let raw else { return nil }
         let text = plain(raw)
         return text.isEmpty ? nil : text
+    }
+
+    /// Comme `plainOrNil(_:)`, avec au plus `maximumLength` caractères quand une limite est donnée
+    /// (voir `FeedSource.summaryLimit`) : coupé après le dernier mot entier, sans « … » (la vue
+    /// coupe déjà l'extrait à deux lignes). Un seul mot plus long que la limite est coupé net.
+    static func plainOrNil(_ raw: String?, maximumLength: Int?) -> String? {
+        guard let text = plainOrNil(raw) else { return nil }
+        guard let maximumLength, text.count > maximumLength else { return text }
+        let head = text.prefix(maximumLength)
+        let nextIsSpace = text[head.endIndex].isWhitespace
+        guard !nextIsSpace, let lastSpace = head.lastIndex(where: \.isWhitespace) else {
+            return String(head).trimmingCharacters(in: .whitespaces)
+        }
+        return String(head[..<lastSpace]).trimmingCharacters(in: .whitespaces)
     }
 
     // MARK: - Balises

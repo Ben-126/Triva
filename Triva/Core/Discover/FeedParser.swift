@@ -22,7 +22,9 @@ nonisolated enum FeedParseError: Error, Sendable, Equatable {
 ///   XXE sur une réponse réseau.
 /// - Le texte n'est accumulé que pour les éléments utiles. Le corps des articles
 ///   (`content`, `content:encoded`) n'est JAMAIS gardé (voir `FeedItem`), ce qui évite aussi
-///   de copier 800 Ko de HTML pour rien.
+///   de copier 800 Ko de HTML pour rien. Seule exception, pour les sources qui l'autorisent
+///   (`bodyImage`) : le début du corps est lu pour y trouver la première image (`FeedBodyImage`),
+///   puis jeté.
 /// - Un flux coupé en cours de route rend les articles déjà lus plutôt que rien.
 nonisolated final class FeedParser: NSObject, XMLParserDelegate {
     private var items: [FeedItem] = []
@@ -31,6 +33,16 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
     private var buffer = ""
     /// Vrai entre `<author>` et `</author>` : seul `<name>` y est un nom d'auteur (Atom).
     private var insideAuthor = false
+    /// Lire la première image du corps (`FeedSource.usesBodyImage`).
+    private let bodyImage: Bool
+    /// Longueur maximale de l'extrait (`FeedSource.summaryLimit`).
+    private let summaryLimit: Int?
+
+    private init(bodyImage: Bool, summaryLimit: Int?) {
+        self.bodyImage = bodyImage
+        self.summaryLimit = summaryLimit
+        super.init()
+    }
 
     /// Image candidate par ordre de préférence : `media:content` > `media:thumbnail` >
     /// `enclosure`. Variety envoie plusieurs `media:content` par article : on garde le premier.
@@ -43,6 +55,8 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
         var mediaContent: String?
         var mediaThumbnail: String?
         var enclosure: String?
+        /// Adresse brute de la première image du corps HTML, résolue en fin d'article avec son lien.
+        var bodyImage: String?
         /// Auteurs dans l'ordre du flux (`dc:creator`, Atom `<author><name>`, RSS `author`), sans doublon.
         var creators: [String] = []
         var atomNames: [String] = []
@@ -55,8 +69,16 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
         "dc:creator", "author", "name",
     ]
 
-    static func items(from data: Data) throws(FeedParseError) -> [FeedItem] {
-        let delegate = FeedParser()
+    /// - Parameters:
+    ///   - bodyImage: lire la première image du corps à défaut d'image déclarée (`FeedSource.usesBodyImage`).
+    ///   - summaryLimit: nombre maximal de caractères de l'extrait (`FeedSource.summaryLimit`).
+    /// Éléments qui portent le corps HTML : lus seulement avec `bodyImage`.
+    private static let bodyElements: Set<String> = ["content:encoded", "content"]
+
+    static func items(
+        from data: Data, bodyImage: Bool = false, summaryLimit: Int? = nil
+    ) throws(FeedParseError) -> [FeedItem] {
+        let delegate = FeedParser(bodyImage: bodyImage, summaryLimit: summaryLimit)
         let parser = XMLParser(data: data)
         parser.shouldResolveExternalEntities = false
         parser.shouldProcessNamespaces = false
@@ -83,7 +105,8 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
         buffer = ""
         if elementName == "author" { insideAuthor = true }
         // `name` n'est un auteur qu'à l'intérieur de `<author>` ; ailleurs on l'ignore.
-        let wanted = Self.capturedElements.contains(elementName) && (elementName != "name" || insideAuthor)
+        let wanted = (Self.capturedElements.contains(elementName) && (elementName != "name" || insideAuthor))
+            || (bodyImage && Self.bodyElements.contains(elementName))
         captured = wanted ? elementName : nil
         switch elementName {
         case "link": readAtomLink(attributeDict)
@@ -95,11 +118,18 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
     }
 
     func parser(_ parser: XMLParser, foundCharacters string: String) {
-        if captured != nil { buffer += string }
+        append(string)
     }
 
     func parser(_ parser: XMLParser, foundCDATA CDATABlock: Data) {
-        if captured != nil { buffer += String(decoding: CDATABlock, as: UTF8.self) }
+        append(String(decoding: CDATABlock, as: UTF8.self))
+    }
+
+    /// Un corps HTML peut peser 800 Ko : au-delà du début utile, le reste n'est pas copié.
+    private func append(_ text: String) {
+        guard let captured else { return }
+        if Self.bodyElements.contains(captured), buffer.utf8.count >= FeedBodyImage.maximumBodyLength { return }
+        buffer += text
     }
 
     func parser(
@@ -109,7 +139,9 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
         qualifiedName qName: String?
     ) {
         if elementName == "item" || elementName == "entry" {
-            if let finished = current, let item = Self.makeItem(finished) { items.append(item) }
+            if let finished = current, let item = Self.makeItem(finished, summaryLimit: summaryLimit) {
+                items.append(item)
+            }
             current = nil
             captured = nil
             return
@@ -125,6 +157,8 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
 
     private func store(_ text: String, for element: String) {
         switch element {
+        case "content:encoded", "content":
+            if current?.bodyImage == nil { current?.bodyImage = FeedBodyImage.firstSource(in: text) }
         case "title": current?.title = text
         case "link": if current?.link.isEmpty ?? false { current?.link = text }
         case "description", "summary": current?.summary = text
@@ -198,7 +232,7 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
     }
 
     /// Un article sans titre ou sans adresse n'est pas affichable : il est écarté ici.
-    private static func makeItem(_ partial: PartialItem) -> FeedItem? {
+    private static func makeItem(_ partial: PartialItem, summaryLimit: Int?) -> FeedItem? {
         let title = FeedText.plain(partial.title)
         let link = partial.link.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !title.isEmpty, !link.isEmpty else { return nil }
@@ -206,8 +240,9 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
         return FeedItem(
             title: title,
             link: link,
-            summary: FeedText.plainOrNil(partial.summary),
-            imageURL: partial.mediaContent ?? partial.mediaThumbnail ?? partial.enclosure,
+            summary: FeedText.plainOrNil(partial.summary, maximumLength: summaryLimit),
+            imageURL: partial.mediaContent ?? partial.mediaThumbnail ?? partial.enclosure
+                ?? partial.bodyImage.flatMap { FeedBodyImage.resolved($0, relativeTo: link) },
             publishedAt: FeedDate.parse(dateText),
             author: author(of: partial)
         )

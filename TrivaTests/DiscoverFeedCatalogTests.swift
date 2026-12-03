@@ -38,7 +38,7 @@ struct DiscoverFeedCatalogTests {
             "beauxarts.com", "connaissancedesarts.com", "telerama.fr", "franceinfo.fr", "allocine.fr",
             "hyperallergic.com", "theartnewspaper.com", "maxifoot", "ecranlarge.com",
             // Espagnol (mission DISC, voir `DiscoverSpanishTests` pour la liste détaillée).
-            "xataka.com", "genbeta.com", "infobae.com", "maldita.es", "eldiario.es", "rtve.es",
+            "xataka.com", "genbeta.com", "infobae.com", "maldita.es", "rtve.es",
         ]
         for source in DiscoverFeedCatalog.allSources {
             let host = source.url.host() ?? ""
@@ -46,11 +46,29 @@ struct DiscoverFeedCatalogTests {
         }
     }
 
-    @Test("The Conversation n'affiche pas ses images (droits tiers), les autres sources oui")
-    func conversationHasNoThumbnails() {
+    /// Éditeurs dont les images ne sont pas couvertes par la licence ou l'autorisation de reprise :
+    /// The Conversation (droits d'agences), elDiario.es (aviso legal muet sur les photos d'agence),
+    /// SINC (photos et graphiques parfois sous une autre licence).
+    private static let publishersWithoutImages: Set<String> = ["The Conversation", "elDiario.es", "SINC"]
+
+    @Test("The Conversation, elDiario.es et SINC n'affichent pas leurs images (droits tiers), les autres sources oui")
+    func publishersWithoutImageRights() {
         for source in DiscoverFeedCatalog.allSources {
-            #expect(source.usesThumbnails == (source.name != "The Conversation"), "\(source.id)")
+            #expect(source.usesThumbnails == !Self.publishersWithoutImages.contains(source.name), "\(source.id)")
         }
+    }
+
+    @Test("seul elDiario.es est sous licence non commerciale (CC BY-NC) : la liste à revoir si Triva devenait payante")
+    func nonCommercialSources() {
+        let nonCommercial = DiscoverFeedCatalog.allSources.filter(\.isNonCommercialLicence)
+        #expect(Set(nonCommercial.map(\.name)) == ["elDiario.es"])
+        #expect(nonCommercial.count == 6)
+        #expect(nonCommercial.allSatisfy { $0.termsURL.absoluteString == "https://www.eldiario.es/aviso-legal-eldiario-es/" })
+        // Aucun flux n'est tiré d'une langue autre que l'espagnol.
+        #expect(DiscoverTopic.allCases.flatMap { DiscoverFeedCatalog.sources(for: $0, language: .french) }
+            .allSatisfy { !$0.isNonCommercialLicence })
+        #expect(DiscoverTopic.allCases.flatMap { DiscoverFeedCatalog.sources(for: $0, language: .english) }
+            .allSatisfy { !$0.isNonCommercialLicence })
     }
 
     @Test("le sport en français n'a pas de flux propre : repli sur l'anglais")

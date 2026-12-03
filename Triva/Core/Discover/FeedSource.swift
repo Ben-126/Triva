@@ -13,9 +13,11 @@ import Foundation
 /// Un flux n'entre ici que si les conditions d'usage de son éditeur AUTORISENT clairement
 /// la reprise du flux (titre, extrait, lien) dans une application : autorisation écrite
 /// explicite (« les flux RSS peuvent être reproduits librement », Numerama et Frandroid),
-/// licence ouverte (The Conversation, CC BY-ND) ou règles de reprise acceptables (ESPN, PMC).
-/// Un silence, un « usage personnel et non commercial » ou une interdiction de
-/// rediffusion suffisent à exclure un flux. `termsURL` pointe vers la page qui a été lue ;
+/// licence ouverte (The Conversation, CC BY-ND ; SINC, CC BY) ou règles de reprise acceptables
+/// (ESPN, PMC). Un silence, un « usage personnel » ou une interdiction de rediffusion suffisent à
+/// exclure un flux. Une licence Creative Commons « pas d'usage commercial » (elDiario.es, CC BY-NC)
+/// n'est PAS un « usage personnel » : elle autorise la reprise publique tant que l'app est gratuite et
+/// sans publicité (`isNonCommercialLicence`). `termsURL` pointe vers la page qui a été lue ;
 /// `Triva/Core/Discover/DiscoverFeedCatalog.swift` résume ce qu'elle dit.
 ///
 /// ## Ce que chaque source impose à l'affichage
@@ -44,11 +46,27 @@ nonisolated struct FeedSource: Sendable, Equatable, Identifiable {
     /// anglais) : `FeedLanguageGuard` écarte alors les articles d'une autre langue. `nil` : aucun
     /// filtre, c'est le cas de tous les autres flux.
     let expectedLanguage: DiscoverLanguage?
+    /// Vrai si, à défaut d'image déclarée (`media:*`, `enclosure`), la première image du corps
+    /// HTML du flux (`<img>` dans `content:encoded`) sert de vignette. Un indicateur PAR SOURCE,
+    /// jamais un repli global : seul un éditeur qui autorise la reprise de son flux « tel quel »
+    /// (Numerama, Frandroid) l'obtient. Sans effet si `usesThumbnails` est faux.
+    let usesBodyImage: Bool
+    /// Vrai si la licence de l'éditeur est « pas d'usage commercial » (CC BY-NC, elDiario.es).
+    /// Triva étant gratuite, sans publicité ni abonnement, l'usage est compatible ; si l'app
+    /// devenait payante, ces sources seraient à retirer (un test les liste).
+    let isNonCommercialLicence: Bool
+    /// Nombre maximal de caractères de l'extrait gardé, `nil` sans limite. Pour un éditeur dont
+    /// le flux met l'article ENTIER dans `description` (elDiario.es : 1 600 à 21 000 caractères) :
+    /// Triva cite un extrait, jamais l'article.
+    let summaryLimit: Int?
 
     init(
         id: String, name: String, url: URL, termsURL: URL,
         usesThumbnails: Bool = true, allowsAIUse: Bool = true,
-        expectedLanguage: DiscoverLanguage? = nil
+        expectedLanguage: DiscoverLanguage? = nil,
+        usesBodyImage: Bool = false,
+        isNonCommercialLicence: Bool = false,
+        summaryLimit: Int? = nil
     ) {
         self.id = id
         self.name = name
@@ -57,5 +75,8 @@ nonisolated struct FeedSource: Sendable, Equatable, Identifiable {
         self.usesThumbnails = usesThumbnails
         self.allowsAIUse = allowsAIUse
         self.expectedLanguage = expectedLanguage
+        self.usesBodyImage = usesBodyImage
+        self.isNonCommercialLicence = isNonCommercialLicence
+        self.summaryLimit = summaryLimit
     }
 }

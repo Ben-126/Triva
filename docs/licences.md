@@ -31,6 +31,8 @@ Triva affiche les flux d'actualité de ces éditeurs, en respectant leurs règle
 | Numerama | [Mentions légales](https://www.numerama.com/mentions-legales/). Les articles de Numerama affichés dans Découvrir ne sont jamais envoyés à une IA par Triva. |
 | Frandroid | [Mentions légales](https://www.frandroid.com/mentions-legales) |
 | The Conversation | Articles sous licence [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) ([règles de republication](https://theconversation.com/fr/republishing-guidelines), [en espagnol](https://theconversation.com/es/republishing-guidelines)) : auteur et site cités, texte non modifié. |
+| elDiario.es | Articles sous licence [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) ([mentions légales](https://www.eldiario.es/aviso-legal-eldiario-es/), § 3.2) : usage non commercial uniquement (Triva est gratuite et sans publicité), auteur et média cités ; seul un court extrait du flux (raccourci à 300 caractères) est repris, sans images. |
+| SINC (Agencia SINC) | Articles sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([licence de SINC](https://www.agenciasinc.es/Sobre-SINC/Licencia-CC)) : SINC et l'auteur cités, lien vers agenciasinc.es ; seul le résumé du flux est repris, sans images. |
 | ESPN, ESPN Deportes | [Conditions des flux RSS](https://www.espn.com/espn/news/story?page=rssinfo) |
 | Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard (Penske Media) | [Conditions d'utilisation](https://pmc.com/terms-of-use), § 19 « Content Feeds » |
 

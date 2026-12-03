@@ -128,7 +128,11 @@ nonisolated struct HTTPFeedFetcher: FeedFetching {
 
         let items: [FeedItem]
         do {
-            items = try FeedParser.items(from: data)
+            items = try FeedParser.items(
+                from: data,
+                bodyImage: source.usesBodyImage && source.usesThumbnails,
+                summaryLimit: source.summaryLimit
+            )
         } catch {
             throw .unreadable
         }
