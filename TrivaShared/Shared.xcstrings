@@ -15,6 +15,12 @@
             "state" : "needs_review",
             "value" : "Añadir a Triva"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajouter à Triva"
+          }
         }
       }
     },
@@ -31,6 +37,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ya está listo. Abre Triva: tu pregunta te espera en la barra de entrada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C'est prêt. Ouvre Triva : ta question t'attend dans la barre de saisie."
           }
         }
       }
@@ -49,6 +61,12 @@
             "state" : "needs_review",
             "value" : "Ya está listo. Abre Triva: tu archivo y tu pregunta te esperan en la barra de entrada."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C'est prêt. Ouvre Triva : ton fichier et ta question t'attendent dans la barre de saisie."
+          }
         }
       }
     },
@@ -65,6 +83,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ya está listo. Abre Triva: tu archivo te está esperando en la barra de entrada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C'est prêt. Ouvre Triva : ton fichier t'attend dans la barre de saisie."
           }
         }
       }
@@ -83,6 +107,12 @@
             "state" : "needs_review",
             "value" : "Este archivo es demasiado grande para adjuntarlo."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce fichier est trop volumineux pour être joint."
+          }
         }
       }
     },
@@ -99,6 +129,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Conversación sin título"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversation sans titre"
           }
         }
       }
@@ -117,6 +153,12 @@
             "state" : "needs_review",
             "value" : "Documento"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Document"
+          }
         }
       }
     },
@@ -133,6 +175,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Imagen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Image"
           }
         }
       }
@@ -151,6 +199,12 @@
             "state" : "needs_review",
             "value" : "La búsqueda no ha dado resultado"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La recherche n'a pas abouti"
+          }
         }
       }
     },
@@ -167,6 +221,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Lectura de una fuente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture d'une source"
           }
         }
       }
@@ -185,6 +245,12 @@
             "state" : "needs_review",
             "value" : "Lectura de %lld fuentes"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lecture de %lld sources"
+          }
         }
       }
     },
@@ -201,6 +267,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Buscando fuentes…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche des sources…"
           }
         }
       }
@@ -219,6 +291,12 @@
             "state" : "needs_review",
             "value" : "Búsqueda interrumpida"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche interrompue"
+          }
         }
       }
     },
@@ -235,6 +313,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Redactando…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rédaction…"
           }
         }
       }
@@ -253,6 +337,12 @@
             "state" : "needs_review",
             "value" : "Reflexión…"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réflexion…"
+          }
         }
       }
     },
@@ -269,6 +359,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Respuesta lista"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réponse prête"
           }
         }
       }
@@ -287,6 +383,12 @@
             "state" : "needs_review",
             "value" : "Triva no ha podido leer este contenido."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triva n'a pas pu lire ce contenu."
+          }
         }
       }
     },
@@ -304,6 +406,12 @@
             "state" : "needs_review",
             "value" : "Triva no ha podido recibir este contenido. Abre Triva una vez y vuelve a intentarlo."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triva n'a pas pu recevoir ce contenu. Ouvre Triva une fois, puis réessaie."
+          }
         }
       }
     },
@@ -320,6 +428,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Triva no lee este tipo de archivo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triva ne lit pas ce type de fichier."
           }
         }
       }

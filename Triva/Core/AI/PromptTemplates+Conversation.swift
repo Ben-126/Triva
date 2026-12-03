@@ -34,7 +34,7 @@ extension PromptTemplates {
     ) -> String {
         let parts = PromptParts(
             query: query,
-            reformulation: reformulationLine(query: query, standaloneQuery: standaloneQuery),
+            reformulation: languageDirective(for: query) + reformulationLine(query: query, standaloneQuery: standaloneQuery),
             history: formattedHistory(chatHistory, maxHistoryMessages: maxHistoryMessages, maxHistoryMessageCharacters: maxHistoryMessageCharacters),
             mode: mode,
             currentDate: currentDate,

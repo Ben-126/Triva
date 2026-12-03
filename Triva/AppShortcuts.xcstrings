@@ -2,7 +2,7 @@
   "sourceLanguage" : "fr",
   "strings" : {
     "Cherche dans l'historique de ${applicationName}" : {
-      "extractionState" : "extracted_with_value",
+      "comment" : "Phrase que l'utilisateur dit à Siri pour chercher dans ses conversations passées. Commande à l'impératif, tutoiement. ${applicationName} = nom de l'app (Triva) : à garder tel quel. Une valeur par phrase, dans le même ordre.",
       "localizations" : {
         "en" : {
           "stringSet" : {
@@ -22,17 +22,16 @@
         },
         "fr" : {
           "stringSet" : {
-            "state" : "new",
+            "state" : "translated",
             "values" : [
               "Cherche dans l'historique de ${applicationName}"
             ]
           }
         }
-      },
-      "comment" : "Phrase que l'utilisateur dit à Siri pour chercher dans ses conversations passées. Commande à l'impératif, tutoiement. ${applicationName} = nom de l'app (Triva) : à garder tel quel. Une valeur par phrase, dans le même ordre."
+      }
     },
     "Demande à ${applicationName}" : {
-      "extractionState" : "extracted_with_value",
+      "comment" : "Phrases que l'utilisateur dit à Siri pour poser une question à l'app. Commandes à l'impératif, tutoiement. ${applicationName} = nom de l'app (Triva) : à garder tel quel. Une valeur par phrase, dans le même ordre (« Demande à… », « Pose une question à… »).",
       "localizations" : {
         "en" : {
           "stringSet" : {
@@ -54,18 +53,17 @@
         },
         "fr" : {
           "stringSet" : {
-            "state" : "new",
+            "state" : "translated",
             "values" : [
               "Demande à ${applicationName}",
               "Pose une question à ${applicationName}"
             ]
           }
         }
-      },
-      "comment" : "Phrases que l'utilisateur dit à Siri pour poser une question à l'app. Commandes à l'impératif, tutoiement. ${applicationName} = nom de l'app (Triva) : à garder tel quel. Une valeur par phrase, dans le même ordre (« Demande à… », « Pose une question à… »)."
+      }
     },
     "Nouvelle recherche dans ${applicationName}" : {
-      "extractionState" : "extracted_with_value",
+      "comment" : "Phrase que l'utilisateur dit à Siri pour ouvrir une nouvelle recherche vide. ${applicationName} = nom de l'app (Triva) : à garder tel quel. Une valeur par phrase, dans le même ordre.",
       "localizations" : {
         "en" : {
           "stringSet" : {
@@ -85,17 +83,16 @@
         },
         "fr" : {
           "stringSet" : {
-            "state" : "new",
+            "state" : "translated",
             "values" : [
               "Nouvelle recherche dans ${applicationName}"
             ]
           }
         }
-      },
-      "comment" : "Phrase que l'utilisateur dit à Siri pour ouvrir une nouvelle recherche vide. ${applicationName} = nom de l'app (Triva) : à garder tel quel. Une valeur par phrase, dans le même ordre."
+      }
     },
     "Ouvre une conversation ${applicationName}" : {
-      "extractionState" : "extracted_with_value",
+      "comment" : "Phrase que l'utilisateur dit à Siri pour ouvrir une conversation passée. Commande à l'impératif, tutoiement. ${applicationName} = nom de l'app (Triva) : à garder tel quel. Une valeur par phrase, dans le même ordre.",
       "localizations" : {
         "en" : {
           "stringSet" : {
@@ -115,17 +112,16 @@
         },
         "fr" : {
           "stringSet" : {
-            "state" : "new",
+            "state" : "translated",
             "values" : [
               "Ouvre une conversation ${applicationName}"
             ]
           }
         }
-      },
-      "comment" : "Phrase que l'utilisateur dit à Siri pour ouvrir une conversation passée. Commande à l'impératif, tutoiement. ${applicationName} = nom de l'app (Triva) : à garder tel quel. Une valeur par phrase, dans le même ordre."
+      }
     },
     "Question à la voix dans ${applicationName}" : {
-      "extractionState" : "extracted_with_value",
+      "comment" : "Phrase que l'utilisateur dit à Siri pour ouvrir l'app et dicter une question à la voix. ${applicationName} = nom de l'app (Triva) : à garder tel quel. Une valeur par phrase, dans le même ordre.",
       "localizations" : {
         "en" : {
           "stringSet" : {
@@ -145,14 +141,13 @@
         },
         "fr" : {
           "stringSet" : {
-            "state" : "new",
+            "state" : "translated",
             "values" : [
               "Question à la voix dans ${applicationName}"
             ]
           }
         }
-      },
-      "comment" : "Phrase que l'utilisateur dit à Siri pour ouvrir l'app et dicter une question à la voix. ${applicationName} = nom de l'app (Triva) : à garder tel quel. Une valeur par phrase, dans le même ordre."
+      }
     }
   },
   "version" : "1.0"

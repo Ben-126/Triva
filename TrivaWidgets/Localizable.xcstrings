@@ -15,6 +15,12 @@
             "state" : "needs_review",
             "value" : "No hay búsquedas por el momento"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucune recherche pour l'instant"
+          }
         }
       }
     },
@@ -31,6 +37,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Teclado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clavier"
           }
         }
       }
@@ -49,6 +61,12 @@
             "state" : "needs_review",
             "value" : "Última búsqueda"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernière recherche"
+          }
         }
       }
     },
@@ -65,6 +83,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Modo de introducción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode de saisie"
           }
         }
       }
@@ -83,6 +107,12 @@
             "state" : "needs_review",
             "value" : "Nueva pregunta"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle question"
+          }
         }
       }
     },
@@ -99,6 +129,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Nueva pregunta de Triva"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nouvelle question Triva"
           }
         }
       }
@@ -117,6 +153,12 @@
             "state" : "needs_review",
             "value" : "Abre Triva en una nueva búsqueda, lista para escribir."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre Triva sur une nouvelle recherche, prête à écrire."
+          }
         }
       }
     },
@@ -133,6 +175,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Abre Triva, lista para escuchar tu pregunta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre Triva, prêt à écouter ta question."
           }
         }
       }
@@ -151,6 +199,12 @@
             "state" : "needs_review",
             "value" : "Abre Triva, lista para que escribas tu pregunta."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre Triva, prêt à écrire ta question."
+          }
         }
       }
     },
@@ -160,13 +214,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open a New Search"
+            "value" : "Open New Search"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Abrir una nueva búsqueda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir une nouvelle recherche"
           }
         }
       }
@@ -185,6 +245,12 @@
             "state" : "needs_review",
             "value" : "¿Cuál es la capital de Australia?"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle est la capitale de l'Australie ?"
+          }
         }
       }
     },
@@ -201,6 +267,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Pregunta por voz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question à la voix"
           }
         }
       }
@@ -219,6 +291,12 @@
             "state" : "needs_review",
             "value" : "Pregunta por voz a Triva"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Question à la voix Triva"
+          }
         }
       }
     },
@@ -235,6 +313,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Búsqueda rápida"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche rapide"
           }
         }
       }
@@ -253,6 +337,12 @@
             "state" : "needs_review",
             "value" : "Reanudar"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reprendre"
+          }
         }
       }
     },
@@ -269,6 +359,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Introducción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisie"
           }
         }
       }
@@ -287,6 +383,12 @@
             "state" : "needs_review",
             "value" : "Una nueva pregunta con un solo toque. Tu última búsqueda aparecerá si la activas en los ajustes de Triva."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une nouvelle question en un toucher. Ta dernière recherche s'affiche si tu l'actives dans les Réglages de Triva."
+          }
         }
       }
     },
@@ -303,6 +405,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Voz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voix"
           }
         }
       }

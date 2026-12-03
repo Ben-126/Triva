@@ -98,9 +98,15 @@ struct SuggestionsService: Sendable {
             }
             .joined(separator: "\n")
 
+        // Le prompt est en français : sans la langue nommée, le modèle écrit les suggestions en français sous
+        // une question anglaise ou espagnole (constaté sur simulateur, V1 2.6).
+        let lastQuestion = chatHistory.last(where: { $0.role == .user })?.content ?? ""
+        let languageLine = PromptTemplates.questionLanguageName(for: lastQuestion)
+            .map { "Langue des questions : \($0). Écris toutes les questions en \($0).\n" } ?? ""
+
         return """
         \(Self.systemPrompt)
-
+        \(languageLine)
         <conversation_history>
         \(history)
         </conversation_history>
@@ -333,5 +339,6 @@ struct SuggestionsService: Sendable {
     Réponds STRICTEMENT avec ce format JSON, sans aucun texte, explication ou phrase autour :
     {"suggestions": ["première question", "deuxième question", "..."]}
     Les questions doivent être courtes, concrètes, et formulées du point de vue de l'utilisateur.
+    Écris-les dans la langue de la dernière question de l'utilisateur, même si le reste de la conversation est dans une autre langue.
     """
 }

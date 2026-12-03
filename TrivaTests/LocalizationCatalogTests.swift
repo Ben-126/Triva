@@ -48,6 +48,8 @@ nonisolated struct CatalogEntry: Sendable {
     let shouldTranslate: Bool
     /// Valeurs par langue : une seule pour un texte simple, plusieurs pour un `stringSet` (phrases Siri).
     let values: [String: [String]]
+    /// État de l'entrée française (`translated` quand le français source est explicite).
+    let frenchState: String?
 
     var isLegal: Bool { comment.hasPrefix(Self.legalPrefix) }
     var french: [String] { values["fr"] ?? [key] }
@@ -82,6 +84,7 @@ nonisolated enum CatalogReader {
     private static func entry(key: String, body: [String: Any]) -> CatalogEntry {
         var values: [String: [String]] = [:]
         let localizations = body["localizations"] as? [String: [String: Any]] ?? [:]
+        let frenchPart = (localizations["fr"]?["stringUnit"] ?? localizations["fr"]?["stringSet"]) as? [String: Any]
         for (language, localization) in localizations {
             if let unit = localization["stringUnit"] as? [String: Any], let value = unit["value"] as? String {
                 values[language] = [value]
@@ -94,7 +97,8 @@ nonisolated enum CatalogReader {
             comment: body["comment"] as? String ?? "",
             isStale: (body["extractionState"] as? String) == "stale",
             shouldTranslate: body["shouldTranslate"] as? Bool ?? true,
-            values: values
+            values: values,
+            frenchState: frenchPart?["state"] as? String
         )
     }
 }
@@ -299,6 +303,82 @@ nonisolated enum LexiconChecker {
     }
 }
 
+// MARK: - Noms propres et mots perdus (QA 2.6)
+
+/// Détecte ce que DeepL a pu faire perdre ou laisser : un nom propre ou un espace réservé manquant, un guillemet
+/// ouvrant disparu (`No favorites match %@.”`), des mots français restés dans la traduction (`de`, `du`, `pour`…).
+nonisolated enum ProperNounChecker {
+    /// Noms propres et sigles qui ne se traduisent jamais.
+    static let names = ["Apple Intelligence", "SearXNG", "Brave", "Tavily", "MLX", "BYOK", "Triva"]
+    /// Mots français qui n'existent pas dans la langue cible (les mots communs aux deux langues, « de » en espagnol, en sont exclus).
+    static let frenchLeftovers: [String: Set<String>] = [
+        "en": ["de", "du", "des", "le", "la", "les", "un", "une", "et", "pour", "avec", "sur", "dans", "est", "sont",
+               "sans", "cette", "vos", "votre", "ton", "tes", "mais", "où", "qui", "aux"],
+        "es": ["du", "des", "les", "une", "et", "pour", "avec", "dans", "sur", "sont", "sans", "cette", "vos", "votre",
+               "ton", "tes", "mais", "où", "qui", "aux"],
+    ]
+    private static let openingQuotes: Set<Character> = ["«", "“", "\""]
+
+    private static func count(_ name: String, in text: String) -> Int {
+        let pattern = "(?<![\\p{L}\\p{N}])" + NSRegularExpression.escapedPattern(for: name) + "(?![\\p{L}\\p{N}])"
+        guard let regex = try? NSRegularExpression(pattern: pattern) else { return 0 }
+        return regex.numberOfMatches(in: text, range: NSRange(text.startIndex..., in: text))
+    }
+
+    private static func words(in text: String) -> [String] {
+        let withoutPlaceholders = text.replacingOccurrences(of: #"%(?:\d+\$)?[-+0#]*\d*(?:\.\d+)?(?:hh|h|ll|l|q|z|t|j|L)?[@dDiuUxXoOfeEgGcCsSpaA%]|\$\{[A-Za-z]+\}"#, with: " ", options: .regularExpression)
+        return withoutPlaceholders.split(whereSeparator: { !$0.isLetter && $0 != "’" && $0 != "'" }).map { $0.lowercased() }
+    }
+
+    static func problems(french: String, translation: String, language: String) -> [String] {
+        var found: [String] = []
+        for name in names where count(name, in: french) != count(name, in: translation) {
+            found.append("« \(name) » : \(count(name, in: french)) dans le français, \(count(name, in: translation)) dans la traduction")
+        }
+        let opening = { (text: String) in text.filter { openingQuotes.contains($0) }.count }
+        if opening(french) > opening(translation) { found.append("guillemet ouvrant perdu") }
+        if translation.filter({ $0 == "“" }).count != translation.filter({ $0 == "”" }).count
+            || translation.filter({ $0 == "«" }).count != translation.filter({ $0 == "»" }).count {
+            found.append("guillemets déséquilibrés")
+        }
+        let leftovers = Set(words(in: translation)).intersection(frenchLeftovers[language] ?? [])
+        if !leftovers.isEmpty { found.append("mots français restés : " + leftovers.sorted().joined(separator: ", ")) }
+        return found
+    }
+}
+
+@Suite("Catalogues : noms propres et mots perdus, vérificateur")
+struct ProperNounCheckerTests {
+
+    @Test("Une traduction fidèle n'a aucun écart")
+    func faithfulTranslationIsAccepted() {
+        #expect(ProperNounChecker.problems(french: "Aucun favori ne correspond à « %@ ».", translation: "No favorites match “%@”.", language: "en").isEmpty)
+        #expect(ProperNounChecker.problems(french: "Sans clé, Triva cherche sur des instances SearXNG publiques.", translation: "Sin clave, Triva busca en instancias públicas de SearXNG.", language: "es").isEmpty)
+    }
+
+    @Test("Un nom propre perdu ou ajouté est signalé", arguments: [
+        ("Triva cherche sur SearXNG.", "Searches on SearXNG."),
+        ("Triva cherche sur SearXNG.", "Triva searches on SearXNG and Brave."),
+        ("Le modèle d'Apple Intelligence", "The model"),
+    ])
+    func missingOrExtraName(french: String, translation: String) {
+        #expect(!ProperNounChecker.problems(french: french, translation: translation, language: "en").isEmpty)
+    }
+
+    @Test("Un guillemet ouvrant perdu est signalé (cas réel : DeepL avait écrit `No favorites match %@.”`)")
+    func lostOpeningQuote() {
+        #expect(!ProperNounChecker.problems(french: "Aucun favori ne correspond à « %@ ».", translation: "No favorites match %@.”", language: "en").isEmpty)
+        #expect(!ProperNounChecker.problems(french: "Aucun favori ne correspond à « %@ ».", translation: "Ningún favorito coincide con %@».", language: "es").isEmpty)
+    }
+
+    @Test("Des mots français restés dans la traduction sont signalés")
+    func frenchLeftoverWords() {
+        #expect(!ProperNounChecker.problems(french: "Réponse de Triva", translation: "Response de Triva", language: "en").isEmpty)
+        #expect(!ProperNounChecker.problems(french: "Réponse de Triva", translation: "Respuesta du Triva", language: "es").isEmpty)
+        #expect(ProperNounChecker.problems(french: "Réponse de Triva", translation: "Respuesta de Triva", language: "es").isEmpty)
+    }
+}
+
 @Suite("Catalogues : lexique, vérificateur")
 struct LexiconCheckerTests {
 
@@ -406,6 +486,49 @@ struct LocalizationCatalogTests {
             }
         }
         #expect(problems.isEmpty, Self.report(problems))
+    }
+
+    @Test("Le français source est explicite (translated) : sans lui, fr.lproj serait vide et un Français verrait l'anglais",
+          arguments: [CatalogFile.triva, .shared, .widgets, .share, .appShortcuts])
+    func frenchSourceIsExplicit(file: CatalogFile) throws {
+        var problems: [String] = []
+        var checked = 0
+        for entry in try CatalogReader.entries(of: file) where entry.needsTranslation {
+            checked += 1
+            if entry.frenchState != "translated" { problems.append("« \(entry.key) » : français absent ou pas « translated »") }
+            // Xcode numérote parfois les espaces réservés du français (`%1$@ %2$@` pour la clé `%@ %@`) : même texte.
+            let unnumbered = { (text: String) in text.replacingOccurrences(of: #"%\d+\$"#, with: "%", options: .regularExpression) }
+            if file != .appShortcuts, let french = entry.values["fr"], french.map(unnumbered) != [unnumbered(entry.key)] {
+                problems.append("« \(entry.key) » : le français explicite diffère de la clé")
+            }
+        }
+        #expect(checked > 0, "Le test ne vérifie rien.")
+        #expect(problems.isEmpty, Self.report(problems))
+    }
+
+    @Test("La langue de développement du projet est l'anglais : repli d'une langue non gérée (Info.plist compilé : CFBundleDevelopmentRegion)")
+    func developmentRegionIsEnglish() throws {
+        let region = Bundle.main.developmentLocalization
+        #expect(region == "en", "Région de développement : \(region ?? "aucune") ; une langue non gérée (de) afficherait cette langue.")
+    }
+
+    @Test("Aucun nom propre, guillemet ni mot perdu, aucun mot français resté", arguments: CatalogFile.allCases)
+    func noLostWordsOrNames(file: CatalogFile) throws {
+        var problems: [String] = []
+        var checked = 0
+        for entry in try CatalogReader.entries(of: file) where entry.needsTranslation {
+            for language in CatalogEntry.targetLanguages {
+                guard let values = entry.values[language], values.count == entry.french.count else { continue }
+                for (source, target) in zip(entry.french, values) {
+                    checked += 1
+                    for issue in ProperNounChecker.problems(french: source, translation: target, language: language) {
+                        problems.append("[\(language)] « \(entry.key) » : \(issue)")
+                    }
+                }
+            }
+        }
+        #expect(problems.isEmpty, Self.report(problems))
+        #expect(checked > 0, "Le test ne vérifie rien.")
     }
 
     @Test("Aucune traduction ne contient d'espace insécable français", arguments: CatalogFile.allCases)

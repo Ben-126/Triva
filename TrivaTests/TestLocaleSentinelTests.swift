@@ -36,8 +36,8 @@ struct TestLocaleSentinelTests {
 
     @Test("Le bundle de l'app choisit le français")
     func bundleChoosesFrench() {
-        // Le français est la langue source (developmentRegion) : ce test ne devient discriminant
-        // qu'une fois les catalogues en/es présents (mission S1).
+        // La région de développement est l'anglais (repli d'une langue non gérée), mais `fr.lproj` existe : les
+        // catalogues portent un français explicite (état « translated », voir `frenchSourceIsExplicit`).
         #expect(Bundle.main.preferredLocalizations.first == "fr", Comment(rawValue: Self.hint))
     }
 

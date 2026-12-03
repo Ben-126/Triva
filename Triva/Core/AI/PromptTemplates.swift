@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import NaturalLanguage
 
 // i18n: consigne IA, ne pas traduire
 // Tout le texte de ce fichier est envoyé à l'IA (décision Q1 : les consignes restent en français) : ne pas le mettre dans un catalogue.
@@ -272,7 +273,7 @@ enum PromptTemplates {
     ) -> String {
         let prompt = PromptParts(
             query: query,
-            reformulation: reformulationLine(query: query, standaloneQuery: standaloneQuery),
+            reformulation: languageDirective(for: query) + reformulationLine(query: query, standaloneQuery: standaloneQuery),
             history: formattedHistory(
                 chatHistory,
                 maxHistoryMessages: maxHistoryMessages,
@@ -509,6 +510,38 @@ enum PromptTemplates {
         guard content.count > maxCharacters else { return content }
         let head = ScrapeService.firstChunk(of: content, maxCharacters: maxCharacters)
         return head.trimmingCharacters(in: .whitespacesAndNewlines) + " […]"
+    }
+
+    /// Probabilité minimale pour croire la langue reconnue : en dessous, le texte est trop court ou trop
+    /// ambigu (un nom propre, un calcul) et on n'ajoute rien.
+    private nonisolated static let languageDirectiveConfidence = 0.75
+
+    /// Ligne de langue de la réponse (V1, 2.6), juste avant la question, ou rien.
+    ///
+    /// Les consignes sont en français et, avec des sources françaises, le modèle (constaté avec Apple
+    /// Intelligence) répond en français sous une question anglaise ou espagnole, malgré la règle
+    /// « réponds dans la langue de la question ». Ici la langue est nommée, d'après la question seule.
+    /// Une question en français, ou dont la langue est incertaine, ne reçoit rien : ces gabarits restent
+    /// identiques au caractère près. L'exception « sauf demande explicite » est gardée.
+    /// `NLLanguageRecognizer` : fiable sur une phrase, pas sur un mot (doc Apple « Identifying the
+    /// language in text »).
+    nonisolated static func languageDirective(for query: String) -> String {
+        guard let name = questionLanguageName(for: query) else { return "" }
+        return "Langue de la question : \(name). Rédige toute la réponse en \(name), même si les sources sont dans une autre langue, sauf si la question demande explicitement une autre langue.\n"
+    }
+
+    /// Nom français (« anglais », « espagnol »…) de la langue d'un texte, ou `nil` pour le français, un texte
+    /// vide, trop court ou ambigu. Partagé avec `SuggestionsService`.
+    nonisolated static func questionLanguageName(for query: String) -> String? {
+        let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return nil }
+        let recognizer = NLLanguageRecognizer()
+        recognizer.processString(text)
+        guard let best = recognizer.languageHypotheses(withMaximum: 1).first,
+              best.value >= languageDirectiveConfidence,
+              best.key != .french
+        else { return nil }
+        return Locale(identifier: "fr_FR").localizedString(forLanguageCode: best.key.rawValue)
     }
 
     /// Ligne « question reformulée » (bug 1) juste avant la question, ou rien.

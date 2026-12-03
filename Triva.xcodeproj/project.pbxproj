@@ -342,7 +342,7 @@
 				};
 			};
 			buildConfigurationList = E06FD8DB303FB7B400B887F2 /* Build configuration list for PBXProject "Triva" */;
-			developmentRegion = fr;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				fr,

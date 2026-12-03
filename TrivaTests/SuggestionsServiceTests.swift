@@ -272,6 +272,39 @@ struct SuggestionsServiceTests {
         #expect(prompt.contains("<conversation_history>"))
     }
 
+    /// V1 (2.6) : la consigne est en français ; sans règle de langue, les suggestions sortaient en français
+    /// sous une question anglaise (constaté sur simulateur, interface en anglais).
+    @Test("La consigne demande des suggestions dans la langue de la dernière question")
+    func buildPromptAsksForTheLanguageOfTheLastQuestion() {
+        let history = [ClassifierChatMessage(role: .user, content: "How tall is the Eiffel Tower?")]
+
+        let prompt = SuggestionsService.buildPrompt(chatHistory: history, maxHistoryMessages: 8)
+
+        #expect(prompt.contains("dans la langue de la dernière question de l'utilisateur"))
+    }
+
+    @Test("Dernière question en anglais : la langue est nommée, même si l'historique est en français")
+    func buildPromptNamesTheLanguageOfTheLastQuestion() {
+        let history = [
+            ClassifierChatMessage(role: .user, content: "Search for the price of a ticket to the Eiffel Tower"),
+            ClassifierChatMessage(role: .assistant, content: "Le prix d'un billet pour la tour Eiffel varie entre 14,80 et 36,70 €."),
+        ]
+
+        let prompt = SuggestionsService.buildPrompt(chatHistory: history, maxHistoryMessages: 8)
+
+        #expect(prompt.contains("Langue des questions : anglais."))
+    }
+
+    @Test("Dernière question en français : aucune ligne de langue, prompt inchangé")
+    func buildPromptAddsNoLanguageLineForFrench() {
+        let history = [ClassifierChatMessage(role: .user, content: "Quel est le prix d'un billet pour la tour Eiffel ?")]
+
+        let prompt = SuggestionsService.buildPrompt(chatHistory: history, maxHistoryMessages: 8)
+
+        #expect(!prompt.contains("Langue des questions"))
+        #expect(prompt.contains("\n\n<conversation_history>"))
+    }
+
     // MARK: - generateSuggestions : intégration avec le provider
 
     @Test("Provider en succès : renvoie les suggestions parsées et envoie un prompt non vide")

@@ -15,6 +15,12 @@
             "state" : "needs_review",
             "value" : "Cancelar"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annuler"
+          }
         }
       }
     },
@@ -31,6 +37,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Teclado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clavier"
           }
         }
       }
@@ -49,6 +61,12 @@
             "state" : "needs_review",
             "value" : "Modo de introducción"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode de saisie"
+          }
         }
       }
     },
@@ -66,6 +84,12 @@
             "state" : "needs_review",
             "value" : "Abre Triva en una nueva búsqueda, lista para escribir."
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvre Triva sur une nouvelle recherche, prête à écrire."
+          }
         }
       }
     },
@@ -75,13 +99,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open a New Search"
+            "value" : "Open New Search"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Abrir una nueva búsqueda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir une nouvelle recherche"
           }
         }
       }
@@ -100,6 +130,12 @@
             "state" : "needs_review",
             "value" : "Buscar con Triva"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher avec Triva"
+          }
         }
       }
     },
@@ -116,6 +152,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "No se envía nada: el archivo se adjuntará en Triva, y tú tendrás que validarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n'est envoyé : le fichier sera joint dans Triva, à toi de valider."
           }
         }
       }
@@ -134,6 +176,12 @@
             "state" : "needs_review",
             "value" : "Introducción"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisie"
+          }
         }
       }
     },
@@ -150,6 +198,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Tu pregunta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta question"
           }
         }
       }
@@ -168,6 +222,12 @@
             "state" : "needs_review",
             "value" : "Tu pregunta (opcional)"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta question (facultatif)"
+          }
         }
       }
     },
@@ -185,6 +245,12 @@
             "state" : "needs_review",
             "value" : "Listo"
           }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
+          }
         }
       }
     },
@@ -201,6 +267,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Voz"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voix"
           }
         }
       }
