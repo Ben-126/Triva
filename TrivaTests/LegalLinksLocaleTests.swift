@@ -150,12 +150,12 @@ struct LegalLinksLocaleTests {
         }
     }
 
-    /// `docs/es/` est écrit par la mission D1 : tant que le dossier n'existe pas, il n'y a rien à comparer ;
-    /// dès qu'il existe, tous les noms doivent y être.
-    @Test("Chaque lien espagnol pointe vers un fichier existant de docs/es/ (dès que le dossier existe)")
+    /// `docs/es/` a été écrit par la mission D1 : le dossier doit exister (revue R, 2026-12-03 : le test ne
+    /// passe plus à vide si le dossier disparaît), et tous les noms doivent y être.
+    @Test("Chaque lien espagnol pointe vers un fichier existant de docs/es/")
     func spanishPagesExistInDocsOnceWritten() {
         let folder = Self.repositoryRoot.appending(path: "docs").appending(path: "es")
-        guard FileManager.default.fileExists(atPath: folder.path) else { return }
+        #expect(FileManager.default.fileExists(atPath: folder.path), "Dossier absent : \(folder.path)")
         for page in LegalLinks.Page.allCases {
             let source = Self.repositoryRoot
                 .appending(path: "docs")

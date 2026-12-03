@@ -3873,7 +3873,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Calculate. %1$@ equals %2$@."
+            "value" : "Calculation. %1$@ equals %2$@."
           }
         },
         "es" : {
@@ -3896,7 +3896,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Calculate. Result %@."
+            "value" : "Calculation. Result %@."
           }
         },
         "es" : {
@@ -4707,7 +4707,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el modo de respuesta de Triva: rápido, detallado o fiable."
+            "value" : "Cambia el modo de respuesta de Triva: rápido, en profundidad o fiable."
           }
         },
         "fr" : {
@@ -5598,13 +5598,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Workaround: %@"
+            "value" : "Trade-offs: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solución: %@"
+            "value" : "Concesiones: %@"
           }
         },
         "fr" : {
@@ -5972,7 +5972,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Echa un vistazo"
+            "value" : "Vista rápida"
           }
         },
         "fr" : {
@@ -7737,7 +7737,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Offline: Reliable mode only returns results with sources. Resubmit your question once you’re back online, or get a response without sources in Fast mode."
+            "value" : "Offline: Reliable mode only returns results with sources. Resubmit your question once you’re back online, or get a response without sources in Quick mode."
           }
         },
         "es" : {
@@ -7921,7 +7921,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It has been removed from the bookmarks."
+            "value" : "It has been removed from favorites."
           }
         },
         "es" : {
@@ -8358,7 +8358,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Unable to edit bookmarks."
+            "value" : "Unable to edit favorites."
           }
         },
         "es" : {
@@ -10083,7 +10083,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The Download Failed"
+            "value" : "Download Failed"
           }
         },
         "es" : {
@@ -12594,13 +12594,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pass Test and Confirm"
+            "value" : "Skip Test and Confirm"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Superar la prueba y validar"
+            "value" : "Omitir la prueba y confirmar"
           }
         },
         "fr" : {
@@ -13146,13 +13146,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It asks a few demo questions before confirming this model as the default."
+            "value" : "Ask a few demo questions before confirming this model as the default."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Te hace unas preguntas de demostración antes de confirmar este modelo como predeterminado."
+            "value" : "Haz unas preguntas de demostración antes de confirmar este modelo como predeterminado."
           }
         },
         "fr" : {
@@ -16211,7 +16211,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Almacenada únicamente en este dispositivo (Keychain)."
+            "value" : "Almacenada únicamente en este dispositivo (Llavero)."
           }
         },
         "fr" : {
@@ -16395,7 +16395,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elimina %@"
+            "value" : "Eliminar %@"
           }
         },
         "fr" : {
@@ -16625,7 +16625,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sincronizado al %@"
+            "value" : "Sincronizado a las %@"
           }
         },
         "fr" : {
@@ -16964,7 +16964,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your saved bookmarks are currently inaccessible."
+            "value" : "Your saved favorites are currently inaccessible."
           }
         },
         "es" : {
@@ -18994,7 +18994,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "veces"
+            "value" : "por"
           }
         },
         "fr" : {
@@ -19017,7 +19017,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "veces 10 elevado a"
+            "value" : "por 10 elevado a"
           }
         },
         "fr" : {
