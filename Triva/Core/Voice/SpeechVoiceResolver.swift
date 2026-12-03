@@ -52,8 +52,9 @@ nonisolated enum SpeechVoiceResolver {
     static let minimumTextLength = 20
     /// Probabilité minimale de la meilleure hypothèse de `NLLanguageRecognizer`.
     static let minimumConfidence = 0.6
-    /// Quand l'appareil ne donne aucune langue (ne devrait pas arriver).
-    static let lastResortLanguage = "fr"
+    /// Quand l'appareil ne donne aucune langue (ne devrait pas arriver) : l'anglais, comme le système pour une
+    /// langue que Triva ne gère pas (`developmentRegion` = en ; W29).
+    static let lastResortLanguage = "en"
 
     typealias Detection = (code: String, confidence: Double)
 

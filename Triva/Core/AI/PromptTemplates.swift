@@ -516,32 +516,60 @@ enum PromptTemplates {
     /// ambigu (un nom propre, un calcul) et on n'ajoute rien.
     private nonisolated static let languageDirectiveConfidence = 0.75
 
-    /// Ligne de langue de la réponse (V1, 2.6), juste avant la question, ou rien.
+    /// Ligne de langue de la réponse (V1, 2.6 ; langue incertaine : W29), juste avant la question, ou rien.
     ///
     /// Les consignes sont en français et, avec des sources françaises, le modèle (constaté avec Apple
     /// Intelligence) répond en français sous une question anglaise ou espagnole, malgré la règle
-    /// « réponds dans la langue de la question ». Ici la langue est nommée, d'après la question seule.
-    /// Une question en français, ou dont la langue est incertaine, ne reçoit rien : ces gabarits restent
-    /// identiques au caractère près. L'exception « sauf demande explicite » est gardée.
+    /// « réponds dans la langue de la question ». Ici la langue est nommée :
+    /// - question reconnue (probabilité >= 0,75) dans une autre langue que le français : cette langue ;
+    /// - question française reconnue : rien, ces gabarits restent identiques au caractère près ;
+    /// - langue INCERTAINE (un mot, un nom propre, un calcul : « Tokyo », « 12*3 ») : la langue de l'interface
+    ///   (`interfaceLanguage`, fr/en/es, anglais pour toute autre langue). Une interface française ne reçoit
+    ///   rien. Sans cette règle, une interface anglaise ou espagnole répondait en français à « Tokyo ».
+    /// L'exception « sauf demande explicite » est gardée.
     /// `NLLanguageRecognizer` : fiable sur une phrase, pas sur un mot (doc Apple « Identifying the
     /// language in text »).
-    nonisolated static func languageDirective(for query: String) -> String {
-        guard let name = questionLanguageName(for: query) else { return "" }
-        return "Langue de la question : \(name). Rédige toute la réponse en \(name), même si les sources sont dans une autre langue, sauf si la question demande explicitement une autre langue.\n"
+    nonisolated static func languageDirective(for query: String, interfaceLanguage: LegalLanguage = .current) -> String {
+        guard let resolved = responseLanguage(for: query, interfaceLanguage: interfaceLanguage) else { return "" }
+        let name = resolved.name
+        let label = resolved.fromInterface ? "Langue de l'interface" : "Langue de la question"
+        return "\(label) : \(name). Rédige toute la réponse en \(name), même si les sources sont dans une autre langue, sauf si la question demande explicitement une autre langue.\n"
     }
 
-    /// Nom français (« anglais », « espagnol »…) de la langue d'un texte, ou `nil` pour le français, un texte
-    /// vide, trop court ou ambigu. Partagé avec `SuggestionsService`.
-    nonisolated static func questionLanguageName(for query: String) -> String? {
+    /// Nom français (« anglais », « espagnol »…) de la langue dans laquelle répondre, ou `nil` pour le français
+    /// (question française reconnue, ou question incertaine dans une interface française) et pour un texte vide.
+    /// Partagé avec `SuggestionsService`.
+    nonisolated static func questionLanguageName(for query: String, interfaceLanguage: LegalLanguage = .current) -> String? {
+        responseLanguage(for: query, interfaceLanguage: interfaceLanguage)?.name
+    }
+
+    private nonisolated static func responseLanguage(
+        for query: String,
+        interfaceLanguage: LegalLanguage
+    ) -> (name: String, fromInterface: Bool)? {
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
         let recognizer = NLLanguageRecognizer()
         recognizer.processString(text)
-        guard let best = recognizer.languageHypotheses(withMaximum: 1).first,
-              best.value >= languageDirectiveConfidence,
-              best.key != .french
-        else { return nil }
-        return Locale(identifier: "fr_FR").localizedString(forLanguageCode: best.key.rawValue)
+        let best = recognizer.languageHypotheses(withMaximum: 1).first
+        if let best, best.value >= languageDirectiveConfidence {
+            guard best.key != .french else { return nil }
+            return (frenchName(ofLanguageCode: best.key.rawValue), false)
+        }
+        guard interfaceLanguage != .french else { return nil }
+        return (frenchName(ofLanguageCode: interfaceLanguageCode(interfaceLanguage)), true)
+    }
+
+    private nonisolated static func interfaceLanguageCode(_ language: LegalLanguage) -> String {
+        switch language {
+        case .french: "fr"
+        case .english: "en"
+        case .spanish: "es"
+        }
+    }
+
+    private nonisolated static func frenchName(ofLanguageCode code: String) -> String {
+        Locale(identifier: "fr_FR").localizedString(forLanguageCode: code) ?? code
     }
 
     /// Ligne « question reformulée » (bug 1) juste avant la question, ou rien.

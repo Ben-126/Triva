@@ -47,4 +47,11 @@ struct WeatherSpokenQuantityLocaleTests {
     func defaultLocaleKeepsFrenchAgreement() {
         #expect(WeatherWidgetPresentation.spokenQuantity(0, singular: "degré", plural: "degrés") == "0 degré")
     }
+
+    @Test("Aucune langue de bundle connue : anglais (comme le système), jamais le français")
+    func emptyPreferredLocalizationsFallBackToEnglish() {
+        #expect(WeatherWidgetPresentation.locale(forPreferredLocalizations: []).language.languageCode == .english)
+        #expect(WeatherWidgetPresentation.locale(forPreferredLocalizations: ["es"]).language.languageCode == .spanish)
+        #expect(WeatherWidgetPresentation.locale(forPreferredLocalizations: ["fr", "en"]).language.languageCode == .french)
+    }
 }

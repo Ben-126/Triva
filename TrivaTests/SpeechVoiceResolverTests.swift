@@ -87,9 +87,11 @@ struct SpeechVoiceResolverTests {
         #expect(code == "fr-CA")
     }
 
-    @Test("Appareil sans langue connue : français par défaut")
-    func emptyDeviceLanguageFallsBackToFrench() {
-        #expect(SpeechVoiceResolver.languageCode(forText: "Oui.", deviceLanguage: "") == "fr")
+    @Test("Appareil sans langue connue : anglais par défaut (comme le système, developmentRegion en)")
+    func emptyDeviceLanguageFallsBackToEnglish() {
+        #expect(SpeechVoiceResolver.lastResortLanguage == "en")
+        #expect(SpeechVoiceResolver.languageCode(forText: "Oui.", deviceLanguage: "") == "en")
+        #expect(SpeechVoiceResolver.languageCode(forText: "Oui.", deviceLanguage: "   ") == "en")
     }
 
     @Test("Seuils : 20 caractères de texte, 0,6 de confiance")

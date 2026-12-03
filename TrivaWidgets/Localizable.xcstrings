@@ -82,7 +82,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modo de introducción"
+            "value" : "Modo de entrada"
           }
         },
         "fr" : {
@@ -260,7 +260,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voice Question"
+            "value" : "Question by Voice"
           }
         },
         "es" : {
@@ -283,7 +283,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Triva Voice Question"
+            "value" : "Triva Question by Voice"
           }
         },
         "es" : {
@@ -358,7 +358,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Introducción"
+            "value" : "Entrada"
           }
         },
         "fr" : {

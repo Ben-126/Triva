@@ -306,7 +306,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Drafting…"
+            "value" : "Writing…"
           }
         },
         "es" : {
@@ -335,7 +335,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reflexión…"
+            "value" : "Pensando…"
           }
         },
         "fr" : {

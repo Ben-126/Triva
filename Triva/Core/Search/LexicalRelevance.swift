@@ -39,7 +39,8 @@ import Foundation
 /// « Comment créer une liste chaînée en Python ? ». Il écarte les réponses qui ne partagent
 /// presque rien avec la question, celles qui ont produit les constats T1 et Q1.
 ///
-/// MOTS VIDES : outils grammaticaux du français et de l'anglais, mots interrogatifs, verbes de
+/// MOTS VIDES : outils grammaticaux du français, de l'anglais et de l'espagnol (W29 : l'app existe en espagnol et
+/// ses sources sont souvent espagnoles), mots interrogatifs, verbes de
 /// consigne (« explique », « cite », « donne »…) et verbes génériques (« fonctionne », « créer »,
 /// « utiliser »…). Sans eux, « Explique en détail comment fonctionne la photosynthèse » exigerait
 /// de retrouver « explique », « détail » ou « fonctionne » dans l'introduction de l'article
@@ -169,9 +170,11 @@ nonisolated struct LexicalRelevance: Sendable, Equatable {
     }
 
     /// Mots vides, déjà NORMALISÉS (sans accents, au singulier de `singular`) : comparés aux mots
-    /// de la question après `tokens(of:)`. Français et anglais, mêlés : une même liste sert aux deux
-    /// langues, et un mot vide d'une langue n'est presque jamais un mot plein de l'autre.
-    static let stopWords: Set<String> = Set((frenchStopWords + englishStopWords).map(singular))
+    /// de la question après `tokens(of:)`. Français, anglais et espagnol, mêlés : une même liste sert aux trois
+    /// langues, et un mot vide d'une langue n'est presque jamais un mot plein d'une autre. Les mots espagnols qui
+    /// sont aussi des mots pleins en anglais ou en français (« sin », « era », « sea », « actual », « poco »,
+    /// « paso ») ne sont donc PAS dans la liste espagnole.
+    static let stopWords: Set<String> = Set((frenchStopWords + englishStopWords + spanishStopWords).map(singular))
 
     // i18n: mots d'analyse (comparaison, jamais affichés) : ne pas traduire
     private static let frenchStopWords = """
@@ -197,5 +200,23 @@ nonisolated struct LexicalRelevance: Sendable, Equatable {
     they them their he him his she her hers tell explain describe give show find please vs versus between \
     difference compare more most less than as so very also just any some all each every other such only own same \
     then too work make create use using get mean define definition example process step method way principle
+    """.split(separator: " ").map(String.init)
+
+    // i18n: mots d'analyse (comparaison, jamais affichés) : ne pas traduire
+    private static let spanishStopWords = """
+    el la los las un una unos unas lo al del y e o u ni pero sino que quien quienes cual cuales cuando donde adonde \
+    como cuanto cuanta cuantos cuantas por porque para con sobre entre desde hasta hacia segun contra durante tras \
+    en es son soy eres somos ser sido fue fueron sera esta estan estoy estamos estar estaba ha han hemos haber hay \
+    habia habra tiene tienen tengo tener tenia hace hacen hago hacer hizo puede pueden puedo poder podria podrian \
+    quiero quiere quieres querer queria quisiera gustaria sabe sabes saber conocer este esto estos ese esa eso esos \
+    esas aquel aquella aquello me te se nos os le les mi mis tu tus su sus nuestro nuestra nuestros nuestras \
+    vuestro vuestra yo ella ellos ellas usted ustedes nosotros vosotros mas menos muy mucho mucha muchos muchas \
+    tambien ya aun todavia todo toda todos todas otro otra otros otras mismo misma mismos no si cita citar da dame \
+    dime decir dices di explica explicame explicar describe describeme describir muestra muestrame mostrar busca \
+    buscame buscar encuentra encontrar resume resumir compara comparar define definir habla hablame hablar cuenta \
+    contar detalle detalles detallado precisa precisar cada algunos algunas varios varias favor gracias hoy ahora \
+    actualmente momento aqui ahi alli diferencia diferencias funciona funcionar funcionamiento sirve servir usar \
+    uso utilizar utiliza crear crea obtener poner tomar definicion significado ejemplo ejemplos posible proceso \
+    etapa etapas metodo manera principio
     """.split(separator: " ").map(String.init)
 }

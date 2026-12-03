@@ -36,9 +36,9 @@ struct PromptLanguageDirectiveTests {
         #expect(PromptTemplates.languageDirective(for: "Cherche le prix d'un billet pour la tour Eiffel") == "")
     }
 
-    @Test("Texte trop court ou ambigu : aucune consigne", arguments: ["", "   ", "OK", "Triva", "12*3"])
+    @Test("Texte trop court ou ambigu, interface française : aucune consigne", arguments: ["", "   ", "OK", "Triva", "12*3"])
     func ambiguousTextAddsNothing(text: String) {
-        #expect(PromptTemplates.languageDirective(for: text) == "")
+        #expect(PromptTemplates.languageDirective(for: text, interfaceLanguage: .french) == "")
     }
 
     @Test("La consigne réserve le cas d'une autre langue demandée explicitement")
@@ -46,6 +46,64 @@ struct PromptLanguageDirectiveTests {
         let line = PromptTemplates.languageDirective(for: "Search for the price of a ticket to the Eiffel Tower")
 
         #expect(line.contains("explicitement"))
+    }
+
+    // MARK: - Langue incertaine : on prend celle de l'INTERFACE (V2, 2.6, W29)
+
+    /// Un mot seul, un nom propre, un calcul : `NLLanguageRecognizer` n'est pas sûr à 0,75.
+    nonisolated private static let uncertainQuestions = ["Tokyo", "Triva", "12*3", "OK"]
+
+    @Test("Question incertaine, interface anglaise : la réponse suit l'anglais", arguments: uncertainQuestions)
+    func uncertainQuestionFollowsEnglishInterface(text: String) {
+        let line = PromptTemplates.languageDirective(for: text, interfaceLanguage: .english)
+
+        #expect(line.contains("anglais"))
+        #expect(line.contains("explicitement"))
+        #expect(line.hasSuffix("\n"))
+    }
+
+    @Test("Question incertaine, interface espagnole : la réponse suit l'espagnol", arguments: uncertainQuestions)
+    func uncertainQuestionFollowsSpanishInterface(text: String) {
+        #expect(PromptTemplates.languageDirective(for: text, interfaceLanguage: .spanish).contains("espagnol"))
+    }
+
+    @Test("Question incertaine, interface française : aucune consigne (gabarits inchangés)", arguments: uncertainQuestions)
+    func uncertainQuestionInFrenchInterfaceAddsNothing(text: String) {
+        #expect(PromptTemplates.languageDirective(for: text, interfaceLanguage: .french) == "")
+    }
+
+    @Test("Question française nette : elle reste en français, même dans une interface anglaise ou espagnole",
+          arguments: [LegalLanguage.english, .spanish])
+    func clearFrenchQuestionStaysFrench(interface: LegalLanguage) {
+        let query = "Cherche le prix d'un billet pour la tour Eiffel"
+
+        #expect(PromptTemplates.languageDirective(for: query, interfaceLanguage: interface) == "")
+    }
+
+    @Test("Question nette dans une autre langue que l'interface : la langue de la question l'emporte")
+    func clearQuestionBeatsInterface() {
+        let english = PromptTemplates.languageDirective(
+            for: "Search for the price of a ticket to the Eiffel Tower", interfaceLanguage: .spanish)
+        let spanish = PromptTemplates.languageDirective(
+            for: "Busca el precio de una entrada para la Torre Eiffel", interfaceLanguage: .english)
+
+        #expect(english.contains("anglais") && !english.contains("espagnol"))
+        #expect(spanish.contains("espagnol") && !spanish.contains("anglais"))
+    }
+
+    @Test("Question vide : rien à répondre, aucune consigne, quelle que soit l'interface", arguments: ["", "   \n"])
+    func emptyQuestionAddsNothingInAnyInterface(text: String) {
+        for interface in LegalLanguage.allCases {
+            #expect(PromptTemplates.languageDirective(for: text, interfaceLanguage: interface) == "")
+        }
+    }
+
+    @Test("Suggestions : même règle (nom de langue, ou nil pour le français)")
+    func questionLanguageNameFollowsTheSameRule() {
+        #expect(PromptTemplates.questionLanguageName(for: "Tokyo", interfaceLanguage: .english) == "anglais")
+        #expect(PromptTemplates.questionLanguageName(for: "Tokyo", interfaceLanguage: .spanish) == "espagnol")
+        #expect(PromptTemplates.questionLanguageName(for: "Tokyo", interfaceLanguage: .french) == nil)
+        #expect(PromptTemplates.questionLanguageName(for: "Quel est le prix d'un billet ?", interfaceLanguage: .english) == nil)
     }
 
     // MARK: - Les deux gabarits la reçoivent ; en français, ils ne changent pas

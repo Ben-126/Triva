@@ -15,7 +15,7 @@ import Foundation
 ///   `exchars` ≤ 1200, `exlimit` ≤ 20, plusieurs extraits seulement avec `exintro`)
 /// - https://www.mediawiki.org/wiki/API:Etiquette et la politique User-Agent de Wikimedia
 ///
-/// Requête : UNE seule requête `GET https://{fr|en}.wikipedia.org/w/api.php` avec
+/// Requête : UNE seule requête `GET https://{fr|en|es}.wikipedia.org/w/api.php` avec
 /// `action=query&generator=search&prop=extracts|info`. Le générateur `search` exécute la
 /// recherche et `extracts` renvoie, pour chaque page, l'introduction en TEXTE BRUT : pas de
 /// balises `<span class="searchmatch">` à nettoyer, et un vrai résumé plutôt que le fragment
@@ -26,7 +26,7 @@ import Foundation
 /// porte un champ `index` (rang dans la recherche) ; on trie dessus.
 ///
 /// Choix :
-/// - Langue : `fr` si le code demandé est français, sinon `en`. Le sous-domaine vient d'une liste
+/// - Langue : `fr` ou `es` si le code demandé est français ou espagnol, sinon `en`. Le sous-domaine vient d'une liste
 ///   blanche (`host(for:)`) : le code de langue n'est jamais interpolé dans l'hôte.
 /// - Les trois catégories sont acceptées. Wikipédia n'est la source « naturelle » que de
 ///   `general`, mais la chaîne `OpenSourceSearchChain` l'utilise aussi en dernier recours des
@@ -47,7 +47,7 @@ nonisolated struct WikipediaSearchProvider: WebSearchProviding {
     static let extractCharacterLimit = 1000
 
     /// Langues prises en charge -> sous-domaine. Liste blanche : aucune autre valeur n'atteint l'URL.
-    static let hosts: [String: String] = ["fr": "fr.wikipedia.org", "en": "en.wikipedia.org"]
+    static let hosts: [String: String] = ["fr": "fr.wikipedia.org", "en": "en.wikipedia.org", "es": "es.wikipedia.org"]
 
     let kind: WebSearchSourceKind = .wikipedia
 
@@ -102,7 +102,8 @@ nonisolated struct WikipediaSearchProvider: WebSearchProviding {
         return BYOKSearchHTTP.trimmedQuery(query) ?? query
     }
 
-    /// « fr », « fr-FR », « FR_ca » -> `fr.wikipedia.org` ; tout le reste (y compris `nil`) -> `en`.
+    /// « fr », « fr-FR », « FR_ca » -> `fr.wikipedia.org` ; « es », « es-MX » -> `es.wikipedia.org` ; tout le reste
+    /// (y compris `nil`) -> `en`.
     static func host(for language: String?) -> String {
         let base = BYOKSearchHTTP.baseLanguage(from: language) ?? "en"
         return hosts[base] ?? "en.wikipedia.org"

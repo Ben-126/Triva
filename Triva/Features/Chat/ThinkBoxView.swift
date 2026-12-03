@@ -171,7 +171,12 @@ nonisolated enum ThinkBoxPresentation {
 
     /// La langue dans laquelle les textes de l'app sont cherchés (celle du bundle, pas forcément celle de la région).
     static var interfaceLanguage: Locale {
-        Locale(identifier: Bundle.main.preferredLocalizations.first ?? "fr")
+        locale(forPreferredLocalizations: Bundle.main.preferredLocalizations)
+    }
+
+    /// Première localisation préférée ; sans aucune, l'anglais (repli du système, `developmentRegion` = en).
+    static func locale(forPreferredLocalizations preferred: [String]) -> Locale {
+        Locale(identifier: preferred.first ?? "en")
     }
 
     // MARK: Libellés

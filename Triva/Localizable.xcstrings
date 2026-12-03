@@ -457,13 +457,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@, loading..."
+            "value" : "%@, loading…"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@, cargando..."
+            "value" : "%@, cargando…"
           }
         },
         "fr" : {
@@ -526,7 +526,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@, thinking..."
+            "value" : "%@, thinking…"
           }
         },
         "es" : {
@@ -751,7 +751,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se han podido conservar %lld comparticiones más antiguas."
+            "value" : "No se han podido conservar %lld elementos compartidos más antiguos."
           }
         },
         "fr" : {
@@ -1027,7 +1027,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha podido conservar una de las comparticiones más antiguas."
+            "value" : "No se ha podido conservar 1 elemento compartido más antiguo."
           }
         },
         "fr" : {
@@ -1080,6 +1080,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A réfléchi pendant %@"
+          }
+        }
+      }
+    },
+    "API gratuite réservée à un usage non commercial (https://open-meteo.com/en/terms) ; lien obligatoire à côté des données (ecrans.md G.1, M6)." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, source de données : open-meteo), remarque. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free API for non-commercial use only (https://open-meteo.com/en/terms); mandatory link next to the data (ecrans.md G.1, M6)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API gratuita reservada para uso no comercial (https://open-meteo.com/en/terms); enlace obligatorio junto a los datos (ecrans.md G.1, M6)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API gratuite réservée à un usage non commercial (https://open-meteo.com/en/terms) ; lien obligatoire à côté des données (ecrans.md G.1, M6)."
           }
         }
       }
@@ -1159,7 +1183,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Updating..."
+            "value" : "Updating…"
           }
         },
         "es" : {
@@ -1596,7 +1620,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Display the Question"
+            "value" : "Show the Question"
           }
         },
         "es" : {
@@ -1918,7 +1942,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "When On, your question appears in the activity feed without unlocking the device. When Off, only the search step is displayed: no trace of your question."
+            "value" : "When On, your question appears in Live Activity without unlocking the device. When Off, only the search step is displayed: no trace of your question."
           }
         },
         "es" : {
@@ -4839,13 +4863,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Loading..."
+            "value" : "Loading…"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cargando..."
+            "value" : "Cargando…"
           }
         },
         "fr" : {
@@ -4885,7 +4909,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Search history"
+            "value" : "Search the History"
           }
         },
         "es" : {
@@ -4908,7 +4932,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choose Response Mode"
+            "value" : "Choose the Answer Mode"
           }
         },
         "es" : {
@@ -5339,6 +5363,30 @@
         }
       }
     },
+    "Clé publique gratuite, usage non commercial seulement." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, source de données : marginalia), remarque. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free public key, for non-commercial use only."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clave pública gratuita, solo para uso no comercial."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clé publique gratuite, usage non commercial seulement."
+          }
+        }
+      }
+    },
     "Clé refusée par le fournisseur. Vérifie-la dans les réglages des clés." : {
       "comment" : "Message affiché sous le menu des modèles (Réglages des clés API) : le fournisseur d'IA a refusé la clé API.",
       "localizations" : {
@@ -5707,6 +5755,30 @@
         }
       }
     },
+    "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, flux de Découvrir : pmc), règle de reprise du flux. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms § 19 “Content Feeds”: feeds reproduced as-is, direct link to the article, and attribution to the media outlet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Condiciones § 19 «Content Feeds»: flujos reproducidos tal cual, enlace directo al artículo y mención del medio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média."
+          }
+        }
+      }
+    },
     "Confidentialité" : {
       "comment" : "LÉGAL — Titre de la ligne qui ouvre la page de confidentialité (politique de protection des données).",
       "localizations" : {
@@ -5818,6 +5890,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Connexion à Perplexity impossible. Vérifie ta connexion."
+          }
+        }
+      }
+    },
+    "Contenu affiché tel quel, lien vers l'article, mention d'ESPN, sans publicité." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, flux de Découvrir : espn), règle de reprise du flux. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content displayed as-is, link to the article, mention of ESPN, no advertising."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenido mostrado tal cual, enlace al artículo, mención de ESPN, sin publicidad."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenu affiché tel quel, lien vers l'article, mention d'ESPN, sans publicité."
           }
         }
       }
@@ -5937,6 +6033,30 @@
         }
       }
     },
+    "Conversion MLX 4 bits par mlx-community ; téléchargé à la demande depuis Hugging Face, pas inclus dans l'app." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, modèle d'IA : qwen3-0.6b, qwen3-1.7b, qwen3-14b, qwen3-30b-a3b, qwen3-32b, qwen3-4b, qwen3-8b), remarque. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "4-bit MLX conversion by mlx-community; downloaded on demand from Hugging Face, not included in the app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversión MLX de 4 bits por mlx-community; descargada bajo demanda desde Hugging Face, no incluida en la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversion MLX 4 bits par mlx-community ; téléchargé à la demande depuis Hugging Face, pas inclus dans l'app."
+          }
+        }
+      }
+    },
     "Copier la réponse" : {
       "comment" : "Copie la réponse de l'IA dans le presse-papiers. Deux usages : libellé VoiceOver et info-bulle du bouton, et commande du menu Édition (Mac, iPad) pour la dernière réponse de Triva.",
       "localizations" : {
@@ -5956,6 +6076,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Copier la réponse"
+          }
+        }
+      }
+    },
+    "Copyright 2026 Anthropic PBC (en-têtes des sources)" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : claude-for-foundation-models), droit d'auteur. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright 2026 Anthropic PBC (source file headers)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright 2026 Anthropic PBC (encabezados del código fuente)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copyright 2026 Anthropic PBC (en-têtes des sources)"
           }
         }
       }
@@ -6002,6 +6146,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Couvert"
+          }
+        }
+      }
+    },
+    "DLPack (embarqué dans XGrammar)" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : dlpack), nom. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DLPack (bundled in XGrammar)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DLPack (integrado en XGrammar)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DLPack (embarqué dans XGrammar)"
           }
         }
       }
@@ -6232,6 +6400,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Données"
+          }
+        }
+      }
+    },
+    "Données OpenAlex (CC0)" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, source de données : openalex), mention d'attribution. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenAlex data (CC0)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datos de OpenAlex (CC0)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Données OpenAlex (CC0)"
           }
         }
       }
@@ -7363,6 +7555,54 @@
         }
       }
     },
+    "Flux reproductibles librement ; usage des articles par une IA interdit : aucune action IA sur ces articles (allowsAIUse: false)." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, flux de Découvrir : numerama), règle de reprise du flux. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feeds may be freely reproduced; AI use of the articles is prohibited: no AI actions on these articles (allowsAIUse: false)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flujos libremente reproducibles; uso de los artículos por parte de una IA prohibido: ninguna acción de IA sobre estos artículos (allowsAIUse: false)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flux reproductibles librement ; usage des articles par une IA interdit : aucune action IA sur ces articles (allowsAIUse: false)."
+          }
+        }
+      }
+    },
+    "Flux reproductibles librement." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, flux de Découvrir : frandroid), règle de reprise du flux. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feeds may be freely reproduced."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flujos que se pueden reproducir libremente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flux reproductibles librement."
+          }
+        }
+      }
+    },
     "Format JSON refusé (403)" : {
       "comment" : "État d'une instance de recherche dans les Réglages de Triva : le serveur refuse de répondre au format JSON (code HTTP 403).",
       "localizations" : {
@@ -7605,7 +7845,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Generando la respuesta..."
+            "value" : "Generando la respuesta…"
           }
         },
         "fr" : {
@@ -10537,6 +10777,102 @@
         }
       }
     },
+    "Licence Creative Commons Attribution (CC BY 4.0, page « Licencia CC » lue le 2026-12-03) : citer SINC et l'auteur, lien vers agenciasinc.es ; seul le résumé du flux est repris, sans images." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, flux de Découvrir : sinc), règle de reprise du flux. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creative Commons Attribution license (CC BY 4.0, “Licencia CC” page accessed on 2026-12-03): cite SINC and the author, link to agenciasinc.es; only the feed summary is reproduced, without images."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licencia Creative Commons Atribución (CC BY 4.0, página «Licencia CC» consultada el 2026-12-03): citar a SINC y al autor, enlace a agenciasinc.es; solo se reproduce el resumen del flujo, sin imágenes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence Creative Commons Attribution (CC BY 4.0, page « Licencia CC » lue le 2026-12-03) : citer SINC et l'auteur, lien vers agenciasinc.es ; seul le résumé du flux est repris, sans images."
+          }
+        }
+      }
+    },
+    "Licence Creative Commons Attribution / Pas d'utilisation commerciale (mentions légales § 3.2, lien de licence du pied de page, lus le 2026-12-03) : usage non commercial uniquement, Triva étant gratuite et sans publicité ; auteur et média cités ; seul un court extrait du flux (raccourci à 300 caractères) est repris, sans images." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, flux de Découvrir : eldiario), règle de reprise du flux. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creative Commons Attribution / NonCommercial license (legal notice § 3.2, license link in the footer, accessed on 2026-12-03): non-commercial use only, as Triva is free and ad-free; author and outlet credited; only a short excerpt from the feed (shortened to 300 characters) is reproduced, without images."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licencia Creative Commons Atribución / No comercial (aviso legal § 3.2, enlace a la licencia en el pie de página, consultados el 2026-12-03): solo uso no comercial, ya que Triva es gratuita y sin publicidad; se citan el autor y el medio; solo se reproduce un breve extracto del flujo (acortado a 300 caracteres), sin imágenes."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence Creative Commons Attribution / Pas d'utilisation commerciale (mentions légales § 3.2, lien de licence du pied de page, lus le 2026-12-03) : usage non commercial uniquement, Triva étant gratuite et sans publicité ; auteur et média cités ; seul un court extrait du flux (raccourci à 300 caractères) est repris, sans images."
+          }
+        }
+      }
+    },
+    "Licence Creative Commons Attribution / Pas de modification (CC BY-ND 4.0, lien lu le 2026-11-17) : citer l'auteur et le site, ne pas modifier ; seul le résumé est repris, sans images. Édition espagnole : https://theconversation.com/es/republishing-guidelines (mêmes règles)." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, flux de Découvrir : the-conversation), règle de reprise du flux. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creative Commons Attribution / NoDerivatives license (CC BY-ND 4.0, link accessed on 2026-11-17): cite the author and the site, do not modify; only the summary is reproduced, without images. Spanish edition: https://theconversation.com/es/republishing-guidelines (same rules)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licencia Creative Commons Atribución / SinDerivados (CC BY-ND 4.0, enlace consultado el 2026-11-17): citar al autor y el sitio, no modificar; solo se reproduce el resumen, sin imágenes. Edición en español: https://theconversation.com/es/republishing-guidelines (mismas reglas)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence Creative Commons Attribution / Pas de modification (CC BY-ND 4.0, lien lu le 2026-11-17) : citer l'auteur et le site, ne pas modifier ; seul le résumé est repris, sans images. Édition espagnole : https://theconversation.com/es/republishing-guidelines (mêmes règles)."
+          }
+        }
+      }
+    },
+    "Licence MIT avec exception facultative : l'attribution n'est pas exigée pour les portions compilées dans un binaire ; listé par courtoisie." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : fmt), remarque. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MIT License with optional exception: attribution is not required for portions compiled into a binary; listed as a courtesy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licencia MIT con excepción opcional: no se exige la atribución para las partes compiladas en un binario; se incluye por cortesía."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Licence MIT avec exception facultative : l'attribution n'est pas exigée pour les portions compilées dans un binaire ; listé par courtoisie."
+          }
+        }
+      }
+    },
     "Licences et attributions" : {
       "comment" : "LÉGAL — Titre de la ligne qui ouvre la liste des licences des logiciels libres, modèles et sources de données utilisés.",
       "localizations" : {
@@ -10727,7 +11063,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Read the answers to the dictated questions"
+            "value" : "Read Answers to Dictated Questions"
           }
         },
         "es" : {
@@ -10809,6 +11145,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Léger et rapide, meilleure qualité que le 0.6B pour un coût mémoire encore faible."
+          }
+        }
+      }
+    },
+    "MLX (embarqué dans Cmlx)" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : mlx), nom. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MLX (bundled in Cmlx)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MLX (integrado en Cmlx)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MLX (embarqué dans Cmlx)"
+          }
+        }
+      }
+    },
+    "MLX C (embarqué dans Cmlx)" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : mlx-c), nom. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MLX C (bundled in Cmlx)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MLX C (integrado en Cmlx)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MLX C (embarqué dans Cmlx)"
           }
         }
       }
@@ -11001,6 +11385,30 @@
         }
       }
     },
+    "Merci à arXiv pour l'accès ouvert à ses métadonnées. Triva n'est ni approuvée ni soutenue par arXiv." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, source de données : arxiv), mention d'attribution. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thank you to arXiv for open access to its metadata. Triva is not endorsed or supported by arXiv."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gracias a arXiv por el acceso abierto a sus metadatos. Triva no está aprobada ni respaldada por arXiv."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merci à arXiv pour l'accès ouvert à ses métadonnées. Triva n'est ni approuvée ni soutenue par arXiv."
+          }
+        }
+      }
+    },
     "Mettre en pause" : {
       "comment" : "Bouton sous la réponse de l'IA : met en pause la lecture à voix haute.",
       "localizations" : {
@@ -11174,7 +11582,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modo de introducción"
+            "value" : "Modo de entrada"
           }
         },
         "fr" : {
@@ -11507,6 +11915,30 @@
         }
       }
     },
+    "Métadonnées sous CC0 1.0 ; interdiction de présenter le projet comme approuvé par arXiv ; pas de logo. Les articles eux-mêmes gardent leur propre licence." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, source de données : arxiv), remarque. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadata under CC0 1.0; the project may not be presented as endorsed by arXiv; no logo. The articles themselves keep their own license."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Metadatos bajo CC0 1.0; prohibición de presentar el proyecto como aprobado por arXiv; sin logotipo. Los artículos en sí conservan su propia licencia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Métadonnées sous CC0 1.0 ; interdiction de présenter le projet comme approuvé par arXiv ; pas de logo. Les articles eux-mêmes gardent leur propre licence."
+          }
+        }
+      }
+    },
     "Météo à %@." : {
       "comment" : "Début du libellé VoiceOver de la carte météo ; %@ = nom du lieu (ville, région, pays).",
       "localizations" : {
@@ -11772,7 +12204,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vale"
+            "value" : "OK"
           }
         },
         "fr" : {
@@ -12295,7 +12727,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Open Conversation"
+            "value" : "Open a Conversation"
           }
         },
         "es" : {
@@ -12565,6 +12997,30 @@
         }
       }
     },
+    "Pas de fichier LICENSE séparé : la licence est dans l'en-tête de picojson.h. La BSD-2-Clause exige de reproduire l'avis dans la documentation du binaire." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : picojson), remarque. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No separate LICENSE file: the license is in the header of picojson.h. The BSD-2-Clause requires that the notice be reproduced in the binary’s documentation."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin archivo LICENSE separado: la licencia está en la cabecera de picojson.h. La BSD-2-Clause exige reproducir el aviso en la documentación del binario."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de fichier LICENSE séparé : la licence est dans l'en-tête de picojson.h. La BSD-2-Clause exige de reproduire l'avis dans la documentation du binaire."
+          }
+        }
+      }
+    },
     "Pas de réponse JSON (protection anti-robot ?)" : {
       "comment" : "Instance de recherche SearXNG : la réponse n'est pas du JSON, souvent à cause d'une page de protection anti-robot. Sert de motif d'échec du test d'une instance et d'état de l'instance dans les Réglages de Triva.",
       "localizations" : {
@@ -12791,6 +13247,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Photothèque…"
+          }
+        }
+      }
+    },
+    "PicoJSON (embarqué dans XGrammar)" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : picojson), nom. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PicoJSON (bundled in XGrammar)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PicoJSON (integrado en XGrammar)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PicoJSON (embarqué dans XGrammar)"
           }
         }
       }
@@ -13767,7 +14247,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voice Question"
+            "value" : "Question by Voice"
           }
         },
         "es" : {
@@ -13882,13 +14362,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Significantly improved performance on a well-equipped Mac Pro/Max."
+            "value" : "Significantly better reasoning, for a well-equipped Mac Pro/Max."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El rendimiento es claramente mejor en un Mac Pro/Max bien equipado."
+            "value" : "Razonamiento claramente mejor, para un Mac Pro/Max bien equipado."
           }
         },
         "fr" : {
@@ -14750,6 +15230,30 @@
         }
       }
     },
+    "Runtime Library Exception : l'attribution n'est pas exigée pour le code compilé dans le binaire ; listé par courtoisie." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : swift-collections, swift-numerics), remarque. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runtime Library Exception: attribution is not required for code compiled into the binary; listed as a courtesy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runtime Library Exception: no se exige la atribución para el código compilado en el binario; se incluye por cortesía."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runtime Library Exception : l'attribution n'est pas exigée pour le code compilé dans le binaire ; listé par courtoisie."
+          }
+        }
+      }
+    },
     "Récentes" : {
       "comment" : "Titre de la liste des dernières conversations dans le panneau de la barre des menus (Mac).",
       "localizations" : {
@@ -14779,7 +15283,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Drafting…"
+            "value" : "Writing…"
           }
         },
         "es" : {
@@ -14877,7 +15381,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reflexión…"
+            "value" : "Pensando…"
           }
         },
         "fr" : {
@@ -14900,7 +15404,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reflexión… %@"
+            "value" : "Pensando… %@"
           }
         },
         "fr" : {
@@ -15475,7 +15979,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Introducción"
+            "value" : "Entrada"
           }
         },
         "fr" : {
@@ -15670,6 +16174,30 @@
         }
       }
     },
+    "Seul le module Crypto (qui s'appuie sur CryptoKit sur les plateformes Apple) est trouvé dans le binaire ; BoringSSL et _CryptoExtras n'y sont pas." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : swift-crypto), remarque. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the Crypto module (which relies on CryptoKit on Apple platforms) is found in the binary; BoringSSL and _CryptoExtras are not present."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo se encuentra el módulo Crypto (que se basa en CryptoKit en las plataformas de Apple) en el binario; BoringSSL y _CryptoExtras no están ahí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seul le module Crypto (qui s'appuie sur CryptoKit sur les plateformes Apple) est trouvé dans le binaire ; BoringSSL et _CryptoExtras n'y sont pas."
+          }
+        }
+      }
+    },
     "Seule la première page sur %lld sera utilisée pour répondre." : {
       "comment" : "Phrase complète (VoiceOver, infobulle) : seule la première page d'un PDF sera lue ; %lld = nombre total de pages.",
       "localizations" : {
@@ -15860,7 +16388,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Report a problem"
+            "value" : "Report a Problem"
           }
         },
         "es" : {
@@ -16130,6 +16658,78 @@
         }
       }
     },
+    "Sources ouvertes" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, source de données : marginalia, wikipedia), usage (inséré dans « Utilisé pour : … ».). Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open sources"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuentes abiertas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sources ouvertes"
+          }
+        }
+      }
+    },
+    "Sources ouvertes (articles scientifiques)" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, source de données : openalex), usage (inséré dans « Utilisé pour : … ».). Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open sources (scientific papers)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuentes abiertas (artículos científicos)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sources ouvertes (articles scientifiques)"
+          }
+        }
+      }
+    },
+    "Sources ouvertes (prépublications)" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, source de données : arxiv), usage (inséré dans « Utilisé pour : … ».). Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open sources (preprints)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuentes abiertas (prepublicaciones)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sources ouvertes (prépublications)"
+          }
+        }
+      }
+    },
     "Sources probablement hors sujet" : {
       "comment" : "Mention sous la liste des sources : aucune des pages trouvées ne semble répondre à la question.",
       "localizations" : {
@@ -16280,7 +16880,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminando %@..."
+            "value" : "Se está eliminando %@"
           }
         },
         "fr" : {
@@ -16642,7 +17242,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your %@ key didn't work."
+            "value" : "Your %@ key didn’t work."
           }
         },
         "es" : {
@@ -17280,6 +17880,30 @@
         }
       }
     },
+    "Textes sous CC BY-SA 4.0 (et GFDL)." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, source de données : wikipedia), remarque. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Texts under CC BY-SA 4.0 (and GFDL)."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textos bajo CC BY-SA 4.0 (y GFDL)."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Textes sous CC BY-SA 4.0 (et GFDL)."
+          }
+        }
+      }
+    },
     "Titre" : {
       "comment" : "Propriété d'une conversation dans Raccourcis : son titre. Nom commun.",
       "localizations" : {
@@ -17361,7 +17985,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Siempre muy rápido"
+            "value" : "Sigue siendo muy rápido"
           }
         },
         "fr" : {
@@ -17516,7 +18140,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clear All"
+            "value" : "Erase All"
           }
         },
         "es" : {
@@ -18482,7 +19106,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A false, shocking or dangerous answer"
+            "value" : "A wrong, shocking or dangerous answer"
           }
         },
         "es" : {
@@ -18821,6 +19445,30 @@
         }
       }
     },
+    "Widget météo" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, source de données : open-meteo), usage (inséré dans « Utilisé pour : … ».). Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weather widget"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget del tiempo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Widget météo"
+          }
+        }
+      }
+    },
     "Wikipédia" : {
       "comment" : "Nom de la source Wikipédia (encyclopédie en ligne), dans la langue de l'interface.",
       "localizations" : {
@@ -18863,6 +19511,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Wikipédia · CC BY-SA 4.0"
+          }
+        }
+      }
+    },
+    "XGrammar (embarqué dans mlx-swift-lm)" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : xgrammar), nom. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XGrammar (bundled in mlx-swift-lm)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XGrammar (integrado en mlx-swift-lm)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "XGrammar (embarqué dans mlx-swift-lm)"
           }
         }
       }
@@ -19235,6 +19907,54 @@
         }
       }
     },
+    "metal-cpp (embarqué dans Cmlx)" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : metal-cpp), nom. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "metal-cpp (bundled in Cmlx)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "metal-cpp (integrado en Cmlx)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "metal-cpp (embarqué dans Cmlx)"
+          }
+        }
+      }
+    },
+    "metal-cpp_macOS15_iOS18-beta, avec correctif de mlx-swift" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : metal-cpp), version. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "metal-cpp_macOS15_iOS18-beta, with patch from mlx-swift"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "metal-cpp_macOS15_iOS18-beta, con corrección de mlx-swift"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "metal-cpp_macOS15_iOS18-beta, avec correctif de mlx-swift"
+          }
+        }
+      }
+    },
     "moins" : {
       "comment" : "Mot lu par VoiceOver à la place du signe − dans une expression de calcul : « 5 moins 2 ».",
       "localizations" : {
@@ -19488,6 +20208,54 @@
         }
       }
     },
+    "révision 37688d2 (branche, pas de version)" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : mlx-swift-lm), version. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "revision 37688d2 (branch, no version)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "revisión 37688d2 (rama, sin versión)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "révision 37688d2 (branche, pas de version)"
+          }
+        }
+      }
+    },
+    "révision fd965bf (branche, pas de version)" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : claude-for-foundation-models), version. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "revision fd965bf (branch, no version)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "revisión fd965bf (rama, sin versión)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "révision fd965bf (branche, pas de version)"
+          }
+        }
+      }
+    },
     "source %lld" : {
       "comment" : "Lu à voix haute par VoiceOver à la place d'un repère de citation [n] dans la réponse ; %lld = numéro de la source. Peut suivre une virgule.",
       "localizations" : {
@@ -19580,6 +20348,54 @@
         }
       }
     },
+    "version embarquée par XGrammar v0.1.30" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : dlpack, picojson), version. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "version bundled with XGrammar v0.1.30"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "versión integrada por XGrammar v0.1.30"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "version embarquée par XGrammar v0.1.30"
+          }
+        }
+      }
+    },
+    "version embarquée par mlx-swift 0.31.6" : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, bibliothèque : mlx, mlx-c), version. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "version bundled with mlx-swift 0.31.6"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "versión integrada por mlx-swift 0.31.6"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "version embarquée par mlx-swift 0.31.6"
+          }
+        }
+      }
+    },
     "~4,5 Go à télécharger" : {
       "comment" : "Compromis du modèle d'IA local « Qwen3 8B » : une ligne de la liste « Compromis » (ce qu'il faut accepter en échange). « Go » = gigaoctets (GB en anglais) ; « ~ » = environ.",
       "localizations" : {
@@ -19599,6 +20415,30 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "~4,5 Go à télécharger"
+          }
+        }
+      }
+    },
+    "« everything is released under a CC0 public-domain license ». Attribution non exigée, faite par courtoisie." : {
+      "comment" : "LÉGAL — Écran des licences (licences-app.json, source de données : openalex), remarque. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“everything is released under a CC0 public-domain license”. Attribution is not required; it is given as a courtesy."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«everything is released under a CC0 public-domain license». No se exige la atribución; se hace por cortesía."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "« everything is released under a CC0 public-domain license ». Attribution non exigée, faite par courtoisie."
           }
         }
       }
@@ -19678,7 +20518,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Listen to Response"
+            "value" : "Listen to the Answer"
           }
         },
         "es" : {
@@ -19701,7 +20541,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Turning off Spotlight or the last question in the widget immediately removes whatever Triva had posted. “Clear All” also clears the widget and Spotlight."
+            "value" : "Turning off Spotlight or the last question in the widget immediately removes whatever Triva had posted. “Erase All” also clears the widget and Spotlight."
           }
         },
         "es" : {

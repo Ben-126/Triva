@@ -191,11 +191,14 @@ struct LexicalSimilarityScorer: TextSimilarityScoring {
     /// (minuscules, sans diacritiques) — `tokenize` compare après
     /// normalisation, donc "À" et "été" se testent ici comme "a" et "ete".
     ///
-    /// Deux langues seulement, et c'est assumé : ce sont les deux langues de
-    /// sources retenues pour le produit (décision Discover du plan). Pour une
-    /// requête dans une autre langue, la liste ne filtre rien — le score
-    /// reste correct, juste un peu bruité par les mots outils, ce qui est un
-    /// dégradé acceptable pour un chemin de repli.
+    /// Trois langues : français, anglais et, depuis W29 (chantier 2.6),
+    /// espagnol, qui n'a pas de modèle de phrase système (voir la note de
+    /// tête : ce scorer est son chemin NORMAL). Pour une requête dans une
+    /// autre langue, la liste ne filtre rien — le score reste correct, juste
+    /// un peu bruité par les mots outils, ce qui est un dégradé acceptable
+    /// pour un chemin de repli. Les mots espagnols qui sont aussi des mots
+    /// pleins en anglais ou en français (« sin », « era », « sea », « actual »)
+    /// n'y figurent pas.
     // i18n: données linguistiques (mots vides), pas du texte d'interface : ne pas traduire
     static let stopWords: Set<String> = [
         // Français
@@ -230,6 +233,14 @@ struct LexicalSimilarityScorer: TextSimilarityScoring {
         "up", "very", "was", "we", "were", "what", "when", "where", "which",
         "while", "who", "whom", "why", "will", "with", "would", "you", "your",
         "yours",
+        // Espagnol (mots déjà présents plus haut omis : de, en, es, la, no, que, un…)
+        "al", "algunos", "ahora", "el", "para", "por", "entre", "aqui", "aun", "como", "con", "contra", "cual", "cuales", "cuando", "del", "desde",
+        "donde", "durante", "ella", "ellas", "ellos", "ese", "esa", "eso", "esos", "esas", "este", "esta", "esto",
+        "estos", "estas", "estan", "estar", "fue", "fueron", "ha", "han", "hasta", "hay", "hacia", "las", "les",
+        "lo", "los", "mas", "mi", "mis", "mismo", "misma", "muy", "nos", "nosotros", "os", "otro", "otra", "otros",
+        "otras", "pero", "porque", "puede", "pueden", "quien", "quienes", "se", "segun", "ser", "sino", "sobre",
+        "soy", "su", "sus", "tambien", "tiene", "tienen", "toda", "todas", "todo", "todos", "tras", "tus", "una",
+        "unas", "unos", "usted", "ustedes", "y", "e", "o", "u", "ya", "yo",
         // Lettres isolées produites par l'élision française ("l'eau" -> "l",
         // "d'accord" -> "d") et par les contractions anglaises ("don't" ->
         // "don" + "t") : aucune valeur discriminante.

@@ -50,4 +50,11 @@ struct ThinkBoxSpokenDurationLocaleTests {
         #expect(ThinkBoxPresentation.spokenDuration(seconds: 0) == "0 seconde")
         #expect(ThinkBoxPresentation.spokenDuration(seconds: 12) == "12 secondes")
     }
+
+    @Test("Aucune langue de bundle connue : anglais (comme le système), jamais le français")
+    func emptyPreferredLocalizationsFallBackToEnglish() {
+        #expect(ThinkBoxPresentation.locale(forPreferredLocalizations: []).language.languageCode == .english)
+        #expect(ThinkBoxPresentation.locale(forPreferredLocalizations: ["es"]).language.languageCode == .spanish)
+        #expect(ThinkBoxPresentation.locale(forPreferredLocalizations: ["fr", "en"]).language.languageCode == .french)
+    }
 }

@@ -115,14 +115,23 @@ nonisolated extension LicenseCatalog {
         return try parse(data: Data(contentsOf: url))
     }
 
-    static func parse(data: Data) throws -> LicenseCatalog {
+    /// `localize` traduit chaque texte libre du fichier (nom, version, copyright, note, usage, attribution,
+    /// règle) : le fichier est en français, et sa traduction est dans le catalogue `Localizable`
+    /// (clé = texte français, commentaire « LÉGAL — Écran des licences »). Un texte sans traduction
+    /// (nom propre, numéro de version) est rendu tel quel.
+    static func parse(data: Data, localize: (String) -> String = localizedInMainBundle) throws -> LicenseCatalog {
         let raw: RawCatalog
         do {
             raw = try JSONDecoder().decode(RawCatalog.self, from: data)
         } catch {
             throw LoadError.invalidData
         }
-        return raw.makeCatalog()
+        return raw.makeCatalog(localize: localize)
+    }
+
+    /// Langue de l'app (anglais pour une langue non gérée : `developmentRegion` = en).
+    static func localizedInMainBundle(_ french: String) -> String {
+        Bundle.main.localizedString(forKey: french, value: french, table: nil)
     }
 }
 
@@ -187,7 +196,8 @@ private nonisolated struct RawCatalog: Decodable {
     let discoverFeeds: [Feed]
     let licenseTexts: [String: String]
 
-    func makeCatalog() -> LicenseCatalog {
+    func makeCatalog(localize: (String) -> String) -> LicenseCatalog {
+        func text(_ value: String?) -> String? { value.map { localize($0) } }
         var sections: [LicenseCatalog.Section] = []
         func add(_ kind: LicenseCatalog.Kind, _ entries: [LicenseCatalog.Entry]) {
             if !entries.isEmpty { sections.append(.init(kind: kind, entries: entries)) }
@@ -206,11 +216,11 @@ private nonisolated struct RawCatalog: Decodable {
         add(.dependency, dependencies.filter { $0.embedded != false }.map { dependency in
             var notes: [String] = []
             if let via = dependency.includedVia { notes.append(String(localized: "Inclus par : \(via).", comment: "LÉGAL — Note d'une bibliothèque dans l'écran des licences : elle est apportée par une autre. L'espace réservé est le nom de cette autre bibliothèque.")) }
-            if let note = dependency.note { notes.append(note) }
+            if let note = text(dependency.note) { notes.append(note) }
             return LicenseCatalog.Entry(
-                id: dependency.id, kind: .dependency, name: dependency.name,
-                summary: [dependency.license, dependency.version].compactMap { $0 }.joined(separator: " · "),
-                copyright: dependency.copyright,
+                id: dependency.id, kind: .dependency, name: localize(dependency.name),
+                summary: [dependency.license, text(dependency.version)].compactMap { $0 }.joined(separator: " · "),
+                copyright: text(dependency.copyright),
                 licenseText: resolveText(dependency.licenseText, license: dependency.license),
                 notice: dependency.notice, notes: notes,
                 links: Self.links([(LicenseLinkLabel.repository, dependency.url)])
@@ -219,10 +229,10 @@ private nonisolated struct RawCatalog: Decodable {
 
         add(.model, models.map { model in
             var notes: [String] = []
-            if let note = model.note { notes.append(note) }
+            if let note = text(model.note) { notes.append(note) }
             return LicenseCatalog.Entry(
-                id: model.id, kind: .model, name: model.name,
-                summary: model.license, copyright: model.copyright,
+                id: model.id, kind: .model, name: localize(model.name),
+                summary: model.license, copyright: text(model.copyright),
                 licenseText: resolveText(model.licenseText, license: model.license),
                 notice: nil, notes: notes,
                 links: Self.links([(LicenseLinkLabel.originalModel, model.origin), (LicenseLinkLabel.mlxConversion, model.conversion)])
@@ -231,11 +241,11 @@ private nonisolated struct RawCatalog: Decodable {
 
         add(.dataSource, dataSources.map { source in
             var notes: [String] = []
-            if let attribution = source.attribution { notes.append(attribution) }
-            if let use = source.use { notes.append(String(localized: "Utilisé pour : \(use).", comment: "LÉGAL — Note d'une source de données dans l'écran des licences. L'espace réservé décrit l'usage (ex. la météo).")) }
-            if let note = source.note { notes.append(note) }
+            if let attribution = text(source.attribution) { notes.append(attribution) }
+            if let use = text(source.use) { notes.append(String(localized: "Utilisé pour : \(use).", comment: "LÉGAL — Note d'une source de données dans l'écran des licences. L'espace réservé décrit l'usage (ex. la météo).")) }
+            if let note = text(source.note) { notes.append(note) }
             return LicenseCatalog.Entry(
-                id: source.id, kind: .dataSource, name: source.name,
+                id: source.id, kind: .dataSource, name: localize(source.name),
                 summary: source.license, copyright: nil, licenseText: nil, notice: nil, notes: notes,
                 links: Self.links([(LicenseLinkLabel.website, source.url), (LicenseLinkLabel.license, source.licenseUrl), (LicenseLinkLabel.terms, source.terms)])
             )
@@ -243,9 +253,9 @@ private nonisolated struct RawCatalog: Decodable {
 
         add(.discoverFeed, discoverFeeds.map { feed in
             LicenseCatalog.Entry(
-                id: feed.id, kind: .discoverFeed, name: feed.name,
+                id: feed.id, kind: .discoverFeed, name: localize(feed.name),
                 summary: feed.license ?? String(localized: "Flux publics", comment: "LÉGAL — Résumé de licence d'un flux d'articles sans licence précise : flux publics (RSS). Écran des licences."), copyright: nil, licenseText: nil, notice: nil,
-                notes: [feed.rule].compactMap { $0 },
+                notes: [text(feed.rule)].compactMap { $0 },
                 links: Self.links([(LicenseLinkLabel.terms, feed.terms)])
             )
         })

@@ -41,6 +41,9 @@ nonisolated enum MediaRelevance {
         "photo", "photograph", "photographie", "image", "picture", "pic", "video", "vid", "clip", "gif", "wallpaper",
         "fond", "ecran", "hd", "4k", "voir", "regarder", "regarde", "cherche", "chercher", "recherche", "rechercher",
         "affiche", "afficher", "visuel", "illustration",
+        // Espagnol (W29)
+        "foto", "fotos", "fotografia", "fotografias", "imagen", "imagenes", "videos", "fondo", "pantalla", "ver",
+        "mirar", "mira", "busca", "buscar", "buscame", "muestra", "muestrame", "mostrar", "ilustracion",
     ].map { LexicalRelevance.tokens(of: $0).first ?? $0 })
 
     /// Les résultats de `results` qui parlent de `query`, classés ; voir la note de tête.
