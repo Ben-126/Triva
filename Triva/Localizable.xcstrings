@@ -5755,26 +5755,26 @@
         }
       }
     },
-    "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média." : {
+    "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média ; aucune image (§ 14)." : {
       "comment" : "LÉGAL — Écran des licences (licences-app.json, flux de Découvrir : pmc), règle de reprise du flux. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terms § 19 “Content Feeds”: feeds reproduced as-is, direct link to the article, and attribution to the media outlet."
+            "value" : "Terms § 19 “Content Feeds”: feeds reproduced as-is, direct link to the article, and attribution to the media outlet; no images (§ 14)."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Condiciones § 19 «Content Feeds»: flujos reproducidos tal cual, enlace directo al artículo y mención del medio."
+            "value" : "Condiciones § 19 «Content Feeds»: flujos reproducidos tal cual, enlace directo al artículo y mención del medio; ninguna imagen (§ 14)."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média."
+            "value" : "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média ; aucune image (§ 14)."
           }
         }
       }
@@ -10773,30 +10773,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Licence %@"
-          }
-        }
-      }
-    },
-    "Licence Creative Commons Attribution (CC BY 4.0, page « Licencia CC » lue le 2026-12-03) : citer SINC et l'auteur, lien vers agenciasinc.es ; seul le résumé du flux est repris, sans images." : {
-      "comment" : "LÉGAL — Écran des licences (licences-app.json, flux de Découvrir : sinc), règle de reprise du flux. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Creative Commons Attribution license (CC BY 4.0, “Licencia CC” page accessed on 2026-12-03): cite SINC and the author, link to agenciasinc.es; only the feed summary is reproduced, without images."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Licencia Creative Commons Atribución (CC BY 4.0, página «Licencia CC» consultada el 2026-12-03): citar a SINC y al autor, enlace a agenciasinc.es; solo se reproduce el resumen del flujo, sin imágenes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Licence Creative Commons Attribution (CC BY 4.0, page « Licencia CC » lue le 2026-12-03) : citer SINC et l'auteur, lien vers agenciasinc.es ; seul le résumé du flux est repris, sans images."
           }
         }
       }
