@@ -56,6 +56,21 @@ nonisolated struct NaturalLanguageTextIdentifier: TextLanguageIdentifying {
     }
 }
 
+/// Langue d'une QUESTION (texte court) pour la recherche web : même règle que la langue de la réponse
+/// (`PromptTemplates.questionLanguageCode`). `NaturalLanguageTextIdentifier` reste pour les extraits de résultats,
+/// assez longs pour une détection libre ; sur une question courte elle lisait « Salut, ça va » comme du catalan.
+nonisolated struct QuestionLanguageIdentifier: TextLanguageIdentifying {
+    private let interfaceLanguage: LegalLanguage
+
+    init(interfaceLanguage: LegalLanguage = .current) {
+        self.interfaceLanguage = interfaceLanguage
+    }
+
+    func dominantLanguage(of text: String) -> String? {
+        PromptTemplates.questionLanguageCode(for: text, interfaceLanguage: interfaceLanguage)
+    }
+}
+
 /// Un résultat de recherche accompagné du DÉTAIL de son score, et pas
 /// seulement du `relevanceScore` final.
 ///

@@ -50,7 +50,7 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
     ///   - releaseAudioSession: appelé quand la DERNIÈRE capture de l'app s'arrête, micro déjà coupé.
     init(
         audioSessionLease: DictationAudioSessionLease = .shared,
-        releaseAudioSession: @escaping @Sendable () -> Void = { DictationAudioSession.deactivate() }
+        releaseAudioSession: @escaping @Sendable () -> Void = { DictationAudioSession.release() }
     ) {
         self.audioSessionLease = audioSessionLease
         self.releaseAudioSession = releaseAudioSession
@@ -186,8 +186,12 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
         continuation?.finish()
         let analyzer = self.analyzer
         resetSession()
-        releaseAudioSessionIfHeld()
+        // W30 : la session n'est rendue qu'une fois l'analyseur arrêté. Avant, elle l'était pendant qu'il consommait
+        // encore l'audio : le système pouvait refuser (`isBusy`) et rien ne réessayait, l'autre app n'était pas prévenue.
+        // La part de CETTE dictée est prise avant l'attente : une nouvelle dictée peut démarrer pendant (acteur réentrant).
+        let held = takeAudioSessionHold()
         await analyzer?.cancelAndFinishNow()
+        endAudioSessionHold(held)
     }
 
     // MARK: - Interne
@@ -203,10 +207,21 @@ actor SystemSpeechTranscriber: SpeechTranscribing {
     /// Micro déjà coupé (`stopRunning()` est synchrone) : la session audio de l'app est rendue si plus aucune capture
     /// n'est ouverte dans l'app (revue R ; mission MV : aussi après un abandon avant l'ouverture du micro).
     private func releaseAudioSessionIfHeld() {
-        guard touchedAudioSession else { return }
+        endAudioSessionHold(takeAudioSessionHold())
+    }
+
+    /// La part de la session audio que tient CETTE dictée, remise à zéro tout de suite : `nil` si elle n'en tient
+    /// aucune, sinon « son micro était ouvert ».
+    private func takeAudioSessionHold() -> Bool? {
+        guard touchedAudioSession else { return nil }
         let wasRunning = holdsAudioSession
         touchedAudioSession = false
         holdsAudioSession = false
+        return wasRunning
+    }
+
+    private func endAudioSessionHold(_ wasRunning: Bool?) {
+        guard let wasRunning else { return }
         let isLast = audioSessionLease.endCapture(wasRunning: wasRunning)
         VoiceLog.logger.notice(
             "Dictée : session audio libérée par cette dictée (micro ouvert \(wasRunning, privacy: .public), dernière de l'app \(isLast, privacy: .public))"

@@ -94,7 +94,7 @@ struct AskTrivaIntent: LongRunningIntent, CancellableIntent {
         do {
             return try await performBackgroundTask(options: options) { @Sendable in
                 await MainActor.run { started.isSet = true }
-                progress.totalUnitCount = HeadlessProgressMeter.totalUnits
+                progress.totalUnitCount = HeadlessProgressMeter.displayedTotalUnits
                 return await runner.run(question: question) { Self.report($0, to: progress) }
             } onCancel: { _ in
                 Task { @MainActor in runner.cancel() }
@@ -127,13 +127,17 @@ struct AskTrivaIntent: LongRunningIntent, CancellableIntent {
         } catch {
             throw AskTrivaError.message(HeadlessForegroundFallback.currentRefusalMessage)
         }
-        progress.totalUnitCount = HeadlessProgressMeter.totalUnits
+        progress.totalUnitCount = HeadlessProgressMeter.displayedTotalUnits
         let question = question
         return await runner.run(question: question) { Self.report($0, to: progress) }
     }
 
     private static func report(_ update: HeadlessProgressUpdate, to progress: Progress) {
-        progress.completedUnitCount = update.completedUnits
+        let percent = HeadlessProgressMeter.displayedUnits(forCompletedUnits: update.completedUnits)
+        progress.completedUnitCount = percent
+        // W30 : le détail dit un pourcentage (format du système, dans la langue de l'appareil), jamais « 35 sur 100 ».
+        progress.localizedAdditionalDescription = (Double(percent) / Double(HeadlessProgressMeter.displayedTotalUnits))
+            .formatted(.percent.precision(.fractionLength(0)))
         progress.localizedDescription = update.stage.description
     }
 

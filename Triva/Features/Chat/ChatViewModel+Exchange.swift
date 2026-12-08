@@ -239,12 +239,22 @@ extension ChatViewModel {
             if errorInvitation == nil, searchKeyInvitation != nil { fallbackInvitationOffered = false }
             setSearchKeyInvitation(errorInvitation)
         }
-        finishAnswer(answerID, as: .failed)
+        // W30 : l'activité en direct dit « interrompue » pour un échec dû à la suspension (appareil verrouillé,
+        // arrière-plan), jamais « n'a pas abouti » (`SearchFailureProgress`). Le message, lui, reste `.failed`.
+        let event = SearchFailureProgress.terminalEvent(
+            for: error, isAppActive: AppForegroundState.isActive, isDeviceLocked: DeviceLock.isLocked
+        )
+        finishAnswer(answerID, as: .failed, progressEvent: event)
     }
 
-    func finishAnswer(_ answerID: UUID, as status: Message.Status) {
+    /// `progressEvent` : l'événement final de l'activité, s'il diffère de celui que donne le statut.
+    func finishAnswer(_ answerID: UUID, as status: Message.Status, progressEvent: SearchProgressEvent? = nil) {
         let date = now()
         updateMessage(id: answerID) { $0.finish(status, at: date) }
-        emitProgress(for: status, answerID: answerID)
+        if let progressEvent {
+            emitProgress(progressEvent, answerID: answerID)
+        } else {
+            emitProgress(for: status, answerID: answerID)
+        }
     }
 }

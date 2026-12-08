@@ -56,6 +56,12 @@ extension TrivaUITests {
     private func duoPrepare() throws {
         guard duoCaptureDirectory != nil else { throw XCTSkip("TEST_RUNNER_TRIVA_CAPTURE_DIR absent : mission D0 seulement.") }
         continueAfterFailure = true
+        // `TEST_RUNNER_TRIVA_ORIENTATION=paysage` : tourne l'appareil (le dépliage, lui, reste à faire dans Device Hub).
+        #if os(iOS)
+        if ProcessInfo.processInfo.environment["TRIVA_ORIENTATION"] == "paysage" {
+            XCUIDevice.shared.orientation = .landscapeLeft
+        }
+        #endif
     }
 
     /// Tape sur un élément s'il paraît dans les 8 s, sinon l'écrit au journal.

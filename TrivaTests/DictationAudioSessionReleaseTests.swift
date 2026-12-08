@@ -68,3 +68,72 @@ struct DictationAudioSessionReleaseTests {
         #expect(calls.withLock { $0 } == 0)
     }
 }
+
+/// W30 (Spotify ne reprend pas après la dictée, iPhone de Ben) : une désactivation refusée par le système (objets audio
+/// pas encore libérés) est réessayée une fois, sans jamais couper une dictée rouverte entre-temps.
+@Suite("Session audio : nouvel essai quand la désactivation est refusée")
+struct DictationAudioSessionRetryTests {
+    /// Faux système : rend les réponses prévues, dans l'ordre, et compte les appels.
+    private nonisolated final class ScriptedDeactivator: AudioSessionDeactivating {
+        private let state: Mutex<(answers: [Bool], calls: Int)>
+
+        init(answers: [Bool]) {
+            state = Mutex((answers, 0))
+        }
+
+        var calls: Int { state.withLock { $0.calls } }
+
+        func deactivateNotifyingOthers() -> Bool {
+            state.withLock { value in
+                value.calls += 1
+                return value.answers.isEmpty ? true : value.answers.removeFirst()
+            }
+        }
+    }
+
+    @Test("Désactivation acceptée tout de suite : un seul appel, pas de nouvel essai")
+    func acceptedAtOnce() {
+        let deactivator = ScriptedDeactivator(answers: [true])
+        let retry = DictationAudioSession.release(using: deactivator, lease: DictationAudioSessionLease())
+        #expect(retry == nil)
+        #expect(deactivator.calls == 1)
+    }
+
+    @Test("Désactivation refusée : un nouvel essai, qui rend la session")
+    func refusedThenRetried() async {
+        let deactivator = ScriptedDeactivator(answers: [false, true])
+        #expect(!deactivator.deactivateNotifyingOthers())
+        let released = await DictationAudioSession.retryRelease(
+            using: deactivator, lease: DictationAudioSessionLease(), after: .milliseconds(1))
+        #expect(released)
+        #expect(deactivator.calls == 2)
+    }
+
+    @Test("Désactivation refusée : release() lance bien le nouvel essai différé")
+    func releaseSchedulesTheRetry() async throws {
+        let deactivator = ScriptedDeactivator(answers: [false, true])
+        let retry = try #require(DictationAudioSession.release(using: deactivator, lease: DictationAudioSessionLease()))
+        #expect(await retry.value)
+        #expect(deactivator.calls == 2)
+    }
+
+    @Test("Une dictée a rouvert le micro avant le nouvel essai : on n'y touche pas (elle rendra la session elle-même)")
+    func retrySkippedWhenMicrophoneReopened() async {
+        let deactivator = ScriptedDeactivator(answers: [])
+        let lease = DictationAudioSessionLease()
+        lease.acquire()
+        let released = await DictationAudioSession.retryRelease(using: deactivator, lease: lease, after: .milliseconds(1))
+        #expect(!released)
+        #expect(deactivator.calls == 0)
+    }
+
+    @Test("Le bail dit s'il reste une capture ouverte")
+    func leaseReportsOpenCaptures() {
+        let lease = DictationAudioSessionLease()
+        #expect(!lease.hasOpenCaptures)
+        lease.acquire()
+        #expect(lease.hasOpenCaptures)
+        _ = lease.endCapture(wasRunning: true)
+        #expect(!lease.hasOpenCaptures)
+    }
+}

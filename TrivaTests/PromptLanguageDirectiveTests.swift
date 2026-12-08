@@ -106,6 +106,63 @@ struct PromptLanguageDirectiveTests {
         #expect(PromptTemplates.questionLanguageName(for: "Quel est le prix d'un billet ?", interfaceLanguage: .english) == nil)
     }
 
+    // MARK: - Question courte ou ambiguë : jamais une langue voisine improbable (W30, iPhone)
+
+    /// Constat sur l'iPhone de Ben : « Salut, ça va » → réponse en catalan (`NLLanguageRecognizer` : catalan à 0,82).
+    nonisolated private static let shortFrenchGreetings = ["Salut, ça va", "Salut", "ça va ?", "Salut ça va ?"]
+
+    @Test("Salutation française courte, interface française : réponse en français (aucune consigne)",
+          arguments: shortFrenchGreetings)
+    func shortFrenchGreetingStaysFrench(text: String) {
+        #expect(PromptTemplates.languageDirective(for: text, interfaceLanguage: .french) == "")
+    }
+
+    @Test("Salutation française courte : jamais le catalan, quelle que soit l'interface",
+          arguments: shortFrenchGreetings, LegalLanguage.allCases)
+    func shortFrenchGreetingIsNeverCatalan(text: String, interface: LegalLanguage) {
+        let line = PromptTemplates.languageDirective(for: text, interfaceLanguage: interface)
+        #expect(!line.contains("catalan"))
+    }
+
+    @Test("« Salut, ça va » est reconnu français même dans une interface anglaise ou espagnole",
+          arguments: [LegalLanguage.english, .spanish])
+    func frenchGreetingBeatsInterface(interface: LegalLanguage) {
+        #expect(PromptTemplates.languageDirective(for: "Salut, ça va", interfaceLanguage: interface) == "")
+    }
+
+    @Test("Salutation espagnole courte : espagnol, même dans une interface française")
+    func shortSpanishGreetingIsSpanish() {
+        let line = PromptTemplates.languageDirective(for: "Hola, ¿qué tal?", interfaceLanguage: .french)
+        #expect(line.contains("Langue de la question : espagnol"))
+    }
+
+    @Test("Salutation anglaise courte : anglais, même dans une interface française")
+    func shortEnglishGreetingIsEnglish() {
+        let line = PromptTemplates.languageDirective(for: "Hi, how are you", interfaceLanguage: .french)
+        #expect(line.contains("Langue de la question : anglais"))
+    }
+
+    @Test("Un seul mot d'une autre langue (« Non », lu italien) : la langue de l'interface", arguments: LegalLanguage.allCases)
+    func singleForeignLookingWordFollowsInterface(interface: LegalLanguage) {
+        let line = PromptTemplates.languageDirective(for: "Non", interfaceLanguage: interface)
+        #expect(!line.contains("italien"))
+        #expect(!line.contains("Langue de la question"))
+    }
+
+    @Test("Vraie question dans une langue non gérée par l'interface : sa langue est gardée", arguments: [
+        ("Quin temps farà demà a Barcelona i quines activitats es poden fer amb nens?", "catalan"),
+        ("Wie wird das Wetter morgen in Berlin und was kann man mit Kindern unternehmen?", "allemand"),
+        ("Che tempo farà domani a Roma e cosa si può fare con i bambini?", "italien"),
+        ("Hallo, wie geht's?", "allemand"),
+        ("東京の天気はどうですか?", "japonais"),
+    ])
+    func clearOtherLanguageIsKept(text: String, languageName: String) {
+        for interface in LegalLanguage.allCases {
+            let line = PromptTemplates.languageDirective(for: text, interfaceLanguage: interface)
+            #expect(line.contains("Langue de la question : \(languageName)"), "interface \(interface)")
+        }
+    }
+
     // MARK: - Les deux gabarits la reçoivent ; en français, ils ne changent pas
 
     @Test("Rédaction : la consigne précède la question anglaise")

@@ -516,6 +516,19 @@ enum PromptTemplates {
     /// ambigu (un nom propre, un calcul) et on n'ajoute rien.
     private nonisolated static let languageDirectiveConfidence = 0.75
 
+    /// W30 : une langue que l'interface ne gère pas (allemand, italien, catalan…) n'est crue qu'au-delà de ce seuil
+    /// ET sur au moins `minimumWordsForOtherLanguage` mots. Mesuré : « Salut, ça va » sort en catalan à 0,82, « Non »
+    /// en italien à 0,93 (un mot) ; une vraie question allemande ou italienne dépasse 0,95.
+    private nonisolated static let otherLanguageConfidence = 0.9
+    private nonisolated static let minimumWordsForOtherLanguage = 2
+
+    /// W30 : second passage, limité au français, à l'anglais et à l'espagnol, langue de l'interface favorisée. Il ne
+    /// quitte la langue de l'interface qu'au-delà de ce seuil (« Salut, ça va » : français à 0,99).
+    private nonisolated static let supportedLanguageConfidence = 0.9
+    private nonisolated static let interfaceLanguageHint = 0.6
+    private nonisolated static let otherSupportedLanguageHint = 0.2
+    private nonisolated static let supportedLanguages: [NLLanguage] = [.french, .english, .spanish]
+
     /// Ligne de langue de la réponse (V1, 2.6 ; langue incertaine : W29), juste avant la question, ou rien.
     ///
     /// Les consignes sont en français et, avec des sources françaises, le modèle (constaté avec Apple
@@ -543,28 +556,76 @@ enum PromptTemplates {
         responseLanguage(for: query, interfaceLanguage: interfaceLanguage)?.name
     }
 
+    /// Code de la langue de la question (« fr », « de »…) selon la même règle que la réponse (W30) : une langue
+    /// hors fr / en / es seulement si elle est sûre, sinon fr / en / es avec l'interface favorisée ; `nil` si rien
+    /// n'est sûr (l'appelant prend alors son repli). Sert à la langue de la RECHERCHE (`QuestionLanguageIdentifier`) :
+    /// « Salut, ça va » ne doit plus chercher des sources en catalan.
+    nonisolated static func questionLanguageCode(for query: String, interfaceLanguage: LegalLanguage = .current) -> String? {
+        let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return nil }
+        let interface = interfaceNLLanguage(interfaceLanguage)
+        return (detectedLanguage(of: text) ?? supportedLanguage(of: text, favoring: interface))?.rawValue
+    }
+
+    /// Langue de la réponse (W30, « Salut, ça va » répondu en catalan sur iPhone) :
+    /// 1. question reconnue en français, anglais ou espagnol (>= 0,75) : cette langue ;
+    /// 2. question reconnue dans une AUTRE langue : seulement si la détection est sûre (>= 0,9) et la question a au
+    ///    moins deux mots (`NLTokenizer`, qui compte aussi les mots d'un texte japonais ou chinois sans espaces) ;
+    /// 3. sinon second passage limité à fr / en / es (`languageConstraints`), l'interface favorisée
+    ///    (`languageHints`) : une langue sûre à 0,9 ;
+    /// 4. sinon la langue de l'interface.
     private nonisolated static func responseLanguage(
         for query: String,
         interfaceLanguage: LegalLanguage
     ) -> (name: String, fromInterface: Bool)? {
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
-        let recognizer = NLLanguageRecognizer()
-        recognizer.processString(text)
-        let best = recognizer.languageHypotheses(withMaximum: 1).first
-        if let best, best.value >= languageDirectiveConfidence {
-            guard best.key != .french else { return nil }
-            return (frenchName(ofLanguageCode: best.key.rawValue), false)
+        let interface = interfaceNLLanguage(interfaceLanguage)
+        let detected = detectedLanguage(of: text) ?? supportedLanguage(of: text, favoring: interface)
+        if let detected {
+            guard detected != .french else { return nil }
+            return (frenchName(ofLanguageCode: detected.rawValue), false)
         }
-        guard interfaceLanguage != .french else { return nil }
-        return (frenchName(ofLanguageCode: interfaceLanguageCode(interfaceLanguage)), true)
+        guard interface != .french else { return nil }
+        return (frenchName(ofLanguageCode: interface.rawValue), true)
     }
 
-    private nonisolated static func interfaceLanguageCode(_ language: LegalLanguage) -> String {
+    /// Passage libre (toutes les langues) : la langue reconnue si elle est assez sûre, sinon `nil`.
+    private nonisolated static func detectedLanguage(of text: String) -> NLLanguage? {
+        let recognizer = NLLanguageRecognizer()
+        recognizer.processString(text)
+        guard let best = recognizer.languageHypotheses(withMaximum: 1).first else { return nil }
+        if supportedLanguages.contains(best.key) {
+            return best.value >= languageDirectiveConfidence ? best.key : nil
+        }
+        guard best.value >= otherLanguageConfidence, wordCount(of: text) >= minimumWordsForOtherLanguage else { return nil }
+        return best.key
+    }
+
+    /// Second passage : français, anglais ou espagnol seulement, la langue de l'interface favorisée.
+    private nonisolated static func supportedLanguage(of text: String, favoring interface: NLLanguage) -> NLLanguage? {
+        let recognizer = NLLanguageRecognizer()
+        recognizer.languageConstraints = supportedLanguages
+        recognizer.languageHints = Dictionary(uniqueKeysWithValues: supportedLanguages.map { language in
+            (language, language == interface ? interfaceLanguageHint : otherSupportedLanguageHint)
+        })
+        recognizer.processString(text)
+        guard let best = recognizer.languageHypotheses(withMaximum: 1).first,
+              best.value >= supportedLanguageConfidence else { return nil }
+        return best.key
+    }
+
+    private nonisolated static func wordCount(of text: String) -> Int {
+        let tokenizer = NLTokenizer(unit: .word)
+        tokenizer.string = text
+        return tokenizer.tokens(for: text.startIndex..<text.endIndex).count
+    }
+
+    private nonisolated static func interfaceNLLanguage(_ language: LegalLanguage) -> NLLanguage {
         switch language {
-        case .french: "fr"
-        case .english: "en"
-        case .spanish: "es"
+        case .french: .french
+        case .english: .english
+        case .spanish: .spanish
         }
     }
 

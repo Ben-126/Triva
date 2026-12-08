@@ -152,7 +152,7 @@ nonisolated struct WebSearchChain: Sendable {
         cloudProvider: (any WebSearchProviding)? = nil,
         openSourceProviders: @escaping @Sendable (WebSearchCategory) -> [any WebSearchProviding],
         unreadableKeySources: [WebSearchSourceKind] = [],
-        languageIdentifier: any TextLanguageIdentifying = NaturalLanguageTextIdentifier(),
+        languageIdentifier: any TextLanguageIdentifying = QuestionLanguageIdentifier(),
         fallbackLanguage: String? = nil
     ) {
         self.keyedProviders = keyedProviders
@@ -171,7 +171,7 @@ nonisolated struct WebSearchChain: Sendable {
         cloudProvider: (any WebSearchProviding)? = nil,
         openSources: OpenSourceSearchChain = OpenSourceSearchChain(),
         unreadableKeySources: [WebSearchSourceKind] = [],
-        languageIdentifier: any TextLanguageIdentifying = NaturalLanguageTextIdentifier(),
+        languageIdentifier: any TextLanguageIdentifying = QuestionLanguageIdentifier(),
         fallbackLanguage: String? = nil
     ) {
         self.init(

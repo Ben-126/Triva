@@ -112,7 +112,19 @@ nonisolated struct HeadlessProgressMeter: Sendable, Equatable {
     /// À chaque battement, la barre avance de (distance restante au plafond de l'étape) / ce diviseur, au moins 1.
     static let creepDivisor: Int64 = 100
 
+    /// W30 : ce que le système affiche. Raccourcis montrait « 350/1000 » ; sur 100, l'avancement EST un pourcentage.
+    /// Le compteur interne reste en millièmes : sur 100, la barre toucherait son plafond en quelques secondes et
+    /// cesserait de bouger pendant une longue rédaction.
+    static let displayedTotalUnits: Int64 = 100
+
     private(set) var completedUnits: Int64 = 0
+
+    /// L'avancement en centièmes (`displayedTotalUnits`) d'un avancement en millièmes : arrondi vers le bas, donc
+    /// jamais en arrière et jamais 100 avant la fin.
+    static func displayedUnits(forCompletedUnits units: Int64) -> Int64 {
+        let clamped = min(max(units, 0), totalUnits)
+        return clamped * displayedTotalUnits / totalUnits
+    }
 
     /// Un battement dans cette étape ; rend l'avancement.
     @discardableResult

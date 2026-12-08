@@ -54,16 +54,70 @@ nonisolated final class DictationAudioSessionLease: Sendable {
         if wasRunning { return release() }
         return openCaptures.withLock { $0 == 0 }
     }
+
+    /// Une capture est-elle ouverte en ce moment dans l'app ? (W30 : un nouvel essai de désactivation y renonce.)
+    var hasOpenCaptures: Bool {
+        openCaptures.withLock { $0 > 0 }
+    }
+}
+
+/// W30 : ce que la dictée demande à la session audio de l'app, derrière un protocole pour tester l'enchaînement.
+nonisolated protocol AudioSessionDeactivating: Sendable {
+    /// Désactive la session et prévient les autres apps qu'elles peuvent reprendre. `false` si le système refuse
+    /// (par exemple `isBusy` : un objet audio n'est pas encore libéré).
+    func deactivateNotifyingOthers() -> Bool
+}
+
+/// La vraie session de l'app (iOS, iPadOS). Sur Mac il n'y a pas de session audio d'app : rien à faire, succès.
+nonisolated struct SystemAudioSessionDeactivator: AudioSessionDeactivating {
+    func deactivateNotifyingOthers() -> Bool {
+        DictationAudioSession.deactivate()
+    }
 }
 
 nonisolated enum DictationAudioSession {
     /// Délai avant de regarder si l'autre app a repris sa lecture (pour le journal seulement).
     static let otherAudioCheckDelay: Duration = .milliseconds(1500)
+    /// W30 : délai avant le SEUL nouvel essai, quand le système a refusé la désactivation (objets audio pas encore
+    /// libérés juste après l'arrêt du micro). Sans lui, la session restait active et l'autre app n'était jamais prévenue.
+    static let retryDelay: Duration = .milliseconds(600)
+
+    /// Rend la session quand la dernière dictée de l'app se termine : un essai tout de suite (bloquant, sur l'acteur du
+    /// transcripteur, comme avant), puis, s'il est refusé, un seul nouvel essai différé hors de l'acteur. Rend la tâche
+    /// du nouvel essai (`nil` : pas besoin), pour que les tests l'attendent sans dormir.
+    @discardableResult
+    static func release(
+        using deactivator: any AudioSessionDeactivating = SystemAudioSessionDeactivator(),
+        lease: DictationAudioSessionLease = .shared
+    ) -> Task<Bool, Never>? {
+        guard !deactivator.deactivateNotifyingOthers() else { return nil }
+        return Task.detached {
+            await retryRelease(using: deactivator, lease: lease, after: retryDelay)
+        }
+    }
+
+    /// Le nouvel essai, après `delay`. Abandonné si une dictée a rouvert le micro entre-temps : la désactiver la
+    /// couperait (elle rendra la session à sa propre fin). Rend `true` si la session a été rendue.
+    @discardableResult
+    static func retryRelease(
+        using deactivator: any AudioSessionDeactivating,
+        lease: DictationAudioSessionLease,
+        after delay: Duration
+    ) async -> Bool {
+        try? await Task.sleep(for: delay)
+        guard !lease.hasOpenCaptures else {
+            VoiceLog.logger.notice("Session audio : nouvel essai abandonné, une dictée a rouvert le micro")
+            return false
+        }
+        VoiceLog.logger.notice("Session audio : nouvel essai de désactivation")
+        return deactivator.deactivateNotifyingOthers()
+    }
 
     /// Désactive la session audio de l'app et prévient les autres apps qu'elles peuvent reprendre (iOS, iPadOS).
-    /// Bloquant : appelé depuis l'acteur du transcripteur, jamais depuis le main actor. Aucun texte de l'utilisateur
-    /// n'est journalisé, seulement des états et des codes d'erreur.
-    static func deactivate() {
+    /// Bloquant : jamais depuis le main actor. Aucun texte de l'utilisateur n'est journalisé, seulement des états et
+    /// des codes d'erreur. `false` si le système refuse.
+    @discardableResult
+    static func deactivate() -> Bool {
         #if os(iOS)
         let session = AVAudioSession.sharedInstance()
         do {
@@ -72,6 +126,7 @@ nonisolated enum DictationAudioSession {
         } catch {
             let code = (error as NSError).code
             VoiceLog.logger.notice("Session audio : désactivation refusée (code \(code, privacy: .public))")
+            return false
         }
         Task.detached {
             try? await Task.sleep(for: otherAudioCheckDelay)
@@ -83,6 +138,7 @@ nonisolated enum DictationAudioSession {
             )
         }
         #endif
+        return true
     }
 
     /// Journalise la configuration de la session de l'app (catégorie, mode, options) : aucune donnée de l'utilisateur.

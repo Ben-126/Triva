@@ -395,6 +395,31 @@ struct HeadlessProgressMeterTests {
         #expect(meter.tick(stage: .writing) == HeadlessProgressStage.writing.band.start)
     }
 
+    @Test("Affichage (W30) : l'avancement part sur 100, c'est un pourcentage (350 millièmes = 35)")
+    func displayedUnitsArePercent() {
+        #expect(HeadlessProgressMeter.displayedTotalUnits == 100)
+        #expect(HeadlessProgressMeter.displayedUnits(forCompletedUnits: 350) == 35)
+        #expect(HeadlessProgressMeter.displayedUnits(forCompletedUnits: 0) == 0)
+        #expect(HeadlessProgressMeter.displayedUnits(forCompletedUnits: 999) == 99)
+        #expect(HeadlessProgressMeter.displayedUnits(forCompletedUnits: HeadlessProgressMeter.totalUnits) == 100)
+    }
+
+    @Test("Affichage (W30) : jamais en arrière, jamais au-delà de 100, jamais 100 avant la fin de la rédaction")
+    func displayedUnitsFollowTheMeter() {
+        var meter = HeadlessProgressMeter()
+        var previous: Int64 = 0
+        let stages: [HeadlessProgressStage] = Array(repeating: .searching, count: 50)
+            + Array(repeating: .reading(sourceCount: 4), count: 50) + Array(repeating: .writing, count: 3_000)
+        for stage in stages {
+            let shown = HeadlessProgressMeter.displayedUnits(forCompletedUnits: meter.tick(stage: stage))
+            #expect(shown >= previous)
+            #expect(shown < HeadlessProgressMeter.displayedTotalUnits)
+            previous = shown
+        }
+        #expect(HeadlessProgressMeter.displayedUnits(forCompletedUnits: -5) == 0)
+        #expect(HeadlessProgressMeter.displayedUnits(forCompletedUnits: 5_000) == 100)
+    }
+
     @Test("Les plages se suivent sans se chevaucher : recherche, lecture, rédaction")
     func bandsAreOrdered() {
         let searching = HeadlessProgressStage.searching.band
