@@ -18294,6 +18294,75 @@
         }
       }
     },
+    "Triva lit le texte des images, et celle-ci n'en contient pas." : {
+      "comment" : "Message d'erreur : une image jointe ne contient aucun texte, et l'appareil ne peut pas décrire les photos (pas d'Apple Intelligence).",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva reads the text in images, and this one doesn't contain any."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva lee el texto de las imágenes, y esta no contiene ninguno."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triva lit le texte des images, et celle-ci n'en contient pas."
+          }
+        }
+      }
+    },
+    "Triva lit le texte des images, et celle-ci n'en contient pas. Active Apple Intelligence dans les réglages de ton appareil pour que Triva comprenne aussi les photos." : {
+      "comment" : "Message d'erreur : une image jointe ne contient aucun texte et Apple Intelligence est désactivée ; l'activer permettrait de décrire les photos. « réglages de ton appareil » = réglages du système, pas ceux de Triva. Tutoiement voulu.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva reads the text in images, and this one doesn't contain any. Turn on Apple Intelligence in your device's settings so Triva can understand photos too."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva lee el texto de las imágenes, y esta no contiene ninguno. Activa Apple Intelligence en los ajustes de tu dispositivo para que Triva también entienda las fotos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triva lit le texte des images, et celle-ci n'en contient pas. Active Apple Intelligence dans les réglages de ton appareil pour que Triva comprenne aussi les photos."
+          }
+        }
+      }
+    },
+    "Triva lit le texte des images, et celle-ci n'en contient pas. Apple Intelligence se prépare encore sur cet appareil : réessaie dans quelques minutes pour que Triva comprenne aussi cette photo." : {
+      "comment" : "Message d'erreur : une image jointe ne contient aucun texte et le modèle d'Apple Intelligence est encore en téléchargement. Tutoiement voulu.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva reads the text in images, and this one doesn't contain any. Apple Intelligence is still getting ready on this device: try again in a few minutes so Triva can understand this photo too."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva lee el texto de las imágenes, y esta no contiene ninguno. Apple Intelligence todavía se está preparando en este dispositivo: vuelve a intentarlo en unos minutos para que Triva también entienda esta foto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triva lit le texte des images, et celle-ci n'en contient pas. Apple Intelligence se prépare encore sur cet appareil : réessaie dans quelques minutes pour que Triva comprenne aussi cette photo."
+          }
+        }
+      }
+    },
     "Triva n'a pas accès au micro. Tu peux l'autoriser dans Réglages." : {
       "comment" : "Message sous la barre de saisie quand la dictée est impossible : l'utilisateur a refusé l'accès au micro. « Réglages » est le nom de l'app Réglages du système (Settings sur iPhone et iPad, System Settings sur Mac), pas les réglages de Triva.",
       "localizations" : {
@@ -18409,6 +18478,29 @@
         }
       }
     },
+    "Triva n'a pas réussi à décrire cette image, et elle ne contient aucun texte. Essaie avec une autre image." : {
+      "comment" : "Message d'erreur : Apple Intelligence n'a pas pu décrire une image jointe (refus, délai dépassé) et l'image ne contient aucun texte. Tutoiement voulu.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva couldn't describe this image, and it doesn't contain any text. Try another image."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Triva no ha podido describir esta imagen, y no contiene ningún texto. Prueba con otra imagen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Triva n'a pas réussi à décrire cette image, et elle ne contient aucun texte. Essaie avec une autre image."
+          }
+        }
+      }
+    },
     "Triva n'enverra plus rien à %@ sans te redemander. Ta clé reste enregistrée. Ce que %@ a déjà reçu dépend de sa politique : Triva ne peut pas l'effacer chez lui." : {
       "comment" : "LÉGAL — Corps de la confirmation pour retirer l'accord. Les deux espaces réservés sont le nom du fournisseur. « clé » = clé API. Tutoiement voulu.",
       "localizations" : {
@@ -18497,29 +18589,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Triva ne lit pas ce type de fichier."
-          }
-        }
-      }
-    },
-    "Triva ne trouve aucun texte dans cette image." : {
-      "comment" : "Message d'erreur quand la reconnaissance de texte ne trouve rien dans une image jointe.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Triva cannot find any text in this image."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Triva no encuentra ningún texto en esta imagen."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Triva ne trouve aucun texte dans cette image."
           }
         }
       }

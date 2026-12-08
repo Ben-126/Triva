@@ -496,6 +496,7 @@ struct AttachmentExtractorMessageTests {
             .fileTooLarge(byteCount: 20_971_520, maximumByteCount: 10_485_760), .emptyFile, .binaryContent,
             .undecodableText, .invalidPDF, .passwordProtectedPDF, .noExtractableText(pageCount: 3),
             .invalidImage, .imageTooLarge(byteCount: 60_000_000, maximumByteCount: 52_428_800), .imageDimensionsTooLarge, .noTextInImage,
+            .noTextInImageAppleIntelligenceOff, .noTextInImageModelNotReady, .imageNotUnderstood,
             .invalidDocx, .protectedOrLegacyWord, .docxTooLarge, .noTextInDocument,
         ]
 

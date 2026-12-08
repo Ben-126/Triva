@@ -50,8 +50,15 @@ nonisolated enum AttachmentExtractionError: Error, Sendable, Equatable {
     /// Image dont les dimensions dépassent `maxImagePixelCount` : quelques Mo de PNG ou de GIF peuvent se
     /// décoder en plusieurs Go de pixels (bombe de décompression), que Vision ne doit jamais recevoir.
     case imageDimensionsTooLarge
-    /// Image lue, mais aucun texte reconnu (photo de paysage, image vide).
+    /// Image lue, aucun texte reconnu, et l'appareil ne peut pas décrire d'image (non compatible avec Apple
+    /// Intelligence, ou modèle sans lecture d'image).
     case noTextInImage
+    /// Image sans texte reconnu, Apple Intelligence désactivée : l'activer permettrait de décrire la photo (W31).
+    case noTextInImageAppleIntelligenceOff
+    /// Image sans texte reconnu, Apple Intelligence encore en préparation (modèle en téléchargement) (W31).
+    case noTextInImageModelNotReady
+    /// Image sans texte reconnu, et le modèle sur l'appareil n'a pas su la décrire (garde-fous, refus, délai) (W31).
+    case imageNotUnderstood
     /// Faux .docx ou .docx abîmé : pas une archive ZIP, tronquée, XML invalide, sans corps, déclaration de type de
     /// document (entités), entrée plus longue que annoncée, nom d'entrée piégé ou en double.
     case invalidDocx
@@ -117,8 +124,27 @@ nonisolated enum AttachmentExtractionError: Error, Sendable, Equatable {
                 localized: "Cette image est trop grande (en pixels). Réduis-la, puis joins-la à nouveau.",
                 comment: "Message d'erreur quand les dimensions en pixels d'une image jointe dépassent la limite. Tutoiement voulu."
             )
+        // W31 : à valider par Ben.
         case .noTextInImage:
-            return String(localized: "Triva ne trouve aucun texte dans cette image.", comment: "Message d'erreur quand la reconnaissance de texte ne trouve rien dans une image jointe.")
+            return String(
+                localized: "Triva lit le texte des images, et celle-ci n'en contient pas.",
+                comment: "Message d'erreur : une image jointe ne contient aucun texte, et l'appareil ne peut pas décrire les photos (pas d'Apple Intelligence)."
+            )
+        case .noTextInImageAppleIntelligenceOff:
+            return String(
+                localized: "Triva lit le texte des images, et celle-ci n'en contient pas. Active Apple Intelligence dans les réglages de ton appareil pour que Triva comprenne aussi les photos.",
+                comment: "Message d'erreur : une image jointe ne contient aucun texte et Apple Intelligence est désactivée ; l'activer permettrait de décrire les photos. « réglages de ton appareil » = réglages du système, pas ceux de Triva. Tutoiement voulu."
+            )
+        case .noTextInImageModelNotReady:
+            return String(
+                localized: "Triva lit le texte des images, et celle-ci n'en contient pas. Apple Intelligence se prépare encore sur cet appareil : réessaie dans quelques minutes pour que Triva comprenne aussi cette photo.",
+                comment: "Message d'erreur : une image jointe ne contient aucun texte et le modèle d'Apple Intelligence est encore en téléchargement. Tutoiement voulu."
+            )
+        case .imageNotUnderstood:
+            return String(
+                localized: "Triva n'a pas réussi à décrire cette image, et elle ne contient aucun texte. Essaie avec une autre image.",
+                comment: "Message d'erreur : Apple Intelligence n'a pas pu décrire une image jointe (refus, délai dépassé) et l'image ne contient aucun texte. Tutoiement voulu."
+            )
         // Textes de la mission W : à valider par Ben.
         case .invalidDocx:
             return String(localized: "Ce document Word est illisible ou endommagé.", comment: "Message d'erreur quand un document Word (.docx) joint est corrompu.")

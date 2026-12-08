@@ -45,6 +45,14 @@ private func makeTextPNG(lines: [String], fontSize: CGFloat = 54) -> Data {
     return data as Data
 }
 
+/// Faux descripteur (W31) : Apple Intelligence absente, pour que ces tests restent ceux de la lecture de texte seule,
+/// sans appeler le vrai modèle de la machine qui les lance.
+private struct UnavailableDescriber: ImageDescribing {
+    var reason: ImageUnderstandingUnavailability = .deviceNotEligible
+
+    func describeImage(inImageData data: Data) async throws -> ImageDescriptionOutcome { .unavailable(reason) }
+}
+
 /// Faux lecteur : rend toujours `result`, ou lève `error`.
 private struct FakeRecognizer: ImageTextRecognizing {
     var result = ""
@@ -124,7 +132,7 @@ struct ImageExtractorTests {
 
     @Test("Le texte reconnu devient une section unique, sans page, type image")
     func successBuildsOneSection() async throws {
-        let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: "  Ligne un\r\nLigne deux  "))
+        let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: "  Ligne un\r\nLigne deux  "), imageDescriber: UnavailableDescriber())
         let result = try await extractor.extractImage(data: bytes, fileName: "capture.png")
         #expect(result.kind == .image)
         #expect(result.fileName == "capture.png")
@@ -137,7 +145,7 @@ struct ImageExtractorTests {
 
     @Test("Aucun texte reconnu : erreur dédiée, pas une pièce jointe vide")
     func noTextIsAnError() async {
-        let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: " \n "))
+        let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: " \n "), imageDescriber: UnavailableDescriber())
         await #expect(throws: AttachmentExtractionError.noTextInImage) {
             try await extractor.extractImage(data: bytes, fileName: "paysage.jpg")
         }
@@ -145,7 +153,7 @@ struct ImageExtractorTests {
 
     @Test("Image illisible : l'erreur du lecteur est relayée")
     func invalidImageIsRelayed() async {
-        let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(error: .invalidImage))
+        let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(error: .invalidImage), imageDescriber: UnavailableDescriber())
         await #expect(throws: AttachmentExtractionError.invalidImage) {
             try await extractor.extractImage(data: bytes, fileName: "casse.png")
         }
@@ -153,7 +161,7 @@ struct ImageExtractorTests {
 
     @Test("Texte tronqué à la limite de caractères, signalé")
     func longTextIsTruncated() async throws {
-        let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: "un deux trois quatre cinq six sept"))
+        let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: "un deux trois quatre cinq six sept"), imageDescriber: UnavailableDescriber())
         let result = try await extractor.extractImage(data: bytes, fileName: "long.png", characterLimit: 14)
         #expect(result.isTruncated)
         #expect(result.sections.first?.text == "un deux trois")
@@ -161,7 +169,7 @@ struct ImageExtractorTests {
 
     @Test("Fichier vide ou trop gros : refusé AVANT toute lecture")
     func emptyAndOversizedAreRefused() async {
-        let extractor = AttachmentTextExtractor(maxImageByteCount: 4, imageRecognizer: FakeRecognizer(result: "jamais lu"))
+        let extractor = AttachmentTextExtractor(maxImageByteCount: 4, imageRecognizer: FakeRecognizer(result: "jamais lu"), imageDescriber: UnavailableDescriber())
         await #expect(throws: AttachmentExtractionError.emptyFile) {
             try await extractor.extractImage(data: Data(), fileName: "vide.png")
         }
@@ -180,12 +188,12 @@ struct ImageExtractorTests {
     @Test("Image aux dimensions démesurées : refusée AVANT toute lecture, même si elle pèse peu")
     func oversizedDimensionsAreRefused() async throws {
         let png = makeTextPNG(lines: [])
-        let strict = AttachmentTextExtractor(maxImagePixelCount: 10_000, imageRecognizer: FakeRecognizer(result: "jamais lu"))
+        let strict = AttachmentTextExtractor(maxImagePixelCount: 10_000, imageRecognizer: FakeRecognizer(result: "jamais lu"), imageDescriber: UnavailableDescriber())
         await #expect(throws: AttachmentExtractionError.imageDimensionsTooLarge) {
             try await strict.extractImage(data: png, fileName: "bombe.png")
         }
         // Même image, borne par défaut : acceptée.
-        let normal = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: "Bonjour"))
+        let normal = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: "Bonjour"), imageDescriber: UnavailableDescriber())
         let result = try await normal.extractImage(data: png, fileName: "capture.png")
         #expect(result.sections.first?.text == "Bonjour")
     }
@@ -195,7 +203,7 @@ struct ImageExtractorTests {
         try await withTemporaryFolder { folder in
             let url = folder.appendingPathComponent("tableau blanc.png")
             try bytes.write(to: url)
-            let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: "Réunion lundi"))
+            let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: "Réunion lundi"), imageDescriber: UnavailableDescriber())
             let result = try await extractor.extract(from: url)
             #expect(result.kind == .image)
             #expect(result.fileName == "tableau blanc.png")
@@ -208,7 +216,7 @@ struct ImageExtractorTests {
         try await withTemporaryFolder { folder in
             let url = folder.appendingPathComponent("gros.png")
             try bytes.write(to: url)
-            let extractor = AttachmentTextExtractor(maxImageByteCount: 2, imageRecognizer: FakeRecognizer(result: "jamais lu"))
+            let extractor = AttachmentTextExtractor(maxImageByteCount: 2, imageRecognizer: FakeRecognizer(result: "jamais lu"), imageDescriber: UnavailableDescriber())
             await #expect(throws: AttachmentExtractionError.imageTooLarge(byteCount: 5, maximumByteCount: 2)) {
                 try await extractor.extract(from: url)
             }
@@ -217,7 +225,7 @@ struct ImageExtractorTests {
 
     @Test("Fichier absent : illisible, sans détail système")
     func missingFileIsUnreadable() async {
-        let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: "x"))
+        let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: "x"), imageDescriber: UnavailableDescriber())
         let missing = FileManager.default.temporaryDirectory.appendingPathComponent("absent-\(UUID().uuidString).png")
         await #expect(throws: AttachmentExtractionError.fileUnreadable) {
             try await extractor.extract(from: missing)
@@ -237,7 +245,7 @@ struct ImageExtractorTests {
         try await withTemporaryFolder { folder in
             let url = folder.appendingPathComponent("menu.jpg")
             try bytes.write(to: url)
-            let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: "Soupe du jour : potiron"))
+            let extractor = AttachmentTextExtractor(imageRecognizer: FakeRecognizer(result: "Soupe du jour : potiron"), imageDescriber: UnavailableDescriber())
             let store = AttachmentStore(preparer: AttachmentPreparer(extractor: extractor))
             let attachment = try await store.attach(fileAt: url)
             #expect(attachment.kind == .image)
@@ -277,7 +285,7 @@ struct VisionRecognitionTests {
         let text = try await VisionImageTextRecognizer().recognizeText(inImageData: png)
         #expect(text.isEmpty, "lu : \(text)")
         await #expect(throws: AttachmentExtractionError.noTextInImage) {
-            try await AttachmentTextExtractor().extractImage(data: png, fileName: "blanc.png")
+            try await AttachmentTextExtractor(imageDescriber: UnavailableDescriber()).extractImage(data: png, fileName: "blanc.png")
         }
     }
 
@@ -349,7 +357,7 @@ struct ImageDropTests {
             let url = folder.appendingPathComponent("vide.png")
             try makeTextPNG(lines: []).write(to: url)
             let controller = FileAttachmentController(
-                store: AttachmentStore(),
+                store: AttachmentStore(preparer: AttachmentPreparer(extractor: AttachmentTextExtractor(imageDescriber: UnavailableDescriber()))),
                 vault: AttachmentFileVault(rootDirectory: folder.appendingPathComponent("coffre"))
             )
             controller.enqueue([url])

@@ -83,6 +83,8 @@ nonisolated struct AttachmentTextExtractor: Sendable {
     let maxImagePixelCount: Int
     /// Lecture du texte des images (Vision par défaut ; un faux dans les tests).
     let imageRecognizer: any ImageTextRecognizing
+    /// Description des images par Apple Intelligence sur l'appareil (W31 ; un faux dans les tests).
+    let imageDescriber: any ImageDescribing
     /// Lecture des documents Word (plafonds réglables dans les tests).
     let docxReader: DocxTextReader
 
@@ -96,6 +98,7 @@ nonisolated struct AttachmentTextExtractor: Sendable {
         maxImageByteCount: Int = AttachmentTextExtractor.defaultMaxImageByteCount,
         maxImagePixelCount: Int = AttachmentTextExtractor.defaultMaxImagePixelCount,
         imageRecognizer: any ImageTextRecognizing = VisionImageTextRecognizer(),
+        imageDescriber: any ImageDescribing = AppleIntelligenceImageDescriber(),
         docxReader: DocxTextReader = DocxTextReader()
     ) {
         self.maxCharacterCount = max(1, maxCharacterCount)
@@ -104,6 +107,7 @@ nonisolated struct AttachmentTextExtractor: Sendable {
         self.maxImageByteCount = max(1, maxImageByteCount)
         self.maxImagePixelCount = max(1, maxImagePixelCount)
         self.imageRecognizer = imageRecognizer
+        self.imageDescriber = imageDescriber
         self.docxReader = docxReader
     }
 
@@ -170,8 +174,10 @@ nonisolated struct AttachmentTextExtractor: Sendable {
         }
     }
 
-    /// Texte d'une image déjà en mémoire, reconnu EN LOCAL (Vision). Une seule section, sans page. Lève
-    /// `noTextInImage` si rien de lisible, `invalidImage` si les octets ne sont pas une image.
+    /// Texte d'une image déjà en mémoire, EN LOCAL : description par Apple Intelligence sur l'appareil (W31) et texte
+    /// reconnu par Vision, menés en parallèle. Une seule section, sans page. Sans description (IA indisponible, échec,
+    /// délai), le texte reconnu seul, comme avant. Ni l'un ni l'autre : erreur qui dit pourquoi
+    /// (`ImageAttachmentText.noContentError`). `invalidImage` si les octets ne sont pas une image.
     @concurrent
     func extractImage(data: Data, fileName: String, characterLimit: Int? = nil) async throws -> ExtractedAttachment {
         guard !data.isEmpty else { throw AttachmentExtractionError.emptyFile }
@@ -182,9 +188,12 @@ nonisolated struct AttachmentTextExtractor: Sendable {
         if let pixelCount = Self.pixelCount(ofImageData: data), pixelCount > maxImagePixelCount {
             throw AttachmentExtractionError.imageDimensionsTooLarge
         }
-        let recognized = try await imageRecognizer.recognizeText(inImageData: data)
-        let text = Self.normalizedText(recognized)
-        guard !text.isEmpty else { throw AttachmentExtractionError.noTextInImage }
+        async let described = imageDescriber.describeImage(inImageData: data)
+        let recognized = Self.normalizedText(try await imageRecognizer.recognizeText(inImageData: data))
+        let outcome = try await described
+        let description: String? = if case let .described(value) = outcome { Self.normalizedText(value) } else { nil }
+        let text = ImageAttachmentText.compose(description: description, recognizedText: recognized)
+        guard !text.isEmpty else { throw ImageAttachmentText.noContentError(for: outcome) }
 
         let bounded = Self.truncatedAtWordBoundary(text, maxCharacterCount: effectiveCharacterLimit(characterLimit))
         return ExtractedAttachment(
