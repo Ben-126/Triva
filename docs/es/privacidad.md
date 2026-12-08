@@ -126,7 +126,7 @@ Los enlaces se abren en el **navegador integrado** de Triva (Safari integrado en
 
 ### 3.6 Cuando abres la pestaña «Descubrir»
 
-Triva descarga los feeds de noticias de estos medios: Numerama, Frandroid, The Conversation, ESPN, Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard, elDiario.es, SINC. Estos reciben la solicitud del feed (y tu dirección IP). Las **imágenes de los artículos** (excepto las de The Conversation, elDiario.es y SINC) también se descargan de los servidores de estos editores, o de los que alojan sus imágenes, que entonces reciben tu dirección IP.
+Triva descarga los feeds de noticias de estos medios: Numerama, Frandroid, The Conversation, ESPN, Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard, elDiario.es. Estos reciben la solicitud del feed (y tu dirección IP). Las **imágenes de los artículos** (excepto las de The Conversation, elDiario.es y SINC) también se descargan de los servidores de estos editores, o de los que alojan sus imágenes, que entonces reciben tu dirección IP.
 
 ### 3.7 Cuando usas Siri o Atajos
 

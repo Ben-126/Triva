@@ -18,8 +18,7 @@ import Foundation
 /// ## Règles
 /// - Réservé aux sources qui l'autorisent (`FeedSource.usesBodyImage`) : jamais un repli global.
 ///   Les conditions de Penske Media (§ 14) interdisent par exemple d'afficher leurs images
-///   hébergées ailleurs que sur leurs sites : Billboard et les autres sources PMC n'ont pas
-///   l'indicateur.
+///   hébergées ailleurs que sur leurs sites : les sources PMC n'affichent aucune image.
 /// - https seulement, jamais de remontée de `http` vers `https` : une image qui n'est pas servie
 ///   en https n'est pas affichée.
 /// - Un pixel de suivi (1×1 ou 2×2 au plus, quand ses dimensions sont déclarées) est sauté.

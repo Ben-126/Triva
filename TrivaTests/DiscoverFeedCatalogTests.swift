@@ -48,10 +48,13 @@ struct DiscoverFeedCatalogTests {
 
     /// Éditeurs dont les images ne sont pas couvertes par la licence ou l'autorisation de reprise :
     /// The Conversation (droits d'agences), elDiario.es (aviso legal muet sur les photos d'agence),
-    /// SINC (photos et graphiques parfois sous une autre licence).
-    private static let publishersWithoutImages: Set<String> = ["The Conversation", "elDiario.es", "SINC"]
+    /// Penske Media (§ 14 : pas d'images affichées hors de leurs sites).
+    private static let publishersWithoutImages: Set<String> = [
+        "The Conversation", "elDiario.es",
+        "Variety", "Deadline", "The Hollywood Reporter", "ARTnews", "Billboard Español",
+    ]
 
-    @Test("The Conversation, elDiario.es et SINC n'affichent pas leurs images (droits tiers), les autres sources oui")
+    @Test("The Conversation, elDiario.es et Penske Media n'affichent pas leurs images (droits), les autres sources oui")
     func publishersWithoutImageRights() {
         for source in DiscoverFeedCatalog.allSources {
             #expect(source.usesThumbnails == !Self.publishersWithoutImages.contains(source.name), "\(source.id)")

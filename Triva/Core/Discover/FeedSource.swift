@@ -13,7 +13,7 @@ import Foundation
 /// Un flux n'entre ici que si les conditions d'usage de son éditeur AUTORISENT clairement
 /// la reprise du flux (titre, extrait, lien) dans une application : autorisation écrite
 /// explicite (« les flux RSS peuvent être reproduits librement », Numerama et Frandroid),
-/// licence ouverte (The Conversation, CC BY-ND ; SINC, CC BY) ou règles de reprise acceptables
+/// licence ouverte (The Conversation, CC BY-ND) ou règles de reprise acceptables
 /// (ESPN, PMC). Un silence, un « usage personnel » ou une interdiction de rediffusion suffisent à
 /// exclure un flux. Une licence Creative Commons « pas d'usage commercial » (elDiario.es, CC BY-NC)
 /// n'est PAS un « usage personnel » : elle autorise la reprise publique tant que l'app est gratuite et
@@ -23,6 +23,7 @@ import Foundation
 /// ## Ce que chaque source impose à l'affichage
 /// - ESPN et PMC : lien vers l'article chez l'éditeur, mention de la source, aucun
 ///   changement de titre, de résumé ni d'adresse (`FeedText` ne fait que retirer le balisage).
+///   PMC (Penske Media) : aucune image, § 14 de ses conditions (`usesThumbnails == false`).
 /// - The Conversation (CC BY-ND) : pas de modification de l'article, et seul le `summary` du
 ///   flux sert d'extrait (jamais le corps). Ses images sont soumises à des droits tiers
 ///   (agences) : `usesThumbnails == false`.

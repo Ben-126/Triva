@@ -34,7 +34,6 @@ Triva muestra los flujos de noticias de estos editores, respetando sus reglas de
 | Frandroid | [Aviso legal](https://www.frandroid.com/mentions-legales) |
 | The Conversation | Artículos bajo licencia [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) ([reglas de republicación](https://theconversation.com/es/republishing-guidelines)): autor y sitio citados, texto no modificado. |
 | elDiario.es | Artículos bajo licencia [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) ([aviso legal](https://www.eldiario.es/aviso-legal-eldiario-es/), apartado 3.2): solo uso no comercial (Triva es gratuita y sin publicidad), autor y medio citados; solo se usa un extracto breve del flujo (acortado a 300 caracteres), sin imágenes. |
-| SINC (Agencia SINC) | Artículos bajo licencia [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([licencia de SINC](https://www.agenciasinc.es/Sobre-SINC/Licencia-CC)): SINC y el autor citados, enlace a agenciasinc.es; solo se usa el resumen del flujo, sin imágenes. |
 | ESPN, ESPN Deportes | [Condiciones de los canales RSS](https://www.espn.com/espn/news/story?page=rssinfo) |
 | Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard (Penske Media) | [Condiciones de uso](https://pmc.com/terms-of-use), apartado 19 «Content Feeds» |
 

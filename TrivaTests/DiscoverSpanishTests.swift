@@ -91,7 +91,7 @@ struct DiscoverSpanishTests {
             let own = DiscoverFeedCatalog.sources(for: topic, language: .spanish)
             #expect(own.count >= 2, "\(topic) : \(own.count) source(s)")
         }
-        #expect(DiscoverFeedCatalog.sources(for: .tech, language: .spanish).count == 3)
+        #expect(DiscoverFeedCatalog.sources(for: .tech, language: .spanish).count == 2)
         #expect(DiscoverFeedCatalog.sources(for: .finance, language: .spanish).count == 2)
         #expect(DiscoverFeedCatalog.sources(for: .art, language: .spanish).count == 3)
         #expect(DiscoverFeedCatalog.sources(for: .entertainment, language: .spanish).count == 3)
@@ -105,10 +105,10 @@ struct DiscoverSpanishTests {
     func spanishPublishersAndTheirRules() {
         let spanish = DiscoverTopic.allCases.flatMap { DiscoverFeedCatalog.sources(for: $0, language: .spanish) }
         #expect(Set(spanish.map(\.name)) == [
-            "The Conversation", "ESPN Deportes", "Billboard Español", "elDiario.es", "SINC",
+            "The Conversation", "ESPN Deportes", "Billboard Español", "elDiario.es",
         ])
         for source in spanish {
-            let withoutImages = ["The Conversation", "elDiario.es", "SINC"].contains(source.name)
+            let withoutImages = ["The Conversation", "elDiario.es", "Billboard Español"].contains(source.name)
             #expect(source.usesThumbnails == !withoutImages, "\(source.id)")
             #expect(source.allowsAIUse, "\(source.id)")
             #expect(!source.usesBodyImage, "\(source.id)")
@@ -125,9 +125,8 @@ struct DiscoverSpanishTests {
         #expect(elDiario.count == 6)
         #expect(elDiario.allSatisfy { $0.url.host() == "www.eldiario.es" && $0.url.path.hasPrefix("/rss/") })
         #expect(elDiario.allSatisfy { $0.summaryLimit == DiscoverFeedCatalog.elDiarioSummaryLimit })
-        let sinc = spanish.filter { $0.name == "SINC" }
-        #expect(sinc.map(\.url.absoluteString) == ["https://www.agenciasinc.es/feed/Tecnologia"])
-        #expect(sinc.allSatisfy { $0.termsURL.absoluteString == "https://www.agenciasinc.es/Sobre-SINC/Licencia-CC" })
+        // Agencia SINC retirée le 2026-12-08 (décision de Ben).
+        #expect(!spanish.contains { $0.url.host()?.contains("agenciasinc") == true })
     }
 
     @Test("un même flux n'alimente jamais deux sujets (aucun article en double entre les sections)")

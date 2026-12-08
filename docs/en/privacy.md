@@ -126,7 +126,7 @@ Links open in Triva's **built-in browser** (built-in Safari on iPhone and iPad, 
 
 ### 3.6 When you open the Discover tab (« Découvrir »)
 
-Triva downloads the news feeds of these publishers: Numerama, Frandroid, The Conversation, ESPN, Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard, elDiario.es, SINC. They receive the request for the feed (and your IP address). The **article images** (except for The Conversation, elDiario.es and SINC) are also downloaded from the servers of these publishers, or of those hosting their images, which then receive your IP address.
+Triva downloads the news feeds of these publishers: Numerama, Frandroid, The Conversation, ESPN, Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard, elDiario.es. They receive the request for the feed (and your IP address). The **article images** (except for The Conversation, elDiario.es and SINC) are also downloaded from the servers of these publishers, or of those hosting their images, which then receive your IP address.
 
 ### 3.7 When you use Siri or Shortcuts
 

@@ -35,10 +35,10 @@ import Foundation
 /// ## Espagnol (relevés du 2026-12-03, missions DISC et DISC2)
 /// Même règle d'entrée, même méthode : chaque flux lu et mesuré (réponse 200, XML valide, articles
 /// des derniers jours, langue vérifiée). Retenus : The Conversation España (CC BY-ND), ESPN Deportes
-/// (mêmes règles RSS qu'ESPN), Billboard Español (Penske Media, mêmes règles que Variety), Agencia SINC
-/// (CC BY 4.0) et elDiario.es (CC BY-NC 4.0 : Triva étant gratuite, sans publicité ni abonnement,
+/// (mêmes règles RSS qu'ESPN), Billboard Español (Penske Media, mêmes règles que Variety) et elDiario.es (CC BY-NC 4.0 : Triva étant gratuite, sans publicité ni abonnement,
 /// l'usage n'est pas commercial ; sources marquées `isNonCommercialLicence`, à retirer si l'app
-/// devenait payante). Écartés, avec la raison : Xataka et Genbeta (Webedia : aucune clause de reprise),
+/// devenait payante). Agencia SINC (CC BY 4.0) retirée le 2026-12-08 par Ben (flux de 2,7 Mo pour
+/// 5 articles récents). Écartés, avec la raison : Xataka et Genbeta (Webedia : aucune clause de reprise),
 /// Hipertextual et MuyComputer (conditions muettes), Infobae (reproduction interdite), Maldita.es (IA
 /// exclue), Europa Press et La Vanguardia (usage personnel, IA exclue), 20minutos / Computer Hoy et
 /// Mundo Deportivo (reproduction, minería de textos et IA réservées), Euronews (« usage personnel,
@@ -149,27 +149,16 @@ nonisolated enum DiscoverFeedCatalog {
         )
     }
 
-    /// Agencia SINC (FECYT) : CC BY 4.0, usage commercial permis, à condition de citer SINC et
-    /// l'auteur et de lier agenciasinc.es (page « Licencia CC »). Photos et graphiques peuvent avoir
-    /// une autre licence : aucune image (`usesThumbnails: false`). Le flux pèse 2,7 Mo (4 Mo de limite
-    /// de l'app), 150 entrées dont 5 de moins de 20 jours, sans ETag : 450 Ko compressés à chaque lecture.
-    private static func sinc(_ id: String, path: String) -> FeedSource {
-        FeedSource(
-            id: "sinc-\(id)", name: "SINC",
-            url: url("https://www.agenciasinc.es/feed/\(path)"),
-            termsURL: url("https://www.agenciasinc.es/Sobre-SINC/Licencia-CC"),
-            usesThumbnails: false
-        )
-    }
-
     /// Penske Media (Variety, Deadline, The Hollywood Reporter, ARTnews), conditions
     /// d'utilisation §19 « Content Feeds » : flux à reprendre tels quels, avec un lien direct
-    /// vers l'article complet et la mention du média.
+    /// vers l'article complet et la mention du média. Aucune image (`usesThumbnails: false`) :
+    /// le § 14 interdit d'afficher leurs images hors de leurs sites (décision de Ben, 2026-12-08).
     private static func pmc(_ id: String, name: String, feed: String) -> FeedSource {
         FeedSource(
             id: id, name: name,
             url: url(feed),
-            termsURL: url("https://pmc.com/terms-of-use")
+            termsURL: url("https://pmc.com/terms-of-use"),
+            usesThumbnails: false
         )
     }
 
@@ -197,8 +186,7 @@ nonisolated enum DiscoverFeedCatalog {
         case (.entertainment, .french):
             [numerama("pop-culture", path: "pop-culture/")]
         case (.tech, .spanish):
-            [conversationES("es-tech", path: "ciencia"), eldiario("tecnologia", path: "tecnologia"),
-             sinc("tecnologia", path: "Tecnologia")]
+            [conversationES("es-tech", path: "ciencia"), eldiario("tecnologia", path: "tecnologia")]
         case (.finance, .spanish):
             [conversationES("es-finance", path: "economia"), eldiario("economia", path: "economia")]
         case (.art, .spanish):
