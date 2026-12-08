@@ -60,6 +60,11 @@ struct AddCustomProviderView: View {
                 .padding(.top, 24)
             }
             .navigationTitle(Text("Fournisseur personnalisé", comment: "Fournisseur d'IA qui n'est pas dans la liste : « personnalisé » = ajouté par l'utilisateur. Sert de bouton qui ouvre le formulaire d'ajout et de titre de la feuille d'ajout."))
+            #if os(iOS)
+            // Grand titre, sous Annuler / Ajouter : en titre de barre, « Proveedor personalizado » était coupé
+            // entre les deux boutons (captures Duo, 08/12).
+            .navigationBarTitleDisplayMode(.large)
+            #endif
             .macSheetTitleBar(String(localized: "Fournisseur personnalisé", comment: "Fournisseur d'IA qui n'est pas dans la liste : « personnalisé » = ajouté par l'utilisateur. Sert de bouton qui ouvre le formulaire d'ajout et de titre de la feuille d'ajout."))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

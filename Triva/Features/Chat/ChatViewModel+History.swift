@@ -21,7 +21,8 @@ extension ChatViewModel {
             // Supprimée pendant la génération : rien à compléter.
             guard let conversation = try historyStore.conversation(with: conversationID) else { return }
             let stored = try historyStore.appendAssistantMessage(
-                to: conversation, text: answer.text, sources: answer.sources, notes: answer.notes, now: now()
+                to: conversation, text: answer.text, sources: answer.sources, notes: answer.notes,
+                status: answer.isComplete ? .completed : answer.status, now: now()
             )
             let storedID = stored.id
             updateMessage(id: exchange.answerID) { message in

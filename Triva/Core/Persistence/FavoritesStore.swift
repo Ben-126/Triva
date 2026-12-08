@@ -178,6 +178,7 @@ final class FavoritesStore {
             savedAt: now
         )
         favorite.answerNotes = message.answerNotes
+        favorite.answerStatus = message.answerStatus
         let copies = message.orderedSources.enumerated().map { index, source in
             StoredFavoriteSource(copying: source, order: index)
         }
@@ -213,6 +214,7 @@ final class FavoritesStore {
         answer: String,
         sources: [SearXNGSearchResult] = [],
         notes: StoredAnswerNotes = StoredAnswerNotes(),
+        status: StoredAnswerStatus = .completed,
         now: Date = .now
     ) throws -> StoredFavorite {
         if let existing = try favorite(forMessageID: messageID) {
@@ -227,6 +229,7 @@ final class FavoritesStore {
             savedAt: now
         )
         favorite.answerNotes = notes
+        favorite.answerStatus = status
         let copies = sources.enumerated().map { index, result in
             StoredFavoriteSource(result: result, order: index)
         }

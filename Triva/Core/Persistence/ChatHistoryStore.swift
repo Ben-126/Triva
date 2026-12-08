@@ -249,10 +249,12 @@ final class ChatHistoryStore {
         text: String,
         sources: [SearXNGSearchResult] = [],
         notes: StoredAnswerNotes = StoredAnswerNotes(),
+        status: StoredAnswerStatus = .completed,
         now: Date = .now
     ) throws -> StoredMessage {
         let message = try append(role: .assistant, text: text, sources: sources, to: conversation, now: now, save: false)
         message.answerNotes = notes
+        message.answerStatus = status
         try save(operation: "ajout d'un message")
         return message
     }

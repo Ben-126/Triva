@@ -84,6 +84,7 @@ extension ChatHistoryStore: HandoffConversationImporting {
         stored.conversation = conversation
         stored.reportsNoReliableSources = message.reportsNoReliableSources
         stored.answerNotes = message.notes.storedNotes
+        stored.answerStatus = StoredAnswerStatus(storedRawValue: message.answerStatus)
         for source in message.sources {
             let storedSource = StoredSource(title: source.title, url: source.url, snippet: source.snippet, order: source.order)
             context.insert(storedSource)

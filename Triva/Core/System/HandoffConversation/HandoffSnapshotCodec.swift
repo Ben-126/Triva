@@ -129,6 +129,9 @@ nonisolated enum HandoffSnapshotCodec {
             cleaned.order = index
             cleaned.text = clean(message.text, limit: maxMessageCharacters)
             cleaned.notes.uncitableSourceNumbers = Array(message.notes.uncitableSourceNumbers.filter { $0 > 0 }.prefix(maxNoteNumbers))
+            // W32 : seule une issue connue et non aboutie, sur une réponse, est gardée ; le reste se lit « terminée ».
+            let status = StoredAnswerStatus(storedRawValue: message.answerStatus)
+            cleaned.answerStatus = message.role == .assistant && status != .completed ? status.rawValue : nil
             cleaned.sources = message.sources
                 .sorted { $0.order < $1.order }
                 .enumerated()

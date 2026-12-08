@@ -35,13 +35,15 @@ struct AIDisclaimerLine: View {
 /// Quand l'avertissement s'affiche : pur, donc testable.
 nonisolated enum AIDisclaimerPolicy {
     /// Une réponse qui a du texte écrit par l'IA et qui n'est plus en cours d'écriture, même
-    /// interrompue (le texte déjà écrit reste généré par une IA). Jamais pour un échec ni pour le
-    /// message fixe « aucune source fiable » : ce n'est pas un texte généré.
+    /// interrompue ou en échec (le texte déjà écrit reste généré par une IA : W32, une réponse en échec
+    /// relue de l'historique garde son début, et le montrer sans l'avertissement serait contraire à
+    /// l'art. 50). Un échec sans texte n'en porte pas (`hasText`). Jamais pour le message fixe
+    /// « aucune source fiable » : ce n'est pas un texte généré.
     static func shows(state: MessageBubblePresentation.AnswerState, hasText: Bool) -> Bool {
         guard hasText else { return false }
         switch state {
-        case .completed, .interrupted: return true
-        case .streaming, .failed, .noReliableSources: return false
+        case .completed, .interrupted, .failed: return true
+        case .streaming, .noReliableSources: return false
         }
     }
 }

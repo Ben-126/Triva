@@ -10,8 +10,8 @@ import Foundation
 /// Lecture et reconstitution du fil (message relu de l'historique, fichiers joints, historique du classifieur,
 /// mode mémorisé). Rangé à part de `ChatViewModel.swift` (rangement W4-R, code déplacé ; seul changement : `private` retiré sur `restoredMessage` et `newlyAttachedFiles`).
 extension ChatViewModel {
-    /// Message relu : terminé par construction (rien n'est persisté avant la
-    /// fin du flux), sources dans l'ordre de citation, fichiers joints
+    /// Message relu : avec l'issue enregistrée (terminée, interrompue ou en
+    /// échec, mission W32), sources dans l'ordre de citation, fichiers joints
     /// recomptés depuis leur URL synthétique, médias à `.idle`.
     static func restoredMessage(_ stored: StoredMessage, conversationID: UUID) -> Message {
         let sources = stored.orderedSources.map { source in
@@ -33,8 +33,32 @@ extension ChatViewModel {
             message.storedMessageID = stored.id
             message.storedConversationID = conversationID
             message.restore(stored.answerNotes)
+            // W32 : une réponse enregistrée interrompue ou en échec le reste (marque, « Réessayer », historique du
+            // classifieur, lecture à voix haute) ; une ancienne réponse sans issue enregistrée reste terminée.
+            if let status = Self.restoredStatus(stored.answerStatus) {
+                message.finish(status, at: stored.createdAt)
+            }
         }
         return message
+    }
+
+    /// Sens inverse, pour un favori : l'issue à recopier. Ni l'écriture en cours ni « Aucune source fiable » ne se
+    /// marquent (`canToggleFavorite`) : ils se lisent « terminée ».
+    static func storedStatus(of status: Message.Status) -> StoredAnswerStatus {
+        switch status {
+        case .interrupted: .interrupted
+        case .failed: .failed
+        case .streaming, .completed, .noReliableSources: .completed
+        }
+    }
+
+    /// L'issue d'un message relu, `nil` pour une réponse terminée (le `Message` l'est déjà à sa création).
+    static func restoredStatus(_ stored: StoredAnswerStatus) -> Message.Status? {
+        switch stored {
+        case .completed: nil
+        case .interrupted: .interrupted
+        case .failed: .failed
+        }
     }
 
     /// Fichiers apparus depuis la question précédente : un fichier reste

@@ -56,15 +56,15 @@ struct ChatTranscriptRow: View {
         return false
     }
 
-    /// « Réponse interrompue » : sous le début de réponse gardé, ou seule quand rien n'était encore écrit (elle porte
-    /// alors l'ancre de défilement que la bulle absente ne peut pas porter). Hors verre, même style que le bandeau
-    /// d'erreur du fil, encre des légendes.
+    /// « Réponse interrompue » ou « Réponse incomplète » (W32, `AnswerOutcomeNote`) : sous le début de réponse gardé, ou
+    /// seule quand rien n'était encore écrit (elle porte alors l'ancre de défilement que la bulle absente ne peut pas
+    /// porter). Hors verre, même style que le bandeau d'erreur du fil, encre des légendes.
     @ViewBuilder
-    private func interruptedNote(hasBubble: Bool) -> some View {
-        let note = Text(ChatViewModel.interruptedAnswerMessage)
+    private func outcomeNote(_ outcome: AnswerOutcomeNote, hasBubble: Bool) -> some View {
+        let note = Text(outcome.text)
             .font(.footnote)
             .foregroundStyle(MessageBubbleView.legendStyle)
-            .accessibilityIdentifier("chat.answerInterrupted")
+            .accessibilityIdentifier(outcome.accessibilityIdentifier)
         if hasBubble || !message.widgets.isEmpty {
             note
         } else {
@@ -133,8 +133,8 @@ struct ChatTranscriptRow: View {
                 }
             }
 
-            if isAnswer, message.status == .interrupted {
-                interruptedNote(hasBubble: MessageBubblePresentation.showsBubble(answer))
+            if isAnswer, let outcome = AnswerOutcomeNote.note(for: answer.state, hasBubble: MessageBubblePresentation.showsBubble(answer)) {
+                outcomeNote(outcome, hasBubble: MessageBubblePresentation.showsBubble(answer))
             }
 
             if viewModel.canRetryInterrupted(message) {

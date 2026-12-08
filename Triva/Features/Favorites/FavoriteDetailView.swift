@@ -199,6 +199,13 @@ struct FavoriteDetailContentView: View {
                     )
                     // Mêmes mentions, même composant que sous la réponse du chat (mission E2b).
                     AnswerNoteLine(answer: answer)
+                    // Mission W32 : même mention que sous la réponse du chat quand elle n'a pas abouti.
+                    if let outcome = AnswerOutcomeNote.note(for: content.status) {
+                        Text(outcome.text)
+                            .font(.footnote)
+                            .foregroundStyle(MessageBubbleView.legendStyle)
+                            .accessibilityIdentifier(outcome.accessibilityIdentifier)
+                    }
                     // Même avertissement « généré par IA » que sous la réponse du chat (mission C3).
                     AIDisclaimerLine()
                     // Copier / Partager (mission C5) : même texte marqué que dans le chat.

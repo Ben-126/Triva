@@ -273,6 +273,9 @@ final class ChatViewModel {
         /// Mentions sur les sources, persistées avec la réponse (mission E1a).
         var notes = StoredAnswerNotes()
         var isComplete = false
+        /// Issue persistée avec le texte (mission W32), posée par `consume` en même temps que le statut du message.
+        /// `.interrupted` par défaut : un texte gardé sans fin déclarée n'a pas abouti, et rien ne prouve un échec.
+        var status: StoredAnswerStatus = .interrupted
     }
 
     /// Envoie `query` (ignorée si vide/blanche ou si un envoi est en cours).

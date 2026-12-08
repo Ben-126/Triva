@@ -203,9 +203,10 @@ nonisolated enum StoredMessageRole: String, Sendable, Codable, CaseIterable, Equ
 /// parce que c'est exactement ce que produit
 /// `AIGenerating.streamGenerate(prompt:)` et ce que la bulle de chat affiche. Et
 /// la colonne `status` de la version web d'origine (enum `answering`/`completed`/`error`, par défaut
-/// `answering`) n'est pas portée : rien n'est écrit en base avant la fin du
+/// `answering`) n'est pas portée telle quelle : rien n'est écrit en base avant la fin du
 /// streaming (voir la politique d'écriture documentée sur `ChatHistoryStore`),
-/// donc un message persisté est terminé par construction.
+/// donc `answering` n'existe jamais. En revanche une réponse finie peut être
+/// interrompue ou en échec, texte partiel gardé : c'est `answerStatus` (mission W32).
 @Model
 nonisolated final class StoredMessage {
     var id: UUID = UUID()
@@ -269,6 +270,11 @@ nonisolated final class StoredMessage {
     var sourcesMayBeOffTopic: Bool = false
     var searXNGUnreachable: Bool = false
 
+    /// Issue de la réponse (mission W32) : terminée, interrompue ou en échec. Scalaire à valeur par défaut, comme les
+    /// mentions : migration légère, et un message écrit avant son ajout se relit « terminé ». Lire et écrire par
+    /// `answerStatus`.
+    var answerStatusRaw: String = StoredAnswerStatus.completed.rawValue
+
     init(
         id: UUID = UUID(),
         role: StoredMessageRole,
@@ -294,6 +300,12 @@ nonisolated final class StoredMessage {
     var role: StoredMessageRole {
         get { StoredMessageRole(rawValue: roleRawValue) ?? .assistant }
         set { roleRawValue = newValue.rawValue }
+    }
+
+    /// Issue typée ; une valeur brute vide ou inconnue se lit `.completed` (`StoredAnswerStatus`).
+    var answerStatus: StoredAnswerStatus {
+        get { StoredAnswerStatus(storedRawValue: answerStatusRaw) }
+        set { answerStatusRaw = newValue.rawValue }
     }
 
     /// Les mentions, en valeur.

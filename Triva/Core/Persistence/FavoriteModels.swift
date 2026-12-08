@@ -138,6 +138,16 @@ nonisolated final class StoredFavorite {
     var answeredWithoutReadableSource: Bool = false
     var sourcesMayBeOffTopic: Bool = false
 
+    /// Issue de la réponse marquée (mission W32), recopiée au marquage comme les mentions : le détail redit « Réponse
+    /// interrompue » ou « Réponse incomplète ». Valeur par défaut (migration légère) : un favori marqué avant se relit
+    /// « terminé ». Lire et écrire par `answerStatus`.
+    var answerStatusRaw: String = StoredAnswerStatus.completed.rawValue
+
+    var answerStatus: StoredAnswerStatus {
+        get { StoredAnswerStatus(storedRawValue: answerStatusRaw) }
+        set { answerStatusRaw = newValue.rawValue }
+    }
+
     /// Les mentions en valeur, comme `StoredMessage.answerNotes`. `searXNGUnreachable` n'est PAS
     /// gardé (il ne dit rien dans un favori, qui n'a pas de boutons de recherche médias) : il se
     /// relit toujours à `false`, et l'écriture l'ignore.

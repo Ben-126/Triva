@@ -34,16 +34,18 @@ struct AIUseNoticeTests {
         #expect(AIUseNoticeStore.isAcknowledged(in: defaults))
     }
 
-    @Test("L'avertissement s'affiche sous une réponse terminée ou interrompue qui a du texte")
+    /// W32 : une réponse en échec garde son début de texte, relue comme en direct : il reste généré par une IA.
+    @Test("L'avertissement s'affiche sous une réponse terminée, interrompue ou en échec qui a du texte")
     func disclaimerAppearsWithText() {
         #expect(AIDisclaimerPolicy.shows(state: .completed, hasText: true))
         #expect(AIDisclaimerPolicy.shows(state: .interrupted, hasText: true))
+        #expect(AIDisclaimerPolicy.shows(state: .failed, hasText: true))
     }
 
-    @Test("Jamais pendant l'écriture, sur un échec, sur le message fixe ni sans texte")
+    @Test("Jamais pendant l'écriture, sur le message fixe ni sans texte")
     func disclaimerAbsentOtherwise() {
         #expect(!AIDisclaimerPolicy.shows(state: .streaming, hasText: true))
-        #expect(!AIDisclaimerPolicy.shows(state: .failed, hasText: true))
+        #expect(!AIDisclaimerPolicy.shows(state: .failed, hasText: false))
         #expect(!AIDisclaimerPolicy.shows(state: .noReliableSources, hasText: true))
         #expect(!AIDisclaimerPolicy.shows(state: .completed, hasText: false))
     }

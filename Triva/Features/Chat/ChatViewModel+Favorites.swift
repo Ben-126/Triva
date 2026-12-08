@@ -47,6 +47,7 @@ extension ChatViewModel {
                     answer: message.text,
                     sources: message.sources,
                     notes: message.storedNotes,
+                    status: Self.storedStatus(of: message.status),
                     now: now()
                 )
             }

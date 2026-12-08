@@ -769,7 +769,9 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				"INFOPLIST_FILE[sdk=iphone*]" = "Config/Triva-iOS-Info.plist";
 				"INFOPLIST_FILE[sdk=macosx*]" = "Config/Triva-macOS-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Triva;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Triva a besoin d'accéder à ton réseau local uniquement si tu ajoutes une instance de recherche SearXNG hébergée chez toi.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Triva utilise le micro seulement quand tu touches le bouton micro, pour écrire ta question. La reconnaissance se fait sur ton appareil.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Triva transforme ta voix en texte sur ton appareil, seulement quand tu dictes une question.";
@@ -823,7 +825,9 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				"INFOPLIST_FILE[sdk=iphone*]" = "Config/Triva-iOS-Info.plist";
 				"INFOPLIST_FILE[sdk=macosx*]" = "Config/Triva-macOS-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = Triva;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Triva a besoin d'accéder à ton réseau local uniquement si tu ajoutes une instance de recherche SearXNG hébergée chez toi.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Triva utilise le micro seulement quand tu touches le bouton micro, pour écrire ta question. La reconnaissance se fait sur ton appareil.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Triva transforme ta voix en texte sur ton appareil, seulement quand tu dictes une question.";

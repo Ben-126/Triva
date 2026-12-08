@@ -160,16 +160,21 @@ extension ChatViewModel {
                     reveal(answer.text, attaching: artifacts, answerID: exchange.answerID)
                 }
                 answer.isComplete = true
+                answer.status = .completed
                 finishAnswer(exchange.answerID, as: .completed)
             } else {
+                answer.status = .failed
                 fail(answerID: exchange.answerID, exchangeID: exchangeID, error: ChatViewModelError.emptyResponse)
             }
         } catch {
             // Erreur levée alors que la tâche est déjà annulée (le provider
             // ferme sa session quand l'écran se ferme) : arrêt volontaire.
             if Task.isCancelled {
+                answer.status = .interrupted
                 finishAnswer(exchange.answerID, as: .interrupted)
             } else {
+                // W32 : le texte déjà écrit est gardé ET enregistré « en échec », jamais comme une réponse complète.
+                answer.status = .failed
                 fail(answerID: exchange.answerID, exchangeID: exchangeID, error: error)
             }
         }

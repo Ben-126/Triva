@@ -28,6 +28,10 @@ nonisolated struct HandoffConversationSnapshot: Codable, Sendable, Equatable {
         var reportsNoReliableSources: Bool
         var notes: Notes
         var sources: [Source]
+        /// Issue d'une réponse non aboutie (`StoredAnswerStatus.rawValue`, mission W32), absente pour une réponse
+        /// terminée : le format reste celui de la version 1, qu'un appareil plus ancien lit sans ce champ. Lu de façon
+        /// tolérante (`StoredAnswerStatus(storedRawValue:)`) : absent ou inconnu = terminée, jamais un rejet.
+        var answerStatus: String? = nil
     }
 
     /// Les mentions de la réponse sur ses sources (`StoredAnswerNotes`), sans la mention interne `searXNGUnreachable`
@@ -97,7 +101,8 @@ extension HandoffConversationSnapshot {
                     notes: Notes(message.answerNotes),
                     sources: message.orderedSources.enumerated().map { index, source in
                         Source(title: source.title, url: source.url, snippet: source.snippet, order: index)
-                    }
+                    },
+                    answerStatus: message.answerStatus == .completed ? nil : message.answerStatus.rawValue
                 )
             }
         )

@@ -15690,6 +15690,29 @@
         }
       }
     },
+    "Réponse incomplète" : {
+      "comment" : "Note sobre sous une réponse de l'IA coupée par une erreur (réseau, moteur d'IA) : le début déjà écrit reste affiché, la suite manque. Visible dans la conversation, rouverte depuis la Bibliothèque ou dans le détail d'un favori.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Incomplete response"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Respuesta incompleta"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réponse incomplète"
+          }
+        }
+      }
+    },
     "Réponse interrompue" : {
       "comment" : "Note affichée à la place d'une réponse que l'IA n'a pas pu terminer (app fermée ou question restée sans réponse).",
       "localizations" : {

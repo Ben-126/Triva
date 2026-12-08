@@ -65,6 +65,8 @@ nonisolated struct FavoriteDetailContent: Sendable, Equatable {
     /// (citation en texte simple, « non lue » dans la liste), « Réponse sans recherche » et ses
     /// pendants, « Sources probablement hors sujet ».
     var notes = StoredAnswerNotes()
+    /// Issue de la réponse marquée (mission W32) : « Réponse interrompue » ou « Réponse incomplète » sous le texte.
+    var status: StoredAnswerStatus = .completed
 
     var uncitableSourceNumbers: Set<Int> { notes.uncitableSourceNumbers }
 }
@@ -132,13 +134,14 @@ nonisolated enum FavoritePresentation {
             answer: favorite.answer,
             sources: citationSources(from: favorite.sourceList),
             savedAt: favorite.savedAt,
-            notes: favorite.answerNotes
+            notes: favorite.answerNotes,
+            status: favorite.answerStatus
         )
     }
 
     /// Le résumé que la bulle du chat lit pour poser ses mentions (`MessageBubblePresentation`),
     /// reconstruit pour le détail : mêmes règles d'affichage, donc mêmes mentions, aux mêmes
-    /// conditions. Un favori est toujours une réponse terminée et non vide.
+    /// conditions. Un favori est une réponse non vide, terminée ou non (mission W32 : son issue est gardée).
     ///
     /// `webSourceCount` : les premières sources d'un message peuvent être des fichiers joints (URL
     /// synthétique, sans lien) ; la bulle les retire pour juger « hors sujet » d'une recherche WEB,
@@ -147,7 +150,7 @@ nonisolated enum FavoritePresentation {
         let segments = ReasoningSegmenter.segment(content.answer, isStreaming: false)
         let attachmentCount = content.sources.prefix { UploadsSearchResultBuilder.attachmentID(fromSourceURL: $0.url) != nil }.count
         return MessageBubblePresentation.AnswerSnapshot(
-            state: .completed,
+            state: answerState(of: content.status),
             reasoningPhase: segments.reasoningPhase,
             hasTLDR: segments.tldr != nil,
             hasBody: !segments.body.isEmpty,
@@ -158,5 +161,13 @@ nonisolated enum FavoritePresentation {
             answeredWithoutReadableSource: content.notes.answeredWithoutReadableSource,
             sourcesMayBeOffTopic: content.notes.sourcesMayBeOffTopic
         )
+    }
+
+    private static func answerState(of status: StoredAnswerStatus) -> MessageBubblePresentation.AnswerState {
+        switch status {
+        case .completed: .completed
+        case .interrupted: .interrupted
+        case .failed: .failed
+        }
     }
 }
