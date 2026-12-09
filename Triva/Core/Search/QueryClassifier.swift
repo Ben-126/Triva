@@ -211,12 +211,21 @@ struct QueryClassifier: Sendable {
                 showWeatherWidget: classification.showWeatherWidget,
                 showStockWidget: classification.showStockWidget,
                 showCalculationWidget: classification.showCalculationWidget,
-                standaloneFollowUp: decoded.standaloneFollowUp ?? fallbackQuery,
+                standaloneFollowUp: Self.usableFollowUp(decoded.standaloneFollowUp) ?? fallbackQuery,
                 textTask: classification.textTask
             )
         }
 
         return safeFallback
+    }
+
+    /// Reformulation exploitable, ou `nil` : vide, ou recopie du gabarit du schéma (un petit modèle MLX recopiait la
+    /// consigne « reformulation courte et autonome… » comme requête de recherche, éval des 3 moteurs du 09/12).
+    static func usableFollowUp(_ raw: String?) -> String? {
+        guard let text = raw?.trimmingCharacters(in: .whitespacesAndNewlines), !text.isEmpty else { return nil }
+        let folded = text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: nil)
+        let templateMarkers = ["reformulation courte et autonome", "chaine de caracteres", "comprehensible sans le reste"]
+        return templateMarkers.contains { folded.contains($0) } ? nil : text
     }
 
     private static func decodeCandidate(_ candidate: String) -> RawClassifierResponse? {
@@ -472,8 +481,9 @@ struct QueryClassifier: Sendable {
         "showCalculationWidget": true seulement si la requête est un calcul ou une conversion, sinon false,
         "textTask": true seulement pour traduire, reformuler ou résumer la conversation, ou écrire un texte (poème, e-mail, lettre, histoire) sans fait à vérifier ; false pour toute question de fait et si incertain
       },
-      "standaloneFollowUp": "reformulation courte et autonome de la requête, compréhensible sans le reste de la conversation"
+      "standaloneFollowUp": chaîne de caractères
     }
+    standaloneFollowUp : reformulation courte et autonome de la requête, compréhensible sans le reste de la conversation.
     Si tu n'es pas sûr d'un champ, mets-le à false.
     """
 }

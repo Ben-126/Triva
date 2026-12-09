@@ -518,4 +518,20 @@ struct QueryClassifierTests {
         let prompt = try #require(prompts.first)
         #expect(prompt.contains("Quelles sont les dernières recherches sur la fusion nucléaire ?"))
     }
+
+    @Test("Reformulation vide ou recopie du gabarit : la question d'origine est gardée", arguments: [
+        "", "   ",
+        "réformulation courte et autonome de la requête, compréhensible sans le reste de la conversation",
+        "chaîne de caractères",
+    ])
+    func templateFollowUpFallsBack(followUp: String) {
+        let raw = #"{"classification":{"skipSearch":false,"personalSearch":false,"academicSearch":false,"discussionSearch":false,"showWeatherWidget":false,"showStockWidget":false,"showCalculationWidget":false,"textTask":false},"standaloneFollowUp":"\#(followUp)"}"#
+        let result = QueryClassifier.parse(raw, fallbackQuery: "Qui a gagné la Coupe du monde 2022 ?")
+        #expect(result.standaloneFollowUp == "Qui a gagné la Coupe du monde 2022 ?")
+    }
+
+    @Test("Une vraie reformulation est gardée")
+    func realFollowUpKept() {
+        #expect(QueryClassifier.usableFollowUp("vainqueur Coupe du monde 2022") == "vainqueur Coupe du monde 2022")
+    }
 }
