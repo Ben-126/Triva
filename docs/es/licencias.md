@@ -2,7 +2,7 @@
 
 # Licencias y atribuciones
 
-*Última actualización: 18 de noviembre de 2026*
+*Última actualización: 9 de diciembre de 2026*
 
 *Esta es una traducción. En caso de diferencia, la [versión francesa](../licences.md) prevalece.*
 
@@ -31,11 +31,11 @@ Triva muestra los flujos de noticias de estos editores, respetando sus reglas de
 | Editor | Reglas de reproducción |
 |---|---|
 | Numerama | [Aviso legal](https://www.numerama.com/mentions-legales/). Triva nunca envía a ninguna IA los artículos de Numerama que aparecen en «Descubrir». |
-| Frandroid | [Aviso legal](https://www.frandroid.com/mentions-legales) |
+| Frandroid | [Aviso legal](https://www.frandroid.com/mentions-legales). Triva nunca envía a ninguna IA los artículos de Frandroid que aparecen en «Descubrir». |
 | The Conversation | Artículos bajo licencia [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) ([reglas de republicación](https://theconversation.com/es/republishing-guidelines)): autor y sitio citados, texto no modificado. |
 | elDiario.es | Artículos bajo licencia [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) ([aviso legal](https://www.eldiario.es/aviso-legal-eldiario-es/), apartado 3.2): solo uso no comercial (Triva es gratuita y sin publicidad), autor y medio citados; solo se usa un extracto breve del flujo (acortado a 300 caracteres), sin imágenes. |
 | ESPN, ESPN Deportes | [Condiciones de los canales RSS](https://www.espn.com/espn/news/story?page=rssinfo) |
-| Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard (Penske Media) | [Condiciones de uso](https://pmc.com/terms-of-use), apartado 19 «Content Feeds» |
+| Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard Español (Penske Media) | [Condiciones de uso](https://pmc.com/terms-of-use), apartado 19 «Content Feeds»; sin imágenes (apartado 14). |
 
 ## 4. Modelos de IA locales (MLX)
 

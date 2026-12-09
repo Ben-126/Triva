@@ -32,19 +32,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Triva uses the microphone only when you tap the microphone button to dictate your question. Recognition takes place on your device."
+            "value" : "Triva uses the microphone only when you tap the microphone button or run “Question by Voice” to dictate your question. Recognition takes place on your device."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Triva solo usa el micrófono cuando tocas el botón del micrófono para dictar tu pregunta. El reconocimiento se hace en tu dispositivo."
+            "value" : "Triva solo usa el micrófono cuando tocas el botón del micrófono o usas «Pregunta por voz» para dictar tu pregunta. El reconocimiento se hace en tu dispositivo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Triva utilise le micro seulement quand tu touches le bouton micro, pour écrire ta question. La reconnaissance se fait sur ton appareil."
+            "value" : "Triva utilise le micro seulement quand tu touches le bouton micro ou lances « Question à la voix », pour écrire ta question. La reconnaissance se fait sur ton appareil."
           }
         }
       }

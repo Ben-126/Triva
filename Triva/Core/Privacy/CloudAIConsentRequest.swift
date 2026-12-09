@@ -130,7 +130,7 @@ nonisolated enum CloudAIConsentText {
         ),
         // Validé par Ben le 2026-11-18 (texte légal) — texte A.1 (ecrans.md) : règle PDF de la décision Q3.
         String(
-            localized: "le texte des fichiers que tu joins (un PDF protégé contre la copie n'est lu que s'il autorise l'extraction pour l'accessibilité\u{00A0}; sinon, il n'est lu par aucun moteur).",
+            localized: "le texte des fichiers que tu joins (pour une image\u{00A0}: le texte lu dedans et sa description, faits sur ton appareil\u{00A0}; l'image elle-même n'est jamais envoyée. Un PDF protégé contre la copie n'est lu que s'il autorise l'extraction pour l'accessibilité\u{00A0}; sinon, il n'est lu par aucun moteur).", // à valider par Ben
             comment: "LÉGAL — Dernier élément de la liste de ce qui est envoyé au fournisseur d'IA : le texte des fichiers joints. « moteur » = moteur d'IA. Tutoiement voulu."
         )
     ]

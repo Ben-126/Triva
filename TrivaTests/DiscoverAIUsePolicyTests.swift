@@ -36,13 +36,16 @@ struct DiscoverAIUsePolicyTests {
         #expect(!strict.allowsAIUse)
     }
 
-    @Test("Numerama interdit l'IA dans le catalogue, via le drapeau et non via le nom")
-    func numeramaIsFlaggedInCatalog() {
-        let numerama = DiscoverFeedCatalog.allSources.filter { $0.name == "Numerama" }
-        #expect(!numerama.isEmpty)
-        #expect(numerama.allSatisfy { !$0.allowsAIUse })
-        // Les autres éditeurs n'ont aucune interdiction relevée : l'IA reste permise.
-        let others = DiscoverFeedCatalog.allSources.filter { $0.name != "Numerama" }
+    @Test("Numerama et Frandroid interdisent l'IA dans le catalogue, via le drapeau et non via le nom")
+    func humanoidSourcesAreFlaggedInCatalog() {
+        // Même éditeur (Humanoid), même clause « IA » dans leurs mentions légales (relevé du 2026-12-09).
+        let forbidden: Set<String> = ["Numerama", "Frandroid"]
+        let humanoid = DiscoverFeedCatalog.allSources.filter { forbidden.contains($0.name) }
+        #expect(Set(humanoid.map(\.name)) == forbidden)
+        #expect(humanoid.allSatisfy { !$0.allowsAIUse })
+        // Les autres éditeurs n'ont pas de clause aussi explicite : l'IA reste permise (voir le
+        // rapport légal L1 pour Penske Media et ESPN, choix de Ben en attente).
+        let others = DiscoverFeedCatalog.allSources.filter { !forbidden.contains($0.name) }
         #expect(others.allSatisfy { $0.allowsAIUse })
     }
 

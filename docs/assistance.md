@@ -43,7 +43,7 @@ Rien qui passe par l'éditeur : **Triva n'a pas de serveur**, pas de pub, pas de
 ### Quelle est la différence entre les moteurs d'IA ?
 
 - **Apple Intelligence, sur l'appareil** et **Modèle local (MLX)** : la réponse est écrite **sur ton appareil**. Ta question ne part vers aucune IA extérieure (la recherche web, elle, passe toujours par Internet).
-- **Apple Intelligence, cloud privé d'Apple** : pour les demandes trop lourdes pour l'appareil, Apple peut les traiter sur ses serveurs sécurisés.
+- Triva n'utilise pas aujourd'hui le **cloud privé d'Apple** : avec Apple Intelligence, tout se fait sur ton appareil. <!-- à valider par Ben -->
 - **Clé API personnelle** : la réponse est écrite par le fournisseur cloud que tu as choisi, avec ta clé. Triva te demande ton accord avant le premier envoi.
 
 Le badge du moteur, sur l'écran de recherche, indique toujours quel moteur d'IA répond et si ta question est envoyée à une IA en ligne.

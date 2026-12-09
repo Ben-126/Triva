@@ -55,6 +55,7 @@ Tu peux joindre un fichier à une question (PDF, document Word .docx, texte…).
 ## 8. Les sources et les liens
 
 - Triva montre des extraits, des images et des liens venant de **sites extérieurs**. Ces contenus appartiennent à leurs auteurs. Ouvre la source pour lire l'original.
+- L'onglet **Découvrir** montre le titre, un court extrait et parfois l'image d'articles publiés par des médias (Numerama, The Conversation, ESPN…). Ces articles appartiennent à leurs éditeurs et à leurs auteurs, pas à Triva : le nom du média est affiché sur chaque article, et l'ouvrir affiche l'article sur le site de l'éditeur. Triva les reprend en suivant les règles de chaque éditeur (voir [Licences et attributions](licences.md)). <!-- à valider par Ben -->
 - L'éditeur ne contrôle pas ces sites et n'est pas responsable de leur contenu.
 - Pour lire une page, Triva se présente honnêtement sous le nom « Triva ». Quand elle lit les sources automatiquement, elle respecte les sites qui le refusent (fichier `robots.txt`, signaux « noai » ou « tdm-reservation »). Le bouton **« Lire cette page »** te permet de faire lire toi-même une source refusée, comme tu l'ouvrirais dans un navigateur : utilise-le pour ton usage personnel, en respectant les droits de l'auteur.
 - Si tu réutilises une réponse ou un extrait, respecte les droits de l'auteur d'origine (citation de la source, licence…).
@@ -97,3 +98,4 @@ Pour toute question : **benpodro@gmail.com**. Voir aussi la page [Assistance](as
 | Version | Date | Changements |
 |---|---|---|
 | 1.0 | 18 novembre 2026 | Première version. |
+| 1.1 | 9 décembre 2026 | Nom de l'éditeur ; partie 8 : articles de l'onglet Découvrir. <!-- à valider par Ben --> |

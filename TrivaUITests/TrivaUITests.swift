@@ -553,8 +553,9 @@ final class TrivaUITests: XCTestCase {
     /// faux dans `DiscoverFeedCatalog`, décision de Ben du 2026-11-11). Le libellé VoiceOver d'un
     /// article porte « titre, source, date » : on écarte ces sources par leur nom entre virgules.
     /// Sans ce tri, test07 échouait dès qu'un article Numerama arrivait en tête (mission V, iPad,
-    /// 2026-11-12) alors que l'app faisait exactement ce que Ben a décidé.
-    private static let sourcesWithoutAIUse = ["Numerama"]
+    /// 2026-11-12) alors que l'app faisait exactement ce que Ben a décidé. Frandroid ajouté le
+    /// 2026-12-09 (même éditeur, même clause : rapport légal L1).
+    private static let sourcesWithoutAIUse = ["Numerama", "Frandroid"]
 
     private func checkDiscoverArticles(firstArticle: XCUIElement) {
         XCTAssertGreaterThan(elements("discover.chip").count, 1, "Puces de sujets absentes.")

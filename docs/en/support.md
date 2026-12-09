@@ -45,7 +45,7 @@ Nothing that goes through the publisher: **Triva has no server**, no ads, no ana
 ### What is the difference between the AI engines?
 
 - **Apple Intelligence, on device** and **Local Model (MLX)**: the answer is written **on your device**. Your question is not sent to any outside AI (the web search itself always goes over the Internet).
-- **Apple Intelligence, Apple's private cloud**: for requests too heavy for the device, Apple may process them on its secure servers.
+- Triva does not use **Apple's private cloud** today: with Apple Intelligence, everything happens on your device. <!-- à valider par Ben -->
 - **Personal API Key**: the answer is written by the cloud provider you chose, with your key. Triva asks for your permission before the first time anything is sent.
 
 The engine badge, on the search screen, always shows which AI engine is answering and whether your question is sent to an online AI.

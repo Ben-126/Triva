@@ -165,8 +165,9 @@ nonisolated enum DiscoverArticlePresentation {
 /// la version web d'origine, refait selon DESIGN.md.
 ///
 /// ## Ce que fait un toucher
-/// Ouvre l'article dans le navigateur par défaut (`openURL`), comme le
-/// demande la mission 1.8. ÉCART assumé vis-à-vis de la version web d'origine, où un clic lance
+/// Ouvre l'article chez l'éditeur (`openURL`), comme le demande la mission 1.8 :
+/// `opensLinksInApp()` le route vers le navigateur intégré (Safari intégré sur iPhone
+/// et iPad, fenêtre web sur Mac), d'où l'indication VoiceOver « dans Triva ». ÉCART assumé vis-à-vis de la version web d'origine, où un clic lance
 /// une recherche `/?q=Summary: <url>` : cette recherche existe ici aussi,
 /// mais en action secondaire (`onSearch`), dans le menu contextuel (appui long
 /// sur iOS, clic droit sur Mac) et en action VoiceOver. `onSearch` vaut `nil`

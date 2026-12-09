@@ -49,7 +49,9 @@ nonisolated struct CloudAIConsentStorage: CloudAIConsentChecking, @unchecked Sen
     /// des données envoyées ou le texte change : tous les accords antérieurs sont alors invalides et
     /// l'écran est redemandé (audit § 5.5).
     /// Version 2 : règle des PDF protégés (Q3) précisée dans la liste des données envoyées.
-    static let currentTextVersion = 2
+    /// Version 3 : description des images jointes (texte lu dans l'image et description, faits sur l'appareil)
+    /// ajoutée à la liste des données envoyées (V2, audit légal L3 du 2026-12-09) ; accord redemandé. // à valider par Ben
+    static let currentTextVersion = 3
 
     private let userDefaults: UserDefaults
     private let textVersion: Int

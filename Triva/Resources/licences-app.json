@@ -455,7 +455,7 @@
       "id": "frandroid",
       "name": "Frandroid",
       "terms": "https://www.frandroid.com/mentions-legales",
-      "rule": "Flux reproductibles librement."
+      "rule": "Flux reproductibles librement ; usage des articles par une IA interdit : aucune action IA sur ces articles (allowsAIUse: false)."
     },
     {
       "id": "the-conversation",
@@ -479,7 +479,7 @@
     },
     {
       "id": "pmc",
-      "name": "Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard (Penske Media)",
+      "name": "Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard Español (Penske Media)",
       "terms": "https://pmc.com/terms-of-use",
       "rule": "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média ; aucune image (§ 14)."
     }

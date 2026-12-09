@@ -57,6 +57,7 @@ Puedes adjuntar un archivo a una pregunta (PDF, documento de Word .docx, texto�
 ## 8. Fuentes y enlaces
 
 - Triva muestra extractos, imágenes y enlaces procedentes de **sitios externos**. Estos contenidos pertenecen a sus autores. Abre la fuente para leer el original.
+- La pestaña **Descubrir** muestra el título, un breve extracto y a veces la imagen de artículos publicados por medios (Numerama, The Conversation, ESPN…). Estos artículos pertenecen a sus editores y a sus autores, no a Triva: el nombre del medio aparece en cada artículo y, al abrirlo, se muestra el artículo en el sitio web del editor. Triva los reproduce siguiendo las normas de cada editor (consulta [Licencias y atribuciones](licencias.md)). <!-- à valider par Ben -->
 - El editor no controla estas páginas web y no se hace responsable de su contenido.
 - Para leer una página, Triva se presenta honestamente con el nombre «Triva». Cuando lee las fuentes automáticamente, respeta los sitios que lo rechazan (archivo `robots.txt`, señales «noai» o «tdm-reservation»). El botón **«Leer esta página»** te permite leer tú mismo una fuente rechazada, igual que si la abrieras en un navegador: úsalo para tu uso personal, respetando los derechos de autor.
 - Si reutilizas una respuesta o un fragmento, respeta los derechos de autor del autor original (cita de la fuente, licencia…).
@@ -99,3 +100,4 @@ Si tienes alguna duda: **benpodro@gmail.com**. Echa también un vistazo a la pá
 | Versión | Fecha | Cambios |
 |---|---|---|
 | 1.0 | 18 de noviembre de 2026 | Primera versión. |
+| 1.1 | 9 de diciembre de 2026 | Nombre del editor; apartado 8: artículos de la pestaña Descubrir. <!-- à valider par Ben --> |

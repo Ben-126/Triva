@@ -19,7 +19,9 @@ nonisolated struct DiscoverCacheSnapshot: Codable, Sendable, Equatable {
     /// Version 2 (flux RSS) : date de publication et nom de la source. Les fichiers de la
     /// version 1 venaient de recherches SearXNG (extraits abîmés, vieux articles sans date) :
     /// on ne veut pas les réafficher.
-    static let currentVersion = 2
+    /// Version 3 : le drapeau « IA permise » d'un ancien fichier (Frandroid, ajouté à la liste des sources
+    /// sans action IA, audit légal du 2026-12-09) n'est plus repris ; le fil se recharge une fois.
+    static let currentVersion = 3
 
     struct Article: Codable, Sendable, Equatable {
         let title: String

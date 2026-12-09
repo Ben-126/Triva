@@ -57,6 +57,7 @@ You can attach a file to a question (PDF, Word .docx document, text…). You are
 ## 8. Sources and links
 
 - Triva shows excerpts, images and links from **outside websites**. That content belongs to its authors. Open the source to read the original.
+- The **Discover** tab (« Découvrir ») shows the title, a short excerpt and sometimes the image of articles published by news outlets (Numerama, The Conversation, ESPN…). These articles belong to their publishers and authors, not to Triva: the outlet's name is shown on each article, and opening it shows the article on the publisher's website. Triva uses them following each publisher's rules (see [Licenses & Attributions](licenses.md)). <!-- à valider par Ben -->
 - The publisher does not control those websites and is not responsible for their content.
 - To read a page, Triva honestly identifies itself as "Triva". When it reads sources automatically, it respects websites that refuse it (`robots.txt` file, "noai" or "tdm-reservation" signals). The **"Read this page"** button (« Lire cette page ») lets you have a refused source read yourself, as you would open it in a browser: use it for your personal use, respecting the author's rights.
 - If you reuse an answer or an excerpt, respect the original author's rights (credit the source, follow its license…).
@@ -99,3 +100,4 @@ For any question: **benpodro@gmail.com**. See also the [Support](support.md) pag
 | Version | Date | Changes |
 |---|---|---|
 | 1.0 | 18 November 2026 | First version. |
+| 1.1 | 9 December 2026 | Publisher's name; section 8: articles in the Discover tab. <!-- à valider par Ben --> |

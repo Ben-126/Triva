@@ -78,12 +78,16 @@ struct CloudAIConsentStorageTests {
         #expect(v2.isGranted(providerID: "openai"))
     }
 
-    @Test("Le texte de consentement version 2 décrit la règle des PDF protégés (Q3), et les accords v1 sont redemandés")
+    @Test("Le texte de consentement version 3 décrit la règle des PDF protégés (Q3) et la description des images, et les accords v1 sont redemandés")
     func pdfRuleAndVersion() {
-        #expect(CloudAIConsentStorage.currentTextVersion >= 2)
+        #expect(CloudAIConsentStorage.currentTextVersion >= 3)
         let file = CloudAIConsentText.items.last ?? ""
         #expect(file.contains("autorise l'extraction pour l'accessibilité"))
+        #expect(file.contains("l'image elle-même n'est jamais envoyée"))
         #expect(!file.contains("restent sur ton appareil"))
+        let v2Defaults = freshDefaults()
+        CloudAIConsentStorage(userDefaults: v2Defaults, textVersion: 2).grant(providerID: "openai")
+        #expect(!CloudAIConsentStorage(userDefaults: v2Defaults).isGranted(providerID: "openai"))
         let defaults = freshDefaults()
         CloudAIConsentStorage(userDefaults: defaults, textVersion: 1).grant(providerID: "openai")
         #expect(!CloudAIConsentStorage(userDefaults: defaults).isGranted(providerID: "openai"))

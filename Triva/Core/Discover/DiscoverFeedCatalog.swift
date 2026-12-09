@@ -52,8 +52,8 @@ import Foundation
 /// système pour une langue qu'il ne gère pas. Aujourd'hui seul le sport en français en a besoin.
 ///
 /// ## Usage par une IA
-/// Numerama interdit l'usage de ses articles par une IA pour générer du contenu :
-/// `FeedSource.allowsAIUse == false`, et l'interface ne propose aucune action IA dessus.
+/// Numerama et Frandroid (Humanoid) interdisent l'usage de leurs articles par une IA pour générer
+/// du contenu : `FeedSource.allowsAIUse == false`, et l'interface ne propose aucune action IA dessus.
 nonisolated enum DiscoverFeedCatalog {
     private static func url(_ string: String) -> URL {
         // Adresses écrites dans ce fichier : un test (`DiscoverFeedCatalogTests`) vérifie
@@ -78,11 +78,15 @@ nonisolated enum DiscoverFeedCatalog {
     }
 
     /// « Les flux RSS de Frandroid peuvent être reproduits librement » (mentions légales), image
-    /// du flux comprise (`usesBodyImage`, comme Numerama).
+    /// du flux comprise (`usesBodyImage`, comme Numerama). Même éditeur que Numerama (Humanoid) et
+    /// même clause, relevée le 2026-12-09 : toute utilisation des articles par une IA « en vue de
+    /// générer du contenu dans le cadre de requêtes formulées par leurs utilisateurs » est interdite
+    /// sans autorisation écrite : `allowsAIUse: false`, donc aucune action IA sur ces articles.
     static let frandroid = FeedSource(
         id: "frandroid", name: "Frandroid",
         url: url("https://www.frandroid.com/feed"),
         termsURL: url("https://www.frandroid.com/mentions-legales"),
+        allowsAIUse: false,
         usesBodyImage: true
     )
 
