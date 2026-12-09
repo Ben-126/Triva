@@ -7555,26 +7555,26 @@
         }
       }
     },
-    "Flux reproductibles librement ; usage des articles par une IA interdit : aucune action IA sur ces articles (allowsAIUse: false)." : {
+    "Flux reproductibles librement ; usage des articles par une IA interdit : aucune action IA sur ces articles." : {
       "comment" : "LÉGAL — Écran des licences (licences-app.json, flux de Découvrir : numerama et frandroid), règle de reprise du flux. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feeds may be freely reproduced; AI use of the articles is prohibited: no AI actions on these articles (allowsAIUse: false)."
+            "value" : "Feeds may be freely reproduced; AI use of the articles is prohibited: no AI actions on these articles."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flujos libremente reproducibles; uso de los artículos por parte de una IA prohibido: ninguna acción de IA sobre estos artículos (allowsAIUse: false)."
+            "value" : "Flujos libremente reproducibles; uso de los artículos por parte de una IA prohibido: ninguna acción de IA sobre estos artículos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Flux reproductibles librement ; usage des articles par une IA interdit : aucune action IA sur ces articles (allowsAIUse: false)."
+            "value" : "Flux reproductibles librement ; usage des articles par une IA interdit : aucune action IA sur ces articles."
           }
         }
       }
@@ -19836,25 +19836,25 @@
         }
       }
     },
-    "le texte des fichiers que tu joins (pour une image : le texte lu dedans et sa description, faits sur ton appareil ; l'image elle-même n'est jamais envoyée. Un PDF protégé contre la copie n'est lu que s'il autorise l'extraction pour l'accessibilité ; sinon, il n'est lu par aucun moteur)." : {
+    "le texte des fichiers que tu joins et leur nom (pour une image : le texte lu dedans et, si Apple Intelligence est activée, sa description, faits sur ton appareil ; l'image elle-même n'est jamais envoyée. Un PDF protégé contre la copie n'est lu que s'il autorise l'extraction pour l'accessibilité ; sinon, il n'est lu par aucun moteur)." : {
       "comment" : "LÉGAL — Dernier élément de la liste de ce qui est envoyé au fournisseur d'IA : le texte des fichiers joints. « moteur » = moteur d'IA. Tutoiement voulu.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "the text of the files you attach (for an image: the text read in it and its description, both made on your device; the image itself is never sent. A copy-protected PDF is only read if it allows extraction for accessibility; otherwise, it is not read by any engine)."
+            "value" : "the text of the files you attach and their names (for an image: the text read in it and, if Apple Intelligence is turned on, its description, both made on your device; the image itself is never sent. A copy-protected PDF is only read if it allows extraction for accessibility; otherwise, it is not read by any engine)."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "el texto de los archivos que adjuntes (en el caso de una imagen: el texto leído en ella y su descripción, hechos en tu dispositivo; la imagen en sí nunca se envía. Un PDF protegido contra copia solo se lee si permite la extracción por motivos de accesibilidad; de lo contrario, ningún motor lo lee)."
+            "value" : "el texto de los archivos que adjuntes y su nombre (en el caso de una imagen: el texto leído en ella y, si Apple Intelligence está activada, su descripción, hechos en tu dispositivo; la imagen en sí nunca se envía. Un PDF protegido contra copia solo se lee si permite la extracción por motivos de accesibilidad; de lo contrario, ningún motor lo lee)."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "le texte des fichiers que tu joins (pour une image : le texte lu dedans et sa description, faits sur ton appareil ; l'image elle-même n'est jamais envoyée. Un PDF protégé contre la copie n'est lu que s'il autorise l'extraction pour l'accessibilité ; sinon, il n'est lu par aucun moteur)."
+            "value" : "le texte des fichiers que tu joins et leur nom (pour une image : le texte lu dedans et, si Apple Intelligence est activée, sa description, faits sur ton appareil ; l'image elle-même n'est jamais envoyée. Un PDF protégé contre la copie n'est lu que s'il autorise l'extraction pour l'accessibilité ; sinon, il n'est lu par aucun moteur)."
           }
         }
       }

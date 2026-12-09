@@ -449,13 +449,13 @@
       "id": "numerama",
       "name": "Numerama",
       "terms": "https://www.numerama.com/mentions-legales/",
-      "rule": "Flux reproductibles librement ; usage des articles par une IA interdit : aucune action IA sur ces articles (allowsAIUse: false)."
+      "rule": "Flux reproductibles librement ; usage des articles par une IA interdit : aucune action IA sur ces articles."
     },
     {
       "id": "frandroid",
       "name": "Frandroid",
       "terms": "https://www.frandroid.com/mentions-legales",
-      "rule": "Flux reproductibles librement ; usage des articles par une IA interdit : aucune action IA sur ces articles (allowsAIUse: false)."
+      "rule": "Flux reproductibles librement ; usage des articles par une IA interdit : aucune action IA sur ces articles."
     },
     {
       "id": "the-conversation",

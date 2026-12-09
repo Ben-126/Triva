@@ -2,7 +2,7 @@
 
 # Assistance Triva
 
-*Dernière mise à jour : 18 novembre 2026*
+*Dernière mise à jour : 9 décembre 2026*
 
 ## Nous contacter
 

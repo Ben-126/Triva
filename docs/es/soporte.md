@@ -2,7 +2,7 @@
 
 # Asistencia de Triva
 
-*Última actualización: 18 de noviembre de 2026*
+*Última actualización: 9 de diciembre de 2026*
 
 *Esta es una traducción. En caso de diferencia, la [versión francesa](../assistance.md) prevalece.*
 

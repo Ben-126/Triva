@@ -773,7 +773,7 @@
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Triva a besoin d'accéder à ton réseau local uniquement si tu ajoutes une instance de recherche SearXNG hébergée chez toi.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Triva utilise le micro seulement quand tu touches le bouton micro, pour écrire ta question. La reconnaissance se fait sur ton appareil.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Triva utilise le micro seulement quand tu touches le bouton micro ou lances « Question à la voix », pour écrire ta question. La reconnaissance se fait sur ton appareil.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Triva transforme ta voix en texte sur ton appareil, seulement quand tu dictes une question.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
@@ -829,7 +829,7 @@
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.productivity";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Triva a besoin d'accéder à ton réseau local uniquement si tu ajoutes une instance de recherche SearXNG hébergée chez toi.";
-				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Triva utilise le micro seulement quand tu touches le bouton micro, pour écrire ta question. La reconnaissance se fait sur ton appareil.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Triva utilise le micro seulement quand tu touches le bouton micro ou lances « Question à la voix », pour écrire ta question. La reconnaissance se fait sur ton appareil.";
 				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "Triva transforme ta voix en texte sur ton appareil, seulement quand tu dictes une question.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
