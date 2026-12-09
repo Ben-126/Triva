@@ -265,7 +265,8 @@ final class SearchSession {
                 return await SuggestionsService(aiProvider: provider).generateSuggestions(chatHistory: history)
             },
             resolveConsentRequest: { [weak self] in self?.cloudConsentRequestForSending() },
-            grantConsent: { [weak self] request in self?.stores.cloudConsent.grant(providerID: request.providerID) }
+            grantConsent: { [weak self] request in self?.stores.cloudConsent.grant(providerID: request.providerID) },
+            titleGenerator: makeTitleWriter()
         )
         chatViewModel?.progressObserver = progressObserver
     }

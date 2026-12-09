@@ -165,6 +165,8 @@ final class ChatViewModel {
     /// Consentement cloud (mission C2) : la demande à montrer avant d'envoyer, `nil` si rien à demander.
     let resolveConsentRequest: @MainActor () -> CloudAIConsentRequest?
     let grantConsent: @MainActor (CloudAIConsentRequest) -> Void
+    /// Écrit le titre IA d'une nouvelle conversation (mission T1) ; `nil` : le titre reste le début de la question.
+    let titleGenerator: (any ConversationTitleGenerating)?
 
     @ObservationIgnored var activeExchangeID: UUID?
     /// Générations passées en arrière-plan (« Nouvelle conversation », ouverture d'une autre conversation), par
@@ -236,8 +238,10 @@ final class ChatViewModel {
         makeMediaSearcher: @escaping @MainActor (FailoverManager) -> any MediaSearching = { SearXNGMediaSearcher(failoverManager: $0) },
         now: @escaping @MainActor () -> Date = { .now },
         resolveConsentRequest: @escaping @MainActor () -> CloudAIConsentRequest? = { nil },
-        grantConsent: @escaping @MainActor (CloudAIConsentRequest) -> Void = { _ in }
+        grantConsent: @escaping @MainActor (CloudAIConsentRequest) -> Void = { _ in },
+        titleGenerator: (any ConversationTitleGenerating)? = nil
     ) {
+        self.titleGenerator = titleGenerator
         self.resolveConsentRequest = resolveConsentRequest
         self.grantConsent = grantConsent
         self.resolveProvider = resolveProvider
@@ -313,6 +317,7 @@ final class ChatViewModel {
         // les capsules restent (chaque question consulte encore les fichiers).
         attachmentController.dismissAllNotices()
         persistenceErrorDescription = nil
+        let startsConversation = currentConversationID == nil
         let conversationID = persistQuestion(trimmedQuery)
 
         let answerID = UUID()
@@ -325,6 +330,10 @@ final class ChatViewModel {
             conversationID: conversationID,
             answerID: answerID
         ))
+        // Après la réponse : un modèle local n'a pas à partager sa file avec le titre pendant qu'il répond.
+        if startsConversation, let conversationID {
+            startGeneratingTitle(question: trimmedQuery, conversationID: conversationID)
+        }
     }
 
     /// Refait la réponse `index` : MÊME question, même historique, même bulle (identifiant gardé). Partagé par

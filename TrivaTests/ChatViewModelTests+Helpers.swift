@@ -47,7 +47,8 @@ extension ChatViewModelTests {
         widgets: [any SearchWidget] = [],
         factory: OrchestratorFactoryRecorder = OrchestratorFactoryRecorder(),
         suggestions: SuggestionsRecorder = SuggestionsRecorder(),
-        media: RecordingMediaSearcher = RecordingMediaSearcher()
+        media: RecordingMediaSearcher = RecordingMediaSearcher(),
+        titleGenerator: (any ConversationTitleGenerating)? = nil
     ) -> ChatViewModel {
         let failoverManager = FailoverManager(client: client, instances: [Self.instance])
         return ChatViewModel(
@@ -65,7 +66,8 @@ extension ChatViewModelTests {
             generateSuggestions: { provider, history in
                 await suggestions.generate(provider, history)
             },
-            makeMediaSearcher: { _ in media }
+            makeMediaSearcher: { _ in media },
+            titleGenerator: titleGenerator
         )
     }
 
