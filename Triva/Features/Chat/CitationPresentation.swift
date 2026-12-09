@@ -159,7 +159,7 @@ nonisolated enum CitationPresentation {
         if !isStreaming, !result.pendingSuffix.isEmpty {
             rendered.append(AttributedString(result.pendingSuffix))
         }
-        return rendered
+        return applyingHeadings(isStreaming ? droppingTrailingBareMarker(rendered) : rendered)
     }
 
     /// Le même texte, écrit pour VoiceOver : Markdown déjà interprété (pas

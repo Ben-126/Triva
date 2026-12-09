@@ -27,10 +27,17 @@ nonisolated struct AppleIntelligenceImageDescriber: ImageDescribing {
 
     private let model: SystemLanguageModel
     private let language: LegalLanguage
+    /// Étiquettes de Vision données comme indices (09/12, photo d'un döner décrite par un détail).
+    private let classifier: any ImageClassifying
 
-    init(model: SystemLanguageModel = .default, language: LegalLanguage = .current) {
+    init(
+        model: SystemLanguageModel = .default,
+        language: LegalLanguage = .current,
+        classifier: any ImageClassifying = VisionImageClassifier()
+    ) {
         self.model = model
         self.language = language
+        self.classifier = classifier
     }
 
     /// `@concurrent` : décodage de l'image et génération sont du vrai calcul, jamais sur le main actor.
@@ -41,6 +48,8 @@ nonisolated struct AppleIntelligenceImageDescriber: ImageDescribing {
             return .unavailable(reason)
         }
         guard let image = Self.decodedImage(from: data) else { return .failed }
+        // Classification d'abord (bien plus rapide que la génération) : ses étiquettes entrent dans la demande.
+        let prompt = Self.prompt(labelHints: try await classifier.classify(imageData: data))
 
         let session = LanguageModelSession(model: model, instructions: Self.instructions(for: language))
         let options = GenerationOptions(temperature: Self.temperature, maximumResponseTokens: Self.maximumResponseTokens)
@@ -48,7 +57,7 @@ nonisolated struct AppleIntelligenceImageDescriber: ImageDescribing {
         do {
             response = try await ImageDescriptionDeadline.run(timeout: Self.timeout) {
                 try await session.respond(options: options) {
-                    Self.prompt
+                    prompt
                     Attachment(image)
                 }.content
             }
@@ -85,14 +94,28 @@ nonisolated struct AppleIntelligenceImageDescriber: ImageDescribing {
 
     // i18n: consignes et demande lues par le modèle, jamais affichées (en français comme `PromptTemplates`) ; seule
     // la langue de la description suit l'interface.
-    static let prompt = "Décris cette image."
+    static let basePrompt = "Décris cette image."
+
+    /// La demande, suivie des étiquettes de Vision quand il y en a. Présentées comme des indices à vérifier : la
+    /// taxonomie de Vision peut se tromper, et le modèle voit l'image. Pure, testée.
+    static func prompt(labelHints: [String]) -> String {
+        guard !labelHints.isEmpty else { return basePrompt }
+        return """
+            \(basePrompt)
+            Indices d'une classification automatique (en anglais, du plus probable au moins probable, à vérifier \
+            sur l'image, à ignorer s'ils ne correspondent pas) : \(labelHints.joined(separator: ", ")).
+            """
+    }
 
     static func instructions(for language: LegalLanguage) -> String {
         """
         Tu décris une image jointe par l'utilisateur, pour qu'un autre assistant puisse répondre à ses questions \
-        sans la voir. Décris de façon courte et factuelle ce que l'on voit : la scène, les objets et les êtres \
-        présents, les détails utiles, et résume le texte visible s'il y en a. Trois à cinq phrases, sans liste ni \
-        introduction. N'invente rien. N'identifie jamais une personne et ne fais aucune supposition sur son \
+        sans la voir. Commence par une phrase qui dit ce qu'est le sujet principal de l'image, avec le nom courant \
+        le plus précis que tu reconnais (par exemple le nom d'un plat, d'un animal, d'une plante, d'un objet, d'un \
+        monument ou d'un lieu) ; si tu n'es pas sûr, dis ce que cela semble être. Décris ensuite de façon courte et \
+        factuelle ce que l'on voit : la scène, les autres objets et êtres présents, les détails utiles, et résume le \
+        texte visible s'il y en a. Trois à cinq phrases en tout, sans liste ni introduction. N'invente rien. \
+        N'identifie jamais une personne et ne fais aucune supposition sur son \
         identité. Rédige la description en \(languageName(language)).
         """
     }

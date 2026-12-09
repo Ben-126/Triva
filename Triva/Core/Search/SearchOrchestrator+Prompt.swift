@@ -104,7 +104,7 @@ extension SearchOrchestrator {
     /// question au pied de la lettre et expliquait l'expression (bug iPhone du 09/12). Une phrase courte :
     /// le gabarit concis d'Apple Intelligence tient dans ~4 096 tokens.
     // i18n: consigne IA, ne pas traduire
-    nonisolated static let attachmentQuestionInstruction = "La question porte sur les fichiers joints de l'utilisateur (« ceci », « ça », « c'est » les désignent) : identifie ou décris ce qu'ils montrent d'après leurs extraits (pour une image, sa « Description de l'image »), sans expliquer les mots de la question."
+    nonisolated static let attachmentQuestionInstruction = "La question porte sur les fichiers joints de l'utilisateur (« ceci », « ça », « c'est » les désignent) : identifie ou décris ce qu'ils montrent d'après leurs extraits (pour une image, sa « Description de l'image ») ; à « c'est quoi ? », commence par nommer son sujet principal, pas un détail, sans expliquer les mots de la question."
 
     /// Insère les données des widgets dans un prompt de `PromptTemplates`,
     /// JUSTE AVANT le bloc de la question (ligne de reformulation éventuelle
