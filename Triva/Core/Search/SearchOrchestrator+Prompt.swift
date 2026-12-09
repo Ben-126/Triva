@@ -59,7 +59,8 @@ extension SearchOrchestrator {
         maxHistoryMessageCharacters: Int = PromptTemplates.defaultMaxHistoryMessageCharacters,
         maxScrapedContextCharacters: Int = PromptTemplates.defaultMaxScrapedContextCharacters,
         widgetContext: String = "",
-        sourcesMatchQuestion: Bool = true
+        sourcesMatchQuestion: Bool = true,
+        questionTargetsAttachments: Bool = false
     ) -> String {
         let prompt = searchPerformed
             ? PromptTemplates.writerPrompt(
@@ -87,7 +88,9 @@ extension SearchOrchestrator {
                 maxHistoryMessages: maxHistoryMessages,
                 maxHistoryMessageCharacters: maxHistoryMessageCharacters
             )
-        return insertingWidgetContext(widgetContext, into: prompt, query: query)
+        let withWidgets = insertingWidgetContext(widgetContext, into: prompt, query: query)
+        guard questionTargetsAttachments else { return withWidgets }
+        return insertingBeforeQuestion(attachmentQuestionInstruction, into: withWidgets, query: query)
     }
 
     /// Consigne qui ouvre le bloc des widgets dans le prompt final : sur le
@@ -95,6 +98,13 @@ extension SearchOrchestrator {
     /// do not CITE this as a source »).
     // i18n: consigne IA, ne pas traduire
     nonisolated static let widgetContextInstruction = "Données des widgets de Triva, DÉJÀ affichées à l'utilisateur au-dessus de ta réponse : appuie-toi dessus pour répondre, sans les recopier en entier, et ne les cite jamais avec un numéro [n] (ce ne sont pas des sources numérotées)."
+
+    /// Consigne ajoutée quand la question désigne les fichiers joints sans nommer de sujet
+    /// (« Qu'est-ce que c'est ? » avec une photo, `AttachmentDeixis`) : sans elle, le modèle prenait la
+    /// question au pied de la lettre et expliquait l'expression (bug iPhone du 09/12). Une phrase courte :
+    /// le gabarit concis d'Apple Intelligence tient dans ~4 096 tokens.
+    // i18n: consigne IA, ne pas traduire
+    nonisolated static let attachmentQuestionInstruction = "La question porte sur les fichiers joints de l'utilisateur (« ceci », « ça », « c'est » les désignent) : identifie ou décris ce qu'ils montrent d'après leurs extraits (pour une image, sa « Description de l'image »), sans expliquer les mots de la question."
 
     /// Insère les données des widgets dans un prompt de `PromptTemplates`,
     /// JUSTE AVANT le bloc de la question (ligne de reformulation éventuelle
@@ -112,6 +122,12 @@ extension SearchOrchestrator {
         let context = widgetContext.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !context.isEmpty else { return prompt }
         let block = "<donnees_widgets>\n\(widgetContextInstruction)\n\(context)\n</donnees_widgets>"
+        return insertingBeforeQuestion(block, into: prompt, query: query)
+    }
+
+    /// Insère `block` juste avant le bloc de la question d'un prompt de `PromptTemplates` (repère décrit dans
+    /// `insertingWidgetContext`), ou à la fin si le repère manque.
+    nonisolated static func insertingBeforeQuestion(_ block: String, into prompt: String, query: String) -> String {
         guard
             !query.isEmpty,
             let questionRange = prompt.range(of: query, options: [.backwards, .anchored]),

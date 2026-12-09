@@ -391,6 +391,8 @@ nonisolated struct SearchOrchestrator: Sendable {
         var offlineWeatherSkipped = false
         /// `SearchArtifacts.researchPath` (tâche 2.4).
         var researchPath: ResearchPath = .classic
+        /// La question désigne les fichiers joints sans nommer de sujet (`AttachmentDeixis`, bug du 09/12).
+        var questionTargetsAttachments = false
     }
 
     /// Recherche complète puis prompt final, partagés par `answer` et
@@ -412,9 +414,12 @@ nonisolated struct SearchOrchestrator: Sendable {
         // Salutation pure : ni historique ni reformulation pour le rédacteur (mission A2, le haïku
         // recopié en réponse à « Bonjour ! », voir `SmallTalk.isBareSalutation`).
         let bareSalutation = SmallTalk.isBareSalutation(request.query)
+        // « Qu'est-ce que c'est ? » + photo : la reformulation du classifieur, qui ne voit pas la photo, ne
+        // parle que de l'expression (« Signification de… ») ; elle est retirée et une consigne la remplace.
+        let targetsAttachments = research.questionTargetsAttachments && research.attachmentSourceCount > 0
         let prompt = Self.buildPrompt(
             query: request.query,
-            standaloneQuery: bareSalutation ? nil : research.searchQuery,
+            standaloneQuery: bareSalutation || targetsAttachments ? nil : research.searchQuery,
             sources: research.sources,
             scrapedPages: research.scrapedPages,
             chatHistory: bareSalutation ? [] : request.chatHistory,
@@ -425,7 +430,8 @@ nonisolated struct SearchOrchestrator: Sendable {
             maxHistoryMessageCharacters: maxHistoryMessageCharacters,
             maxScrapedContextCharacters: scrapedBudget,
             widgetContext: research.widgets.combinedLLMContext,
-            sourcesMatchQuestion: research.webSearchReport.matchesQuestion
+            sourcesMatchQuestion: research.webSearchReport.matchesQuestion,
+            questionTargetsAttachments: targetsAttachments
         )
         let citableCount = research.searchPerformed
             ? PromptTemplates.citableDocumentCount(sources: research.sources, scrapedPages: research.scrapedPages)
@@ -536,7 +542,8 @@ nonisolated struct SearchOrchestrator: Sendable {
             webSourceKind: gathered.webSourceKind,
             webSearchReport: gathered.webSearchReport,
             offlineWeatherSkipped: isOffline && classification.showWeatherWidget,
-            researchPath: gathered.researchPath
+            researchPath: gathered.researchPath,
+            questionTargetsAttachments: request.hasAttachments && AttachmentDeixis.refersToAttachment(request.query)
         )
     }
 

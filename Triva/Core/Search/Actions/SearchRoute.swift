@@ -98,6 +98,7 @@ nonisolated enum SearchRoute: Sendable, Equatable {
     case webUnlessCalculationAnswered
 
     /// Règles, dans cet ordre :
+    /// 0. Fichiers joints + question qui les désigne sans sujet (`AttachmentDeixis`) -> `.attachments`.
     /// 1. `personalSearch` avec fichiers joints -> `.attachments`, même si
     ///    `skipSearch` est vrai (« Résume ce PDF » ne demande aucune recherche
     ///    WEB, mais bien les documents). Sans fichier joint, `personalSearch`
@@ -150,6 +151,12 @@ nonisolated enum SearchRoute: Sendable, Equatable {
         mode: ResponseMode = .quick,
         query: String = ""
     ) -> SearchRoute {
+        // Règle 0 (bug iPhone du 09/12) : avec des fichiers joints, une question qui les désigne sans nommer de
+        // sujet (« Qu'est-ce que c'est ? », « What is this? ») porte sur EUX. Le classifieur, qui ne les voit pas,
+        // la classerait en recherche web sur la phrase elle-même. Tous les modes : le fichier est la source.
+        if hasAttachments, AttachmentDeixis.refersToAttachment(query) {
+            return .attachments
+        }
         if classification.personalSearch, hasAttachments {
             return .attachments
         }

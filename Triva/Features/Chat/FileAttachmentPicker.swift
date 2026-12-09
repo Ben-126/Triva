@@ -260,14 +260,17 @@ private struct FileCapsule: View {
 }
 
 /// Petit bouton « × » de retrait ou de masquage. Style `.plain` : du verre
-/// dans une capsule en verre ferait du verre sur du verre. 32 pt sur iOS,
-/// sous les 44 pt recommandés : compromis courant des capsules de saisie, que
-/// VoiceOver atteint comme élément à part ; 24 pt sur macOS (pointeur précis).
+/// dans une capsule en verre ferait du verre sur du verre. Dessiné sur 32 pt sur
+/// iOS (place des capsules), mais la zone de toucher déborde jusqu'aux 44 pt
+/// recommandés par Apple (décision de Ben, 09/12) ; 24 pt sur macOS (pointeur précis).
 private struct SmallDismissButton: View {
     #if os(macOS)
     private static let hitSize: CGFloat = 24
+    private static let touchOverflow: CGFloat = 0
     #else
     private static let hitSize: CGFloat = 32
+    /// (44 − 32) / 2 : la zone de toucher atteint 44 pt sans changer la mise en page.
+    private static let touchOverflow: CGFloat = 6
     #endif
 
     let accessibilityLabel: String
@@ -279,7 +282,7 @@ private struct SmallDismissButton: View {
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(.secondary)
                 .frame(width: Self.hitSize, height: Self.hitSize)
-                .contentShape(.rect)
+                .contentShape(Rectangle().inset(by: -Self.touchOverflow))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel)
