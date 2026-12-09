@@ -2,13 +2,13 @@
 
 # Mentions légales
 
-*Dernière mise à jour : 18 novembre 2026*
+*Dernière mise à jour : 9 décembre 2026*
 
 Ces pages (politique de confidentialité, conditions d'utilisation, assistance, licences) et l'app Triva sont publiées **à titre non professionnel**, sans but commercial.
 
 ## 1. Éditeur
 
-Ces pages sont éditées par un particulier, à titre non professionnel. <!-- Avant publication : voir la décision Q-B1 (identité de l'éditeur, LCEN art. 1-1). -->
+Ces pages sont éditées par **Ben Podrojsky**, particulier, à titre non professionnel.
 
 Contact : **benpodro@gmail.com**.
 

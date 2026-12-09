@@ -2,7 +2,7 @@
 
 # Triva Terms of Use
 
-*Last updated: 18 November 2026*
+*Last updated: 9 December 2026*
 
 *This is a translation. The [French version](../conditions.md) is the authoritative one. Triva's screens are in French, English and Spanish: the names of screens and buttons are given in English, followed by the French label in brackets the first time.*
 
@@ -12,7 +12,7 @@ These rules explain how to use Triva. They are short and written in plain words.
 
 Triva is an app for iPhone, iPad and Mac. It searches the web, then an artificial intelligence (AI) writes an answer from the sources it found, with links to those sources.
 
-Triva is published by **[Nom de l'éditeur]**, on a non-professional basis. Contact: **benpodro@gmail.com**.
+Triva is published by **Ben Podrojsky**, on a non-professional basis. Contact: **benpodro@gmail.com**.
 
 ## 2. Triva is free
 

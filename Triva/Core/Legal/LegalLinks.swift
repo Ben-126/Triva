@@ -173,8 +173,8 @@ nonisolated enum AboutText {
         comment: "LÉGAL — Sous-titre de la ligne Signaler un problème des Réglages."
     )
     static let footer = String(
-        localized: "Triva est publiée par [Nom de l'éditeur]. Triva n'a ni serveur, ni compte, ni publicité.",
-        comment: "LÉGAL — Pied de la section À propos. « [Nom de l'éditeur] » est un emplacement à remplacer avant la publication : traduire le texte entre crochets, sans retirer les crochets."
+        localized: "Triva est publiée par Ben Podrojsky. Triva n'a ni serveur, ni compte, ni publicité.",
+        comment: "LÉGAL — Pied de la section À propos. « Ben Podrojsky » est le nom de l'éditeur (une personne) : ne pas le traduire."
     )
 
     static let reportMailSubject = String(

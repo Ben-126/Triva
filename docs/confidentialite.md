@@ -2,7 +2,7 @@
 
 # Politique de confidentialité de Triva
 
-*Dernière mise à jour : 2 décembre 2026*
+*Dernière mise à jour : 9 décembre 2026*
 
 Cette page explique, simplement, ce que Triva fait de tes données. Elle est écrite pour être comprise par tout le monde, y compris si tu es au collège.
 
@@ -19,7 +19,7 @@ Cette page explique, simplement, ce que Triva fait de tes données. Elle est éc
 
 ## 1. Qui publie Triva ?
 
-Triva est publiée par **[Nom de l'éditeur]**, à titre non professionnel.
+Triva est publiée par **Ben Podrojsky**, à titre non professionnel.
 
 Contact pour toute question sur tes données : **benpodro@gmail.com**.
 

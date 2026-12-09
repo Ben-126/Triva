@@ -2,7 +2,7 @@
 
 # Triva Privacy Policy
 
-*Last updated: 2 December 2026*
+*Last updated: 9 December 2026*
 
 *This is a translation. The [French version](../confidentialite.md) is the authoritative one. Triva's screens are in French, English and Spanish: the names of screens and buttons are given in English, followed by the French label in brackets the first time.*
 
@@ -21,7 +21,7 @@ This page explains, in plain words, what Triva does with your data. It is writte
 
 ## 1. Who publishes Triva?
 
-Triva is published by **[Nom de l'éditeur]**, on a non-professional basis.
+Triva is published by **Ben Podrojsky**, on a non-professional basis.
 
 Contact for any question about your data: **benpodro@gmail.com**.
 

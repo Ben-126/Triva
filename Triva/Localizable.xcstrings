@@ -18271,25 +18271,25 @@
         }
       }
     },
-    "Triva est publiée par [Nom de l'éditeur]. Triva n'a ni serveur, ni compte, ni publicité." : {
-      "comment" : "LÉGAL — Pied de la section À propos. « [Nom de l'éditeur] » est un emplacement à remplacer avant la publication : traduire le texte entre crochets, sans retirer les crochets.",
+    "Triva est publiée par Ben Podrojsky. Triva n'a ni serveur, ni compte, ni publicité." : {
+      "comment" : "LÉGAL — Pied de la section À propos. « Ben Podrojsky » est le nom de l'éditeur (une personne) : ne pas le traduire.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Triva is published by [Publisher Name]. Triva has no servers, no accounts, and no ads."
+            "value" : "Triva is published by Ben Podrojsky. Triva has no servers, no accounts, and no ads."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Triva la publica [Nombre del editor]. Triva no tiene servidor, ni cuenta, ni publicidad."
+            "value" : "Triva la publica Ben Podrojsky. Triva no tiene servidor, ni cuenta, ni publicidad."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Triva est publiée par [Nom de l'éditeur]. Triva n'a ni serveur, ni compte, ni publicité."
+            "value" : "Triva est publiée par Ben Podrojsky. Triva n'a ni serveur, ni compte, ni publicité."
           }
         }
       }

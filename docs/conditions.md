@@ -2,7 +2,7 @@
 
 # Conditions d'utilisation de Triva
 
-*Dernière mise à jour : 18 novembre 2026*
+*Dernière mise à jour : 9 décembre 2026*
 
 Ces règles expliquent comment utiliser Triva. Elles sont courtes et écrites simplement. En utilisant Triva, tu les acceptes. Si tu as moins de 15 ans, lis-les avec un de tes parents.
 
@@ -10,7 +10,7 @@ Ces règles expliquent comment utiliser Triva. Elles sont courtes et écrites si
 
 Triva est une app pour iPhone, iPad et Mac. Elle cherche sur le web, puis une intelligence artificielle (IA) rédige une réponse à partir des sources trouvées, avec des liens vers ces sources.
 
-Triva est publiée par **[Nom de l'éditeur]**, à titre non professionnel. Contact : **benpodro@gmail.com**.
+Triva est publiée par **Ben Podrojsky**, à titre non professionnel. Contact : **benpodro@gmail.com**.
 
 ## 2. Triva est gratuite
 

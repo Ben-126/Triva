@@ -32,4 +32,4 @@ Triva cherche sur le web et te répond avec des sources, sur iPhone, iPad et Mac
 
 **benpodro@gmail.com**
 
-Triva est publiée par [Nom de l'éditeur], à titre non professionnel. Code source sous licence MIT : [github.com/Ben-126/Triva](https://github.com/Ben-126/Triva).
+Triva est publiée par Ben Podrojsky, à titre non professionnel. Code source sous licence MIT : [github.com/Ben-126/Triva](https://github.com/Ben-126/Triva).

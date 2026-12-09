@@ -2,7 +2,7 @@
 
 # Aviso legal
 
-*Última actualización: 18 de noviembre de 2026*
+*Última actualización: 9 de diciembre de 2026*
 
 *Esta es una traducción. En caso de diferencia, la [versión francesa](../mentions-legales.md) prevalece.*
 
@@ -10,7 +10,7 @@ Estas páginas (política de privacidad, condiciones de uso, asistencia, licenci
 
 ## 1. Editor
 
-Estas páginas las edita un particular, a título no profesional. <!-- Avant publication : voir la décision Q-B1 (identité de l'éditeur, LCEN art. 1-1). -->
+Estas páginas las edita **Ben Podrojsky**, particular, a título no profesional.
 
 Contacto: **benpodro@gmail.com**.
 

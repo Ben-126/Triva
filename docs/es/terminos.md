@@ -2,7 +2,7 @@
 
 # Condiciones de uso de Triva
 
-*Última actualización: 18 de noviembre de 2026*
+*Última actualización: 9 de diciembre de 2026*
 
 *Esta es una traducción. En caso de diferencia, la [versión francesa](../conditions.md) prevalece.*
 
@@ -12,7 +12,7 @@ Estas normas explican cómo usar Triva. Son breves y están escritas de forma se
 
 Triva es una app para iPhone, iPad y Mac. Busca en la web y, a continuación, una inteligencia artificial (IA) redacta una respuesta a partir de las fuentes encontradas, con enlaces a dichas fuentes.
 
-Triva la publica **[Nombre del editor]**, a título no profesional. Contacto: **benpodro@gmail.com**.
+Triva la publica **Ben Podrojsky**, a título no profesional. Contacto: **benpodro@gmail.com**.
 
 ## 2. Triva es gratis
 

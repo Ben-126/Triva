@@ -2,7 +2,7 @@
 
 # Legal Notice
 
-*Last updated: 18 November 2026*
+*Last updated: 9 December 2026*
 
 *This is a translation. The [French version](../mentions-legales.md) is the authoritative one.*
 
@@ -10,7 +10,7 @@ These pages (privacy policy, terms of use, support, licenses) and the Triva app 
 
 ## 1. Publisher
 
-These pages are published by a private individual, on a non-professional basis. <!-- Avant publication : voir la décision Q-B1 (identité de l'éditeur, LCEN art. 1-1). -->
+These pages are published by **Ben Podrojsky**, a private individual, on a non-professional basis.
 
 Contact: **benpodro@gmail.com**.
 
