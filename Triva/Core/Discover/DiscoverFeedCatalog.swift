@@ -54,6 +54,8 @@ import Foundation
 /// ## Usage par une IA
 /// Numerama et Frandroid (Humanoid) interdisent l'usage de leurs articles par une IA pour générer
 /// du contenu : `FeedSource.allowsAIUse == false`, et l'interface ne propose aucune action IA dessus.
+/// Même choix, par prudence, pour Penske Media et ESPN / ESPN Deportes (décision de Ben, 2026-12-09) :
+/// leurs conditions visent aussi l'usage de leurs contenus par une IA (rapport légal L1, E2 et E3).
 nonisolated enum DiscoverFeedCatalog {
     private static func url(_ string: String) -> URL {
         // Adresses écrites dans ce fichier : un test (`DiscoverFeedCatalogTests`) vérifie
@@ -114,22 +116,27 @@ nonisolated enum DiscoverFeedCatalog {
     }
 
     /// Règles de reprise des flux d'ESPN : afficher uniquement le contenu fourni, lier vers
-    /// l'article, indiquer qu'il vient d'ESPN, aucune publicité, aucune modification.
+    /// l'article, indiquer qu'il vient d'ESPN, aucune publicité, aucune modification. Les conditions
+    /// de Disney visent aussi l'usage par une IA (« prompting ») : `allowsAIUse: false`, donc aucune
+    /// action IA sur ces articles (décision de Ben, 2026-12-09).
     private static func espn(_ id: String, path: String) -> FeedSource {
         FeedSource(
             id: "espn-\(id)", name: "ESPN",
             url: url("https://www.espn.com/espn/rss/\(path)"),
-            termsURL: url("https://www.espn.com/espn/news/story?page=rssinfo")
+            termsURL: url("https://www.espn.com/espn/news/story?page=rssinfo"),
+            allowsAIUse: false
         )
     }
 
     /// Même règles que `espn(_:path:)`, sur le site espagnol d'ESPN : les flux d'ESPN Deportes
-    /// sont publiés par ESPN Inc., sous les mêmes conditions de reprise (page « rssinfo »).
+    /// sont publiés par ESPN Inc., sous les mêmes conditions de reprise (page « rssinfo »), donc aussi
+    /// sans action IA (`allowsAIUse: false`, comme `espn(_:path:)`).
     private static func espnDeportes(_ id: String, path: String) -> FeedSource {
         FeedSource(
             id: "espn-deportes-\(id)", name: "ESPN Deportes",
             url: url("https://espndeportes.espn.com/espn/rss/\(path)"),
-            termsURL: url("https://www.espn.com/espn/news/story?page=rssinfo")
+            termsURL: url("https://www.espn.com/espn/news/story?page=rssinfo"),
+            allowsAIUse: false
         )
     }
 
@@ -157,12 +164,15 @@ nonisolated enum DiscoverFeedCatalog {
     /// d'utilisation §19 « Content Feeds » : flux à reprendre tels quels, avec un lien direct
     /// vers l'article complet et la mention du média. Aucune image (`usesThumbnails: false`) :
     /// le § 14 interdit d'afficher leurs images hors de leurs sites (décision de Ben, 2026-12-08).
+    /// Leurs conditions (§ 9, « artificial intelligence ») visent aussi l'usage par une IA :
+    /// `allowsAIUse: false`, donc aucune action IA sur ces articles (décision de Ben, 2026-12-09).
     private static func pmc(_ id: String, name: String, feed: String) -> FeedSource {
         FeedSource(
             id: id, name: name,
             url: url(feed),
             termsURL: url("https://pmc.com/terms-of-use"),
-            usesThumbnails: false
+            usesThumbnails: false,
+            allowsAIUse: false
         )
     }
 

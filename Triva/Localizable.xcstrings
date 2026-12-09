@@ -5755,26 +5755,26 @@
         }
       }
     },
-    "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média ; aucune image (§ 14)." : {
+    "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média ; aucune image (§ 14) ; aucune action IA sur ces articles." : {
       "comment" : "LÉGAL — Écran des licences (licences-app.json, flux de Découvrir : pmc), règle de reprise du flux. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terms § 19 “Content Feeds”: feeds reproduced as-is, direct link to the article, and attribution to the media outlet; no images (§ 14)."
+            "value" : "Terms § 19 “Content Feeds”: feeds reproduced as-is, direct link to the article, and attribution to the media outlet; no images (§ 14); no AI actions on these articles."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Condiciones § 19 «Content Feeds»: flujos reproducidos tal cual, enlace directo al artículo y mención del medio; ninguna imagen (§ 14)."
+            "value" : "Condiciones § 19 «Content Feeds»: flujos reproducidos tal cual, enlace directo al artículo y mención del medio; ninguna imagen (§ 14); ninguna acción de IA sobre estos artículos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média ; aucune image (§ 14)."
+            "value" : "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média ; aucune image (§ 14) ; aucune action IA sur ces articles."
           }
         }
       }
@@ -5894,26 +5894,26 @@
         }
       }
     },
-    "Contenu affiché tel quel, lien vers l'article, mention d'ESPN, sans publicité." : {
+    "Contenu affiché tel quel, lien vers l'article, mention d'ESPN, sans publicité ; aucune action IA sur ces articles." : {
       "comment" : "LÉGAL — Écran des licences (licences-app.json, flux de Découvrir : espn), règle de reprise du flux. Garder tels quels les noms de logiciels, d'organismes et de licences (CC BY…, Apache…), les numéros, les adresses et les mentions « Copyright ». Texte juridique : traduire fidèlement, sans rien ajouter.",
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Content displayed as-is, link to the article, mention of ESPN, no advertising."
+            "value" : "Content displayed as-is, link to the article, mention of ESPN, no advertising; no AI actions on these articles."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contenido mostrado tal cual, enlace al artículo, mención de ESPN, sin publicidad."
+            "value" : "Contenido mostrado tal cual, enlace al artículo, mención de ESPN, sin publicidad; ninguna acción de IA sobre estos artículos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Contenu affiché tel quel, lien vers l'article, mention d'ESPN, sans publicité."
+            "value" : "Contenu affiché tel quel, lien vers l'article, mention d'ESPN, sans publicité ; aucune action IA sur ces articles."
           }
         }
       }

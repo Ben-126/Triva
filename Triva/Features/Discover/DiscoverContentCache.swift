@@ -21,7 +21,8 @@ nonisolated struct DiscoverCacheSnapshot: Codable, Sendable, Equatable {
     /// on ne veut pas les réafficher.
     /// Version 3 : le drapeau « IA permise » d'un ancien fichier (Frandroid, ajouté à la liste des sources
     /// sans action IA, audit légal du 2026-12-09) n'est plus repris ; le fil se recharge une fois.
-    static let currentVersion = 3
+    /// Version 4 : même raison pour Penske Media et ESPN / ESPN Deportes (audit légal F2, 2026-12-09).
+    static let currentVersion = 4
 
     struct Article: Codable, Sendable, Equatable {
         let title: String

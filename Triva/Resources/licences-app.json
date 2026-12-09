@@ -475,13 +475,13 @@
       "id": "espn",
       "name": "ESPN, ESPN Deportes",
       "terms": "https://www.espn.com/espn/news/story?page=rssinfo",
-      "rule": "Contenu affiché tel quel, lien vers l'article, mention d'ESPN, sans publicité."
+      "rule": "Contenu affiché tel quel, lien vers l'article, mention d'ESPN, sans publicité ; aucune action IA sur ces articles."
     },
     {
       "id": "pmc",
       "name": "Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard Español (Penske Media)",
       "terms": "https://pmc.com/terms-of-use",
-      "rule": "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média ; aucune image (§ 14)."
+      "rule": "Conditions § 19 « Content Feeds » : flux repris tels quels, lien direct vers l'article et mention du média ; aucune image (§ 14) ; aucune action IA sur ces articles."
     }
   ],
   "licenseTexts": {

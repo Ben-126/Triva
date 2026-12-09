@@ -125,7 +125,7 @@ struct DiscoverDiskCacheTests {
 
     @Test(
         "fichier abîmé : ignoré sans planter",
-        arguments: ["", "pas du json", "{\"version\":3}", "{\"version\":3,\"sections\":[{\"topic\":3}]}"]
+        arguments: ["", "pas du json", "{\"version\":4}", "{\"version\":4,\"sections\":[{\"topic\":3}]}"]
     )
     func corruptFile(contents: String) async throws {
         let file = temporaryFile()
@@ -151,6 +151,16 @@ struct DiscoverDiskCacheTests {
         try JSONEncoder().encode(DiscoverCacheSnapshot(version: 2, sections: snapshot.sections)).write(to: file)
 
         #expect(DiscoverCacheSnapshot.currentVersion >= 3)
+        #expect(await DiscoverDiskCache(fileURL: file).load() == nil)
+    }
+
+    @Test("cache de la version 3 (avant l'interdiction d'IA pour Penske Media et ESPN) : ignoré")
+    func versionThreeCacheIsIgnored() async throws {
+        let file = temporaryFile()
+        defer { try? FileManager.default.removeItem(at: file) }
+        try JSONEncoder().encode(DiscoverCacheSnapshot(version: 3, sections: snapshot.sections)).write(to: file)
+
+        #expect(DiscoverCacheSnapshot.currentVersion >= 4)
         #expect(await DiscoverDiskCache(fileURL: file).load() == nil)
     }
 

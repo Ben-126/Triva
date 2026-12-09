@@ -110,7 +110,9 @@ struct DiscoverSpanishTests {
         for source in spanish {
             let withoutImages = ["The Conversation", "elDiario.es", "Billboard Español"].contains(source.name)
             #expect(source.usesThumbnails == !withoutImages, "\(source.id)")
-            #expect(source.allowsAIUse, "\(source.id)")
+            // The Conversation et elDiario.es gardent l'IA ; ESPN Deportes et Billboard Español non (2026-12-09).
+            let withoutAI = ["ESPN Deportes", "Billboard Español"].contains(source.name)
+            #expect(source.allowsAIUse == !withoutAI, "\(source.id)")
             #expect(!source.usesBodyImage, "\(source.id)")
         }
         let conversation = spanish.filter { $0.name == "The Conversation" }

@@ -32,8 +32,8 @@ Triva affiche les flux d'actualité de ces éditeurs, en respectant leurs règle
 | Frandroid | [Mentions légales](https://www.frandroid.com/mentions-legales). Les articles de Frandroid affichés dans Découvrir ne sont jamais envoyés à une IA par Triva. <!-- à valider par Ben --> |
 | The Conversation | Articles sous licence [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) ([règles de republication](https://theconversation.com/fr/republishing-guidelines), [en espagnol](https://theconversation.com/es/republishing-guidelines)) : auteur et site cités, texte non modifié. |
 | elDiario.es | Articles sous licence [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) ([mentions légales](https://www.eldiario.es/aviso-legal-eldiario-es/), § 3.2) : usage non commercial uniquement (Triva est gratuite et sans publicité), auteur et média cités ; seul un court extrait du flux (raccourci à 300 caractères) est repris, sans images. |
-| ESPN, ESPN Deportes | [Conditions des flux RSS](https://www.espn.com/espn/news/story?page=rssinfo) |
-| Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard Español (Penske Media) | [Conditions d'utilisation](https://pmc.com/terms-of-use), § 19 « Content Feeds » ; aucune image (§ 14). <!-- à valider par Ben --> |
+| ESPN, ESPN Deportes | [Conditions des flux RSS](https://www.espn.com/espn/news/story?page=rssinfo). Les articles d'ESPN affichés dans Découvrir ne sont jamais envoyés à une IA par Triva. <!-- à valider par Ben --> |
+| Variety, Deadline, The Hollywood Reporter, ARTnews, Billboard Español (Penske Media) | [Conditions d'utilisation](https://pmc.com/terms-of-use), § 19 « Content Feeds » ; aucune image (§ 14). Les articles de ces médias affichés dans Découvrir ne sont jamais envoyés à une IA par Triva. <!-- à valider par Ben --> |
 
 ## 4. Modèles d'IA locaux (MLX)
 
