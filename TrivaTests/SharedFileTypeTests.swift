@@ -42,6 +42,14 @@ struct SharedFileTypeTests {
         #expect(SharedFileType.detect(header: late) == nil)
     }
 
+    @Test("Une image dont les métadonnées contiennent « %PDF- » reste une image")
+    func imageWithPDFMarkerInMetadata() {
+        let marker = Data("tEXt Comment %PDF-1.7".utf8)
+        #expect(SharedFileType.detect(header: SampleBytes.png() + marker) == .png)
+        #expect(SharedFileType.detect(header: SampleBytes.jpeg() + marker) == .jpeg)
+        #expect(SharedFileType.detect(header: SampleBytes.gif() + marker) == .gif)
+    }
+
     private static let refusedSamples: [Data] = {
         var samples: [Data] = []
         samples.append(SampleBytes.executable())

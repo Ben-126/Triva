@@ -189,9 +189,25 @@ nonisolated struct AttachmentTextExtractor: Sendable {
             throw AttachmentExtractionError.imageDimensionsTooLarge
         }
         async let described = imageDescriber.describeImage(inImageData: data)
-        let recognized = Self.normalizedText(try await imageRecognizer.recognizeText(inImageData: data))
+        // Un échec de Vision (hors annulation) ne doit pas jeter une description réussie : il ne compte comme erreur
+        // que si la description manque aussi.
+        let recognition: Result<String, any Error>
+        do {
+            recognition = .success(try await imageRecognizer.recognizeText(inImageData: data))
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch {
+            recognition = .failure(error)
+        }
         let outcome = try await described
         let description: String? = if case let .described(value) = outcome { Self.normalizedText(value) } else { nil }
+        let recognized: String
+        switch recognition {
+        case let .success(value): recognized = Self.normalizedText(value)
+        case let .failure(error):
+            guard let description, !description.isEmpty else { throw error }
+            recognized = ""
+        }
         let text = ImageAttachmentText.compose(description: description, recognizedText: recognized)
         guard !text.isEmpty else { throw ImageAttachmentText.noContentError(for: outcome) }
 

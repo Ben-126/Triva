@@ -34,6 +34,14 @@ struct ConversationEntitySpotlightTests {
         #expect(attributes.keywords == nil)
     }
 
+    @Test("Sans titre exploitable : Spotlight reçoit le repli « Conversation sans titre », jamais une ligne vide")
+    func untitledFallback() {
+        let blank = ConversationEntity(id: UUID(), title: "  \n ", updatedAt: .now)
+        #expect(blank.displayTitle == WidgetSnapshot.untitledFallback)
+        #expect(blank.attributeSet.title == WidgetSnapshot.untitledFallback)
+        #expect(blank.title == "  \n ", "la propriété Raccourcis garde la valeur enregistrée")
+    }
+
     @Test("La conversation n'est pas masquée de Spotlight")
     func notHidden() {
         #expect(entity.hideInSpotlight == false)

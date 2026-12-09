@@ -394,11 +394,26 @@ final class ChatHistoryStore {
     /// `persistentModelID` interne) : c'est ce que manipule la Library pour
     /// rouvrir une conversation, et ce que les Favoris (1.10) référenceront.
     ///
-    /// Filtrage en Swift plutôt qu'avec un `#Predicate`, pour la même raison
-    /// que la recherche ci-dessous : sur des volumes locaux, la simplicité et
-    /// le déterminisme valent mieux qu'une traduction SQL opaque.
+    /// Requête filtrée et limitée à un résultat : appelée à chaque écriture
+    /// (activités en direct, Handoff), elle ne doit pas recharger tout
+    /// l'historique. Une égalité d'UUID n'a pas le souci d'accents de la
+    /// recherche ci-dessous. Même tri que `conversations()` : en cas de doublon
+    /// (possible avec CloudKit, sans contrainte d'unicité), la plus récente.
     func conversation(with id: UUID) throws -> StoredConversation? {
-        try conversations().first { $0.id == id }
+        var descriptor = FetchDescriptor<StoredConversation>(
+            predicate: #Predicate { $0.id == id },
+            sortBy: [
+                SortDescriptor(\StoredConversation.updatedAt, order: .reverse),
+                SortDescriptor(\StoredConversation.createdAt, order: .reverse),
+            ]
+        )
+        descriptor.fetchLimit = 1
+        let context = try readyContext()
+        do {
+            return try context.fetch(descriptor).first
+        } catch {
+            throw ChatHistoryStoreError.fetchFailed(reason: String(describing: error))
+        }
     }
 
     /// Recherche dans les titres ET le contenu des messages, insensible à la

@@ -24,6 +24,9 @@ nonisolated struct ConversationEntity: AppEntity {
     @ComputedProperty(title: LocalizedStringResource("Titre", comment: "Propriété d'une conversation dans Raccourcis : son titre. Nom commun."))
     var title: String { storedTitle }
 
+    /// Titre montré dans Raccourcis, Siri et Spotlight : jamais une ligne vide (repli « Conversation sans titre »).
+    var displayTitle: String { WidgetSnapshot.displayTitle(storedTitle) }
+
     @ComputedProperty(title: LocalizedStringResource("Dernière modification", comment: "Propriété d'une conversation dans Raccourcis : la date de sa dernière modification."))
     var updatedAt: Date { storedUpdatedAt }
 
@@ -35,7 +38,7 @@ nonisolated struct ConversationEntity: AppEntity {
 
     var displayRepresentation: DisplayRepresentation {
         DisplayRepresentation(
-            title: LocalizedStringResource(stringLiteral: title),
+            title: LocalizedStringResource(stringLiteral: displayTitle),
             subtitle: LocalizedStringResource(stringLiteral: updatedAt.formatted(date: .abbreviated, time: .omitted))
         )
     }

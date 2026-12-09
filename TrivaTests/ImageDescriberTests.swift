@@ -28,6 +28,11 @@ private struct FixedRecognizer: ImageTextRecognizing {
     func recognizeText(inImageData data: Data) async throws -> String { text }
 }
 
+/// Vision qui échoue, comme sur une image qu'il ne sait pas lire.
+private struct FailingRecognizer: ImageTextRecognizing {
+    func recognizeText(inImageData data: Data) async throws -> String { throw AttachmentExtractionError.invalidImage }
+}
+
 private let imageBytes = Data([0x89, 0x50, 0x4E, 0x47, 0x00])
 
 private func extractor(recognized: String, outcome: ImageDescriptionOutcome, delay: Duration? = nil) -> AttachmentTextExtractor {
@@ -49,6 +54,27 @@ struct ImageUnderstandingExtractorTests {
         #expect(result.sections == [
             ExtractedTextSection(pageNumber: nil, text: "Description de l'image :\nUn chien roux court sur une plage."),
         ])
+    }
+
+    @Test("Vision échoue mais la description réussit : la description est gardée")
+    func recognizerFailureKeepsDescription() async throws {
+        let extractor = AttachmentTextExtractor(
+            imageRecognizer: FailingRecognizer(),
+            imageDescriber: FakeDescriber(outcome: .described("Un chat noir."), delay: nil)
+        )
+        let result = try await extractor.extractImage(data: imageBytes, fileName: "chat.jpg")
+        #expect(result.sections.first?.text == "Description de l'image :\nUn chat noir.")
+    }
+
+    @Test("Vision échoue et pas de description : l'erreur de Vision remonte")
+    func recognizerFailureWithoutDescription() async {
+        let extractor = AttachmentTextExtractor(
+            imageRecognizer: FailingRecognizer(),
+            imageDescriber: FakeDescriber(outcome: .failed, delay: nil)
+        )
+        await #expect(throws: AttachmentExtractionError.invalidImage) {
+            try await extractor.extractImage(data: imageBytes, fileName: "x.jpg")
+        }
     }
 
     @Test("Description puis texte reconnu, chacun sous son libellé")

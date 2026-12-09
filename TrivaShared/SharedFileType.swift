@@ -61,7 +61,8 @@ nonisolated enum SharedFileType: String, Codable, Sendable, CaseIterable {
     /// dit si c'est un document Word (`detect(fileAt:)`).
     static func detect(header: Data) -> SharedFileType? {
         let bytes = [UInt8](header.prefix(headerLength))
-        if let pdf = detectPDF(bytes) { return pdf }
+        // Signatures fixes à l'octet 0 d'abord : « %PDF- » est cherché plus loin (jusqu'à 1 024 octets) et peut
+        // apparaître dans les métadonnées d'une image.
         if let heif = detectISOBase(bytes) { return heif }
         if starts(bytes, with: [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]) { return .png }
         if starts(bytes, with: [0xFF, 0xD8, 0xFF]) { return .jpeg }
@@ -69,7 +70,7 @@ nonisolated enum SharedFileType: String, Codable, Sendable, CaseIterable {
         if starts(bytes, with: [0x49, 0x49, 0x2A, 0x00]) || starts(bytes, with: [0x4D, 0x4D, 0x00, 0x2A]) { return .tiff }
         if starts(bytes, with: Array("BM".utf8)) { return .bmp }
         if starts(bytes, with: Array("RIFF".utf8)), bytes.count >= 12, Array(bytes[8..<12]) == Array("WEBP".utf8) { return .webp }
-        return nil
+        return detectPDF(bytes)
     }
 
     /// Le type d'un fichier sur disque : seule sa tête est lue, plus, pour une archive ZIP, son répertoire central (borné à

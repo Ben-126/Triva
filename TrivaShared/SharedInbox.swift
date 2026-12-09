@@ -205,6 +205,9 @@ nonisolated struct SharedInbox: Sendable {
         do {
             try manager.createDirectory(at: directory, withIntermediateDirectories: true)
             try manager.copyItem(at: source, to: partial)
+            // `copyItem` garde la date de la SOURCE : une copie d'un fichier ancien serait prise pour un orphelin
+            // (sans manifeste, plus vieux que `orphanGrace`) et effacée par un balayage pendant l'écriture.
+            try manager.setAttributes([.modificationDate: now()], ofItemAtPath: partial.path)
         } catch {
             try? manager.removeItem(at: partial)
             throw Failure.writeFailed
@@ -216,6 +219,7 @@ nonisolated struct SharedInbox: Sendable {
             try makeRoom(forFileOfSize: verified.size)
             try Self.protect(partial)
             try manager.moveItem(at: partial, to: payloadURL(id))
+            try? manager.setAttributes([.modificationDate: now()], ofItemAtPath: payloadURL(id).path)
             return SharedInboxEntry.File(
                 type: verified.type,
                 displayName: SharedFileName.sanitized(displayName, type: verified.type),

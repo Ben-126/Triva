@@ -13,8 +13,8 @@ import Foundation
 nonisolated extension ConversationEntity: IndexedEntity {
     var attributeSet: CSSearchableItemAttributeSet {
         let attributes = defaultAttributeSet
-        attributes.title = title
-        attributes.displayName = title
+        attributes.title = displayTitle
+        attributes.displayName = displayTitle
         attributes.contentModificationDate = updatedAt
         // Aucun contenu de conversation : seulement ce qui sert à la retrouver.
         attributes.textContent = nil

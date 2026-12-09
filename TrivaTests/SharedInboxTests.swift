@@ -292,6 +292,19 @@ struct SharedInboxFileTests {
         #expect(fixture.leftovers().isEmpty)
     }
 
+    @Test("Un fichier ancien copié prend la date de la boîte : pas pris pour un orphelin pendant l'écriture")
+    func copiedFileGetsInboxDate() throws {
+        let fixture = try Fixture(); defer { fixture.cleanUp() }
+        let pdf = try fixture.source(SampleBytes.pdf(), named: "ancien.pdf")
+        let weekAgo = fixture.clock.date.addingTimeInterval(-7 * 24 * 3_600)
+        try FileManager.default.setAttributes([.modificationDate: weekAgo], ofItemAtPath: pdf.path)
+        let entry = try fixture.inbox.add(text: nil, fileAt: pdf, displayName: "ancien.pdf")
+        let payload = fixture.inbox.payloadURL(of: entry)
+        let modified = try #require(try FileManager.default.attributesOfItem(atPath: payload.path)[.modificationDate] as? Date)
+        #expect(abs(modified.timeIntervalSince(fixture.clock.date)) < 1)
+        #expect(fixture.inbox.validEntries() == [entry])
+    }
+
     @Test("Manifeste illisible, de version inconnue ou sans contenu : ignoré et effacé, sans plantage")
     func garbageManifests() throws {
         let fixture = try Fixture(); defer { fixture.cleanUp() }

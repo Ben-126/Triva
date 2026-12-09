@@ -80,10 +80,12 @@ nonisolated final class HandoffStreamProvider: NSObject, NSUserActivityDelegate,
         }
         let provider = snapshotData
         Task.detached {
-            let assertion = await HandoffBackgroundAssertion.begin()
+            let service = Task { try await HandoffStreamTransfer.serve(over: pair) { provider(advertised) } }
+            // Temps d'arrière-plan épuisé : on rend la tâche tout de suite (sinon iOS arrête l'app) et on coupe le service.
+            let assertion = await HandoffBackgroundAssertion.begin { service.cancel() }
             defer { Task { await assertion.end() } }
             do {
-                try await HandoffStreamTransfer.serve(over: pair) { provider(advertised) }
+                try await service.value
             } catch {
                 // Le canal a déjà fermé les flux : l'autre côté voit une fin franche.
                 HandoffLog.logger.error("Envoyeur : échec du service (\(HandoffLog.describe(error), privacy: .public))")
@@ -104,21 +106,38 @@ nonisolated final class HandoffStreamProvider: NSObject, NSUserActivityDelegate,
 /// temps de finir.
 nonisolated struct HandoffBackgroundAssertion: Sendable {
     #if os(iOS)
-    private let identifier: UIBackgroundTaskIdentifier
-
+    /// Rendue une seule fois : par `end()` ou par l'expiration, le premier des deux.
     @MainActor
-    static func begin() -> HandoffBackgroundAssertion {
-        HandoffBackgroundAssertion(identifier: UIApplication.shared.beginBackgroundTask(withName: "Handoff"))
+    private final class Token {
+        var identifier: UIBackgroundTaskIdentifier = .invalid
+
+        func end() {
+            guard identifier != .invalid else { return }
+            UIApplication.shared.endBackgroundTask(identifier)
+            identifier = .invalid
+        }
+    }
+
+    private let token: Token
+
+    /// `onExpire` : appelé si iOS reprend le temps d'arrière-plan avant `end()` (la tâche est alors déjà rendue).
+    @MainActor
+    static func begin(onExpire: @escaping @Sendable () -> Void = {}) -> HandoffBackgroundAssertion {
+        let token = Token()
+        token.identifier = UIApplication.shared.beginBackgroundTask(withName: "Handoff") {
+            MainActor.assumeIsolated {
+                onExpire()
+                token.end()
+            }
+        }
+        return HandoffBackgroundAssertion(token: token)
     }
 
     @MainActor
-    func end() {
-        guard identifier != .invalid else { return }
-        UIApplication.shared.endBackgroundTask(identifier)
-    }
+    func end() { token.end() }
     #else
     @MainActor
-    static func begin() -> HandoffBackgroundAssertion { HandoffBackgroundAssertion() }
+    static func begin(onExpire: @escaping @Sendable () -> Void = {}) -> HandoffBackgroundAssertion { HandoffBackgroundAssertion() }
 
     @MainActor
     func end() {}

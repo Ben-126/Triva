@@ -7,14 +7,14 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Triva needs access to your local network only if you add a self-hosted SearXNG search instance."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Triva solo necesita acceder a tu red local si añades una instancia de búsqueda de SearXNG alojada en tu casa."
+            "state" : "translated",
+            "value" : "Triva solo necesita acceder a tu red local si añades una instancia de búsqueda de SearXNG que alojas tú mismo."
           }
         },
         "fr" : {
@@ -31,14 +31,14 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Triva uses the microphone only when you tap the microphone button to speak your question. Recognition takes place on your device."
+            "state" : "translated",
+            "value" : "Triva uses the microphone only when you tap the microphone button to dictate your question. Recognition takes place on your device."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Triva solo usa el micrófono cuando tocas el botón del micrófono para escribir tu pregunta. El reconocimiento se hace en tu dispositivo."
+            "state" : "translated",
+            "value" : "Triva solo usa el micrófono cuando tocas el botón del micrófono para dictar tu pregunta. El reconocimiento se hace en tu dispositivo."
           }
         },
         "fr" : {
@@ -55,13 +55,13 @@
       "localizations" : {
         "en" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Triva converts your voice to text on your device, only when you dictate a question."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "needs_review",
+            "state" : "translated",
             "value" : "Triva convierte tu voz en texto en tu dispositivo, solo cuando dictas una pregunta."
           }
         },

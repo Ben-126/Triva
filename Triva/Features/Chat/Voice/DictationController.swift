@@ -209,7 +209,11 @@ final class DictationController {
             guard isCurrent(run) else { return }
             apply(.modelReady)
             let stream = try await transcriber.transcribe()
-            guard isCurrent(run) else { return }
+            guard isCurrent(run) else {
+                // Arrêtée pendant l'ouverture : l'annulation a pu passer AVANT que le micro s'ouvre ; on le referme.
+                await transcriber.cancel()
+                return
+            }
             beginListening()
             for try await chunk in stream {
                 guard isCurrent(run) else { return }
