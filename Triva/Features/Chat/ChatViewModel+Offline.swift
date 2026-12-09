@@ -76,4 +76,18 @@ extension ChatViewModel {
         guard case .downloadFailed? = error as? MLXProviderError else { return false }
         return true
     }
+
+    /// L'erreur PROUVE que l'appareil n'a pas de réseau (bug du 09/12) : ce que le système affirme
+    /// (`URLError.indicatesNoConnection`), repris par SearXNG (`FailoverExhaustedError.deviceOffline`), une
+    /// source (`WebSearchError.noConnection`) ou la chaîne entière (`WebSearchChainError.isDeviceOffline`).
+    /// Un délai dépassé ou un hôte introuvable ne prouvent rien : un seul serveur en panne les produit aussi.
+    nonisolated static func indicatesDeviceOffline(_ error: any Error) -> Bool {
+        switch error {
+        case let urlError as URLError: urlError.indicatesNoConnection
+        case let failover as FailoverExhaustedError: failover.deviceOffline
+        case let search as WebSearchError: search == .noConnection
+        case let chain as WebSearchChainError: chain.isDeviceOffline
+        default: false
+        }
+    }
 }

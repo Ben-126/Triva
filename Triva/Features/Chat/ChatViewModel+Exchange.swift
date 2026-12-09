@@ -29,80 +29,107 @@ extension ChatViewModel {
             updateMessage(id: exchange.answerID) { $0.generationStage = .writing }
         }
         do {
-            let provider = try await resolveProvider()
-            let failoverManager = try resolveFailoverManager()
-            let orchestrator = makeOrchestrator(OrchestratorInputs(
-                failoverManager: failoverManager,
-                provider: provider,
-                responseMode: exchange.mode,
-                configuration: resolvePipelineConfiguration(),
-                webSearchChain: try resolveWebSearchChain(failoverManager),
-                isOffline: offlinePlan != nil,
-                // Sans suspension depuis `resolveProvider` : l'enquêteur suit la route de CE même envoi (tâche 2.4).
-                agenticResearcher: resolveAgenticResearcher()
-            ))
-            // `media: []` : images et vidéos À LA DEMANDE (décision (a)).
-            let streamingAnswer = try await orchestrator.streamAnswer(
-                query: exchange.question,
-                chatHistory: exchange.history,
-                attachments: exchange.attachments,
-                media: [],
-                onSearchStarted: { [weak self] in
-                    self?.emitProgress(.searching, answerID: exchange.answerID)
-                    self?.updateMessage(id: exchange.answerID) { message in
-                        // Jamais en arrière depuis « Rédaction… » (hors connexion avec un fichier joint).
-                        if message.generationStage == .analyzing { message.generationStage = .searching }
-                    }
-                }
-            )
-            let artifacts = streamingAnswer.artifacts
-            if let reason = artifacts.offlineBlockReason {
-                // Météo hors connexion, ou mode Fiable sans source (`SearchArtifacts+Offline.swift`).
-                blockOffline(exchange, exchangeID: exchangeID, reason: reason)
-                return
-            }
-            // Mission A2 : SearXNG laissé de côté, une source de secours a répondu.
-            // Remplacée par `fail` si l'échange échoue ensuite (erreur du moteur IA).
-            if activeExchangeID == exchangeID, !fallbackInvitationOffered {
-                setSearchKeyInvitation(SearchKeyInvitation(
-                    afterFallback: artifacts.webSearchReport,
-                    retainedSource: artifacts.webSourceKind,
-                    webSourceCount: artifacts.sources.count - artifacts.attachmentSourceCount,
-                    isDeviceLocked: DeviceLock.isLocked
-                ))
-                fallbackInvitationOffered = searchKeyInvitation != nil
-            }
-            if Self.lacksReliableSources(artifacts) {
-                // Décision (c) : jamais de réponse sans source en mode Fiable.
-                // Flux non lu ; relâché, son `onTermination` annule la génération.
-                concludeWithoutReliableSources(exchange, searchQuery: artifacts.searchQuery)
-                return
-            }
-            answer.sources = Self.displayedSources(of: artifacts)
-            emitProgress(.sources(count: answer.sources.count), answerID: exchange.answerID)
-            answer.notes = Message.storedNotes(of: artifacts)
+            try await attempt(exchange, exchangeID: exchangeID, isOffline: offlinePlan != nil, into: &answer)
+        } catch where offlinePlan == nil && !Task.isCancelled && shouldAnswerWithoutSearch(after: error) {
+            // Bug du 09/12 (iPhone en mode Avion) : la recherche a échoué faute de réseau alors que le
+            // moniteur ne disait pas encore « hors connexion ». Moteur local : on répond sans recherche,
+            // comme le bandeau l'annonce, par le chemin hors connexion habituel (mention, Fiable, météo).
+            // UNE seule relance : son échec est traité comme tout échec.
             updateMessage(id: exchange.answerID) { $0.generationStage = .writing }
-            // Mission A1 : en Fiable sans widget, artefacts et texte attendent la
-            // première citation d'une page lue (`CitedAnswerGate`, dans `consume`) :
-            // une liste de sources sous le spinner, puis effacée par un refus, non.
-            if !artifacts.requiresCitedAnswer {
-                updateMessage(id: exchange.answerID) { $0.attach(artifacts) }
-            }
-            answer = await consume(streamingAnswer.textStream, into: answer, artifacts: artifacts, exchange: exchange, exchangeID: exchangeID)
-            if answer.isComplete {
-                didComplete(exchange, exchangeID: exchangeID, text: answer.text, artifacts: artifacts, orchestrator: orchestrator, provider: provider)
+            do {
+                try await attempt(exchange, exchangeID: exchangeID, isOffline: true, into: &answer)
+            } catch {
+                handleFailure(error, exchange: exchange, exchangeID: exchangeID, isOffline: true)
             }
         } catch {
-            // Échec AVANT le flux (résolution, recherche encore en vol) : même
-            // garde que dans `consume`, une erreur due à l'annulation n'est pas un échec.
-            if Task.isCancelled {
-                finishAnswer(exchange.answerID, as: .interrupted)
-            } else if offlinePlan != nil, Self.isLocalModelDownloadFailure(error) {
-                // Modèle MLX présumé sur le disque mais impossible à charger sans Internet.
-                blockOffline(exchange, exchangeID: exchangeID, reason: .localModelUnavailable)
-            } else {
-                fail(answerID: exchange.answerID, exchangeID: exchangeID, error: error)
+            handleFailure(error, exchange: exchange, exchangeID: exchangeID, isOffline: offlinePlan != nil)
+        }
+    }
+
+    /// Repli « réponse sans recherche » permis : l'erreur prouve l'absence de réseau et le moteur sait
+    /// répondre sans (Apple Intelligence, MLX avec modèle présent). Un moteur cloud garde son erreur.
+    private func shouldAnswerWithoutSearch(after error: any Error) -> Bool {
+        Self.indicatesDeviceOffline(error) && resolveDisconnectedPlan() == .answerWithoutSearch
+    }
+
+    /// Échec AVANT le flux (résolution, recherche encore en vol) : même garde que dans `consume`, une
+    /// erreur due à l'annulation n'est pas un échec.
+    private func handleFailure(_ error: any Error, exchange: Exchange, exchangeID: UUID, isOffline: Bool) {
+        if Task.isCancelled {
+            finishAnswer(exchange.answerID, as: .interrupted)
+        } else if isOffline, Self.isLocalModelDownloadFailure(error) {
+            // Modèle MLX présumé sur le disque mais impossible à charger sans Internet.
+            blockOffline(exchange, exchangeID: exchangeID, reason: .localModelUnavailable)
+        } else {
+            fail(answerID: exchange.answerID, exchangeID: exchangeID, error: error)
+        }
+    }
+
+    /// Un essai complet de l'échange : résolution, recherche (aucune si `isOffline`), lecture du flux.
+    /// Lève une erreur survenue AVANT le flux ; `perform` décide du repli et de l'échec.
+    private func attempt(_ exchange: Exchange, exchangeID: UUID, isOffline: Bool, into answer: inout AnswerDraft) async throws {
+        let provider = try await resolveProvider()
+        let failoverManager = try resolveFailoverManager()
+        let orchestrator = makeOrchestrator(OrchestratorInputs(
+            failoverManager: failoverManager,
+            provider: provider,
+            responseMode: exchange.mode,
+            configuration: resolvePipelineConfiguration(),
+            webSearchChain: try resolveWebSearchChain(failoverManager),
+            isOffline: isOffline,
+            // Sans suspension depuis `resolveProvider` : l'enquêteur suit la route de CE même envoi (tâche 2.4).
+            agenticResearcher: resolveAgenticResearcher()
+        ))
+        // `media: []` : images et vidéos À LA DEMANDE (décision (a)).
+        let streamingAnswer = try await orchestrator.streamAnswer(
+            query: exchange.question,
+            chatHistory: exchange.history,
+            attachments: exchange.attachments,
+            media: [],
+            onSearchStarted: { [weak self] in
+                self?.emitProgress(.searching, answerID: exchange.answerID)
+                self?.updateMessage(id: exchange.answerID) { message in
+                    // Jamais en arrière depuis « Rédaction… » (hors connexion avec un fichier joint).
+                    if message.generationStage == .analyzing { message.generationStage = .searching }
+                }
             }
+        )
+        let artifacts = streamingAnswer.artifacts
+        if let reason = artifacts.offlineBlockReason {
+            // Météo hors connexion, ou mode Fiable sans source (`SearchArtifacts+Offline.swift`).
+            blockOffline(exchange, exchangeID: exchangeID, reason: reason)
+            return
+        }
+        // Mission A2 : SearXNG laissé de côté, une source de secours a répondu.
+        // Remplacée par `fail` si l'échange échoue ensuite (erreur du moteur IA).
+        if activeExchangeID == exchangeID, !fallbackInvitationOffered {
+            setSearchKeyInvitation(SearchKeyInvitation(
+                afterFallback: artifacts.webSearchReport,
+                retainedSource: artifacts.webSourceKind,
+                webSourceCount: artifacts.sources.count - artifacts.attachmentSourceCount,
+                isDeviceLocked: DeviceLock.isLocked
+            ))
+            fallbackInvitationOffered = searchKeyInvitation != nil
+        }
+        if Self.lacksReliableSources(artifacts) {
+            // Décision (c) : jamais de réponse sans source en mode Fiable.
+            // Flux non lu ; relâché, son `onTermination` annule la génération.
+            concludeWithoutReliableSources(exchange, searchQuery: artifacts.searchQuery)
+            return
+        }
+        answer.sources = Self.displayedSources(of: artifacts)
+        emitProgress(.sources(count: answer.sources.count), answerID: exchange.answerID)
+        answer.notes = Message.storedNotes(of: artifacts)
+        updateMessage(id: exchange.answerID) { $0.generationStage = .writing }
+        // Mission A1 : en Fiable sans widget, artefacts et texte attendent la
+        // première citation d'une page lue (`CitedAnswerGate`, dans `consume`) :
+        // une liste de sources sous le spinner, puis effacée par un refus, non.
+        if !artifacts.requiresCitedAnswer {
+            updateMessage(id: exchange.answerID) { $0.attach(artifacts) }
+        }
+        answer = await consume(streamingAnswer.textStream, into: answer, artifacts: artifacts, exchange: exchange, exchangeID: exchangeID)
+        if answer.isComplete {
+            didComplete(exchange, exchangeID: exchangeID, text: answer.text, artifacts: artifacts, orchestrator: orchestrator, provider: provider)
         }
     }
 

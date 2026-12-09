@@ -22,7 +22,14 @@ extension SearchSession {
     /// - sinon : poids entièrement présents sur le disque (`MLXProvider.hasDownloadedWeights`).
     func resolveOfflinePlan() -> OfflinePlan? {
         guard connectivity.isOffline else { return nil }
-        return OfflinePlan.resolve(engine: engine, localModelAvailable: isMLXModelAvailableOffline())
+        return resolveDisconnectedPlan()
+    }
+
+    /// Ce que l'envoi ferait sans réseau, QUEL QUE SOIT l'avis du moniteur (bug du 09/12, iPhone en mode
+    /// Avion) : la recherche peut échouer faute de réseau avant que le moniteur ne dise `.offline`.
+    /// `ChatViewModel.perform` s'en sert alors pour répondre sans recherche avec un moteur local.
+    func resolveDisconnectedPlan() -> OfflinePlan {
+        OfflinePlan.resolve(engine: engine, localModelAvailable: isMLXModelAvailableOffline())
     }
 
     private func isMLXModelAvailableOffline() -> Bool {

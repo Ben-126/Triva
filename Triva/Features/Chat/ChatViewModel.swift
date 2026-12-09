@@ -151,6 +151,9 @@ final class ChatViewModel {
     /// `nil` = connecté (pipeline normal) ; sinon ce que l'envoi doit faire hors connexion (tâche 1.16,
     /// `SearchSession.resolveOfflinePlan`). Relue à CHAQUE envoi, jamais mémorisée.
     let resolveOfflinePlan: @MainActor () -> OfflinePlan?
+    /// Ce que l'envoi ferait SANS réseau, quel que soit l'avis du moniteur (bug du 09/12) : sert au repli quand
+    /// la recherche échoue faute de réseau alors que le moniteur ne disait pas encore « hors connexion ».
+    let resolveDisconnectedPlan: @MainActor () -> OfflinePlan?
     let resolvePipelineConfiguration: @MainActor () -> SearchPipelineConfiguration
     let readResponseMode: @MainActor () -> ResponseMode
     let makeOrchestrator: @MainActor (OrchestratorInputs) -> SearchOrchestrator
@@ -194,6 +197,8 @@ final class ChatViewModel {
     ///     défaut. `nil` (défaut) : SearXNG seul, comportement d'avant la chaîne.
     ///   - resolveOfflinePlan: `nil` (défaut, et quand l'appareil est connecté) = pipeline normal ;
     ///     sinon le plan hors connexion (tâche 1.16) : répondre sans recherche, ou bloquer avec un message.
+    ///   - resolveDisconnectedPlan: plan du moteur sans réseau, même connecté selon le moniteur
+    ///     (`SearchSession.resolveDisconnectedPlan`). `nil` (défaut) : aucun repli, l'erreur réseau est dite.
     ///   - resolvePipelineConfiguration: budget du moteur qui a produit le
     ///     provider (bug 6), `SearchPipelineConfiguration.preset(for:mlxModel:)` ;
     ///     appelée juste après `resolveProvider`, dans le même envoi.
@@ -207,6 +212,7 @@ final class ChatViewModel {
         resolveFailoverManager: @escaping () throws -> FailoverManager,
         resolveWebSearchChain: @escaping @MainActor (FailoverManager) throws -> WebSearchChain? = { _ in nil },
         resolveOfflinePlan: @escaping @MainActor () -> OfflinePlan? = { nil },
+        resolveDisconnectedPlan: @escaping @MainActor () -> OfflinePlan? = { nil },
         resolveAgenticResearcher: @escaping @MainActor () -> (any AgenticResearching)? = { nil },
         resolvePipelineConfiguration: @escaping @MainActor () -> SearchPipelineConfiguration = { .appleIntelligence },
         readResponseMode: @escaping @MainActor () -> ResponseMode = { ChatViewModel.persistedResponseMode() },
@@ -239,6 +245,7 @@ final class ChatViewModel {
         self.resolveWebSearchChain = resolveWebSearchChain
         self.resolveAgenticResearcher = resolveAgenticResearcher
         self.resolveOfflinePlan = resolveOfflinePlan
+        self.resolveDisconnectedPlan = resolveDisconnectedPlan
         self.resolvePipelineConfiguration = resolvePipelineConfiguration
         self.readResponseMode = readResponseMode
         self.historyStore = historyStore

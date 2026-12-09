@@ -242,6 +242,7 @@ final class SearchSession {
                 return self.resolveWebSearchChain(failoverManager: failoverManager)
             },
             resolveOfflinePlan: { [weak self] in self?.resolveOfflinePlan() },
+            resolveDisconnectedPlan: { [weak self] in self?.resolveDisconnectedPlan() },
             // Tâche 2.4 : `nil` sauf Apple Intelligence dans un mode où `AgenticResearchSetting` l'allume (Fiable).
             // Le mode est relu ici comme par `readResponseMode` ; un mode différent à l'envoi (relance en Rapide)
             // reste couvert : le budget de l'orchestrateur est nul en Rapide.
