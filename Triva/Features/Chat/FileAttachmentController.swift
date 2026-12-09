@@ -292,6 +292,15 @@ final class FileAttachmentController {
         defer { currentFileID = nil }
         // La lecture se fait sur la copie du coffre (hors du main actor) : le fichier d'origine n'est ouvert qu'une fois.
         let placement = await vault.place(file.url, isDeposit: file.isDeposit)
+        // Retiré pendant la copie (ex. image iCloud téléchargée) : `currentReadTask` n'existait pas encore, rien n'a
+        // été annulé ; on ne lance pas une lecture dont le résultat serait jeté.
+        if discardsCurrentResult {
+            pendingAttachments.removeAll { $0.id == file.id }
+            vault.remove(storedURL: placement.storedURL)
+            releaseImageWaitIfNoImageLeft()
+            if file.isDeposit, placement.storedURL == nil { AttachmentFileVault.discardDeposit(file.url, rootDirectory: vault.rootDirectory) }
+            return
+        }
         do {
             let readTask = Task { try await store.attach(fileAt: placement.readURL) }
             currentReadTask = readTask

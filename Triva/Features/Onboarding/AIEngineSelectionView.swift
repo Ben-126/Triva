@@ -195,6 +195,8 @@ struct AIEngineSelectionView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(height: 32)
+                // Sans libellé, VoiceOver lirait le nom de l'image (« TrivaLockup ») sur le tout premier écran.
+                .accessibilityLabel(Text(verbatim: "Triva"))
 
             VStack(alignment: .leading, spacing: 4) {
                 Text("Choisis ton moteur IA", comment: "Titre de l'écran d'accueil où l'on choisit le moteur d'IA (Apple Intelligence, modèle local ou clé API). « Moteur » = moteur d'IA.")
