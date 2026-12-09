@@ -129,11 +129,19 @@ actor MLXProvider: AIGenerating {
     }
 
     func generate(prompt: String) async throws -> String {
+        try await generate(prompt: prompt, onFinish: {})
+    }
+
+    /// Même réponse ; `onFinish` signale la vraie fin du travail MLX, Stop compris (voir `GenerationEndReporting`).
+    func generate(prompt: String, onFinish: @escaping @Sendable () -> Void) async throws -> String {
         guard let loaded else {
+            onFinish()
             throw MLXProviderError.modelNotLoaded
         }
 
         guard gate.isEnforced else {
+            // Mac : la réponse est attendue directement, sa fin est la vraie fin.
+            defer { onFinish() }
             do {
                 let response = try await loaded.makeSession().respond(to: prompt)
                 return response.content
@@ -145,7 +153,7 @@ actor MLXProvider: AIGenerating {
         // iPhone, iPad : par un flux, pour que l'appelant annulé reprenne la main tout de suite alors que
         // l'annulation de MLX, elle, attend le premier plan (`LocalGPUGate.whenActive`).
         var answer: String?
-        for try await text in gatedStream({ loaded, yield in
+        for try await text in gatedStream(onFinish: onFinish, { loaded, yield in
             yield(try await loaded.makeSession().respond(to: prompt).content)
         }) {
             answer = text
@@ -163,7 +171,16 @@ actor MLXProvider: AIGenerating {
     /// `await self.loaded` explicite à l'intérieur de la tâche, avant tout
     /// streaming réel, exactement comme le `guard let loaded` de `generate()`.
     nonisolated func streamGenerate(prompt: String) -> AsyncThrowingStream<String, Error> {
-        gatedStream { loaded, yield in
+        streamGenerate(prompt: prompt, onFinish: {})
+    }
+
+    /// Même flux ; `onFinish` signale la fin de SA tâche (Stop compris), que la file du pool attend avant de passer
+    /// la main (`PooledLocalGenerator`).
+    nonisolated func streamGenerate(
+        prompt: String,
+        onFinish: @escaping @Sendable () -> Void
+    ) -> AsyncThrowingStream<String, Error> {
+        gatedStream(onFinish: onFinish) { loaded, yield in
             for try await snapshot in loaded.makeSession().streamResponse(to: prompt) {
                 yield(snapshot.content)
             }
@@ -174,12 +191,15 @@ actor MLXProvider: AIGenerating {
     /// encore parler au GPU). Le flux abandonné l'annule : tout de suite si le GPU est permis (toujours sur Mac), au
     /// retour au premier plan sinon, car l'annulation de MLX envoie elle aussi un tampon.
     nonisolated private func gatedStream(
+        onFinish: @escaping @Sendable () -> Void = {},
         _ body: @escaping @Sendable (LoadedModel, @Sendable (String) -> Void) async throws -> Void
     ) -> AsyncThrowingStream<String, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
+                // `onFinish` : vraie fin du travail MLX, signalée sur chaque chemin.
                 guard let loaded = await self.loaded else {
                     continuation.finish(throwing: MLXProviderError.modelNotLoaded)
+                    onFinish()
                     return
                 }
                 let work: LocalGPUWork
@@ -187,15 +207,23 @@ actor MLXProvider: AIGenerating {
                     work = try await self.beginWork()
                 } catch {
                     continuation.finish(throwing: error)
+                    onFinish()
                     return
                 }
                 do {
                     try await body(loaded) { continuation.yield($0) }
-                    // Boucle finie par une annulation (le flux s'arrête sans erreur) : MLX peut encore finir son étape.
-                    work.finishAfterGrace(Task.isCancelled ? LocalGPUWork.cancellationGrace : LocalGPUWork.completionGrace)
+                    if Task.isCancelled {
+                        // Boucle finie par une annulation (le flux s'arrête sans erreur) : MLX peut encore finir son
+                        // étape, la vraie fin n'est sûre qu'après la grâce.
+                        work.finishAfterGrace(LocalGPUWork.cancellationGrace, then: onFinish)
+                    } else {
+                        // Fin normale : MLX a synchronisé le GPU en sortant (voir `completionGrace`).
+                        work.finishAfterGrace(LocalGPUWork.completionGrace)
+                        onFinish()
+                    }
                     continuation.finish()
                 } catch {
-                    work.finishAfterGrace()
+                    work.finishAfterGrace(then: onFinish)
                     continuation.finish(throwing: Self.mapGenerationError(error))
                 }
             }

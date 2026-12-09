@@ -17,11 +17,20 @@ nonisolated protocol PoolableLocalModel: AIGenerating, AnyObject {
     func unloadFromMemory() async
 }
 
+/// Modèle dont le flux continue de travailler un peu après un Stop (MLX finit son étape) : `onFinish` est appelé
+/// quand la génération est VRAIMENT finie, pour que la file du pool ne passe la main qu'à ce moment-là.
+nonisolated protocol GenerationEndReporting: AIGenerating {
+    func generate(prompt: String, onFinish: @escaping @Sendable () -> Void) async throws -> String
+    func streamGenerate(prompt: String, onFinish: @escaping @Sendable () -> Void) -> AsyncThrowingStream<String, Error>
+}
+
 /// Modèle que l'écran de choix d'un modèle fait ESSAYER avant de le valider (chantier 2.2, mission G1) :
 /// en plus du pool, il sait télécharger avec une progression.
 nonisolated protocol TrialLocalModel: PoolableLocalModel {
     func loadIntoMemory(onProgress: @escaping @Sendable (MLXDownloadProgress) -> Void) async throws
 }
+
+extension MLXProvider: GenerationEndReporting {}
 
 extension MLXProvider: TrialLocalModel {
     func loadIntoMemory(onProgress: @escaping @Sendable (MLXDownloadProgress) -> Void) async throws {
@@ -94,10 +103,43 @@ final class MLXProviderPool {
         var holdsMemory: Bool { isLoaded || isLoading }
     }
 
-    private struct PendingLoad {
+    /// Chargement partagé en cours. Chaque appelant l'attend par SA continuation (et non `task.value`, qui
+    /// n'hérite pas de l'annulation) : un Stop reprend l'appelant aussitôt, sans arrêter le chargement des autres.
+    private final class PendingLoad {
+        typealias Waiter = CheckedContinuation<any PoolableLocalModel, any Error>
+
         let token: UUID
         let modelID: String
-        let task: Task<any PoolableLocalModel, any Error>
+        /// Issue du chargement, gardée pour un appelant qui arriverait après la fin.
+        private(set) var result: Result<any PoolableLocalModel, any Error>?
+        private var waiters: [UUID: Waiter] = [:]
+
+        init(token: UUID, modelID: String) {
+            self.token = token
+            self.modelID = modelID
+        }
+
+        func add(_ waiter: Waiter, id: UUID) {
+            if let result {
+                waiter.resume(with: result)
+            } else {
+                waiters[id] = waiter
+            }
+        }
+
+        /// Stop d'un appelant. S'il était le dernier, le chargement continue quand même : c'est le modèle de la
+        /// sélection, il devient résident et sert à la question suivante (sans relire plusieurs Go). Il est
+        /// déchargé par les règles habituelles (fenêtre fermée, sélection changée), jamais gardé indûment.
+        func cancel(_ id: UUID) {
+            waiters.removeValue(forKey: id)?.resume(throwing: CancellationError())
+        }
+
+        func finish(with result: Result<any PoolableLocalModel, any Error>) {
+            self.result = result
+            let pending = waiters
+            waiters = [:]
+            pending.values.forEach { $0.resume(with: result) }
+        }
     }
 
     /// File unique du modèle local, lue par l'interface (attente d'une autre fenêtre).
@@ -154,12 +196,13 @@ final class MLXProviderPool {
         requester: UUID,
         make: () -> any PoolableLocalModel
     ) async throws -> any PoolableLocalModel {
+        try Task.checkCancellation()
         requesters.insert(requester)
         if let resident, resident.modelID == modelID {
             return resident.model
         }
         if let pendingLoad, pendingLoad.modelID == modelID {
-            return try await pendingLoad.task.value
+            return try await wait(for: pendingLoad)
         }
         let token = UUID()
         // Le modèle libéré pour un essai revient sur la MÊME instance : une autre fenêtre la tient peut-être.
@@ -169,11 +212,37 @@ final class MLXProviderPool {
         } else {
             model = make()
         }
-        let task = Task { @MainActor in
-            try await self.load(model, id: modelID, requester: requester, token: token)
+        let pending = PendingLoad(token: token, modelID: modelID)
+        pendingLoad = pending
+        // Tâche indépendante de l'appelant : son Stop ne doit pas couper le chargement des autres fenêtres.
+        Task { @MainActor in
+            let result: Result<any PoolableLocalModel, any Error>
+            do {
+                result = .success(try await self.load(model, id: modelID, requester: requester, token: token))
+            } catch {
+                result = .failure(error)
+            }
+            pending.finish(with: result)
         }
-        pendingLoad = PendingLoad(token: token, modelID: modelID, task: task)
-        return try await task.value
+        return try await wait(for: pending)
+    }
+
+    /// Attend le chargement partagé `pending`, en restant sensible au Stop de l'appelant (même principe que
+    /// `LocalModelTurnQueue.acquire`).
+    private func wait(for pending: PendingLoad) async throws -> any PoolableLocalModel {
+        let waiterID = UUID()
+        let model = try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { (continuation: PendingLoad.Waiter) in
+                // Synchrone sur le main actor : le gestionnaire d'annulation (qui repasse par le main actor)
+                // s'exécute forcément APRÈS cet enregistrement et retrouve donc l'attente à reprendre.
+                pending.add(continuation, id: waiterID)
+            }
+        } onCancel: {
+            Task { @MainActor in pending.cancel(waiterID) }
+        }
+        // Modèle reçu, mais Stop entre-temps : l'appelant ne doit pas poursuivre comme si de rien n'était.
+        try Task.checkCancellation()
+        return model
     }
 
     /// Générateur à rendre au chat : chaque appel attend son tour dans la file, et vérifie que le
@@ -443,8 +512,9 @@ final class MLXProviderPool {
         }
         let turn = try await turns.acquire(for: requester)
         defer { endGeneration(turn) }
-        // La sélection a changé pendant l'attente : ce modèle n'est plus voulu, ne rien toucher.
-        guard targetModelID == modelID else { throw MLXProviderError.modelNotLoaded }
+        // La sélection a changé pendant l'attente, ou plus aucune fenêtre (toutes fermées, peut-être après un
+        // Stop) : ce modèle n'est plus voulu, ne rien toucher.
+        guard targetModelID == modelID, !requesters.isEmpty else { throw MLXProviderError.modelNotLoaded }
         if let resident, resident.modelID == modelID { return resident.model }
         await unloadResident()
         if !allowsMultipleModels { await unloadTrials(otherThan: modelID) }

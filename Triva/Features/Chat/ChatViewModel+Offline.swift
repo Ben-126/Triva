@@ -25,7 +25,8 @@ struct OfflineNotice: Sendable, Equatable {
 ///
 /// La réponse d'un envoi bloqué reste une bulle `.failed` VIDE (non dessinée, voir
 /// `MessageBubblePresentation.showsBubble`) et n'est pas persistée : la question l'est (politique de
-/// `ChatHistoryStore`), la relance écrira la réponse. L'historique du classifieur retire l'échange
+/// `ChatHistoryStore`), la relance écrira la réponse. Exception : une RELANCE bloquée (« Lire cette page »,
+/// « Réessayer ») remet la réponse précédente dans la bulle (`rerunAnswer`). L'historique du classifieur retire l'échange
 /// entier (`classifierHistory`), comme tout échec.
 extension ChatViewModel {
     /// Plan hors connexion du moment, `nil` si connecté. Lu dans un `body`, il rend la vue sensible à
@@ -54,17 +55,10 @@ extension ChatViewModel {
         guard let notice = offlineNotice, !isGenerating, messages.last?.id == notice.messageID,
               quickMode ? canAnswerWithoutSourceOffline : canRelaunchAfterReconnect,
               let questionIndex = messages.dropLast().lastIndex(where: { $0.role == .user }) else { return }
-        let question = messages[questionIndex].text
-        let answerID = notice.messageID
-        updateMessage(id: answerID) { $0 = Message(id: answerID, role: .assistant, isStreaming: true) }
-        await runExchange(Exchange(
-            question: question,
-            history: Self.classifierHistory(from: Array(messages[..<questionIndex])),
-            mode: quickMode ? .quick : readResponseMode(),
-            attachments: attachmentSnapshot(),
-            conversationID: currentConversationID,
-            answerID: answerID
-        ))
+        // Par `rerunAnswer` : la bulle bloquée peut porter une réponse précédente remise en place (relance
+        // « Lire cette page » ou « Réessayer » bloquée hors connexion) ; elle n'est remplacée qu'une fois la nouvelle écrite.
+        await rerunAnswer(at: messages.index(before: messages.endIndex), questionIndex: questionIndex,
+                          mode: quickMode ? .quick : readResponseMode())
     }
 
     /// Termine l'échange sans rien générer : bulle vide `.failed`, bandeau. Seul l'échange actif écrit

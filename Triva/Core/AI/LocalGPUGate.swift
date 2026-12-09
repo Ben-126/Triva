@@ -225,11 +225,12 @@ nonisolated final class LocalGPUWork: @unchecked Sendable {
         if isFirst { gate.finishOne() }
     }
 
-    /// Fin après une annulation ou une erreur : voir `cancellationGrace`.
-    func finishAfterGrace(_ grace: Duration = cancellationGrace) {
+    /// Fin après une annulation ou une erreur : voir `cancellationGrace`. `then` : appelé une fois le travail rendu.
+    func finishAfterGrace(_ grace: Duration = cancellationGrace, then: (@Sendable () -> Void)? = nil) {
         Task.detached {
             try? await Task.sleep(for: grace)
             self.finish()
+            then?()
         }
     }
 

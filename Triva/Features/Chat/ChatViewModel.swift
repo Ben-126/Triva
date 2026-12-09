@@ -263,6 +263,15 @@ final class ChatViewModel {
         let attachments: AttachmentSearchIndex?
         let conversationID: UUID?
         let answerID: UUID
+        /// Relance : la réponse enregistrée que la nouvelle remplace. Supprimée seulement QUAND la nouvelle est écrite
+        /// (`persistAnswer`, `persistNoReliableSources`) : une relance sans aucun texte ne perd jamais l'ancienne.
+        var replacedStoredMessage: ReplacedStoredMessage? = nil
+    }
+
+    /// Message enregistré à remplacer, avec sa conversation (défaut 2 de la revue moteurs du 09/12).
+    struct ReplacedStoredMessage: Sendable, Equatable {
+        let messageID: UUID
+        let conversationID: UUID
     }
 
     /// Ce que l'échange a produit, tenu HORS du fil : `startNewConversation()`
@@ -311,24 +320,30 @@ final class ChatViewModel {
         ))
     }
 
-    /// Refait la réponse `index` : MÊME question, même historique, même bulle (identifiant gardé),
-    /// l'ancienne réponse retirée de l'historique persisté. Partagé par « Relancer en mode Rapide »
-    /// et « Lire cette page » (`ChatViewModel+ReadPage`) ; défini ici car il écrit dans `messages`.
+    /// Refait la réponse `index` : MÊME question, même historique, même bulle (identifiant gardé). Partagé par
+    /// « Relancer en mode Rapide », « Lire cette page », « Réessayer » et la reprise automatique ; défini ici car il
+    /// écrit dans `messages`. L'ancienne réponse enregistrée n'est retirée de l'historique qu'au moment où la nouvelle
+    /// y est écrite ; si la relance finit sans aucun texte (Stop, erreur, hors connexion), elle revient dans la bulle
+    /// telle quelle, statut d'origine compris (défaut 2 de la revue moteurs du 09/12).
     func rerunAnswer(at index: Int, questionIndex: Int, mode: ResponseMode) async {
         let question = messages[questionIndex].text
         let replaced = messages[index]
         let messageID = replaced.id
         messages[index] = Message(id: messageID, role: .assistant, isStreaming: true)
         persistenceErrorDescription = nil
-        deleteStoredMessage(id: replaced.storedMessageID, conversationID: replaced.storedConversationID)
-        await runExchange(Exchange(
+        var exchange = Exchange(
             question: question,
             history: Self.classifierHistory(from: Array(messages[..<questionIndex])),
             mode: mode,
             attachments: attachmentSnapshot(),
             conversationID: currentConversationID,
             answerID: messageID
-        ))
+        )
+        if let storedID = replaced.storedMessageID, let conversationID = replaced.storedConversationID {
+            exchange.replacedStoredMessage = ReplacedStoredMessage(messageID: storedID, conversationID: conversationID)
+        }
+        await runExchange(exchange)
+        restoreIfRerunProducedNothing(replaced)
     }
 
     func runExchange(_ exchange: Exchange) async {

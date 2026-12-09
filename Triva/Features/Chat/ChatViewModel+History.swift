@@ -29,6 +29,7 @@ extension ChatViewModel {
                 message.storedMessageID = storedID
                 message.storedConversationID = conversationID
             }
+            deleteReplacedMessage(of: exchange)
         } catch {
             reportPersistenceFailure(error)
         }
@@ -49,13 +50,33 @@ extension ChatViewModel {
                 message.storedMessageID = storedID
                 message.storedConversationID = conversationID
             }
+            deleteReplacedMessage(of: exchange)
         } catch {
             reportPersistenceFailure(error)
         }
     }
 
-    /// Relance : la réponse « Aucune source fiable » persistée est remplacée
-    /// par la nouvelle, pas laissée devant elle dans la conversation relue.
+    /// Relance : l'ancienne réponse part de l'historique APRÈS l'écriture de la nouvelle, jamais avant (défaut 2 de la
+    /// revue moteurs du 09/12). Elle est déjà avant la nouvelle dans la conversation : l'ordre relu reste juste. Un
+    /// favori qui la marquait garde sa copie (`StoredFavorite` ne pointe le message que par son identifiant).
+    private func deleteReplacedMessage(of exchange: Exchange) {
+        guard let replaced = exchange.replacedStoredMessage else { return }
+        deleteStoredMessage(id: replaced.messageID, conversationID: replaced.conversationID)
+    }
+
+    /// Relance finie sans rien d'écrit (Stop ou passage en arrière-plan avant le premier mot, erreur, hors connexion) :
+    /// la bulle reprend l'ancienne réponse telle qu'elle était (texte, sources, statut terminé, interrompu ou en échec,
+    /// lien vers l'historique). Sans effet si la bulle a quitté le fil (nouvelle conversation) ou si la relance a
+    /// produit quelque chose, même l'état « Aucune source fiable ».
+    func restoreIfRerunProducedNothing(_ previous: Message) {
+        updateMessage(id: previous.id) { message in
+            guard message.storedMessageID == nil, message.status != .noReliableSources,
+                  message.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return }
+            message = previous
+        }
+    }
+
+    /// Supprime une réponse enregistrée (celle qu'une relance vient de remplacer).
     func deleteStoredMessage(id storedID: UUID?, conversationID: UUID?) {
         guard let historyStore, let storedID, let conversationID else { return }
         do {
