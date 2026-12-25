@@ -251,6 +251,31 @@ struct MLXWeightsAvailabilityTests {
         #expect(MLXProvider.hasDownloadedWeights(in: root))
     }
 
+    @Test("Modèle découpé : tous les morceaux du même instantané sont exigés")
+    func shardedWeightsNeedEveryPart() throws {
+        let root = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        for snapshot in ["ancien", "nouveau"] {
+            try FileManager.default.createDirectory(at: root.appending(path: "snapshots/\(snapshot)"), withIntermediateDirectories: true)
+        }
+        try Data([0]).write(to: root.appending(path: "snapshots/ancien/model-00001-of-00002.safetensors"))
+        #expect(!MLXProvider.hasDownloadedWeights(in: root))
+        try Data([0]).write(to: root.appending(path: "snapshots/nouveau/model-00002-of-00002.safetensors"))
+        #expect(!MLXProvider.hasDownloadedWeights(in: root), "deux instantanés incomplets ne font pas un modèle")
+        try Data([0]).write(to: root.appending(path: "snapshots/ancien/model-00002-of-00002.safetensors"))
+        #expect(MLXProvider.hasDownloadedWeights(in: root))
+    }
+
+    @Test("Les modèles téléchargés sont exclus des sauvegardes")
+    func modelsAreExcludedFromBackup() throws {
+        let root = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let models = root.appending(path: "MLXModels", directoryHint: .isDirectory)
+        MLXProvider.excludeModelsFromBackup(storageDirectory: models.appending(path: "qwen", directoryHint: .isDirectory))
+        let values = try URL(filePath: models.path(percentEncoded: false)).resourceValues(forKeys: [.isExcludedFromBackupKey])
+        #expect(values.isExcludedFromBackup == true)
+    }
+
     @Test("Téléchargement interrompu (.incomplete) ou lien cassé : pas de modèle")
     func partialDownloadDoesNotCount() throws {
         let root = try temporaryDirectory()

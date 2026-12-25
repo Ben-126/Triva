@@ -19075,7 +19075,7 @@
         }
       }
     },
-    "URL invalide. Utilisez une adresse https://." : {
+    "URL invalide. Utilise une adresse https://." : {
       "comment" : "Erreur du formulaire d'ajout d'un fournisseur : l'adresse saisie n'est pas une URL https. « https:// » ne se traduit pas.",
       "localizations" : {
         "en" : {
@@ -19093,7 +19093,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL invalide. Utilisez une adresse https://."
+            "value" : "URL invalide. Utilise une adresse https://."
           }
         }
       }

@@ -22,7 +22,7 @@ nonisolated enum CustomProviderStoreError: Error, Sendable, Equatable {
         switch self {
         case .invalidAddress:
             String(
-                localized: "URL invalide. Utilisez une adresse https://.",
+                localized: "URL invalide. Utilise une adresse https://.",
                 comment: "Erreur du formulaire d'ajout d'un fournisseur : l'adresse saisie n'est pas une URL https. « https:// » ne se traduit pas."
             )
         case .addressHoldsSecrets:

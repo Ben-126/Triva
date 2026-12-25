@@ -316,6 +316,7 @@ actor MLXProvider: AIGenerating {
                 weightsDirectory(repoID: id, revision: entry.revision, storageDirectory: storageDirectory)
             },
             load: { configuration, progressHandler in
+                excludeModelsFromBackup(storageDirectory: storageDirectory)
                 let hub = hubDownloader(session: wifiOnlySession(), storageDirectory: storageDirectory)
                 let load = GatedLoad()
                 defer { load.finish() }
