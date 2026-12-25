@@ -135,10 +135,7 @@ final class AppleIntelligenceModelCoordinator {
     /// Sans cette règle, le badge dirait encore « Sur l'appareil · Aucune IA cloud utilisée » au
     /// moment où la question part chez Apple.
     func providerForSending(local: any AIGenerating, isOffline: Bool) -> any AIGenerating {
-        let shown = displayedRoute(isOffline: isOffline)
-        refreshStatus()
-        let fresh = displayedRoute(isOffline: isOffline)
-        let route = fresh.kind == .onDevice ? fresh : shown
+        let route = routeForSending(isOffline: isOffline)
         lastSendingRoute = route
         guard route.kind == .privateCloud else { return local }
         return AppleIntelligenceFallbackProvider(
@@ -148,6 +145,26 @@ final class AppleIntelligenceModelCoordinator {
                 Task { @MainActor in self?.recordFailure(failure) }
             }
         )
+    }
+
+    /// Provider d'une requête ANNEXE (titre de conversation) : même routage que `providerForSending`, mais sans
+    /// toucher à `lastSendingRoute` ni à la mise de côté du cloud, qui appartiennent à la réponse en cours.
+    func providerForSideRequest(local: any AIGenerating, isOffline: Bool) -> any AIGenerating {
+        let route = routeForSending(isOffline: isOffline)
+        guard route.kind == .privateCloud else { return local }
+        return AppleIntelligenceFallbackProvider(
+            primary: makePrivateCloudProvider(),
+            fallback: local,
+            onFallback: { _ in }
+        )
+    }
+
+    /// Route retenue pour un envoi (règle de `providerForSending`) ; ne mémorise rien.
+    private func routeForSending(isOffline: Bool) -> AppleModelRoute {
+        let shown = displayedRoute(isOffline: isOffline)
+        refreshStatus()
+        let fresh = displayedRoute(isOffline: isOffline)
+        return fresh.kind == .onDevice ? fresh : shown
     }
 
     /// Budget du modèle retenu pour l'envoi en cours (voir `lastSendingRoute`).

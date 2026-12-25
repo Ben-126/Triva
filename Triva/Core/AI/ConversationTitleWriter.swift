@@ -26,14 +26,13 @@ nonisolated enum ConversationTitleCleaner {
 
     private static let wrappingCharacters = CharacterSet(charactersIn: "\"'«»“”„‘’`*#_ ")
     private static let trailingPunctuation = CharacterSet(charactersIn: ".。…")
+    private static let introductionEndings: Set<Character> = [":", "："]
     private static let labelPrefixes = ["titre", "title", "título", "titulo"]
 
     /// Une ligne, sans guillemets ni point final, au plus `ConversationTitleBuilder.maxTitleLength`
     /// caractères. `nil` si la sortie est vide ou absurde.
     static func clean(_ raw: String) -> String? {
-        guard let line = raw.split(whereSeparator: \.isNewline)
-            .map({ $0.trimmingCharacters(in: .whitespaces) })
-            .first(where: { !$0.isEmpty }) else { return nil }
+        guard let line = titleLine(in: raw) else { return nil }
         guard line.count <= maxRawLineLength else { return nil }
 
         var text = strippingLabel(from: line)
@@ -46,6 +45,16 @@ nonisolated enum ConversationTitleCleaner {
         guard significant >= minimumSignificantCharacters else { return nil }
         guard text != ConversationTitleBuilder.fallbackTitle else { return nil }
         return ConversationTitleBuilder.title(from: text, maxLength: ConversationTitleBuilder.maxTitleLength)
+    }
+
+    /// Première ligne non vide ; si elle n'est qu'une introduction (« Voici un titre : »), la ligne suivante.
+    private static func titleLine(in raw: String) -> String? {
+        let lines = raw.split(whereSeparator: \.isNewline)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+        guard let first = lines.first else { return nil }
+        guard let last = first.last, introductionEndings.contains(last) else { return first }
+        return lines.dropFirst().first
     }
 
     /// « Titre : Nombre d'habitants » -> « Nombre d'habitants » (le modèle recopie parfois le mot de la consigne).
@@ -94,25 +103,36 @@ nonisolated struct ConversationTitleWriter: ConversationTitleGenerating {
         let chosenProvider = chosenProvider
         let timeout = timeout
 
-        return await withTaskGroup(of: String?.self) { group in
-            group.addTask {
-                let provider: (any AIGenerating)?
-                if let apple = await appleProvider() {
-                    provider = apple
-                } else {
-                    provider = await chosenProvider()
-                }
-                guard let provider, !Task.isCancelled else { return nil }
-                guard let raw = try? await provider.generate(prompt: prompt) else { return nil }
-                return ConversationTitleCleaner.clean(raw)
+        // Délai STRICT : le travail et le minuteur sont des tâches libres, la première qui finit répond et
+        // l'autre est annulée ; un moteur qui ignore l'annulation ne retarde donc jamais le retour.
+        let gate = TitleResultGate()
+        let work = Task.detached(priority: .utility) {
+            let provider: (any AIGenerating)?
+            if let apple = await appleProvider() {
+                provider = apple
+            } else {
+                provider = await chosenProvider()
             }
-            group.addTask {
-                try? await Task.sleep(for: timeout)
-                return nil
+            guard let provider, !Task.isCancelled,
+                  let raw = try? await provider.generate(prompt: prompt) else {
+                gate.finish(nil)
+                return
             }
-            let first = await group.next() ?? nil
-            group.cancelAll()
-            return first
+            gate.finish(Task.isCancelled ? nil : ConversationTitleCleaner.clean(raw))
+        }
+        let timer = Task.detached(priority: .utility) {
+            try? await Task.sleep(for: timeout)
+            gate.finish(nil)
+        }
+        return await withTaskCancellationHandler {
+            let title = await gate.value()
+            work.cancel()
+            timer.cancel()
+            return title
+        } onCancel: {
+            gate.finish(nil)
+            work.cancel()
+            timer.cancel()
         }
     }
 
@@ -126,5 +146,39 @@ nonisolated struct ConversationTitleWriter: ConversationTitleGenerating {
 
         Question: \(shortened)
         """
+    }
+}
+
+/// Porte à premier résultat : `finish` n'a d'effet qu'une fois, `value()` rend ce premier résultat (même si
+/// `finish` a eu lieu avant l'attente).
+nonisolated final class TitleResultGate: @unchecked Sendable {
+    private let lock = NSLock()
+    private var isDone = false
+    private var result: String?
+    private var waiter: CheckedContinuation<String?, Never>?
+
+    func finish(_ title: String?) {
+        lock.lock()
+        guard !isDone else { lock.unlock(); return }
+        isDone = true
+        result = title
+        let pending = waiter
+        waiter = nil
+        lock.unlock()
+        pending?.resume(returning: title)
+    }
+
+    func value() async -> String? {
+        await withCheckedContinuation { continuation in
+            lock.lock()
+            if isDone {
+                let ready = result
+                lock.unlock()
+                continuation.resume(returning: ready)
+            } else {
+                waiter = continuation
+                lock.unlock()
+            }
+        }
     }
 }

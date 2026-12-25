@@ -22,7 +22,11 @@ extension ChatViewModel {
     /// pas notée : c'est un arrêt volontaire.
     func stopBecauseAppLeftForeground(timeout: Duration) async {
         noteBackgroundInterruption()
+        // Ce n'est pas un Stop de l'utilisateur : le titre encore à écrire reste demandé (après un vrai Stop,
+        // la demande est déjà oubliée, `pendingTitle` vaut `nil`).
+        let pendingTitle = titleRequest
         await stopAndWait(timeout: timeout)
+        if titleRequest == nil { titleRequest = pendingTitle }
     }
 
     private func noteBackgroundInterruption() {

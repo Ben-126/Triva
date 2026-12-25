@@ -14,7 +14,7 @@ import Foundation
 private nonisolated enum TitleStubError: Error { case failed }
 
 private nonisolated final class TitleStub: AIGenerating, @unchecked Sendable {
-    enum Behavior { case reply(String), fail, hang }
+    enum Behavior { case reply(String), fail, hang, ignoresCancellation }
     private let lock = NSLock()
     private var _calls = 0
     private var _lastPrompt: String?
@@ -32,6 +32,12 @@ private nonisolated final class TitleStub: AIGenerating, @unchecked Sendable {
         case .fail: throw TitleStubError.failed
         case .hang:
             try await Task.sleep(for: .seconds(30))
+            return "trop tard"
+        case .ignoresCancellation:
+            // Un moteur qui ne regarde jamais l'annulation : rend la main 3 s plus tard, quoi qu'il arrive.
+            await withCheckedContinuation { continuation in
+                DispatchQueue.global().asyncAfter(deadline: .now() + 3) { continuation.resume() }
+            }
             return "trop tard"
         }
     }
@@ -52,6 +58,9 @@ struct ConversationTitleCleanerTests {
             ("Première ligne\nDeuxième ligne", "Première ligne"),
             ("\n\n  Population mondiale  \n", "Population mondiale"),
             ("Nombre d'habitants...", "Nombre d'habitants"),
+            ("Voici un titre :\nPrix du pain", "Prix du pain"),
+            ("Here is a title:\n\"Bread prices\"", "Bread prices"),
+            ("Voici un titre ：\n\n  Météo à Lyon  ", "Météo à Lyon"),
           ])
     func cleans(raw: String, expected: String) {
         #expect(ConversationTitleCleaner.clean(raw) == expected)
@@ -66,6 +75,8 @@ struct ConversationTitleCleanerTests {
         #expect(ConversationTitleCleaner.clean("Z") == nil)
         #expect(ConversationTitleCleaner.clean(String(repeating: "mot ", count: 60)) == nil)
         #expect(ConversationTitleCleaner.clean(ConversationTitleBuilder.fallbackTitle) == nil)
+        #expect(ConversationTitleCleaner.clean("Voici un titre :") == nil)
+        #expect(ConversationTitleCleaner.clean("Here is a title:\n\n") == nil)
     }
 
     @Test("Un titre trop long est coupé à 60 caractères au plus")
@@ -137,6 +148,27 @@ struct ConversationTitleWriterTests {
         #expect(ContinuousClock.now - start < .seconds(5))
     }
 
+    @Test("Délai STRICT : un moteur qui ignore l'annulation ne retarde pas le retour")
+    func strictTimeoutWithStubbornEngine() async {
+        let stubborn = TitleStub(.ignoresCancellation)
+        let start = ContinuousClock.now
+        let title = await writer(apple: stubborn, chosen: nil, timeout: .milliseconds(100)).generateTitle(for: "question")
+        #expect(title == nil)
+        #expect(ContinuousClock.now - start < .seconds(2))
+    }
+
+    @Test("Annulation de l'appelant : retour immédiat, même si le moteur ignore l'annulation")
+    func callerCancellationReturnsAtOnce() async {
+        let stubborn = TitleStub(.ignoresCancellation)
+        let titleWriter = writer(apple: stubborn, chosen: nil, timeout: .seconds(20))
+        let start = ContinuousClock.now
+        let task = Task { await titleWriter.generateTitle(for: "question") }
+        try? await Task.sleep(for: .milliseconds(100))
+        task.cancel()
+        #expect(await task.value == nil)
+        #expect(ContinuousClock.now - start < .seconds(2))
+    }
+
     @Test("La question est tronquée dans la consigne")
     func promptTruncatesQuestion() async {
         let apple = TitleStub(.reply("Titre"))
@@ -175,6 +207,26 @@ struct ConversationTitleSessionTests {
         #expect(await session.chosenProviderForTitle() != nil)
 
         stores.cloudConsent.revoke(providerID: "claude")
+        #expect(await session.chosenProviderForTitle() == nil)
+    }
+
+    @Test("MLX : seulement un modèle DÉJÀ en mémoire, jamais de chargement pour un titre")
+    func mlxOnlyWhenResident() async throws {
+        let stores = try makeStores()
+        stores.mlxSelection.selectedModelID = "small"
+        let session = SearchSession(engine: .mlxLocal, stores: stores)
+        let model = FakeLocalModel(name: "small")
+
+        #expect(await session.chosenProviderForTitle() == nil)
+        #expect(model.loadCount == 0)
+
+        _ = try await stores.mlxProviderPool.preparedModel(id: "small", requester: UUID()) { model }
+        #expect(model.loadCount == 1)
+        #expect(await session.chosenProviderForTitle() != nil)
+        #expect(model.loadCount == 1)
+
+        // Autre modèle sélectionné que celui en mémoire : rien, et aucun chargement.
+        stores.mlxSelection.selectedModelID = "other"
         #expect(await session.chosenProviderForTitle() == nil)
     }
 
@@ -229,6 +281,174 @@ extension ChatViewModelTests {
         await viewModel.send(query: "Seconde question")
         try await Task.sleep(for: .milliseconds(100))
         #expect(conversation.title == "Mon titre")
+    }
+}
+
+private nonisolated final class RecordingTitleGenerator: ConversationTitleGenerating, @unchecked Sendable {
+    private let lock = NSLock()
+    private var _calls = 0
+    private var _cancelled = 0
+    let hangsFirstCall: Bool
+    init(hangsFirstCall: Bool) { self.hangsFirstCall = hangsFirstCall }
+    var calls: Int { lock.withLock { _calls } }
+    var cancelledCalls: Int { lock.withLock { _cancelled } }
+
+    func generateTitle(for question: String) async -> String? {
+        let number = lock.withLock { _calls += 1; return _calls }
+        if hangsFirstCall, number == 1 {
+            try? await Task.sleep(for: .seconds(30))
+            if Task.isCancelled { lock.withLock { _cancelled += 1 }; return nil }
+        }
+        return "Titre IA \(number)"
+    }
+}
+
+extension ChatViewModelTests {
+    @Test("Titre en cours quand la question suivante arrive : annulé, puis relancé après l'échange suivant")
+    func titleCancelledByNextQuestionThenRetried() async throws {
+        let stores = try PersistenceStores()
+        let generator = RecordingTitleGenerator(hangsFirstCall: true)
+        let viewModel = makeViewModel(
+            resolveProvider: { MockStreamingAIGenerating(chunks: ["Tokyo"]) },
+            stores: stores,
+            titleGenerator: generator
+        )
+        await viewModel.send(query: "Première question")
+        await waitUntil("1er titre lancé") { generator.calls == 1 }
+        #expect(viewModel.titleTask != nil)
+
+        await viewModel.send(query: "Seconde question")
+        await waitUntil("titre relancé") { generator.calls == 2 }
+        let conversation = try #require(try stores.onlyConversation())
+        await waitUntil("titre IA appliqué") { conversation.title == "Titre IA 2" }
+        #expect(generator.cancelledCalls == 1)
+        #expect(viewModel.titleRequest == nil)
+    }
+
+    @Test("Stop : le titre en cours est annulé et ne sera plus demandé")
+    func stopCancelsTitle() async throws {
+        let stores = try PersistenceStores()
+        let generator = RecordingTitleGenerator(hangsFirstCall: true)
+        let viewModel = makeViewModel(
+            resolveProvider: { MockStreamingAIGenerating(chunks: ["Tokyo"]) },
+            stores: stores,
+            titleGenerator: generator
+        )
+        await viewModel.send(query: "Première question")
+        await waitUntil("1er titre lancé") { generator.calls == 1 }
+        viewModel.stop()
+        #expect(viewModel.titleTask == nil)
+        #expect(viewModel.titleRequest == nil)
+        await viewModel.send(query: "Seconde question")
+        try await Task.sleep(for: .milliseconds(100))
+        #expect(generator.calls == 1)
+        let conversation = try #require(try stores.onlyConversation())
+        #expect(conversation.title == "Première question")
+    }
+
+    @Test("Nouvelle conversation : le titre en cours est annulé")
+    func newConversationCancelsTitle() async throws {
+        let generator = RecordingTitleGenerator(hangsFirstCall: true)
+        let viewModel = makeViewModel(
+            resolveProvider: { MockStreamingAIGenerating(chunks: ["Tokyo"]) },
+            stores: try PersistenceStores(),
+            titleGenerator: generator
+        )
+        await viewModel.send(query: "Première question")
+        await waitUntil("1er titre lancé") { generator.calls == 1 }
+        viewModel.startNewConversation()
+        #expect(viewModel.titleTask == nil)
+        #expect(viewModel.titleRequest == nil)
+    }
+}
+
+extension ChatViewModelTests {
+    /// Première question en cours, début affiché.
+    private func streamingFirstQuestion(
+        _ viewModel: ChatViewModel,
+        _ aiProvider: ControllableStreamingAIGenerating
+    ) async -> AsyncThrowingStream<String, Error>.Continuation? {
+        viewModel.startSend(query: "Première question")
+        guard let continuation = await waitForContinuation(aiProvider) else { return nil }
+        continuation.yield("Le début")
+        await waitUntil("début affiché") { viewModel.messages.last?.text == "Le début" }
+        return continuation
+    }
+
+    @Test("Stop PENDANT la première réponse : le titre n'est jamais demandé")
+    func stopDuringFirstAnswerNeverAsksForTitle() async throws {
+        let aiProvider = ControllableStreamingAIGenerating()
+        let generator = RecordingTitleGenerator(hangsFirstCall: false)
+        let viewModel = makeViewModel(resolveProvider: { aiProvider }, stores: try PersistenceStores(), titleGenerator: generator)
+        guard await streamingFirstQuestion(viewModel, aiProvider) != nil else { return }
+
+        viewModel.stop()
+        await waitUntil("échange terminé") { !viewModel.isGenerating }
+        try await Task.sleep(for: .milliseconds(100))
+
+        #expect(generator.calls == 0)
+        #expect(viewModel.titleRequest == nil)
+    }
+
+    @Test("Première réponse en échec : pas de titre ; la relance réussie le fait écrire")
+    func failedFirstAnswerThenRerunWritesTitle() async throws {
+        let stores = try PersistenceStores()
+        let aiProvider = ControllableStreamingAIGenerating()
+        let generator = RecordingTitleGenerator(hangsFirstCall: false)
+        let viewModel = makeViewModel(resolveProvider: { aiProvider }, stores: stores, titleGenerator: generator)
+        guard let continuation = await streamingFirstQuestion(viewModel, aiProvider) else { return }
+        continuation.finish(throwing: MockError.midStreamFailure)
+        await waitUntil("échec constaté") { viewModel.messages.last?.status == .failed && !viewModel.isGenerating }
+        #expect(generator.calls == 0)
+
+        let rerun = Task { await viewModel.rerunAnswer(at: 1, questionIndex: 0, mode: .quick) }
+        await waitUntil("second flux ouvert") { aiProvider.receivedPrompts.count == 2 }
+        aiProvider.continuation?.yield("La réponse")
+        aiProvider.continuation?.finish()
+        await rerun.value
+
+        let conversation = try #require(try stores.onlyConversation())
+        await waitUntil("titre IA appliqué") { conversation.title == "Titre IA 1" }
+        #expect(generator.calls == 1)
+    }
+
+    @Test("Relance pendant l'écriture du titre : annulé, puis réécrit après la nouvelle réponse")
+    func rerunCancelsThenRewritesTitle() async throws {
+        let stores = try PersistenceStores()
+        let generator = RecordingTitleGenerator(hangsFirstCall: true)
+        let viewModel = makeViewModel(
+            resolveProvider: { MockStreamingAIGenerating(chunks: ["Tokyo"]) },
+            stores: stores,
+            titleGenerator: generator
+        )
+        await viewModel.send(query: "Première question")
+        await waitUntil("1er titre lancé") { generator.calls == 1 }
+
+        await viewModel.rerunAnswer(at: 1, questionIndex: 0, mode: .quick)
+
+        let conversation = try #require(try stores.onlyConversation())
+        await waitUntil("titre IA appliqué") { conversation.title == "Titre IA 2" }
+        #expect(generator.cancelledCalls == 1)
+    }
+
+    @Test("Première réponse coupée par l'arrière-plan puis reprise toute seule : le titre est écrit")
+    func backgroundInterruptionKeepsTitleRequest() async throws {
+        let stores = try PersistenceStores()
+        let aiProvider = ControllableStreamingAIGenerating()
+        let generator = RecordingTitleGenerator(hangsFirstCall: false)
+        let viewModel = makeViewModel(resolveProvider: { aiProvider }, stores: stores, titleGenerator: generator)
+        guard await streamingFirstQuestion(viewModel, aiProvider) != nil else { return }
+
+        await viewModel.stopBecauseAppLeftForeground(timeout: .seconds(3))
+        #expect(generator.calls == 0)
+        viewModel.resumeAfterBackgroundInterruption()
+        await waitUntil("second flux ouvert") { aiProvider.receivedPrompts.count == 2 }
+        aiProvider.continuation?.yield("La réponse entière")
+        aiProvider.continuation?.finish()
+
+        let conversation = try #require(try stores.onlyConversation())
+        await waitUntil("titre IA appliqué") { conversation.title == "Titre IA 1" }
+        #expect(generator.calls == 1)
     }
 }
 

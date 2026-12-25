@@ -229,6 +229,19 @@ struct AppleIntelligenceModelCoordinatorTests {
         #expect(coordinator.providerForSending(local: local, isOffline: false) is AppleIntelligenceFallbackProvider)
     }
 
+    @Test("Requête annexe (titre) : même routage, sans toucher au budget de la réponse en cours")
+    func sideRequestLeavesSendingRouteAlone() {
+        let coordinator = makeCoordinator(status: .available)
+        let local = StubGenerating(chunks: ["local"])
+        #expect(coordinator.providerForSideRequest(local: local, isOffline: false) is AppleIntelligenceFallbackProvider)
+        #expect(coordinator.pipelineConfigurationForSending() == .appleIntelligence)
+
+        _ = coordinator.providerForSending(local: local, isOffline: false)
+        coordinator.preference = .onDevice
+        #expect(coordinator.providerForSideRequest(local: local, isOffline: false) as? StubGenerating === local)
+        #expect(coordinator.pipelineConfigurationForSending() == .applePrivateCloud)
+    }
+
     private final class MutableProbe: PrivateCloudAvailabilityProbing, @unchecked Sendable {
         var status: PrivateCloudStatus
         init(_ status: PrivateCloudStatus) { self.status = status }

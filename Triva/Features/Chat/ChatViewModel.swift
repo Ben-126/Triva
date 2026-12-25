@@ -184,6 +184,9 @@ final class ChatViewModel {
     /// au modèle ». L'annuler annule `generationTask` via `runExchange`.
     @ObservationIgnored var sendTask: Task<Void, Never>?
     @ObservationIgnored var suggestionsTask: Task<Void, Never>?
+    /// Écriture du titre IA en cours, et demande de titre encore à satisfaire (voir `ChatViewModel+Title`).
+    @ObservationIgnored var titleTask: Task<Void, Never>?
+    @ObservationIgnored var titleRequest: TitleRequest?
     @ObservationIgnored var mediaTasks: [MediaRequest: Task<Void, Never>] = [:]
     @ObservationIgnored var favoritesCache: (revision: Int, ids: Set<UUID>)?
     /// Avancement de l'échange, raconté à l'activité en direct (mission D, `ChatViewModel+Progress`).
@@ -319,6 +322,9 @@ final class ChatViewModel {
         persistenceErrorDescription = nil
         let startsConversation = currentConversationID == nil
         let conversationID = persistQuestion(trimmedQuery)
+        if startsConversation, let conversationID {
+            titleRequest = TitleRequest(question: trimmedQuery, conversationID: conversationID)
+        }
 
         let answerID = UUID()
         messages.append(Message(id: answerID, role: .assistant, isStreaming: true))
@@ -330,10 +336,7 @@ final class ChatViewModel {
             conversationID: conversationID,
             answerID: answerID
         ))
-        // Après la réponse : un modèle local n'a pas à partager sa file avec le titre pendant qu'il répond.
-        if startsConversation, let conversationID {
-            startGeneratingTitle(question: trimmedQuery, conversationID: conversationID)
-        }
+        startGeneratingTitle(afterAnswer: answerID)
     }
 
     /// Refait la réponse `index` : MÊME question, même historique, même bulle (identifiant gardé). Partagé par
@@ -359,6 +362,8 @@ final class ChatViewModel {
             exchange.replacedStoredMessage = ReplacedStoredMessage(messageID: storedID, conversationID: conversationID)
         }
         await runExchange(exchange)
+        // Avant la remise en place : seule une NOUVELLE réponse complète fait partir le titre.
+        startGeneratingTitle(afterAnswer: messageID)
         restoreIfRerunProducedNothing(replaced)
     }
 
@@ -374,6 +379,7 @@ final class ChatViewModel {
         searchKeyInvitation = nil
         offlineNotice = nil
         suggestionsTask?.cancel()
+        cancelTitleGeneration()
         for index in messages.indices where !messages[index].suggestions.isEmpty {
             messages[index].suggestions = []
         }
@@ -410,6 +416,7 @@ final class ChatViewModel {
         sendTask?.cancel()
         generationTask?.cancel()
         suggestionsTask?.cancel()
+        cancelTitleGeneration(forgetRequest: true)
         for task in mediaTasks.values {
             task.cancel()
         }

@@ -22,17 +22,21 @@ extension SearchSession {
     func appleProviderForTitle() -> (any AIGenerating)? {
         let local = AppleIntelligenceProvider()
         guard local.availabilityError == nil else { return nil }
-        return appleModel.providerForSending(local: local, isOffline: connectivity.isOffline)
+        return appleModel.providerForSideRequest(local: local, isOffline: connectivity.isOffline)
     }
 
-    /// Le moteur choisi par l'utilisateur, quand Apple Intelligence n'est pas disponible. Jamais de
+    /// Le moteur choisi par l'utilisateur (MLX seulement s'il est déjà chargé), quand Apple Intelligence n'est pas disponible. Jamais de
     /// feuille d'accord : sans accord cloud déjà donné pour ce fournisseur, `nil` (aucun appel).
     func chosenProviderForTitle() async -> (any AIGenerating)? {
         switch engine {
         case .appleIntelligence:
             return nil
         case .mlxLocal:
-            return try? await resolveProviderForSending()
+            // Jamais de chargement ni de téléchargement pour un titre : seulement un modèle déjà en mémoire.
+            let pool = stores.mlxProviderPool
+            guard let modelID = stores.mlxSelection.selectedModelID,
+                  let model = pool.residentModel(for: modelID) else { return nil }
+            return pool.generator(for: model, requester: mlxRequesterID)
         case .cloudBYOK:
             guard let selection = stores.cloudSelection.selection,
                   stores.cloudConsent.isGranted(providerID: selection.providerID) else { return nil }

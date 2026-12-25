@@ -45,6 +45,8 @@ extension ChatViewModel {
     func stop() {
         sendTask?.cancel()
         generationTask?.cancel()
+        // Pas de titre après Stop : la question ne part nulle part pour un échange interrompu.
+        cancelTitleGeneration(forgetRequest: true)
     }
 
     /// Le bouton « Relancer en mode Rapide » n'a de sens que sur la DERNIÈRE

@@ -176,6 +176,13 @@ final class MLXProviderPool {
         resident?.modelID == modelID
     }
 
+    /// Le modèle `modelID` s'il est DÉJÀ en mémoire, sinon `nil` : ne charge ni ne télécharge rien (titres de
+    /// conversation, qui ne valent jamais un chargement).
+    func residentModel(for modelID: String) -> (any PoolableLocalModel)? {
+        guard let resident, resident.modelID == modelID else { return nil }
+        return resident.model
+    }
+
     /// `requester` attend-il qu'une autre fenêtre ait fini avec le modèle local ?
     func isWaitingForAnotherWindow(_ requester: UUID) -> Bool {
         turns.isWaitingBehindAnother(requester)
