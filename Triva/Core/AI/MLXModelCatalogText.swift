@@ -45,6 +45,7 @@ enum MLXModelCatalogText {
             id: entry.id,
             displayName: entry.displayName,
             huggingFaceRepo: entry.huggingFaceRepo,
+            revision: entry.revision,
             registryKey: entry.registryKey,
             license: entry.license,
             downloadSizeBytes: entry.downloadSizeBytes,

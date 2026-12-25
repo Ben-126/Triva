@@ -7,48 +7,44 @@
 
 import Foundation
 
-/// Purge UNIQUE du cache HTTP partagé (`URLCache.shared`), au premier lancement
-/// qui suit l'arrivée de ce correctif.
+/// Remplace le cache HTTP partagé (`URLCache.shared`) par un cache nul, pour toute la vie de l'app.
 ///
-/// POURQUOI : avant la session sans cache de `SearXNGClient` et
-/// `URLSessionFetcher`, `URLSession.shared` écrivait chaque GET dans
-/// `Library/Caches/<bundle>/Cache.db`, URL comprise. Les questions de
-/// l'utilisateur (`q=…`) y sont restées en clair, et la mission Q2 y a même
-/// retrouvé une copie de clé API (un GET `/v1/models` fait avant que la liste
-/// des modèles passe par `URLSessionDataRequester.uncachedSession`). Empêcher
-/// les nouvelles écritures ne suffit pas : ce qui est déjà sur le disque y reste.
-///
-/// UNE SEULE FOIS par installation (drapeau dans les préférences) : après la
-/// purge, plus rien de sensible n'entre dans ce cache, le vider à chaque
-/// lancement n'apporterait que du travail disque inutile. Ne touche à rien
-/// d'autre que `URLCache` : ni Trousseau, ni historique, ni préférences.
-///
-/// Le drapeau n'est posé qu'APRÈS la purge : une app tuée en plein milieu la
-/// refait au lancement suivant. `@concurrent` : vider une base SQLite peut
-/// prendre un moment, le fil principal ne doit pas l'attendre.
-nonisolated struct URLCachePurger: Sendable {
-    /// Suffixe de version : une future purge (autre fuite découverte) n'aurait
-    /// qu'à changer ce nombre pour se rejouer une fois.
-    static let completedFlagKey = "privacy.urlCachePurged.v1"
+/// POURQUOI : `URLSession.shared` et toute session `.default` écrivent GET et POST dans
+/// `Library/Caches/<bundle>/Cache.db`, en-têtes et corps compris : clé API, question et réponse en clair. Les clients
+/// de Triva ont leur session sans cache, mais le paquet ClaudeForFoundationModels crée la sienne (`.default`) sans
+/// permettre d'en passer une autre : remplacer le cache partagé est le seul moyen simple de la couvrir.
+nonisolated enum SharedURLCacheReplacement {
+    /// Le cache d'origine, que plus rien ne remplit. Gardé pour effacer ce que les versions précédentes y ont laissé :
+    /// le remplacer n'efface rien sur le disque. Y accéder installe le cache nul, une seule fois.
+    static let legacyCache: URLCache = {
+        let legacyCache = URLCache.shared
+        URLCache.shared = URLCache(memoryCapacity: 0, diskCapacity: 0)
+        return legacyCache
+    }()
 
-    /// `UserDefaults` est documenté thread-safe mais n'est pas annoté `Sendable`
-    /// par le SDK : `nonisolated(unsafe)` plutôt qu'un `@unchecked Sendable` sur
-    /// tout le type, pour que le compilateur continue de vérifier le reste.
-    nonisolated(unsafe) private let defaults: UserDefaults
+    /// À appeler avant toute requête : une session garde le cache partagé qu'elle a trouvé à sa création.
+    static func install() {
+        _ = legacyCache
+    }
+}
+
+/// Efface l'ancien cache HTTP partagé (voir `SharedURLCacheReplacement`), où sont restées en clair des questions
+/// (`q=…`), des réponses et des clés API.
+///
+/// À CHAQUE lancement, sans drapeau « déjà fait » : `removeAllCachedResponses()` rend la main avant l'effacement réel
+/// sur le disque (mesuré : app arrêtée juste après, tout y est encore). Un drapeau déclarerait donc faite une purge qui
+/// ne l'est pas. Plus rien n'entre dans ce cache : la refaire ne coûte presque rien. Ne touche à rien d'autre que
+/// `URLCache` : ni Trousseau, ni historique, ni préférences.
+nonisolated struct URLCachePurger: Sendable {
     private let cache: URLCache
 
-    init(defaults: UserDefaults = .standard, cache: URLCache = .shared) {
-        self.defaults = defaults
+    init(cache: URLCache = SharedURLCacheReplacement.legacyCache) {
         self.cache = cache
     }
 
-    /// Vrai si la purge a eu lieu pendant cet appel, faux si elle avait déjà été faite.
-    @discardableResult
+    /// `@concurrent` : vider une base SQLite peut prendre un moment, le fil principal ne doit pas l'attendre.
     @concurrent
-    func purgeIfNeeded() async -> Bool {
-        guard !defaults.bool(forKey: Self.completedFlagKey) else { return false }
+    func purge() async {
         cache.removeAllCachedResponses()
-        defaults.set(true, forKey: Self.completedFlagKey)
-        return true
     }
 }

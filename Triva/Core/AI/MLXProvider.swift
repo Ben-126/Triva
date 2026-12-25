@@ -313,21 +313,10 @@ actor MLXProvider: AIGenerating {
         return MLXLanguageModel(
             configuration: configuration,
             weightsLocation: { id in
-                let cache = HubCache(location: .fixed(directory: storageDirectory))
-                guard let repo = Repo.ID(rawValue: id) else { return cache.cacheDirectory }
-                if let commit = cache.resolveRevision(repo: repo, kind: .model, ref: "main"),
-                    let snapshot = try? cache.snapshotPath(repo: repo, kind: .model, commitHash: commit)
-                {
-                    return snapshot
-                }
-                return cache.repoDirectory(repo: repo, kind: .model)
+                weightsDirectory(repoID: id, revision: entry.revision, storageDirectory: storageDirectory)
             },
             load: { configuration, progressHandler in
-                let hubClient = HubClient(
-                    session: wifiOnlySession(),
-                    cache: HubCache(location: .fixed(directory: storageDirectory))
-                )
-                let hub: any Downloader = #hubDownloader(hubClient)
+                let hub = hubDownloader(session: wifiOnlySession(), storageDirectory: storageDirectory)
                 let load = GatedLoad()
                 defer { load.finish() }
                 let downloader: any Downloader = gate.isEnforced ? GatedDownloader(base: hub, gate: gate, load: load) : hub
@@ -355,10 +344,28 @@ actor MLXProvider: AIGenerating {
     /// Logique pure, isolée de `makeLanguageModel` pour rester testable sans
     /// dépendre d'iOS/macOS 27 (`ModelConfiguration`/`LLMRegistry` n'ont pas
     /// cette contrainte).
+    /// Dans les deux cas, le téléchargement vise le commit du catalogue (`entry.revision`), pas la branche « main ».
     nonisolated static func resolvedConfiguration(for entry: MLXModelCatalogEntry) -> ModelConfiguration {
-        entry.registryKey != nil
+        var configuration = entry.registryKey != nil
             ? LLMRegistry.shared.configuration(id: entry.huggingFaceRepo)
             : ModelConfiguration(id: entry.huggingFaceRepo)
+        configuration.id = .id(entry.huggingFaceRepo, revision: entry.revision)
+        return configuration
+    }
+
+    /// Dossier des poids d'un modèle : l'instantané du commit fixé par le catalogue. Un commit fixé n'écrit aucune
+    /// référence « main » dans le cache : le chemin ne doit dépendre d'aucune.
+    nonisolated static func weightsDirectory(repoID: String, revision: String, storageDirectory: URL) -> URL {
+        let cache = HubCache(location: .fixed(directory: storageDirectory))
+        guard let repo = Repo.ID(rawValue: repoID) else { return cache.cacheDirectory }
+        let snapshot = try? cache.snapshotPath(repo: repo, kind: .model, commitHash: revision)
+        return snapshot ?? cache.repoDirectory(repo: repo, kind: .model)
+    }
+
+    /// Téléchargement et cache Hugging Face d'un modèle. `session` : `wifiOnlySession()` dans l'app, doublure en test.
+    nonisolated static func hubDownloader(session: URLSession, storageDirectory: URL) -> any Downloader {
+        let hubClient = HubClient(session: session, cache: HubCache(location: .fixed(directory: storageDirectory)))
+        return #hubDownloader(hubClient)
     }
 
     nonisolated static func modelStorageDirectory(for modelId: String) -> URL {

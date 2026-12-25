@@ -55,7 +55,7 @@ nonisolated struct ArXivSearchProvider: WebSearchProviding {
     private let spacer: ArXivRequestSpacer
 
     init(
-        requester: any HTTPDataRequesting = URLSessionDataRequester(),
+        requester: any HTTPDataRequesting = URLSessionDataRequester.search,
         spacer: ArXivRequestSpacer = .shared
     ) {
         self.requester = requester
@@ -192,6 +192,9 @@ nonisolated final class ArXivAtomParser: NSObject, XMLParserDelegate {
 
     /// Lit toutes les entrées ; flux illisible -> `.invalidResponse`.
     static func entries(from data: Data) throws -> [ArXivAtomEntry] {
+        // Avant l'analyse, comme `FeedParser` : `XMLParser` n'a ni délai ni annulation.
+        var attributeGuard = XMLAttributeGuard.feed
+        guard attributeGuard.accepts(data) else { throw WebSearchError.invalidResponse }
         let delegate = ArXivAtomParser()
         let parser = XMLParser(data: data)
         parser.shouldResolveExternalEntities = false
@@ -220,6 +223,11 @@ nonisolated final class ArXivAtomParser: NSObject, XMLParserDelegate {
         default:
             break
         }
+    }
+
+    /// Arrêt à la première erreur : `XMLAttributeGuard` suppose un XML bien formé (voir `FeedParser`).
+    func parser(_ parser: XMLParser, parseErrorOccurred parseError: any Error) {
+        parser.abortParsing()
     }
 
     func parser(_ parser: XMLParser, foundCharacters string: String) {

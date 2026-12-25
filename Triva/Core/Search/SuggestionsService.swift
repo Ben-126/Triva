@@ -87,16 +87,7 @@ struct SuggestionsService: Sendable {
         // `suffix(_:)` trappe sur un argument négatif ; se protéger ici
         // plutôt que faire confiance à l'appelant, même remarque que
         // `QueryClassifier.buildPrompt`.
-        let history = chatHistory.suffix(max(0, maxHistoryMessages))
-            .map { message in
-                switch message.role {
-                case .user:
-                    return "User: \(message.content)"
-                case .assistant:
-                    return "AI: \(message.content)"
-                }
-            }
-            .joined(separator: "\n")
+        let history = PromptTemplates.historyLines(chatHistory.suffix(max(0, maxHistoryMessages)))
 
         // Le prompt est en français : sans la langue nommée, le modèle écrit les suggestions en français sous
         // une question anglaise ou espagnole (constaté sur simulateur, V1 2.6).

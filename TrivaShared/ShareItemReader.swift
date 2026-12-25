@@ -40,6 +40,17 @@ nonisolated enum ShareContent: Sendable, Equatable {
         case .file: nil
         }
     }
+
+    /// La question proposée ci-dessus a-t-elle été COUPÉE (voir `ExternalQuerySanitizer.maxLength`) ? La boîte de
+    /// l'App Group ne peut plus le voir : elle ne reçoit que le texte déjà court.
+    var suggestedQuestionWasTruncated: Bool {
+        let source: String? = switch self {
+        case .text(let text): text
+        case .page(let title, _): title
+        case .file: nil
+        }
+        return ExternalQuerySanitizer.sanitizeReportingTruncation(source)?.wasTruncated == true
+    }
 }
 
 /// Pourquoi un partage est refusé. Motifs fermés : aucun ne recopie le nom ou le contenu du fichier.

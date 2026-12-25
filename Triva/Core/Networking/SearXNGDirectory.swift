@@ -138,7 +138,7 @@ nonisolated enum SearXNGDirectory {
               let success = search.successPercentage?.value, success >= criteria.minimumSearchSuccess,
               !isBlockingError(search.error?.value),
               let validated = try? SearXNGInstanceAddress.validate(address),
-              !validated.isLocalOrPrivate else {
+              SearXNGInstanceAddress.isPublicHost(url: validated.url) else {
             return nil
         }
         return SearXNGDirectoryCandidate(
@@ -290,7 +290,7 @@ nonisolated final class SearXNGDirectoryStore: Sendable {
     var refreshedInstances: [URL] {
         load().instances.compactMap { address in
             guard let candidate = try? SearXNGInstanceAddress.validate(address),
-                  !candidate.isLocalOrPrivate else {
+                  SearXNGInstanceAddress.isPublicHost(url: candidate.url) else {
                 return nil
             }
             return candidate.url
@@ -315,7 +315,7 @@ nonisolated enum SearXNGDirectoryRefreshOutcome: Sendable, Equatable {
     case updated(count: Int)
     /// Échec ; liste précédente conservée.
     case failed(SearXNGDirectoryFailure)
-    /// `Task` annulée : rien n'est enregistré, la prochaine occasion réessaiera.
+    /// `Task` annulée : l'instantané précédent est remis, la prochaine occasion réessaiera.
     case cancelled
 }
 
@@ -364,7 +364,7 @@ nonisolated struct SearXNGDirectoryRefresher: Sendable, SearXNGDirectoryRefreshi
     private let maxKept: Int
 
     init(
-        requester: any HTTPDataRequesting = URLSessionDataRequester(),
+        requester: any HTTPDataRequesting = URLSessionDataRequester.directory,
         prober: (any InstanceProbing)? = SearXNGInstanceHealthProbe(),
         store: SearXNGDirectoryStore = .shared,
         reliability: InstanceReliabilityStore? = nil,
@@ -387,6 +387,10 @@ nonisolated struct SearXNGDirectoryRefresher: Sendable, SearXNGDirectoryRefreshi
         if !force, let next = previous.nextAttemptAt, now < next {
             return .skipped(until: next)
         }
+        // AVANT le réseau : si une réponse fait planter l'app, le passage n'est plus « dû » au lancement suivant.
+        var attempt = previous
+        attempt.nextAttemptAt = now.addingTimeInterval(Self.refreshInterval)
+        store.save(attempt)
         do {
             let kept = try await fetchVerifiedInstances(now: now)
             store.save(SearXNGDirectorySnapshot(
@@ -396,6 +400,7 @@ nonisolated struct SearXNGDirectoryRefresher: Sendable, SearXNGDirectoryRefreshi
             ))
             return .updated(count: kept.count)
         } catch is CancellationError {
+            store.save(previous)
             return .cancelled
         } catch {
             let failure = (error as? SearXNGDirectoryFailure) ?? .invalidFormat
@@ -428,6 +433,8 @@ nonisolated struct SearXNGDirectoryRefresher: Sendable, SearXNGDirectoryRefreshi
             throw CancellationError()
         } catch let urlError as URLError where urlError.code == .cancelled {
             throw CancellationError()
+        } catch is ResponseTooLargeError {
+            throw SearXNGDirectoryFailure.invalidFormat
         } catch {
             throw SearXNGDirectoryFailure.network
         }

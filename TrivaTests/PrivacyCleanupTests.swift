@@ -83,51 +83,36 @@ private final class StubDeleter: AllDeleting {
     }
 }
 
-// MARK: - Purge unique du cache HTTP
+// MARK: - Purge du cache HTTP hérité
 
 @Suite("URLCachePurger")
 struct URLCachePurgerTests {
-    @Test("La première fois, vide le cache et pose le drapeau")
-    func purgesOnFirstRun() async throws {
+    @Test("Vide le cache reçu")
+    func purgesTheCache() async throws {
         let cache = URLCache(memoryCapacity: 1_000_000, diskCapacity: 1_000_000, directory: makeTemporaryCacheDirectory())
         let url = try #require(URL(string: "https://searx.example/search?q=ma+question+privee"))
         try store(url, in: cache)
         #expect(isCached(url, in: cache))
-        let defaults = try makeDefaults()
 
-        let purged = await URLCachePurger(defaults: defaults, cache: cache).purgeIfNeeded()
+        await URLCachePurger(cache: cache).purge()
 
-        #expect(purged)
         #expect(!isCached(url, in: cache))
-        #expect(defaults.bool(forKey: URLCachePurger.completedFlagKey))
     }
 
-    @Test("Une seule fois par installation : le second lancement ne touche plus au cache")
-    func purgesOnlyOnce() async throws {
+    @Test("À chaque lancement : une seconde purge vide encore le cache (la première a pu être interrompue)")
+    func purgesEveryTime() async throws {
         // En mémoire seulement : avec un cache disque, `removeAllCachedResponses()` peut finir de vider
         // le disque APRÈS le retour et emporter l'entrée stockée juste ensuite (échec intermittent
         // vu une fois sous la charge de la suite complète, 2026-11-13).
         let cache = URLCache(memoryCapacity: 1_000_000, diskCapacity: 0)
-        let defaults = try makeDefaults()
-        let purger = URLCachePurger(defaults: defaults, cache: cache)
-        await purger.purgeIfNeeded()
+        await URLCachePurger(cache: cache).purge()
 
         let url = try #require(URL(string: "https://exemple.fr/apres-la-purge"))
         try store(url, in: cache)
-        let purgedAgain = await purger.purgeIfNeeded()
-
-        #expect(!purgedAgain)
         #expect(isCached(url, in: cache))
-    }
+        await URLCachePurger(cache: cache).purge()
 
-    @Test("Ne touche à rien d'autre que le cache : les autres préférences restent intactes")
-    func leavesOtherPreferencesAlone() async throws {
-        let defaults = try makeDefaults()
-        defaults.set("valeur", forKey: "autre.reglage")
-
-        await URLCachePurger(defaults: defaults, cache: URLCache(memoryCapacity: 0, diskCapacity: 0)).purgeIfNeeded()
-
-        #expect(defaults.string(forKey: "autre.reglage") == "valeur")
+        #expect(!isCached(url, in: cache))
     }
 
     @Test("La purge s'exécute hors du fil principal")
@@ -144,7 +129,7 @@ struct URLCachePurgerTests {
         }
         let cache = ThreadSpyCache(memoryCapacity: 0, diskCapacity: 0)
 
-        await URLCachePurger(defaults: try makeDefaults(), cache: cache).purgeIfNeeded()
+        await URLCachePurger(cache: cache).purge()
 
         #expect(cache.removedOnMainThread == false)
     }
@@ -164,9 +149,9 @@ struct DefaultSessionsHaveNoCacheTests {
         #expect(URLSessionFetcher().urlSession.configuration.urlCache == nil)
     }
 
-    @Test("Témoin : URLSession.shared, elle, a bien un cache (le test ci-dessus n'est pas vide)")
-    func sharedSessionHasACache() {
-        #expect(URLSession.shared.configuration.urlCache != nil)
+    @Test("Témoin : une configuration .default, elle, a bien un cache (les tests ci-dessus ne sont pas vides)")
+    func defaultConfigurationHasACache() {
+        #expect(URLSessionConfiguration.default.urlCache != nil)
     }
 }
 
@@ -217,6 +202,18 @@ struct LocalDataEraserTests {
         #expect(try stores.keyStore.apiKey(account: "custom:42") == "sk-other")
         #expect(keyStore.deletions.isEmpty)
         #expect(stores.engineSettings.selectedOption == .cloudBYOK)
+    }
+
+    /// Compare les objets seulement : ne JAMAIS effacer ici, ce serait le vrai cache de la machine.
+    @Test("Sans cache précisé (l'app), « Tout effacer » reçoit l'ancien cache HTTP, pas le cache nul")
+    func appEraserGetsTheLegacyCache() throws {
+        let (stores, _) = try makeDictionaryStores()
+
+        let eraser = stores.makeLocalDataEraser()
+
+        #expect(eraser.urlCache === SharedURLCacheReplacement.legacyCache)
+        #expect(eraser.urlCache !== URLCache.shared)
+        #expect(eraser.urlCache.diskCapacity > 0)
     }
 
     @Test("Le cache Découvrir est vidé une fois")
@@ -365,7 +362,7 @@ struct LocalDataEraserTests {
             thrown = error
         }
 
-        #expect(thrown == .incomplete(failedSteps: [.favorites, .history]))
+        #expect(thrown == .incomplete(failedSteps: [.favorites, .history, .trustedSites]))
         #expect(!isCached(url, in: urlCache))
     }
 

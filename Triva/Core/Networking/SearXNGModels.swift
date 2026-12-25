@@ -82,6 +82,44 @@ nonisolated struct SearXNGSearchResult: Codable, Sendable, Equatable, Identifiab
     }
 }
 
+/// Bornes des textes d'un résultat, dont une instance publique choisit la longueur : ils partent dans les prompts (facturés
+/// sur la clé de l'utilisateur) et dans l'historique.
+nonisolated enum SearXNGTextLimits {
+    static let title = 300
+    static let address = 2_000
+    static let excerpt = 1_000
+    /// Un seul « caractère » peut porter des milliers de marques combinantes.
+    static let scalarsPerCharacter = 4
+
+    static func clip(_ text: String, to maxCharacters: Int) -> String {
+        WidgetSnapshot.clip(text, maxCharacters: maxCharacters, maxScalars: maxCharacters * scalarsPerCharacter).text
+    }
+
+    /// `nil` au-delà de la borne : une adresse coupée serait une AUTRE adresse.
+    static func address(_ text: String?) -> String? {
+        text.flatMap { $0.unicodeScalars.count <= address ? $0 : nil }
+    }
+}
+
+nonisolated extension SearXNGSearchResult {
+    /// Le résultat aux textes bornés, ou `nil` si son adresse est démesurée (résultat écarté).
+    var bounded: SearXNGSearchResult? {
+        guard let url = SearXNGTextLimits.address(url) else { return nil }
+        return SearXNGSearchResult(
+            title: SearXNGTextLimits.clip(title, to: SearXNGTextLimits.title),
+            url: url,
+            content: content.map { SearXNGTextLimits.clip($0, to: SearXNGTextLimits.excerpt) },
+            imgSrc: SearXNGTextLimits.address(imgSrc),
+            thumbnailSrc: SearXNGTextLimits.address(thumbnailSrc),
+            thumbnail: SearXNGTextLimits.address(thumbnail),
+            author: author.map { SearXNGTextLimits.clip($0, to: SearXNGTextLimits.title) },
+            iframeSrc: SearXNGTextLimits.address(iframeSrc),
+            excerptIsTransient: excerptIsTransient,
+            licenseKey: licenseKey.map { SearXNGTextLimits.clip($0, to: SearXNGTextLimits.title) }
+        )
+    }
+}
+
 /// Réponse complète d'une recherche SearXNG.
 nonisolated struct SearXNGSearchResponse: Codable, Sendable, Equatable {
     let results: [SearXNGSearchResult]

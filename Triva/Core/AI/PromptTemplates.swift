@@ -486,17 +486,14 @@ enum PromptTemplates {
         let kept = chatHistory.suffix(max(0, maxHistoryMessages))
         guard !kept.isEmpty, maxHistoryMessageCharacters > 0 else { return "Aucun échange précédent." }
 
-        return kept
-            .map { message in
-                let content = boundedHistoryContent(message.content, maxCharacters: maxHistoryMessageCharacters)
-                switch message.role {
-                case .user:
-                    return "Utilisateur : \(content)"
-                case .assistant:
-                    return "Assistant : \(content)"
-                }
-            }
-            .joined(separator: "\n")
+        // Coupe AVANT nettoyage : la borne reste celle du texte d'origine.
+        let bounded = kept.map { message in
+            ClassifierChatMessage(
+                role: message.role,
+                content: boundedHistoryContent(message.content, maxCharacters: maxHistoryMessageCharacters)
+            )
+        }
+        return historyLines(bounded, userLabel: "Utilisateur : ", assistantLabel: "Assistant : ")
     }
 
     /// Garde le DÉBUT d'un message trop long, coupé sur une frontière de

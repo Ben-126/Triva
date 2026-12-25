@@ -217,6 +217,10 @@ struct RobotsTxtCheckerTests {
         #expect(RobotsTxtChecker.origin(of: try #require(URL(string: "https://Exemple.org/x"))) == "https://exemple.org")
         #expect(RobotsTxtChecker.origin(of: try #require(URL(string: "http://exemple.org:8080/x"))) == "http://exemple.org:8080")
         #expect(RobotsTxtChecker.origin(of: try #require(URL(string: "file:///etc/passwd"))) == nil)
+        #expect(RobotsTxtChecker.origin(of: try #require(URL(string: "https:///sans-hote"))) == nil)
+        #expect(RobotsTxtChecker.origin(of: try #require(URL(string: "https://[2606:4700::1111]/x"))) == "https://[2606:4700::1111]")
+        #expect(RobotsTxtChecker.origin(of: try #require(URL(string: "https://[2606:4700::1111]:8443/x"))) == "https://[2606:4700::1111]:8443")
+        #expect(RobotsTxtChecker.origin(of: try #require(URL(string: "https://münchen.de/x"))) == "https://xn--mnchen-3ya.de")
     }
 }
 
@@ -255,6 +259,22 @@ struct ScrapeServiceRobotsTests {
         #expect(page.refusedBySite)
         #expect(page.content.isEmpty)
         #expect(journal.count(of: sitePage) == 0)
+    }
+
+    /// M2-2 : ni la page ni robots.txt ne partent vers le réseau local, et l'écran ne propose pas « Lire cette page ».
+    @Test(
+        "Adresse locale ou privée : échec sans aucune requête ni bouton",
+        arguments: [
+            "http://localhost:3000/", "http://192.168.1.1/", "http://nas/", "http://imprimante.local/", "https://127.0.0.1/",
+            "http://127.1/", "http://2130706433/", "http://[::1]/", "http://[::ffff:c0a8:101]/", "http:///sans-hote",
+        ]
+    )
+    func privateHostIsNeverRequested(address: String) async {
+        let (service, journal) = service([:])
+        let page = await service.scrape(url: address)
+        #expect(!page.succeeded)
+        #expect(!page.refusedBySite)
+        #expect(journal.requested.isEmpty)
     }
 
     @Test("En-tête noai ou tdm-reservation : corps non lu, page marquée refusée")

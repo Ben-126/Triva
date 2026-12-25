@@ -60,7 +60,7 @@ nonisolated struct TavilySearchProvider: WebSearchProviding, SearchKeyValidating
     init(
         apiKey: String,
         depth: Depth = .basic,
-        requester: any HTTPDataRequesting = URLSessionDataRequester()
+        requester: any HTTPDataRequesting = URLSessionDataRequester.search
     ) {
         self.apiKey = SearchSecret(apiKey)
         self.depth = depth

@@ -59,6 +59,11 @@ final class ShareComposerModel {
     /// Le fichier partagé (PDF ou image), copié dans le dossier de travail de l'extension.
     private(set) var file: StagedShareFile?
 
+    /// Fin de la question proposée quand elle a été coupée : tant que la question envoyée la contient, la suite
+    /// manque toujours (question retouchée comprise) ; remplacée par une autre, il n'y a plus rien à annoncer.
+    @ObservationIgnored private var truncatedEnding: String?
+    private static let truncatedEndingLength = 40
+
     @ObservationIgnored private let items: [NSExtensionItem]
     @ObservationIgnored private let stagingDirectory: URL
     @ObservationIgnored private let inbox: () -> SharedInbox?
@@ -83,6 +88,7 @@ final class ShareComposerModel {
             let content = try await ShareItemReader.read(items, stagingDirectory: stagingDirectory)
             if case .file(let staged) = content { file = staged }
             question = content.suggestedQuestion ?? ""
+            truncatedEnding = content.suggestedQuestionWasTruncated ? String(question.suffix(Self.truncatedEndingLength)) : nil
             phase = .ready
         } catch let error as ShareReadError {
             ShareItemReader.clearStaging(at: stagingDirectory)
@@ -105,7 +111,13 @@ final class ShareComposerModel {
             return
         }
         do {
-            let entry = try await Self.write(to: inbox, text: question, fileAt: file?.url, displayName: file?.displayName)
+            let entry = try await Self.write(
+                to: inbox,
+                text: question,
+                fileAt: file?.url,
+                displayName: file?.displayName,
+                textWasAlreadyTruncated: truncatedEnding.map { question.contains($0) } ?? false
+            )
             // Prévient l'app si elle est déjà au premier plan (sinon elle reprendra au prochain passage).
             ShareInboxSignal.post()
             phase = .done(ShareMessages.confirmation(hasFile: entry.file != nil, hasQuestion: entry.text != nil))
@@ -119,8 +131,14 @@ final class ShareComposerModel {
     }
 
     @concurrent
-    private static func write(to inbox: SharedInbox, text: String, fileAt source: URL?, displayName: String?) async throws -> SharedInboxEntry {
-        try inbox.add(text: text, fileAt: source, displayName: displayName)
+    private static func write(
+        to inbox: SharedInbox,
+        text: String,
+        fileAt source: URL?,
+        displayName: String?,
+        textWasAlreadyTruncated: Bool
+    ) async throws -> SharedInboxEntry {
+        try inbox.add(text: text, fileAt: source, displayName: displayName, textWasAlreadyTruncated: textWasAlreadyTruncated)
     }
 
     /// « Annuler » : rien n'est gardé, le dossier de travail est effacé.

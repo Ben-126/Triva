@@ -14,6 +14,8 @@ nonisolated enum RemoteImageError: Error, Sendable, Equatable {
     case badStatus(Int)
     /// Octets reçus qui ne forment pas une image lisible.
     case undecodable
+    /// Image trop grande pour être décodée sans risque pour la mémoire.
+    case tooManyPixels
 }
 
 /// Charge et décode une image distante SANS AUCUN cache, pour les vignettes et la visionneuse.
@@ -39,9 +41,16 @@ nonisolated struct UncachedImageLoader: Sendable {
     /// Plafond de pixels de la visionneuse plein écran (écran Retina d'iPad Pro).
     static let viewerPixelSize = 2_400
 
+    /// Dimensions D'ORIGINE acceptées, vérifiées avant décodage : réduire la sortie ne borne pas la mémoire du
+    /// décodage (mesuré : PNG entrelacée de 746 Ko → 1 Go). Formats mesurés légers : comme les pièces jointes.
+    static let maxSourcePixelCount = AttachmentTextExtractor.defaultMaxImagePixelCount
+    /// Tout le reste (PNG entrelacée, GIF, WebP, format inconnu) : une vraie vignette reste bien en dessous.
+    static let maxCostlySourcePixelCount = 16_000_000
+    private static let lightTypes: Set<String> = ["public.jpeg", "public.heic", "public.avif"]
+
     private let requester: any HTTPDataRequesting
 
-    init(requester: any HTTPDataRequesting = URLSessionDataRequester()) {
+    init(requester: any HTTPDataRequesting = URLSessionDataRequester.image) {
         self.requester = requester
     }
 
@@ -65,6 +74,7 @@ nonisolated struct UncachedImageLoader: Sendable {
         guard let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary) else {
             throw RemoteImageError.undecodable
         }
+        try checkDimensions(of: source)
         let options: [CFString: Any] = [
             kCGImageSourceCreateThumbnailFromImageAlways: true,
             kCGImageSourceCreateThumbnailWithTransform: true,
@@ -75,6 +85,23 @@ nonisolated struct UncachedImageLoader: Sendable {
             throw RemoteImageError.undecodable
         }
         return image
+    }
+
+    /// Lu dans l'en-tête : aucun pixel n'est décodé. Dimensions illisibles : refus.
+    private static func checkDimensions(of source: CGImageSource) throws {
+        guard let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = properties[kCGImagePropertyPixelWidth] as? Int,
+              let height = properties[kCGImagePropertyPixelHeight] as? Int else {
+            throw RemoteImageError.undecodable
+        }
+        let type = CGImageSourceGetType(source) as String? ?? ""
+        let png = properties[kCGImagePropertyPNGDictionary] as? [CFString: Any]
+        let isInterlaced = (png?[kCGImagePropertyPNGInterlaceType] as? Int ?? 0) != 0
+        let isLight = lightTypes.contains(type) || (type == "public.png" && !isInterlaced)
+        let (pixelCount, overflow) = width.multipliedReportingOverflow(by: height)
+        guard !overflow, pixelCount <= (isLight ? maxSourcePixelCount : maxCostlySourcePixelCount) else {
+            throw RemoteImageError.tooManyPixels
+        }
     }
 }
 

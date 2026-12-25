@@ -97,10 +97,12 @@ nonisolated struct PerplexityAgentClient: PerplexityAgentRequesting {
         "sonar-deep-research": "high",
     ]
 
-    private let urlSession: URLSession
+    /// Sans cache par défaut : avec `URLSession.shared`, chaque POST écrivait dans `Cache.db` la clé, la question et
+    /// la réponse. `internal` (et non `private`) pour que les tests le vérifient.
+    let urlSession: URLSession
     private let timeoutInterval: TimeInterval
 
-    init(urlSession: URLSession = .shared, timeoutInterval: TimeInterval = 90) {
+    init(urlSession: URLSession = URLSessionDataRequester.uncachedSession, timeoutInterval: TimeInterval = 90) {
         self.urlSession = urlSession
         self.timeoutInterval = timeoutInterval
     }
@@ -133,7 +135,7 @@ nonisolated struct PerplexityAgentClient: PerplexityAgentRequesting {
         let data: Data
         let response: URLResponse
         do {
-            (data, response) = try await urlSession.data(for: request)
+            (data, response) = try await urlSession.guardedData(for: request)
         } catch {
             throw Self.mapTransportError(error)
         }
@@ -149,7 +151,7 @@ nonisolated struct PerplexityAgentClient: PerplexityAgentRequesting {
                         baseURL: baseURL, apiKey: apiKey, model: model, prompt: prompt,
                         stream: true, timeoutInterval: timeoutInterval
                     )
-                    let (bytes, response) = try await urlSession.bytes(for: request)
+                    let (bytes, response) = try await urlSession.guardedBytes(for: request)
                     try Self.validate(response)
                     for try await line in bytes.lines {
                         if let event = try Self.parseSSELine(line) {
@@ -227,6 +229,7 @@ nonisolated struct PerplexityAgentClient: PerplexityAgentRequesting {
         if error is CancellationError { return error }
         if let urlError = error as? URLError, urlError.code == .cancelled { return CancellationError() }
         if error is PerplexityAgentError { return error }
+        if error is RefusedRedirectError { return PerplexityAgentError.serverError }
         return PerplexityAgentError.transportError
     }
 

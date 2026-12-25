@@ -156,14 +156,7 @@ struct WeatherWidgetService: WeatherWidgetServing {
     /// fiable).
     static func buildExtractionPrompt(query: String, chatHistory: [ClassifierChatMessage], maxHistoryMessages: Int = 8) -> String {
         // i18n: consigne IA, ne pas traduire
-        let history = chatHistory.suffix(max(0, maxHistoryMessages))
-            .map { message in
-                switch message.role {
-                case .user: return "User: \(message.content)"
-                case .assistant: return "AI: \(message.content)"
-                }
-            }
-            .joined(separator: "\n")
+        let history = PromptTemplates.historyLines(chatHistory.suffix(max(0, maxHistoryMessages)))
 
         return """
         \(Self.extractionSystemPrompt)

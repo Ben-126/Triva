@@ -171,6 +171,14 @@ nonisolated enum SearXNGInstanceAddress {
         return isLocalOrPrivate(host: host)
     }
 
+    /// Vrai pour une adresse web dont l'hôte est écrit et n'est ni local ni privé : la seule que Triva lit d'elle-même,
+    /// et la seule vers laquelle un site public peut rediriger (`RedirectGuard`). Hôte écrit avec des « % » : jamais public,
+    /// le système peut y lire « localhost » (mesuré). Faux ne veut donc pas dire « local » (voir `RedirectGuard`).
+    static func isPublicHost(url: URL) -> Bool {
+        guard let host = url.normalizedHost, !host.contains("%") else { return false }
+        return !isLocalOrPrivate(host: host)
+    }
+
     /// Vrai pour un hôte qui ne répondra que depuis le réseau local (ou un
     /// VPN) : `localhost`, nom court sans point (« nas »), suffixes de
     /// `privateSuffixes`, IPv4 privées/réservées, IPv6 de bouclage, locales
@@ -181,8 +189,10 @@ nonisolated enum SearXNGInstanceAddress {
         if host.contains(":") {
             return isPrivateIPv6(host)
         }
-        if let octets = ipv4Octets(host) {
-            return isPrivateIPv4(octets)
+        // Deux lectures (« 0177.0.0.1 » : 177… pour l'une, 127… pour l'autre) : locale si l'une des deux l'est.
+        let readings = [ipv4Octets(host), abbreviatedIPv4Octets(host)].compactMap { $0 }
+        if readings.contains(where: isPrivateIPv4) {
+            return true
         }
         if !host.contains(".") {
             return true
@@ -265,6 +275,13 @@ nonisolated enum SearXNGInstanceAddress {
         return octets.count == 4 ? octets : nil
     }
 
+    /// Autres écritures qu'accepte le système : « 127.1 », « 0x7f.0.0.1 », « 0177.0.0.1 », un seul nombre.
+    private static func abbreviatedIPv4Octets(_ host: String) -> [Int]? {
+        var address = in_addr()
+        guard inet_aton(host, &address) != 0 else { return nil }
+        return withUnsafeBytes(of: &address) { $0.map(Int.init) }
+    }
+
     /// Plages privées ou non routables : 10/8, 172.16/12, 192.168/16
     /// (RFC 1918), 127/8 (bouclage), 169.254/16 (lien local), 0/8, et
     /// 100.64/10 (RFC 6598, NAT des opérateurs — c'est aussi la plage de
@@ -280,22 +297,24 @@ nonisolated enum SearXNGInstanceAddress {
         }
     }
 
-    /// `::1`/`::`, IPv4 mappée (`::ffff:a.b.c.d`), fc00::/7 et fe80::/10. Ne
-    /// s'applique qu'à un littéral IPv6 (hôte contenant « : ») : un nom comme
-    /// « fd.exemple.org » n'est jamais lu comme une adresse fd00::.
+    /// `::1`/`::`, IPv4 mappée (`::ffff:a.b.c.d`), fc00::/7 et fe80::/10, lues
+    /// sur les 16 octets et non sur le texte : `::ffff:7f00:1` et
+    /// `0:0:0:0:0:0:0:1` désignent aussi l'appareil. Ne s'applique qu'à un
+    /// littéral IPv6 (hôte contenant « : ») : un nom comme « fd.exemple.org »
+    /// n'est jamais lu comme une adresse fd00::. Illisible : locale, par prudence.
     private static func isPrivateIPv6(_ host: String) -> Bool {
-        if host == "::1" || host == "::" {
-            return true
+        // « fe80::1%en0 » : l'interface ne fait pas partie de l'adresse.
+        let literal = String(host.prefix { $0 != "%" })
+        var address = in6_addr()
+        guard inet_pton(AF_INET6, literal, &address) == 1 else { return true }
+        let bytes = withUnsafeBytes(of: &address) { $0.map(Int.init) }
+
+        let embedsIPv4 = bytes[..<10].allSatisfy { $0 == 0 } && [[0, 0], [0xFF, 0xFF]].contains(Array(bytes[10..<12]))
+        if embedsIPv4 {
+            // `::` et `::1` compris : lues 0.0.0.0 et 0.0.0.1, dans 0/8.
+            return isPrivateIPv4(Array(bytes[12...]))
         }
-        let mappedPrefix = "::ffff:"
-        if host.hasPrefix(mappedPrefix), let octets = ipv4Octets(String(host.dropFirst(mappedPrefix.count))) {
-            return isPrivateIPv4(octets)
-        }
-        guard let firstGroup = host.split(separator: ":", omittingEmptySubsequences: false).first,
-              let value = UInt16(firstGroup, radix: 16) else {
-            return false
-        }
-        return (value & 0xFE00) == 0xFC00 || (value & 0xFFC0) == 0xFE80
+        return (bytes[0] & 0xFE) == 0xFC || (bytes[0] == 0xFE && (bytes[1] & 0xC0) == 0x80)
     }
 }
 

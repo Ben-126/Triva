@@ -103,10 +103,16 @@ nonisolated enum FeedText {
         var skippingUntilClose: String?
         while index < raw.endIndex {
             let character = raw[index]
-            guard character == "<", let close = raw[index...].firstIndex(of: ">") else {
+            guard character == "<" else {
                 if skippingUntilClose == nil { output.append(character) }
                 index = raw.index(after: index)
                 continue
+            }
+            // Aucun « > » après ce « < » : aucun après les suivants non plus. Le reste est recopié d'un coup, sinon
+            // chaque « < » le reparcourait (temps quadratique).
+            guard let close = raw[index...].firstIndex(of: ">") else {
+                if skippingUntilClose == nil { output += raw[index...] }
+                break
             }
             let name = tagName(in: raw[raw.index(after: index)..<close])
             if let skipped = skippingUntilClose {

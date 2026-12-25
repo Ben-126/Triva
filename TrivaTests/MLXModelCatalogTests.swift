@@ -52,7 +52,7 @@ struct MLXModelCatalogTests {
         let registryKeyJSON = registryKey.map { "\"\($0)\"" } ?? "null"
         return """
         {
-          "id": "\(id)", "displayName": "\(id)", "huggingFaceRepo": "mlx-community/\(id)",
+          "id": "\(id)", "displayName": "\(id)", "huggingFaceRepo": "mlx-community/\(id)", "revision": "main",
           "registryKey": \(registryKeyJSON), "license": "Apache 2.0",
           "downloadSizeBytes": 1000, "recommendedGPUWorkingSetBytes": 2000,
           "capabilityScore": \(score), "supportsThinkingMode": true,

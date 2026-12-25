@@ -35,7 +35,7 @@ struct BYOKProvidersViewDeletionTests {
         let preset: CloudProviderPreset
     }
 
-    private func makeFixture() -> Fixture {
+    private func makeFixture() throws -> Fixture {
         let selection = CloudProviderSelectionStore(
             userDefaults: TestDefaults.suite(named: "test.byokDeletion.selection.\(UUID().uuidString)")!
         )
@@ -45,7 +45,7 @@ struct BYOKProvidersViewDeletionTests {
             selectionStore: selection,
             keyStore: keys
         )
-        let preset = store.add(
+        let preset = try store.add(
             displayName: "Mon LLM",
             baseURL: URL(string: "https://llm.example.com/v1")!,
             model: "mon-modele"
@@ -59,7 +59,7 @@ struct BYOKProvidersViewDeletionTests {
 
     @Test("Retire le fournisseur de la liste, oublie son view model et efface sa clé du trousseau")
     func removesPresetViewModelAndKey() throws {
-        let fixture = makeFixture()
+        let fixture = try makeFixture()
         try fixture.keys.save(apiKey: "secret", account: fixture.preset.id)
         var viewModels = [fixture.preset.id: viewModel(for: fixture.preset, fixture)]
         #expect(viewModels[fixture.preset.id]?.hasStoredKey == true)
@@ -74,7 +74,7 @@ struct BYOKProvidersViewDeletionTests {
 
     @Test("Le Trousseau refuse la suppression : l'erreur remonte, le fournisseur et son view model restent (la clé n'est pas orpheline)")
     func keychainFailureKeepsEverythingAndReportsTheError() throws {
-        let fixture = makeFixture()
+        let fixture = try makeFixture()
         try fixture.keys.save(apiKey: "secret", account: fixture.preset.id)
         fixture.keys.deleteError = KeychainAPIKeyStoreError.unexpectedStatus(-25293)
         var viewModels = [fixture.preset.id: viewModel(for: fixture.preset, fixture)]
@@ -90,8 +90,8 @@ struct BYOKProvidersViewDeletionTests {
 
     @Test("Ne touche ni aux autres fournisseurs, ni à leurs clés, ni à leur view model")
     func keepsOtherProviders() throws {
-        let fixture = makeFixture()
-        let other = fixture.store.add(
+        let fixture = try makeFixture()
+        let other = try fixture.store.add(
             displayName: "Autre",
             baseURL: URL(string: "https://autre.example.com/v1")!,
             model: "m"
@@ -111,7 +111,7 @@ struct BYOKProvidersViewDeletionTests {
 
     @Test("Supprimer le fournisseur actif ramène le moteur cloud à « choisir un fournisseur »")
     func removingActiveProviderLeavesACoherentState() throws {
-        let fixture = makeFixture()
+        let fixture = try makeFixture()
         try fixture.keys.save(apiKey: "secret", account: fixture.preset.id)
         fixture.selection.selection = CloudProviderSelection(providerID: fixture.preset.id, model: "mon-modele")
         let mlx = MLXModelSelectionStore(
@@ -138,7 +138,7 @@ struct BYOKProvidersViewDeletionTests {
 
     @Test("Supprimer un fournisseur qui n'est pas actif laisse la sélection en place")
     func removingInactiveProviderKeepsSelection() throws {
-        let fixture = makeFixture()
+        let fixture = try makeFixture()
         let claude = CloudProviderSelection(providerID: "claude", model: "claude-sonnet-5")
         fixture.selection.selection = claude
         var viewModels: [String: APIKeysViewModel] = [:]
@@ -149,8 +149,8 @@ struct BYOKProvidersViewDeletionTests {
     }
 
     @Test("Le message prévient quand le fournisseur est celui utilisé en ce moment")
-    func messageWarnsAboutActiveProvider() {
-        let fixture = makeFixture()
+    func messageWarnsAboutActiveProvider() throws {
+        let fixture = try makeFixture()
         let activeSelection = CloudProviderSelection(providerID: fixture.preset.id, model: "m")
         let otherSelection = CloudProviderSelection(providerID: "claude", model: "m")
 

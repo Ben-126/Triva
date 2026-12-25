@@ -39,7 +39,7 @@ final class TrialFactory {
 
 func trialEntry(_ id: String) -> MLXModelCatalogEntry {
     MLXModelCatalogEntry(
-        id: id, displayName: id, huggingFaceRepo: "mlx-community/\(id)", registryKey: nil, license: "Apache 2.0",
+        id: id, displayName: id, huggingFaceRepo: "mlx-community/\(id)", revision: "main", registryKey: nil, license: "Apache 2.0",
         downloadSizeBytes: 1, recommendedGPUWorkingSetBytes: 1, capabilityScore: 1, supportsThinkingMode: false,
         isMixtureOfExperts: false, isAdvancedOnly: false, summary: "", strengths: [], tradeoffs: []
     )

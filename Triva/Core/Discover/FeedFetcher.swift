@@ -101,7 +101,7 @@ nonisolated struct HTTPFeedFetcher: FeedFetching {
     private let now: @Sendable () -> Date
 
     init(
-        requester: any HTTPDataRequesting = URLSessionDataRequester(),
+        requester: any HTTPDataRequesting = URLSessionDataRequester.feed,
         store: FeedRevalidationStore = .shared,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
@@ -153,6 +153,8 @@ nonisolated struct HTTPFeedFetcher: FeedFetching {
             let (data, response) = try await requester.data(for: request)
             guard let http = response as? HTTPURLResponse else { throw FeedFetchError.network }
             return (data, http)
+        } catch is ResponseTooLargeError {
+            throw .tooLarge
         } catch {
             throw .network
         }

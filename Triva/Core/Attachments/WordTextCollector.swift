@@ -32,6 +32,8 @@ nonisolated final class WordTextCollector: NSObject, XMLParserDelegate {
 
     private var text = ""
     private var emittedCount = 0
+    /// En plus des caractères : voir `ScalarCap`.
+    private var emittedScalarCount = 0
     private var skipDepth = 0
     private var runDepth = 0
     private var tableDepth = 0
@@ -111,6 +113,14 @@ nonisolated final class WordTextCollector: NSObject, XMLParserDelegate {
         }
     }
 
+    // MARK: Erreurs
+
+    /// Arrêt à la première erreur : sinon l'analyseur continue de découper la suite, et `XMLAttributeGuard`, qui suppose
+    /// un XML bien formé, ne voit plus les mêmes balises que lui (mesuré).
+    func parser(_ parser: XMLParser, parseErrorOccurred parseError: any Error) {
+        parser.abortParsing()
+    }
+
     // MARK: Texte
 
     func parser(_ parser: XMLParser, foundCharacters string: String) {
@@ -177,6 +187,7 @@ nonisolated final class WordTextCollector: NSObject, XMLParserDelegate {
         while let last = text.last, characters.contains(last) {
             text.removeLast()
             emittedCount -= 1
+            emittedScalarCount -= last.unicodeScalars.count
         }
     }
 
@@ -184,7 +195,8 @@ nonisolated final class WordTextCollector: NSObject, XMLParserDelegate {
         guard !reachedBudget else { return }
         text += piece
         emittedCount += piece.count
-        if emittedCount > characterBudget {
+        emittedScalarCount += piece.unicodeScalars.count
+        if emittedCount > characterBudget || emittedScalarCount > String.scalarCap(forCharacters: characterBudget) {
             reachedBudget = true
             stream.stop()
             parser.abortParsing()

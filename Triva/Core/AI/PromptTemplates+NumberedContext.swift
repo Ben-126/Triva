@@ -110,15 +110,11 @@ extension PromptTemplates {
 
     // MARK: - Texte non fiable (mission C1, R1-3)
 
-    /// Balises de structure du prompt, que le texte d'une page ne doit pas pouvoir refermer ni imiter.
-    /// Motif de balise de structure. (Une `Regex` n'est pas `Sendable` : construite à l'usage, pas stockée.)
-    private nonisolated static var promptStructureTags: Regex<(Substring, Substring, Substring)> {
-        #/(?i)<(/?)(contexte|historique_conversation|donnees_widgets)>/#
-    }
-
-    /// Début de ligne imitant un en-tête de document (`[3] …`), avec ses blancs de tête.
-    private nonisolated static var forgedHeaderStart: Regex<(Substring, Substring, Substring)> {
-        #/(?m)^([ \t]*)\[([0-9]{1,4})\]/#
+    /// Balises de structure des prompts, que le texte d'une page ne doit pas pouvoir refermer ni imiter.
+    /// Blancs et attributs BORNÉS (cyber M1-2) : des répétitions sans borne devenaient quadratiques sur
+    /// quelques milliers d'espaces. (Une `Regex` n'est pas `Sendable` : construite à l'usage, pas stockée.)
+    private nonisolated static var promptStructureTags: Regex<(Substring, Substring, Substring, Substring)> {
+        #/(?i)<\s{0,8}(/?)\s{0,8}(contexte|historique_conversation|donnees_widgets|conversation_history|user_query|conversation|follow_up)(?![\p{L}\p{N}_])([^>]{0,100})>/#
     }
 
     /// Le contexte numéroté est de la DONNÉE : titre, extrait et contenu de page viennent du web, et une
@@ -126,17 +122,96 @@ extension PromptTemplates {
     /// nettoyage, une page forgeait un en-tête que le modèle citait comme une autre source (en Fiable, le
     /// contrôle de citation passait puisque `[3]` existe) ou refermait la balise du contexte.
     /// Deux neutralisations, qui laissent tout autre texte identique au caractère près :
-    /// - une LIGNE qui commence par `[n]` (un en-tête forgé) voit ses crochets remplacés par des parenthèses :
-    ///   `[3] Texte` devient `(3) Texte`. Les `[n]` au milieu d'une ligne (notes de bas de page des pages
-    ///   encyclopédiques) ne sont pas touchés : seul le début de ligne imite un en-tête ;
-    /// - les balises `<contexte>`, `</contexte>`, `<historique_conversation>` et `<donnees_widgets>` (ouvrantes
-    ///   ou fermantes, casse indifférente) deviennent `‹contexte›`, etc.
+    /// - une LIGNE dont le premier signe parlant est `[n]` (un en-tête forgé, même précédé de blancs, de
+    ///   caractères invisibles, d'une puce ou d'une marque Markdown) voit ses crochets remplacés par des
+    ///   parenthèses : `[3] Texte` devient `(3) Texte`. Les `[n]` au milieu d'une ligne (notes de bas de
+    ///   page des pages encyclopédiques) ne sont pas touchés : seul le début de ligne imite un en-tête ;
+    /// - les balises `<contexte>`, `</contexte>`, `<historique_conversation>`, `<user_query>`, etc. (ouvrantes
+    ///   ou fermantes, casse indifférente, avec blancs ou attributs) deviennent `‹contexte›`, etc.
     /// La consigne qui dit au modèle de ne suivre aucune instruction de ce bloc est `coreRulesSection` et le
-    /// prompt concis ; ce code, lui, ne dépend pas du modèle.
+    /// prompt concis ; ce code, lui, ne dépend pas du modèle. Aucun nettoyage de texte n'est complet
+    /// (`[[3]]`, balise sans `>` passent) : il ferme les imitations les plus directes.
     nonisolated static func untrustedText(_ text: String) -> String {
-        text
-            .replacing(promptStructureTags) { match in "‹\(match.1)\(match.2)›" }
-            .replacing(forgedHeaderStart) { match in "\(match.1)(\(match.2))" }
+        let disarmed = text.replacing(promptStructureTags) { match in
+            "‹\(match.1)\(match.2)\(match.3.replacing("<", with: "‹"))›"
+        }
+        return neutralizingForgedHeaders(disarmed)
+    }
+
+    /// Passage unique, sans expression régulière (cyber M1-2). Sur les scalaires et non les `Character` :
+    /// un signe combinant collé à un crochet le rendrait méconnaissable.
+    private nonisolated static func neutralizingForgedHeaders(_ text: String) -> String {
+        var scalars = Array(text.unicodeScalars)
+        var awaitsLineStart = true
+        for index in scalars.indices {
+            let scalar = scalars[index]
+            if CharacterSet.newlines.contains(scalar) {
+                awaitsLineStart = true
+            } else if awaitsLineStart, isMeaningfulAtLineStart(scalar) {
+                awaitsLineStart = false
+                if let closing = forgedHeaderEnd(openingAt: index, in: scalars) {
+                    scalars[index] = "("
+                    scalars[closing] = ")"
+                }
+            }
+        }
+        var result = String.UnicodeScalarView()
+        result.append(contentsOf: scalars)
+        return String(result)
+    }
+
+    /// Premier scalaire « parlant » d'une ligne : lettre, chiffre ou crochet ouvrant. Blancs, puces,
+    /// marques Markdown et caractères invisibles sont sautés.
+    private nonisolated static func isMeaningfulAtLineStart(_ scalar: Unicode.Scalar) -> Bool {
+        if scalar == "[" || scalar == "［" { return true }
+        guard !scalar.properties.isDefaultIgnorableCodePoint else { return false }
+        switch scalar.properties.generalCategory {
+        case .uppercaseLetter, .lowercaseLetter, .titlecaseLetter, .modifierLetter, .otherLetter,
+             .decimalNumber, .letterNumber, .otherNumber:
+            return true
+        default:
+            return false
+        }
+    }
+
+    /// Indice du crochet fermant si `scalars[start]` ouvre un numéro d'en-tête (1 à 4 chiffres).
+    private nonisolated static func forgedHeaderEnd(openingAt start: Int, in scalars: [Unicode.Scalar]) -> Int? {
+        guard scalars[start] == "[" || scalars[start] == "［" else { return nil }
+        var digitCount = 0
+        for index in scalars.indices.dropFirst(start + 1) {
+            let scalar = scalars[index]
+            if scalar.properties.isDefaultIgnorableCodePoint { continue }
+            if scalar.properties.generalCategory == .decimalNumber {
+                digitCount += 1
+                if digitCount > maxForgedHeaderDigits { return nil }
+            } else {
+                return (scalar == "]" || scalar == "］") && digitCount > 0 ? index : nil
+            }
+        }
+        return nil
+    }
+
+    private nonisolated static let maxForgedHeaderDigits = 4
+
+    /// Historique recopié dans un prompt, une ligne « Libellé : texte » par message. SEULE mise en lignes,
+    /// pour tous les prompts qui contiennent l'historique (cyber M1-3) : les réponses de l'IA peuvent
+    /// reprendre le texte d'une page piégée, elles passent donc par `untrustedText`. La question vient de
+    /// l'utilisateur : elle reste telle quelle.
+    nonisolated static func historyLines(
+        _ messages: some Sequence<ClassifierChatMessage>,
+        userLabel: String = "User: ",
+        assistantLabel: String = "AI: "
+    ) -> String {
+        messages
+            .map { message in
+                switch message.role {
+                case .user:
+                    return userLabel + message.content
+                case .assistant:
+                    return assistantLabel + untrustedText(message.content)
+                }
+            }
+            .joined(separator: "\n")
     }
 
     /// Titre ou URL, écrits sur LA ligne d'en-tête `[n] titre — url` : un saut de ligne y ouvrirait une ligne

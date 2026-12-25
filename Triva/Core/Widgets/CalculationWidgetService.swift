@@ -195,14 +195,7 @@ struct CalculationWidgetService: CalculationWidgetServing {
         maxHistoryMessages: Int = defaultMaxHistoryMessages
     ) -> String {
         // i18n: consigne IA, ne pas traduire
-        let history = chatHistory.suffix(max(0, maxHistoryMessages))
-            .map { message in
-                switch message.role {
-                case .user: return "User: \(message.content)"
-                case .assistant: return "AI: \(message.content)"
-                }
-            }
-            .joined(separator: "\n")
+        let history = PromptTemplates.historyLines(chatHistory.suffix(max(0, maxHistoryMessages)))
 
         return """
         \(extractionSystemPrompt)

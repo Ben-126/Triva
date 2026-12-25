@@ -142,6 +142,7 @@ struct MLXProviderTests {
             id: id,
             displayName: id,
             huggingFaceRepo: huggingFaceRepo,
+            revision: "main",
             registryKey: registryKey,
             license: "Apache 2.0",
             downloadSizeBytes: 1,

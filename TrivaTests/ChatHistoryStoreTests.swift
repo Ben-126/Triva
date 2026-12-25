@@ -51,7 +51,8 @@ struct TrivaModelContainerTests {
         #expect(noms.contains("StoredSource"))
         #expect(noms.contains("StoredFavorite"))
         #expect(noms.contains("StoredFavoriteSource"))
-        #expect(noms.count == 5)
+        #expect(noms.contains("StoredTrustedSite"))
+        #expect(noms.count == 6)
     }
 }
 

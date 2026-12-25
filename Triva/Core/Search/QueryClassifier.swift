@@ -145,16 +145,7 @@ struct QueryClassifier: Sendable {
         // passe aujourd'hui de valeur négative (défaut 8, un seul appelant),
         // mais la fonction est volontairement non-`private` et donc appelable
         // directement — se protéger ici plutôt que faire confiance à l'appelant.
-        let history = chatHistory.suffix(max(0, maxHistoryMessages))
-            .map { message in
-                switch message.role {
-                case .user:
-                    return "User: \(message.content)"
-                case .assistant:
-                    return "AI: \(message.content)"
-                }
-            }
-            .joined(separator: "\n")
+        let history = PromptTemplates.historyLines(chatHistory.suffix(max(0, maxHistoryMessages)))
 
         let systemPrompt = promptComplexity == .concise ? Self.classifierSystemPromptConcise : Self.classifierSystemPrompt
 

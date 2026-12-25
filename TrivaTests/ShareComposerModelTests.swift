@@ -91,6 +91,43 @@ struct ShareComposerModelTests {
         #expect(entry.file == nil)
     }
 
+    /// Texte plus long que la borne d'une question, avec une fin reconnaissable.
+    private static let tooLongText = (1...400).map { "mot\($0)" }.joined(separator: " ")
+
+    private func sentEntry(sharing text: String, editing edit: (String) -> String) async throws -> SharedInboxEntry {
+        let fixture = try ModelFixture(); defer { fixture.cleanUp() }
+        let model = fixture.model([fixture.textItem(text)])
+        await model.load()
+        model.question = edit(model.question)
+        await model.send()
+        return try #require(fixture.inbox.validEntries().first)
+    }
+
+    @Test("Texte partagé coupé à l'ouverture de la feuille : l'app l'apprend")
+    func truncationAtPrefillIsReported() async throws {
+        let entry = try await sentEntry(sharing: Self.tooLongText) { $0 }
+        #expect(entry.text?.count ?? 0 <= ExternalQuerySanitizer.maxLength)
+        #expect(entry.textWasTruncated == true)
+    }
+
+    @Test("Texte coupé puis retouché (début raccourci, consigne ajoutée) : toujours annoncé, sa fin manque")
+    func truncationSurvivesAnEdit() async throws {
+        let entry = try await sentEntry(sharing: Self.tooLongText) { "Résume : " + $0.dropFirst(500) + " Merci." }
+        #expect(entry.textWasTruncated == true)
+    }
+
+    @Test("Texte coupé puis remplacé par une autre question : rien à annoncer")
+    func replacedQuestionIsNotReportedAsTruncated() async throws {
+        let entry = try await sentEntry(sharing: Self.tooLongText) { _ in "Qui a peint la Joconde ?" }
+        #expect(entry.textWasTruncated == nil)
+    }
+
+    @Test("Texte court : rien à annoncer")
+    func shortTextIsNotReportedAsTruncated() async throws {
+        let entry = try await sentEntry(sharing: "Qui a peint la Joconde ?") { $0 }
+        #expect(entry.textWasTruncated == nil)
+    }
+
     @Test("Question vidée sans fichier : Ajouter est désactivé, rien n'est écrit")
     func blankQuestionCannotBeSent() async throws {
         let fixture = try ModelFixture(); defer { fixture.cleanUp() }

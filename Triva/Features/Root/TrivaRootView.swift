@@ -452,6 +452,8 @@ private struct TrivaRootShell: View {
         }
         .anchorsWindowFocus(focusHandle)
         .environment(\.openConversationInNewWindow, newWindowAction)
+        // Lue par `CitationView` (chat et favoris) : liens de sites déjà autorisés, ouverts sans confirmation.
+        .environment(\.trustedSites, stores.trustedSites)
         // La barre de menus (`TrivaCommands`) agit sur la fenêtre au premier plan : elle lit ce coordinateur.
         .focusedSceneValue(coordinator)
         // Handoff (chantier 2.3) : la question en cours de cette fenêtre, proposée aux autres appareils si le réglage est allumé.
@@ -724,7 +726,8 @@ private struct TrivaRootShell: View {
                         await coordinator.session.chatViewModel?.stopAndWait()
                     },
                     attachmentVaultRoot: AttachmentFileVault.defaultRootDirectory,
-                    systemIntegrations: SystemIntegrations.shared
+                    systemIntegrations: SystemIntegrations.shared,
+                    cookieStorage: .shared
                 ),
                 navigationPath: $coordinator.settingsPath,
                 presentedSheet: $coordinator.settingsSheet,

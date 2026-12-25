@@ -93,7 +93,9 @@ extension SearchOrchestrator {
                 case false?: marker = " (récupération échouée, ne la redemande pas)"
                 case nil: marker = ""
                 }
-                return "\(index + 1). \(result.title) — \(result.url)\(marker)"
+                // Titre borné (n'importe quelle source) ; adresse entière, le modèle doit la recopier.
+                let title = SearXNGTextLimits.clip(result.title, to: SearXNGTextLimits.title)
+                return "\(index + 1). \(title) — \(result.url)\(marker)"
             }
             .joined(separator: "\n")
 

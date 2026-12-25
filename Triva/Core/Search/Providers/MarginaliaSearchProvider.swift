@@ -50,7 +50,7 @@ nonisolated struct MarginaliaSearchProvider: WebSearchProviding {
 
     private let requester: any HTTPDataRequesting
 
-    init(requester: any HTTPDataRequesting = URLSessionDataRequester()) {
+    init(requester: any HTTPDataRequesting = URLSessionDataRequester.search) {
         self.requester = requester
     }
 

@@ -108,7 +108,7 @@ nonisolated struct SearchKeyCredentials: Sendable, Equatable, CustomStringConver
 
     /// Construit le provider de la source. Une clé vide donne un provider qui lèvera
     /// `.missingKey` à la recherche, sans envoyer de requête : pas de crash sur une saisie vide.
-    func makeProvider(requester: any HTTPDataRequesting = URLSessionDataRequester()) -> any KeyedWebSearchProvider {
+    func makeProvider(requester: any HTTPDataRequesting = URLSessionDataRequester.search) -> any KeyedWebSearchProvider {
         switch source {
         case .brave:
             BraveSearchProvider(apiKey: apiKey.value, requester: requester)
@@ -166,7 +166,7 @@ struct SearchKeyStore {
 
     init(
         keyStore: any APIKeyStoring = KeychainAPIKeyStore(service: SearchKeyStore.keychainService),
-        requester: any HTTPDataRequesting = URLSessionDataRequester()
+        requester: any HTTPDataRequesting = URLSessionDataRequester.search
     ) {
         self.keyStore = keyStore
         self.requester = requester
@@ -299,6 +299,8 @@ nonisolated enum BYOKSearchHTTP {
             case .timedOut: throw WebSearchError.timeout
             default: throw urlError.indicatesNoConnection ? WebSearchError.noConnection : WebSearchError.unavailable
             }
+        } catch is ResponseTooLargeError {
+            throw WebSearchError.invalidResponse
         } catch {
             throw WebSearchError.unavailable
         }

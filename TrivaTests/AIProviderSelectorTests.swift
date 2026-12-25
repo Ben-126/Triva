@@ -124,7 +124,7 @@ struct TrivaSharedStoresTests {
     @Test("Supprimer le fournisseur personnalisé actif efface la sélection cloud partagée")
     func customProvidersShareTheCloudSelection() throws {
         let stores = try makeStores()
-        let preset = stores.customProviders.add(
+        let preset = try stores.customProviders.add(
             displayName: "Mon LLM",
             baseURL: URL(string: "https://llm.example.com/v1")!,
             model: "mon-modele"

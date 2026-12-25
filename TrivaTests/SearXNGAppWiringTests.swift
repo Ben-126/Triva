@@ -343,4 +343,14 @@ struct SearXNGMaintenanceTests {
         #expect(reliability.record(for: F.mine)?.consecutiveFailures == 0)
         #expect(prober.probed.sorted { $0.absoluteString < $1.absoluteString } == [F.fromDirectory, F.mine])
     }
+
+    /// L'app construit elle-même le requêteur : la valeur par défaut du rafraîchisseur ne sert pas ici.
+    @Test("Branchement réel : l'annuaire est lu avec ses bornes de taille et de durée")
+    func liveDirectoryIsBounded() throws {
+        func child(_ value: Any, _ label: String) -> Any? { Mirror(reflecting: value).children.first { $0.label == label }?.value }
+        let maintenance = try makeWiringStores(bundled: [F.mine]).makeSearXNGMaintenance()
+        let refresher = try #require(child(maintenance, "refresher"))
+        let requester = try #require(child(refresher, "requester") as? URLSessionDataRequester)
+        #expect(requester.limits == .directory)
+    }
 }

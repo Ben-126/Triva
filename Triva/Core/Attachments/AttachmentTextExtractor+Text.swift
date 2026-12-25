@@ -175,14 +175,18 @@ nonisolated extension AttachmentTextExtractor {
     /// JAMAIS sur des octets : elle s'applique après décodage, sur des
     /// `Character` Swift, qui sont des graphèmes complets. Un « é » décomposé
     /// (e + accent combinant), un drapeau ou un emoji famille ne peuvent donc
-    /// pas être coupés en deux, par construction.
+    /// pas être coupés en deux, par construction. Seule exception : un texte qui
+    /// dépasse le plafond en scalaires (marques combinantes empilées).
     ///
     /// Compte en O(limite), pas en O(longueur) : `index(_:offsetBy:limitedBy:)`
     /// s'arrête à la borne, même sur un fichier de 10 millions de caractères.
     static func truncatedAtWordBoundary(_ text: String, maxCharacterCount: Int) -> (text: String, wasTruncated: Bool) {
+        // Plafond en scalaires d'abord (voir `ScalarCap`) : un « caractère » géant passait la limite.
+        let capped = text.cappedToScalars(forCharacters: maxCharacterCount)
+        let text = capped.text
         guard let cut = text.index(text.startIndex, offsetBy: max(0, maxCharacterCount), limitedBy: text.endIndex),
               cut < text.endIndex else {
-            return (text, false)
+            return (text, capped.wasCapped)
         }
 
         let head = text[..<cut]

@@ -62,23 +62,40 @@ nonisolated struct RobotsTxtChecker: Sendable {
         self.now = now
     }
 
+    enum Verdict: Sendable, Equatable {
+        case allowed
+        case refused
+        /// Le site a voulu envoyer la requête vers le réseau local. Ni lue, ni « refusée par le site » : l'écran
+        /// proposerait « Lire cette page ».
+        case redirectedToPrivateHost
+    }
+
     /// `true` si `robots.txt` du site autorise Triva à lire cette page.
+    func isAllowed(_ url: URL) async -> Bool {
+        await verdict(for: url) == .allowed
+    }
+
     /// - 2xx : fichier lu et appliqué ; 4xx : « pas de fichier », tout est permis (RFC §2.3.1.3) ;
     /// - 5xx, réseau, délai : prudence, la page n'est PAS lue (RFC §2.3.1.4).
-    func isAllowed(_ url: URL) async -> Bool {
-        guard let origin = Self.origin(of: url) else { return false }
+    func verdict(for url: URL) async -> Verdict {
+        guard let origin = Self.origin(of: url) else { return .refused }
         if let cached = await cache.rules(forOrigin: origin, now: now()) {
-            return cached.isAllowed(url)
+            return cached.isAllowed(url) ? .allowed : .refused
         }
-        let (rules, lifetime) = await fetchRules(origin: origin)
-        if let lifetime {
-            await cache.store(rules, forOrigin: origin, lifetime: lifetime, now: now())
+        do {
+            let (rules, lifetime) = try await fetchRules(origin: origin)
+            if let lifetime {
+                await cache.store(rules, forOrigin: origin, lifetime: lifetime, now: now())
+            }
+            return rules.isAllowed(url) ? .allowed : .refused
+        } catch {
+            // Pas mis en cache : ce ne sont pas des règles.
+            return .redirectedToPrivateHost
         }
-        return rules.isAllowed(url)
     }
 
     /// `lifetime == nil` : ne pas mettre en cache (tâche annulée, ce n'est pas une réponse du site).
-    private func fetchRules(origin: String) async -> (RobotsRules, TimeInterval?) {
+    private func fetchRules(origin: String) async throws(RefusedRedirectError) -> (RobotsRules, TimeInterval?) {
         guard let robotsURL = URL(string: origin + "/robots.txt") else { return (.disallowAll, nil) }
         do {
             let stream = try await fetcher.streamBytes(url: robotsURL, timeout: Self.fetchTimeout)
@@ -99,6 +116,8 @@ nonisolated struct RobotsTxtChecker: Sendable {
             default:
                 return (.disallowAll, RobotsRulesCache.unavailableLifetime)
             }
+        } catch let refused as RefusedRedirectError {
+            throw refused
         } catch {
             if error is CancellationError || (error as? URLError)?.code == .cancelled { return (.disallowAll, nil) }
             return (.disallowAll, RobotsRulesCache.unavailableLifetime)
@@ -107,7 +126,7 @@ nonisolated struct RobotsTxtChecker: Sendable {
 
     static func origin(of url: URL) -> String? {
         guard let scheme = url.scheme?.lowercased(), scheme == "http" || scheme == "https",
-              let host = url.host?.lowercased() else { return nil }
+              let host = url.normalizedHost else { return nil }
         if let port = url.port { return "\(scheme)://\(host):\(port)" }
         return "\(scheme)://\(host)"
     }

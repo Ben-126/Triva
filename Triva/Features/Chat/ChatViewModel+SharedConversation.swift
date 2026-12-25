@@ -46,7 +46,7 @@ extension ChatViewModel {
             displayThread(restored, conversationID: conversationID, isGenerating: false)
         } catch {
             // Une lecture manquée ne casse rien : le fil reste tel quel, la conversation rouverte le rattrapera.
-            Self.logger.error("Fil non actualisé après une réponse d'une autre fenêtre : \(String(describing: error), privacy: .public)")
+            Self.logger.error("Fil non actualisé après une réponse d'une autre fenêtre : \(String(describing: error), privacy: .private)")
         }
     }
 }

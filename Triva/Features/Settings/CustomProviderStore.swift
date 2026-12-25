@@ -7,16 +7,29 @@
 
 import Foundation
 
-/// Échec de suppression d'un fournisseur personnalisé : sa clé n'a pas pu être
-/// retirée du Trousseau. Le fournisseur est alors CONSERVÉ : le retirer quand
-/// même laisserait une clé orpheline dans le Trousseau, sans plus aucun moyen
-/// de l'atteindre depuis l'app.
 nonisolated enum CustomProviderStoreError: Error, Sendable, Equatable {
+    /// La clé n'a pas pu être retirée du Trousseau. Le fournisseur est alors
+    /// CONSERVÉ : le retirer quand même laisserait une clé orpheline dans le
+    /// Trousseau, sans plus aucun moyen de l'atteindre depuis l'app.
     case keyNotDeleted
+    /// L'adresse n'est pas une adresse https avec un hôte.
+    case invalidAddress
+    /// L'adresse contient un identifiant, un mot de passe, des paramètres ou une ancre.
+    case addressHoldsSecrets
 
-    /// Message court pour l'écran. Validé par Ben le 2026-11-18.
+    /// Message court pour l'écran. Validés par Ben : 2026-11-18, 2026-12-25 pour `addressHoldsSecrets`.
     var userFacingMessage: String {
         switch self {
+        case .invalidAddress:
+            String(
+                localized: "URL invalide. Utilisez une adresse https://.",
+                comment: "Erreur du formulaire d'ajout d'un fournisseur : l'adresse saisie n'est pas une URL https. « https:// » ne se traduit pas."
+            )
+        case .addressHoldsSecrets:
+            String(
+                localized: "L'adresse ne doit contenir ni clé, ni mot de passe, ni paramètres. Mets ta clé dans le champ prévu.",
+                comment: "Erreur du formulaire d'ajout d'un fournisseur d'IA : l'adresse saisie contient un identifiant, un mot de passe ou des paramètres. La clé API se saisit ensuite dans son propre champ. Tutoiement voulu."
+            )
         case .keyNotDeleted:
             String(
                 localized: "La clé n'a pas pu être supprimée du Trousseau, le fournisseur est conservé. Réessaie.",
@@ -52,12 +65,26 @@ final class CustomProviderStore {
         load()
     }
 
+    /// Adresse de base utilisable : https, un hôte, et rien qui puisse porter un secret (identifiant, mot de passe,
+    /// paramètres, ancre, même vides). Elle est enregistrée EN CLAIR dans `UserDefaults`, hors du Trousseau (M5-1).
+    nonisolated static func validatedBaseURL(from text: String) throws(CustomProviderStoreError) -> URL {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let components = URLComponents(string: trimmed), components.scheme?.lowercased() == "https",
+              let host = components.host, !host.isEmpty, let url = components.url
+        else { throw .invalidAddress }
+        guard components.user == nil, components.password == nil, components.query == nil, components.fragment == nil
+        else { throw .addressHoldsSecrets }
+        return url
+    }
+
+    /// L'adresse est revalidée ici : tout ce que le store enregistre est passé par `validatedBaseURL`.
     @discardableResult
-    func add(displayName: String, baseURL: URL, model: String) -> CloudProviderPreset {
+    func add(displayName: String, baseURL: URL, model: String) throws -> CloudProviderPreset {
+        let validatedURL = try Self.validatedBaseURL(from: baseURL.absoluteString)
         let preset = CloudProviderPreset(
             id: "custom:\(UUID().uuidString)",
             displayName: displayName,
-            baseURL: baseURL,
+            baseURL: validatedURL,
             defaultModel: model
         )
         customPresets.append(preset)

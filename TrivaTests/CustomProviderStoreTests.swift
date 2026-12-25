@@ -54,10 +54,10 @@ struct CustomProviderStoreTests {
     }
 
     @Test("Ajoute un fournisseur personnalisé et le rend disponible immédiatement")
-    func addMakesPresetAvailableImmediately() {
+    func addMakesPresetAvailableImmediately() throws {
         let store = CustomProviderStore(userDefaults: uniqueDefaults(), selectionStore: uniqueSelectionStore(), keyStore: MockAPIKeyStore())
 
-        let added = store.add(
+        let added = try store.add(
             displayName: "Mon LLM maison",
             baseURL: URL(string: "https://llm.example.com/v1")!,
             model: "mon-modele"
@@ -68,10 +68,10 @@ struct CustomProviderStoreTests {
     }
 
     @Test("Persiste les fournisseurs personnalisés d'une instance à l'autre")
-    func addPersistsAcrossInit() {
+    func addPersistsAcrossInit() throws {
         let defaults = uniqueDefaults()
         let store = CustomProviderStore(userDefaults: defaults, selectionStore: uniqueSelectionStore(), keyStore: MockAPIKeyStore())
-        let added = store.add(
+        let added = try store.add(
             displayName: "Mon LLM maison",
             baseURL: URL(string: "https://llm.example.com/v1")!,
             model: "mon-modele"
@@ -82,11 +82,69 @@ struct CustomProviderStoreTests {
         #expect(reloaded.customPresets.contains(added))
     }
 
+    // MARK: - Adresse sans secret (M5-1)
+
+    /// L'adresse part en clair dans `UserDefaults` : aucune clé ne doit pouvoir s'y cacher.
+    nonisolated private static let addressesHoldingSecrets = [
+        "https://moi@llm.example.com/v1", "https://moi:mdp@llm.example.com/v1", "https://:mdp@llm.example.com/v1",
+        "https://llm.example.com/v1?api_key=cle-de-test", "https://llm.example.com/v1?", "https://llm.example.com/v1#cle-de-test",
+        "https://llm.example.com/v1#", "  https://llm.example.com/v1?k=a  ",
+    ]
+
+    @Test("Identifiant, mot de passe, paramètres ou ancre : refusés", arguments: addressesHoldingSecrets)
+    func addressHoldingSecretsIsRefused(address: String) {
+        #expect(throws: CustomProviderStoreError.addressHoldsSecrets) {
+            try CustomProviderStore.validatedBaseURL(from: address)
+        }
+    }
+
+    @Test(
+        "Pas une adresse https avec un hôte : refusée",
+        arguments: ["", "llm.example.com", "http://llm.example.com/v1", "https://", "https:///v1", "https:llm.example.com", "ftp://llm.example.com"]
+    )
+    func invalidAddressIsRefused(address: String) {
+        #expect(throws: CustomProviderStoreError.invalidAddress) {
+            try CustomProviderStore.validatedBaseURL(from: address)
+        }
+    }
+
+    @Test(
+        "Adresses ordinaires : acceptées telles quelles, espaces autour retirées",
+        arguments: [
+            ("https://llm.example.com/v1", "https://llm.example.com/v1"),
+            (" https://llm.example.com:8443/openai/v1/\n", "https://llm.example.com:8443/openai/v1/"),
+            ("https://192.168.1.10/v1", "https://192.168.1.10/v1"),
+        ]
+    )
+    func ordinaryAddressIsAccepted(address: String, expected: String) throws {
+        #expect(try CustomProviderStore.validatedBaseURL(from: address).absoluteString == expected)
+    }
+
+    @Test("Le store refuse lui aussi une adresse à secret, et n'enregistre rien")
+    func storeRefusesAddressHoldingSecrets() throws {
+        let defaults = uniqueDefaults()
+        let store = CustomProviderStore(userDefaults: defaults, selectionStore: uniqueSelectionStore(), keyStore: MockAPIKeyStore())
+        let address = try #require(URL(string: "https://llm.example.com/v1?api_key=cle-de-test"))
+
+        #expect(throws: CustomProviderStoreError.addressHoldsSecrets) {
+            try store.add(displayName: "Mon LLM", baseURL: address, model: "m")
+        }
+
+        #expect(store.customPresets.isEmpty)
+        #expect(defaults.data(forKey: "byok.customProviders") == nil)
+    }
+
+    @Test("Message validé par Ben, mot pour mot")
+    func secretAddressMessage() {
+        #expect(CustomProviderStoreError.addressHoldsSecrets.userFacingMessage
+            == "L'adresse ne doit contenir ni clé, ni mot de passe, ni paramètres. Mets ta clé dans le champ prévu.")
+    }
+
     @Test("Supprime un fournisseur personnalisé")
     func removeDeletesEntry() throws {
         let defaults = uniqueDefaults()
         let store = CustomProviderStore(userDefaults: defaults, selectionStore: uniqueSelectionStore(), keyStore: MockAPIKeyStore())
-        let added = store.add(
+        let added = try store.add(
             displayName: "Mon LLM",
             baseURL: URL(string: "https://llm.example.com/v1")!,
             model: "m"
@@ -102,7 +160,7 @@ struct CustomProviderStoreTests {
     func removingSelectedPresetClearsSelection() throws {
         let selectionStore = uniqueSelectionStore()
         let store = CustomProviderStore(userDefaults: uniqueDefaults(), selectionStore: selectionStore, keyStore: MockAPIKeyStore())
-        let added = store.add(
+        let added = try store.add(
             displayName: "Mon LLM",
             baseURL: URL(string: "https://llm.example.com/v1")!,
             model: "m"
@@ -122,7 +180,7 @@ struct CustomProviderStoreTests {
             selectionStore: uniqueSelectionStore(),
             keyStore: keyStore
         )
-        let added = store.add(
+        let added = try store.add(
             displayName: "Mon LLM",
             baseURL: URL(string: "https://llm.example.com/v1")!,
             model: "m"
@@ -139,7 +197,7 @@ struct CustomProviderStoreTests {
     func removingOtherPresetKeepsSelection() throws {
         let selectionStore = uniqueSelectionStore()
         let store = CustomProviderStore(userDefaults: uniqueDefaults(), selectionStore: selectionStore, keyStore: MockAPIKeyStore())
-        let added = store.add(
+        let added = try store.add(
             displayName: "Mon LLM",
             baseURL: URL(string: "https://llm.example.com/v1")!,
             model: "m"
@@ -160,7 +218,7 @@ struct CustomProviderStoreTests {
         let selectionStore = uniqueSelectionStore()
         let defaults = uniqueDefaults()
         let store = CustomProviderStore(userDefaults: defaults, selectionStore: selectionStore, keyStore: keyStore)
-        let added = store.add(displayName: "Mon LLM", baseURL: URL(string: "https://llm.example.com/v1")!, model: "m")
+        let added = try store.add(displayName: "Mon LLM", baseURL: URL(string: "https://llm.example.com/v1")!, model: "m")
         let selection = CloudProviderSelection(providerID: added.id, model: "m")
         selectionStore.selection = selection
         try keyStore.save(apiKey: "secret", account: added.id)
@@ -182,7 +240,7 @@ struct CustomProviderStoreTests {
         let keyStore = MockAPIKeyStore()
         keyStore.deleteError = KeychainAPIKeyStoreError.unexpectedStatus(-25293)
         let store = CustomProviderStore(userDefaults: uniqueDefaults(), selectionStore: uniqueSelectionStore(), keyStore: keyStore)
-        let added = store.add(displayName: "Mon LLM", baseURL: URL(string: "https://llm.example.com/v1")!, model: "m")
+        let added = try store.add(displayName: "Mon LLM", baseURL: URL(string: "https://llm.example.com/v1")!, model: "m")
         #expect(throws: CustomProviderStoreError.keyNotDeleted) { try store.remove(id: added.id) }
 
         keyStore.deleteError = nil

@@ -14,6 +14,8 @@ struct MLXModelCatalogEntry: Sendable, Equatable, Codable, Identifiable {
     let id: String
     let displayName: String
     let huggingFaceRepo: String
+    /// Commit du dépôt (40 chiffres hexadécimaux) : jamais une branche, qu'un tiers pourrait déplacer.
+    let revision: String
     /// Clé dans le `LLMRegistry` de `mlx-swift-lm`, `nil` si le modèle doit être
     /// chargé via une `ModelConfiguration` custom pointant vers `huggingFaceRepo`.
     let registryKey: String?

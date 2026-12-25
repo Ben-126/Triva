@@ -187,6 +187,40 @@ struct EraseAllDataTests {
         _ = try history.createConversation(firstQuestion: "Toujours écrivable")
     }
 
+    @Test("deleteAllData n'efface rien sans rien signaler : on recompte après réouverture, et l'échec est dit")
+    func silentDeletionFailureIsDetected() throws {
+        let fixture = try DiskFixture()
+        defer { fixture.remove() }
+        let storage = makeStorage(fixture, dataDeleter: { _ in })
+        try seed(ChatHistoryStore(storage: storage), FavoritesStore(storage: storage), marker: fixture.marker)
+
+        var thrown: TrivaStorage.EraseError?
+        do {
+            try storage.eraseAllData()
+        } catch {
+            thrown = error
+        }
+
+        let isDeleteFailed = if case .deleteFailed = thrown { true } else { false }
+        #expect(isDeleteFailed, "obtenu : \(String(describing: thrown))")
+        #expect(storage.isAvailable)
+    }
+
+    @Test("deleteAllData muet : « Tout effacer » retombe sur le repli objet par objet, rien ne reste")
+    func silentDeletionFailureFallsBackToObjectByObject() async throws {
+        let fixture = try DiskFixture()
+        defer { fixture.remove() }
+        let storage = makeStorage(fixture, dataDeleter: { _ in })
+        let history = ChatHistoryStore(storage: storage)
+        let favorites = FavoritesStore(storage: storage)
+        try seed(history, favorites, marker: fixture.marker)
+
+        try await makeEraser(history, favorites, storage: storage).eraseAll()
+
+        #expect(try history.conversations().isEmpty)
+        #expect(try favorites.favorites().isEmpty)
+    }
+
     @Test("deleteAllData échoue ET la base ne rouvre pas : « incomplet » pour les deux étapes, message honnête")
     func deletionAndReopeningFailureIsReportedAsIncomplete() async throws {
         let fixture = try DiskFixture()

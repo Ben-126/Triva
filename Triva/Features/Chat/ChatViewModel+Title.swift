@@ -41,7 +41,7 @@ extension ChatViewModel {
             do {
                 try historyStore.applyGeneratedTitle(title, toConversationWith: request.conversationID, replacing: provisional)
             } catch {
-                Self.logger.error("Titre IA non enregistré : \(String(describing: error), privacy: .public)")
+                Self.logger.error("Titre IA non enregistré : \(String(describing: error), privacy: .private)")
             }
         }
     }

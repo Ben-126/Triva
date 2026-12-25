@@ -399,7 +399,10 @@ nonisolated struct AttachmentTextExtractor: Sendable {
                 reachedCharacterLimit = true
                 break
             }
-            remainingCharacters -= bounded.text.count
+            // Un texte très chargé en marques combinantes compte aussi en scalaires : sinon chaque page reprendrait
+            // le plafond entier.
+            let scalarShare = bounded.text.unicodeScalars.count / String.scalarsPerCharacterCap
+            remainingCharacters -= max(bounded.text.count, scalarShare)
             if remainingCharacters <= 0 {
                 // Budget épuisé pile en fin de page : les pages suivantes ne
                 // sont pas lues, le document est donc bien tronqué s'il en reste.

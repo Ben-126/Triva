@@ -4282,6 +4282,29 @@
         }
       }
     },
+    "Ce lien ne vient pas des sources de la réponse. Vérifie son adresse avant de l'ouvrir." : {
+      "comment" : "Feuille de confirmation d'un lien web : avertit que l'adresse ne fait pas partie des sources affichées sous la réponse.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This link doesn't come from the answer's sources. Check its address before opening it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este enlace no viene de las fuentes de la respuesta. Comprueba su dirección antes de abrirlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ce lien ne vient pas des sources de la réponse. Vérifie son adresse avant de l'ouvrir."
+          }
+        }
+      }
+    },
     "Ce modèle est en service : choisis-en un autre ou change de moteur avant de le supprimer." : {
       "comment" : "Erreur affichée quand l'utilisateur essaie de supprimer le modèle d'IA local actuellement utilisé. « Moteur » = moteur d'IA.",
       "localizations" : {
@@ -9005,6 +9028,29 @@
         }
       }
     },
+    "L'adresse ne doit contenir ni clé, ni mot de passe, ni paramètres. Mets ta clé dans le champ prévu." : {
+      "comment" : "Erreur du formulaire d'ajout d'un fournisseur d'IA : l'adresse saisie contient un identifiant, un mot de passe ou des paramètres. La clé API se saisit ensuite dans son propre champ. Tutoiement voulu.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The address must not contain a key, a password or parameters. Enter your key in the field provided for it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dirección no debe contener ninguna clave, contraseña ni parámetros. Pon tu clave en el campo previsto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'adresse ne doit contenir ni clé, ni mot de passe, ni paramètres. Mets ta clé dans le champ prévu."
+          }
+        }
+      }
+    },
     "L'effacement a bien eu lieu sur cet appareil, mais iCloud ne l'a pas encore reçu. Il partira dès que la connexion revient." : {
       "comment" : "Phrase d'un effacement incomplet : l'effacement n'est pas encore parti vers iCloud (pas de connexion) et sera envoyé plus tard.",
       "localizations" : {
@@ -10289,6 +10335,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Le titre et la date de tes conversations se retrouvent dans Spotlight. Jamais le texte des réponses."
+          }
+        }
+      }
+    },
+    "Le sujet et le message préremplis sont retirés. Vérifie l'adresse avant d'écrire." : {
+      "comment" : "Feuille de confirmation d'un lien de courriel : le sujet et le corps écrits dans le lien ne sont pas repris dans l'app de courriel.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Any prefilled subject and message are removed. Check the address before writing."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se quitan el asunto y el mensaje ya rellenados. Comprueba la dirección antes de escribir."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le sujet et le message préremplis sont retirés. Vérifie l'adresse avant d'écrire."
           }
         }
       }
@@ -12512,6 +12581,29 @@
         }
       }
     },
+    "Ouvrir" : {
+      "comment" : "Feuille de confirmation d'un lien d'une réponse qui ne vient pas des sources : ouvre l'adresse montrée. Verbe à l'infinitif.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir"
+          }
+        }
+      }
+    },
     "Ouvrir Réglages" : {
       "comment" : "Bouton qui ouvre l'app Réglages du système (confidentialité du microphone ou de la reconnaissance vocale), pas les réglages de Triva.",
       "localizations" : {
@@ -12554,6 +12646,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir Triva"
+          }
+        }
+      }
+    },
+    "Ouvrir ce lien ?" : {
+      "comment" : "Titre de la feuille de confirmation d'un lien web d'une réponse qui ne vient pas des sources. Le domaine et l'adresse complète suivent.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open this link?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Abrir este enlace?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir ce lien ?"
           }
         }
       }
@@ -20575,6 +20690,29 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Écouter la réponse"
+          }
+        }
+      }
+    },
+    "Écrire à cette adresse ?" : {
+      "comment" : "Titre de la feuille de confirmation d'un lien de courriel (mailto) d'une réponse. Le domaine et l'adresse complète suivent.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email this address?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Escribir a esta dirección?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Écrire à cette adresse ?"
           }
         }
       }

@@ -98,13 +98,13 @@ nonisolated struct URLSessionFetcher: URLFetching {
     }
 
     func fetch(url: URL, timeout: TimeInterval) async throws -> (Data, URLResponse) {
-        try await urlSession.data(for: Self.request(url: url, timeout: timeout))
+        try await urlSession.guardedData(for: Self.request(url: url, timeout: timeout))
     }
 
     /// `bytes(for:)` rend la main dès les en-têtes reçus ; le corps arrive
     /// au fil de la lecture, et `cancel` coupe la tâche de données.
     func streamBytes(url: URL, timeout: TimeInterval) async throws -> URLByteStream {
-        let (bytes, response) = try await urlSession.bytes(for: Self.request(url: url, timeout: timeout))
+        let (bytes, response) = try await urlSession.guardedBytes(for: Self.request(url: url, timeout: timeout))
         let task = bytes.task
         return URLByteStream(response: response, bytes: bytes, cancel: { task.cancel() })
     }
@@ -225,7 +225,8 @@ nonisolated struct ScrapeService: ScrapeServing {
     }
 
     /// Lecture demandée par l'UTILISATEUR (bouton « Lire cette page ») : comme un navigateur, sans
-    /// appliquer `robots.txt` ni les signaux d'opposition de la réponse. Même User-Agent honnête.
+    /// appliquer `robots.txt` ni les signaux d'opposition de la réponse. Même User-Agent honnête. Le réseau local reste
+    /// interdit, en direct comme par redirection (M2-5, décision de Ben, 2026-12-25) : l'écran dit « lecture impossible ».
     @concurrent
     func readOnUserRequest(url: String) async -> ScrapedPage {
         await scrape(url: url, honoringSiteRules: false)
@@ -236,8 +237,15 @@ nonisolated struct ScrapeService: ScrapeServing {
             return Self.failedPage(url)
         }
         if let userPage = UserReadPages.page(for: url) { return userPage }
-        if honoringSiteRules, let robots, !(await robots.isAllowed(parsedURL)) {
-            return Self.refusedPage(url)
+        // Avant robots.txt, qui partirait lui aussi vers le réseau local. `failedPage` et non `refusedPage` : l'écran
+        // proposerait « Lire cette page » sur une adresse privée choisie par une instance ou un site.
+        guard SearXNGInstanceAddress.isPublicHost(url: parsedURL) else { return Self.failedPage(url) }
+        if honoringSiteRules, let robots {
+            switch await robots.verdict(for: parsedURL) {
+            case .allowed: break
+            case .refused: return Self.refusedPage(url)
+            case .redirectedToPrivateHost: return Self.failedPage(url)
+            }
         }
         let stream: URLByteStream
         do {
@@ -266,7 +274,9 @@ nonisolated struct ScrapeService: ScrapeServing {
         guard !Task.isCancelled else { return Self.failedPage(url) }
 
         let html = Self.decodeHTML(body.bytes, isTruncated: body.isTruncated, declaredCharset: httpResponse.textEncodingName)
-        return Self.page(url: url, html: html, maxCharacters: maxContentCharactersPerPage)
+        let page = Self.page(url: url, html: html, maxCharacters: maxContentCharactersPerPage)
+        // Annulé PENDANT l'extraction : des segments ont été sautés, la page serait partielle.
+        return Task.isCancelled ? Self.failedPage(url) : page
     }
 
     /// Refus AVANT toute requête. Schéma non http(s) : un planner LLM qui
@@ -476,11 +486,8 @@ nonisolated struct ScrapeService: ScrapeServing {
     }
 
     private static func extractTitle(from html: String) -> String {
-        let nsHTML = html as NSString
-        guard let match = titleRegex.firstMatch(in: html, range: NSRange(location: 0, length: nsHTML.length)) else {
-            return ""
-        }
-        return visibleText(of: nsHTML.substring(with: match.range(at: 1)))
+        guard let match = elements(titleElement, in: html, firstOnly: true).first else { return "" }
+        return visibleText(of: (html as NSString).substring(with: match.inner))
     }
 
     /// Retire le non-contenu AVANT la sélection (« unlikely candidates » de
@@ -507,10 +514,10 @@ nonisolated struct ScrapeService: ScrapeServing {
     /// un `<style>`.
     static func stripNonContentTags(_ html: String) -> String {
         var result = replacing(markupInDataAttributeRegex, in: html, with: "")
-        result = replacing(commentRegex, in: result, with: "")
-        result = replacing(rawTextElementRegex, in: result, with: "")
-        result = replacing(nonContentElementRegex, in: result, with: "")
-        result = replacing(formWrapperRegex, in: result, with: "")
+        result = removingComments(result)
+        result = removing(elements(rawTextElements, in: result).map(\.whole), from: result)
+        result = removing(elements(nonContentElements, in: result).map(\.whole), from: result)
+        result = replacing(formWrapperRegex, in: result, upToLast: ">")
         return removingHeadersOutsideContentContainers(result)
     }
 
@@ -518,26 +525,24 @@ nonisolated struct ScrapeService: ScrapeServing {
     /// qui précèdent chaque `<header>` : en-tête du site ou de l'article ?
     private static func removingHeadersOutsideContentContainers(_ html: String) -> String {
         let nsHTML = html as NSString
-        let fullRange = NSRange(location: 0, length: nsHTML.length)
-        let headers = headerElementRegex.matches(in: html, range: fullRange)
+        let headers = elements(headerElement, in: html).map(\.whole)
         guard !headers.isEmpty else { return html }
-        let containerTags = contentContainerTagRegex.matches(in: html, range: fullRange)
+        // Comme `replacing(_:in:upToLast:)` : aucune balise ne finit après le dernier « > ».
+        let lastEnd = nsHTML.range(of: ">", options: [.literal, .backwards])
+        let containerTags = contentContainerTagRegex.matches(in: html, range: NSRange(location: 0, length: NSMaxRange(lastEnd)))
 
-        var result = ""
-        var cursor = 0
+        var outside: [NSRange] = []
         var tagIndex = 0
         var depth = 0
         for header in headers {
-            while tagIndex < containerTags.count, containerTags[tagIndex].range.location < header.range.location {
+            while tagIndex < containerTags.count, containerTags[tagIndex].range.location < header.location {
                 let isClosingTag = containerTags[tagIndex].range(at: 1).length > 0
                 depth = max(0, depth + (isClosingTag ? -1 : 1))
                 tagIndex += 1
             }
-            guard depth == 0 else { continue }
-            result += nsHTML.substring(with: NSRange(location: cursor, length: header.range.location - cursor))
-            cursor = header.range.location + header.range.length
+            if depth == 0 { outside.append(header) }
         }
-        return result + nsHTML.substring(from: cursor)
+        return removing(outside, from: html)
     }
 
     /// Contenu principal SANS arbre DOM (simplification assumée de la
@@ -550,7 +555,8 @@ nonisolated struct ScrapeService: ScrapeServing {
     /// visible calculé UNE fois par segment et réutilisé (longueur,
     /// ponctuation, densité de liens, assemblage), plus refait à chaque étape.
     static func scoreAndSelectMainBlock(fromCleanedHTML html: String) -> String {
-        let candidates = splitIntoBlockSegments(html).compactMap(candidate(fromSegment:))
+        // Une page de 2 Mo compte des centaines de milliers de segments : « Stop » arrête ici.
+        let candidates = splitIntoBlockSegments(html).compactMap { Task.isCancelled ? nil : candidate(fromSegment: $0) }
         // Aucun segment assez long (vers courts, page minuscule) : tout le texte
         // visible plutôt que rien ; `page` tranche ensuite sur la page vide.
         guard !candidates.isEmpty else { return visibleText(of: html) }
@@ -629,7 +635,9 @@ nonisolated struct ScrapeService: ScrapeServing {
     private static func classAndIDTokens(in segment: String) -> [String] {
         let nsSegment = segment as NSString
         var tokens: [String] = []
-        for tagMatch in openingTagRegex.matches(in: segment, range: NSRange(location: 0, length: nsSegment.length)) {
+        let lastEnd = nsSegment.range(of: ">", options: [.literal, .backwards])
+        guard lastEnd.location != NSNotFound else { return [] }
+        for tagMatch in openingTagRegex.matches(in: segment, range: NSRange(location: 0, length: NSMaxRange(lastEnd))) {
             let tag = nsSegment.substring(with: tagMatch.range)
             let nsTag = tag as NSString
             for attribute in classOrIDAttributeRegex.matches(in: tag, range: NSRange(location: 0, length: nsTag.length)) {
@@ -652,12 +660,11 @@ nonisolated struct ScrapeService: ScrapeServing {
     /// mesurait 0,86 au lieu de ~0,2 et disparaissait (idem d'un lien `<svg>`).
     private static func weightedLinkTextLength(in segment: String) -> Double {
         let nsSegment = segment as NSString
-        let links = linkRegex.matches(in: segment, range: NSRange(location: 0, length: nsSegment.length))
-        return links.reduce(0) { total, link in
-            let attributes = nsSegment.substring(with: link.range(at: 1))
+        return elements(linkElement, in: segment).reduce(0) { total, link in
+            let attributes = nsSegment.substring(with: link.attributes)
             let attributesRange = NSRange(location: 0, length: (attributes as NSString).length)
             let isInPageAnchor = hashHrefRegex.firstMatch(in: attributes, range: attributesRange) != nil
-            let linkTextLength = Double(visibleText(of: nsSegment.substring(with: link.range(at: 2))).count)
+            let linkTextLength = Double(visibleText(of: nsSegment.substring(with: link.inner)).count)
             return total + linkTextLength * (isInPageAnchor ? 0.3 : 1)
         }
     }
@@ -666,7 +673,7 @@ nonisolated struct ScrapeService: ScrapeServing {
     /// séparés par une balise ne se collent pas), entités décodées, blancs
     /// normalisés.
     static func visibleText(of html: String) -> String {
-        let decoded = decodeHTMLEntities(replacing(tagRegex, in: html, with: " "))
+        let decoded = decodeHTMLEntities(replacing(tagRegex, in: html, upToLast: ">", with: " "))
         return replacing(whitespaceRegex, in: decoded, with: " ").trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
@@ -683,7 +690,10 @@ nonisolated struct ScrapeService: ScrapeServing {
         guard maxCharacters > 0 else { return text }
         let lookahead = 32
         let windowLength = maxCharacters > Int.max - lookahead ? Int.max : maxCharacters + lookahead
-        return splitIntoChunks(String(text.prefix(windowLength)), maxCharacters: maxCharacters, overlapCharacters: 0).first ?? ""
+        // Plafonds en scalaires : voir `ScalarCap`.
+        let window = String(text.prefix(windowLength)).cappedToScalars(forCharacters: windowLength).text
+        let chunk = splitIntoChunks(window, maxCharacters: maxCharacters, overlapCharacters: 0).first ?? ""
+        return chunk.cappedToScalars(forCharacters: maxCharacters).text
     }
 
     /// Segmentation par phrases avec fenêtre glissante à chevauchement —
@@ -746,21 +756,16 @@ nonisolated struct ScrapeService: ScrapeServing {
         try! NSRegularExpression(pattern: pattern, options: options)
     }
 
-    private static let markup: NSRegularExpression.Options = [.dotMatchesLineSeparators, .caseInsensitive]
-    private static let titleRegex = compile("<title(?=[\\s>])[^>]*>(.*?)</title\\s*>", markup)
-    private static let markupInDataAttributeRegex = compile("\\sdata-[\\w.:-]+\\s*=\\s*(?:\"[^\"]*[<>][^\"]*\"|'[^']*[<>][^']*')", [.caseInsensitive])
-    private static let commentRegex = compile("<!--.*?-->", [.dotMatchesLineSeparators])
-    private static let rawTextElementRegex = compile("<(script|style|noscript|template)(?=[\\s/>])[^>]*>.*?</\\1\\s*>", markup)
-    private static let nonContentElementRegex = compile("<(head|svg|nav|footer|aside|select|textarea)(?=[\\s/>])[^>]*>.*?</\\1\\s*>", markup)
+    /// La valeur jusqu'à son premier « < » ou « > » ne les contient pas : même langage que `"[^"]*[<>][^"]*"`,
+    /// sans les retours arrière qui rendaient un guillemet jamais fermé quadratique.
+    private static let markupInDataAttributeRegex = compile("\\sdata-[\\w.:-]+\\s*=\\s*(?:\"[^\"<>]*[<>][^\"]*\"|'[^'<>]*[<>][^']*')", [.caseInsensitive])
     private static let formWrapperRegex = compile("</?form(?=[\\s/>])[^>]*>|<input(?=[\\s/>])[^>]*>", [.caseInsensitive])
-    private static let headerElementRegex = compile("<header(?=[\\s/>])[^>]*>.*?</header\\s*>", markup)
     private static let contentContainerTagRegex = compile("<(/?)(?:article|main)(?=[\\s/>])[^>]*>", [.caseInsensitive])
     private static let blockBoundaryRegex = compile("</(?:p|div|section|article|td|li)>|<br\\s*/?>", [.caseInsensitive])
     private static let tagRegex = compile("<[^>]+>")
     private static let whitespaceRegex = compile("\\s+")
     private static let openingTagRegex = compile("<[A-Za-z][^>]*>")
     private static let classOrIDAttributeRegex = compile("\\s(?:class|id)\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'>]+))", [.caseInsensitive])
-    private static let linkRegex = compile("<a(?=[\\s>])([^>]*)>(.*?)</a\\s*>", markup)
     private static let hashHrefRegex = compile("\\shref\\s*=\\s*[\"']?#[^\"'\\s>]", [.caseInsensitive])
     private static let metaCharsetRegex = compile("<meta[^>]+charset\\s*=\\s*[\"']?\\s*([A-Za-z0-9._:-]+)", [.caseInsensitive])
     private static let sentenceBoundaryRegex = compile("(?<=[.!?;:])\\s+|\\n+|(?<=- )|(?<=\\* )")

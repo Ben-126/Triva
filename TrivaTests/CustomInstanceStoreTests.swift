@@ -160,6 +160,10 @@ struct SearXNGInstanceAddressTests {
             "localhost", "nas", "box.lan", "nas.local", "maison.home.arpa", "service.internal",
             "10.0.0.5", "127.0.0.1", "172.16.0.1", "172.31.255.255", "192.168.1.10", "169.254.10.1",
             "100.64.0.1", "::1", "[::1]", "fd12:3456::1", "fe80::1", "::ffff:192.168.0.1",
+            // Autres écritures des mêmes adresses.
+            "127.1", "0x7f.0.0.1", "0177.0.0.1", "010.0.0.1", "192.168.257", "2130706433", "0x7f000001", "localhost.",
+            "0:0:0:0:0:0:0:1", "[0:0:0:0:0:0:0:1]", "::ffff:7f00:1", "0:0:0:0:0:ffff:c0a8:0101", "::ffff:c0a8:101",
+            "::127.0.0.1", "fe80::1%en0", "0:0:0:0:0:0:0:0",
         ]
     )
     func flagsLocalOrPrivateHosts(host: String) {
@@ -172,10 +176,25 @@ struct SearXNGInstanceAddressTests {
             "searx.be", "search.example.org", "local.example.org", "fd.example.org",
             "172.15.255.255", "172.32.0.1", "192.169.0.1", "8.8.8.8",
             "100.63.255.255", "100.128.0.1", "2001:db8::1",
+            "::ffff:808:808", "::ffff:8.8.8.8", "2001:db8:0:0:0:0:0:1", "8.8.2056", "10.exemple.org", "1.2.3.4.5",
         ]
     )
     func doesNotFlagPublicHosts(host: String) {
         #expect(!SearXNGInstanceAddress.isLocalOrPrivate(host: host))
+    }
+
+    /// Le système lit « ｌocalhost » (pleine chasse) comme localhost : un hôte écrit avec des « % » n'est jamais public.
+    @Test(
+        "Hôte public ou non, d'après l'adresse entière",
+        arguments: [
+            ("https://a.%EF%BD%8Cocalhost/", false), ("https://a.\u{FF4C}ocalhost/", false), ("https://evil%2Eexample/", false),
+            ("https:///chemin", false), ("https://192.168.1.1/", false), ("https://[::1]/", false),
+            ("https://münchen.de/", true), ("https://xn--mnchen-3ya.de/", true), ("https://exemple.fr/", true),
+            ("https://[2606:4700::1111]/", true),
+        ]
+    )
+    func publicHost(address: String, isPublic: Bool) throws {
+        #expect(SearXNGInstanceAddress.isPublicHost(url: try #require(URL(string: address))) == isPublic)
     }
 
     @Test("La clé de comparaison ignore la casse de l'hôte, la barre finale et le port 443")

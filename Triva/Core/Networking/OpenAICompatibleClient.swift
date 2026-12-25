@@ -82,10 +82,12 @@ private struct ChatCompletionErrorBody: Decodable {
 /// générique plutôt qu'un provider par fournisseur, puisqu'ils partagent
 /// tous le même contrat `POST {baseURL}/chat/completions`.
 struct OpenAICompatibleClient: OpenAICompatibleRequesting {
-    private let urlSession: URLSession
+    /// Sans cache par défaut : avec `URLSession.shared`, chaque POST écrivait dans `Cache.db` la clé, la question et
+    /// la réponse. `internal` (et non `private`) pour que les tests le vérifient.
+    let urlSession: URLSession
     private let timeoutInterval: TimeInterval
 
-    init(urlSession: URLSession = .shared, timeoutInterval: TimeInterval = 30) {
+    init(urlSession: URLSession = URLSessionDataRequester.uncachedSession, timeoutInterval: TimeInterval = 30) {
         self.urlSession = urlSession
         self.timeoutInterval = timeoutInterval
     }
@@ -103,12 +105,14 @@ struct OpenAICompatibleClient: OpenAICompatibleRequesting {
         let data: Data
         let response: URLResponse
         do {
-            (data, response) = try await urlSession.data(for: request)
+            (data, response) = try await urlSession.guardedData(for: request)
         } catch is CancellationError {
             // Annulation : ne pas la maquiller en refus de clé côté fournisseur.
             throw CancellationError()
         } catch let urlError as URLError where urlError.code == .cancelled {
             throw urlError
+        } catch let refused as RefusedRedirectError {
+            throw OpenAICompatibleClientError.requestFailed(statusCode: refused.statusCode)
         } catch {
             throw OpenAICompatibleClientError.transportError
         }

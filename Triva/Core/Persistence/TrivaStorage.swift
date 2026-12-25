@@ -197,7 +197,7 @@ final class TrivaStorage {
         case reopeningNotSupported
         /// Base déjà indisponible : il n'y a rien à effacer proprement.
         case storageUnavailable
-        /// `ModelContainer.deleteAllData()` a échoué. La base a été rouverte
+        /// `ModelContainer.deleteAllData()` a échoué, ou la base rouverte n'est pas vide. La base a été rouverte
         /// (si possible) et peut contenir encore des données.
         case deleteFailed(String)
     }
@@ -224,6 +224,8 @@ final class TrivaStorage {
     /// ## Échecs
     /// - `deleteAllData()` échoue : la base est quand même rouverte, `deleteFailed`
     ///   est levée, l'appelant retombe sur la suppression objet par objet.
+    /// - `deleteAllData()` n'efface pas tout sans le dire (la méthode du système ne lève rien) : la base neuve est
+    ///   recomptée, et s'il reste quelque chose, même issue : `deleteFailed`.
     /// - la réouverture échoue après un effacement réussi : la base est vide
     ///   sur disque, `state` vaut `.unavailable` (les écrans le disent, avec
     ///   « Réessayer »), et `eraseAllData()` ne lève RIEN : les données SONT
@@ -244,6 +246,25 @@ final class TrivaStorage {
         openWithRetries()
         generation += 1
         if let deletionError { throw .deleteFailed(deletionError) }
+        // Compté sur le conteneur NEUF (l'ancien ne sait plus identifier son magasin). Sans réouverture, rien à
+        // compter et rien à lever (voir ci-dessus).
+        if let context, let remaining = remainingDataReason(in: context) {
+            Self.logger.error("Base non vide après l'effacement : \(remaining, privacy: .private)")
+            throw .deleteFailed(remaining)
+        }
+    }
+
+    /// Pourquoi la base n'est pas vérifiée vide (des éléments restent, ou la lecture échoue) ; `nil` si elle l'est.
+    private func remainingDataReason(in context: ModelContext) -> String? {
+        do {
+            let remaining = try context.fetchCount(FetchDescriptor<StoredConversation>())
+                + context.fetchCount(FetchDescriptor<StoredMessage>())
+                + context.fetchCount(FetchDescriptor<StoredFavorite>())
+                + context.fetchCount(FetchDescriptor<StoredTrustedSite>())
+            return remaining == 0 ? nil : "\(remaining) éléments restants"
+        } catch {
+            return String(describing: error)
+        }
     }
 
     // MARK: - Mode de synchronisation (chantier 2.3)

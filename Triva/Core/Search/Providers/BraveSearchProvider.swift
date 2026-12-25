@@ -59,7 +59,7 @@ nonisolated struct BraveSearchProvider: WebSearchProviding, SearchKeyValidating 
     private let apiKey: SearchSecret
     private let requester: any HTTPDataRequesting
 
-    init(apiKey: String, requester: any HTTPDataRequesting = URLSessionDataRequester()) {
+    init(apiKey: String, requester: any HTTPDataRequesting = URLSessionDataRequester.search) {
         self.apiKey = SearchSecret(apiKey)
         self.requester = requester
     }

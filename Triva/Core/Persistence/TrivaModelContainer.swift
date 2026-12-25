@@ -93,6 +93,8 @@ enum TrivaModelContainer {
             // justifiée en tête de `FavoriteModels.swift`).
             StoredFavorite.self,
             StoredFavoriteSource.self,
+            // Sites autorisés (lot cyber C7) : une entité de plus, sans relation. Migration légère automatique.
+            StoredTrustedSite.self,
         ]
     }
 

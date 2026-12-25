@@ -120,15 +120,30 @@ struct MacBrowserWindowContent: View {
 
     init(url: URL) {
         self.url = url
+        _page = State(initialValue: WebPage(configuration: Self.makeConfiguration()))
+    }
+
+    static func makeConfiguration() -> WebPage.Configuration {
         var configuration = WebPage.Configuration()
         // Rien n'est gardé après la fermeture : ni cookies, ni historique, ni cache.
         configuration.websiteDataStore = .nonPersistent()
-        _page = State(initialValue: WebPage(configuration: configuration))
+        // Explicite : `SharedCookieBlock` refuse les cookies de l'app, et WebKit reprendrait ce refus (mesuré) ; des
+        // sites ne marcheraient plus. Ces cookies-ci restent en mémoire et partent avec la fenêtre.
+        configuration.websiteDataStore.httpCookieStore.setCookiePolicy(.allow, completionHandler: nil)
+        return configuration
     }
+
+    private var displayedURL: URL {
+        LinkRouting.displayedURL(committedURL: page.backForwardList.currentItem?.url, pageURL: page.url, initialURL: url)
+    }
+
+    /// Domaine réel de la page, toujours visible sous le titre : le titre, lui, c'est la page qui le choisit.
+    private var domain: String { LinkRouting.displayedDomain(of: displayedURL) }
 
     var body: some View {
         WebView(page)
-            .navigationTitle(page.title.isEmpty ? (url.host(percentEncoded: false) ?? "") : page.title)
+            .navigationTitle(page.title.isEmpty ? domain : page.title)
+            .navigationSubtitle(Text(verbatim: domain))
             .toolbar { toolbarContent }
             .frame(minWidth: 640, minHeight: 480)
             .task { _ = page.load(URLRequest(url: url)) }
@@ -166,7 +181,7 @@ struct MacBrowserWindowContent: View {
         }
         ToolbarItem(placement: .primaryAction) {
             Button {
-                NSWorkspace.shared.open(page.url ?? url)
+                NSWorkspace.shared.open(displayedURL)
             } label: {
                 Label(Self.openExternallyTitle, systemImage: "safari")
             }

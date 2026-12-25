@@ -22,6 +22,8 @@ nonisolated enum LocalDataEraseStep: String, Sendable, Equatable, CaseIterable {
     /// Synchronisation iCloud allumée (chantier 2.3) : les suppressions n'ont pas été confirmées par iCloud dans le
     /// délai. Les données sont effacées sur cet appareil ; le fichier local est gardé pour que l'envoi se termine.
     case iCloud
+    /// Les sites autorisés n'ont pas pu être effacés (lot cyber C7).
+    case trustedSites
 }
 
 /// Échec d'au moins une étape de suppression en base. Les autres étapes ont
@@ -55,13 +57,15 @@ protocol SystemIntegrationsErasing {
 
 extension ChatHistoryStore: AllDeleting {}
 extension FavoritesStore: AllDeleting {}
+extension TrustedSitesStore: AllDeleting {}
 
 /// Action « Tout effacer » des Réglages : conversations, favoris et caches
 /// locaux. Le détail de ce qui est effacé — et de ce qui NE l'est PAS — est
 /// la promesse faite à l'utilisateur, il est donc figé ici :
 ///
-/// - EFFACÉ : favoris, historique (conversations, messages, sources), cache
-///   HTTP partagé (`URLCache.shared`), cache de l'écran Découvrir, pages lues à la
+/// - EFFACÉ : favoris, historique (conversations, messages, sources), sites autorisés (`TrustedSitesStore`), cache
+///   HTTP hérité (`SharedURLCacheReplacement.legacyCache`), cookies des fournisseurs d'IA (`SharedCookieBlock`),
+///   cache de l'écran Découvrir, pages lues à la
 ///   demande, refus des sites et règles robots.txt gardés en mémoire, et — sur iPhone et iPad —
 ///   cookies, stockage local et cache du navigateur intégré (`SFSafariViewController.DataStore`).
 ///   Sur Mac, la fenêtre du navigateur intégré utilise un stockage non persistant : rien à effacer.
@@ -120,7 +124,8 @@ struct LocalDataEraser {
     private let chatHistory: any AllDeleting
     private let favorites: any AllDeleting
     private let discoverCache: any DiscoverContentCaching
-    private let urlCache: URLCache
+    /// `internal` (et non `private`) : un test vérifie que l'app donne bien l'ancien cache, pas le cache nul.
+    let urlCache: URLCache
     private let storage: TrivaStorage?
     private let beforeErase: (@MainActor () async -> Void)?
     private let clearBrowserData: @MainActor () async -> EmbeddedBrowserClearOutcome
@@ -131,6 +136,8 @@ struct LocalDataEraser {
     private let exportWaiter: (any CloudExportWaiting)?
     private let exportTimeout: Duration
     private let stopSpeech: @MainActor () -> Void
+    private let trustedSites: (any AllDeleting)?
+    private let cookieStorage: HTTPCookieStorage?
 
     /// - Parameters:
     ///   - storage: stockage à effacer d'un coup (`deleteAllData()` puis
@@ -142,6 +149,8 @@ struct LocalDataEraser {
     ///   - stopSpeech: arrête la lecture à voix haute (chantier 2.7) : le texte lu fait partie de ce qui est
     ///     effacé. Appelée en PREMIER, avant toute suppression, que l'effacement réussisse ou non. Par défaut, le
     ///     centre de lecture de l'app ; les tests passent un espion.
+    ///   - trustedSites: sites autorisés, à supprimer aussi objet par objet (envoi à iCloud, repli).
+    ///   - cookieStorage: stockage de cookies à vider. `nil` : rien n'est touché (tests : jamais le vrai).
     ///   - attachmentVaultRoot: dossier des copies temporaires de pièces jointes
     ///     (Coup d'œil, glisser-déposer), vidé en entier. `nil` : rien n'est
     ///     touché (tests : ne jamais effacer le vrai coffre de la machine).
@@ -149,7 +158,7 @@ struct LocalDataEraser {
         chatHistory: any AllDeleting,
         favorites: any AllDeleting,
         discoverCache: any DiscoverContentCaching,
-        urlCache: URLCache = .shared,
+        urlCache: URLCache,
         storage: TrivaStorage? = nil,
         beforeErase: (@MainActor () async -> Void)? = nil,
         clearBrowserData: @escaping @MainActor () async -> EmbeddedBrowserClearOutcome = LocalDataEraser.clearEmbeddedBrowserData,
@@ -159,7 +168,9 @@ struct LocalDataEraser {
         systemIntegrations: (any SystemIntegrationsErasing)? = nil,
         exportWaiter: (any CloudExportWaiting)? = CloudSyncEventMonitor.shared,
         exportTimeout: Duration = CloudSyncConfiguration.exportTimeout,
-        stopSpeech: @escaping @MainActor () -> Void = { SpeechPlaybackCenter.shared.stop() }
+        stopSpeech: @escaping @MainActor () -> Void = { SpeechPlaybackCenter.shared.stop() },
+        trustedSites: (any AllDeleting)? = nil,
+        cookieStorage: HTTPCookieStorage? = nil
     ) {
         self.chatHistory = chatHistory
         self.favorites = favorites
@@ -175,6 +186,8 @@ struct LocalDataEraser {
         self.exportWaiter = exportWaiter
         self.exportTimeout = exportTimeout
         self.stopSpeech = stopSpeech
+        self.trustedSites = trustedSites
+        self.cookieStorage = cookieStorage
     }
 
     /// « Tout effacer » efface-t-il PARTOUT (ici, iCloud, autres appareils) ? Vrai seulement quand la synchronisation
@@ -190,6 +203,7 @@ struct LocalDataEraser {
         await announceVaultPurge()
         var failed = await eraseDatabase()
         await Self.clearCaches(urlCache: urlCache, discoverCache: discoverCache)
+        if let cookieStorage { SharedCookieBlock.purge(cookieStorage) }
         // Ce que l'app avait publié hors d'elle à partir de l'historique (chantier 2.1) : instantané du widget, boîte
         // de partage, index Spotlight, activités en direct. Après la base : tout en vient.
         if let systemIntegrations, await systemIntegrations.eraseAll() == false {
@@ -277,6 +291,13 @@ struct LocalDataEraser {
         } catch {
             Self.logger.error("Historique non effacé : \(String(describing: error), privacy: .private)")
             failed.append(.history)
+        }
+        do {
+            try trustedSites?.deleteAll()
+        } catch {
+            // Sans la description de l'erreur : elle pourrait citer un site.
+            Self.logger.error("Sites autorisés non effacés")
+            failed.append(.trustedSites)
         }
         return failed
     }

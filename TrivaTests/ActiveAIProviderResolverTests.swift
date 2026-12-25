@@ -27,6 +27,7 @@ struct ActiveAIProviderResolverTests {
             id: id,
             displayName: id,
             huggingFaceRepo: "mlx-community/\(id)",
+            revision: "main",
             registryKey: nil,
             license: "Apache 2.0",
             downloadSizeBytes: 1,

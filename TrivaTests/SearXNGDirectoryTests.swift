@@ -91,7 +91,8 @@ struct SearXNGDirectoryFilteringTests {
             "https://limite.example.org/": limited,
             "https://localhost/": DirectoryFixtureEntry(),
             "https://192.168.1.10/": DirectoryFixtureEntry(),
-            "https://box.local/": DirectoryFixtureEntry()
+            "https://box.local/": DirectoryFixtureEntry(),
+            "https://a.%EF%BD%8Cocalhost/": DirectoryFixtureEntry()
         ])
 
         #expect(kept == ["https://bonne.example.org"])
@@ -261,6 +262,7 @@ struct SearXNGDirectoryStoreTests {
             "http://clair.example.org",
             "https://localhost",
             "https://192.168.0.5",
+            "https://a.%EF%BD%8Cocalhost",
             "pas une adresse"
         ]))
 
@@ -516,5 +518,67 @@ struct SearXNGDirectoryRefresherTests {
 
         #expect(outcome == .cancelled)
         #expect(store.load() == SearXNGDirectorySnapshot())
+    }
+
+    /// Une instance ou un annuaire qui fait planter l'app pendant le passage ne doit pas recommencer à chaque lancement.
+    @Test("La prochaine tentative est enregistrée AVANT le téléchargement et la sonde")
+    func nextAttemptIsSavedBeforeProbing() async throws {
+        let store = SearXNGDirectoryStore()
+        let previous = SearXNGDirectorySnapshot(instances: ["https://ancienne.example.org"], updatedAt: fixtureNow.addingTimeInterval(-90_000))
+        store.save(previous)
+        let seen = Mutex<[SearXNGDirectorySnapshot]>([])
+        let body = try goodDirectory()
+
+        _ = await SearXNGDirectoryRefresher(
+            requester: HookedRequester { seen.withLock { $0.append(store.load()) }; return body },
+            prober: HookedProber { seen.withLock { $0.append(store.load()) } },
+            store: store
+        ).refreshIfNeeded(now: fixtureNow)
+
+        let snapshots = seen.withLock { $0 }
+        #expect(snapshots.count == 4)
+        #expect(snapshots.allSatisfy {
+            $0.nextAttemptAt == fixtureNow.addingTimeInterval(86_400) && $0.instances == previous.instances && $0.updatedAt == previous.updatedAt
+        })
+    }
+
+    @Test("Annulation pendant la sonde : l'instantané précédent est remis tel quel")
+    func cancellationRestoresPreviousSnapshot() async throws {
+        let store = SearXNGDirectoryStore()
+        let previous = SearXNGDirectorySnapshot(
+            instances: ["https://ancienne.example.org"], updatedAt: fixtureNow.addingTimeInterval(-90_000),
+            nextAttemptAt: fixtureNow.addingTimeInterval(-60)
+        )
+        store.save(previous)
+        let body = try goodDirectory()
+        let refresher = SearXNGDirectoryRefresher(
+            requester: HookedRequester { body },
+            prober: HookedProber { try await Task.sleep(for: .seconds(5)) },
+            store: store
+        )
+        let task = Task { await refresher.refreshIfNeeded(now: fixtureNow) }
+        try await Task.sleep(for: .milliseconds(200))
+        task.cancel()
+
+        #expect(await task.value == .cancelled)
+        #expect(store.load() == previous)
+    }
+}
+
+/// Requêteur et sonde qui exécutent un bloc, pour observer ce qui est déjà enregistré à cet instant.
+private struct HookedRequester: HTTPDataRequesting {
+    let body: @Sendable () -> Data
+
+    func data(for request: URLRequest) async throws -> (Data, URLResponse) {
+        (body(), HTTPURLResponse(url: request.url!, statusCode: 200, httpVersion: nil, headerFields: nil)!)
+    }
+}
+
+private struct HookedProber: InstanceProbing {
+    let onProbe: @Sendable () async throws -> Void
+
+    func probe(_ instance: URL) async throws -> InstanceProbeResult {
+        try await onProbe()
+        return InstanceProbeResult(verdict: .healthy(resultCount: 1), latency: .milliseconds(1))
     }
 }

@@ -40,18 +40,21 @@ nonisolated protocol SearXNGSearching: Sendable {
 struct SearXNGClient: SearXNGSearching {
     let urlSession: URLSession
     private let timeoutInterval: TimeInterval
+    private let limits: ResponseLimits
 
-    /// Session par défaut SANS cache (`URLSessionDataRequester.uncachedSession`) et non `.shared`.
-    /// `URLSession.shared` écrit chaque GET dans `Library/Caches/<bundle>/Cache.db`, URL comprise : la
+    /// Session par défaut SANS cache et à durée totale bornée (`ResponseLimits.search`), et non `.shared`.
+    /// `URLSession.shared` écrit ses requêtes, GET et POST, dans `Library/Caches/<bundle>/Cache.db`, URL comprise : la
     /// question de l'utilisateur (`q=…`) restait en clair sur le disque, y compris après la
     /// suppression de la conversation (constaté sur 4 entrées sur 14, mission Q2). Une recherche
     /// est toujours différente de la précédente : le cache n'avait rien à réutiliser.
     init(
-        urlSession: URLSession = URLSessionDataRequester.uncachedSession,
-        timeoutInterval: TimeInterval = 10
+        urlSession: URLSession = URLSessionDataRequester.search.urlSession,
+        timeoutInterval: TimeInterval = 10,
+        limits: ResponseLimits = .search
     ) {
         self.urlSession = urlSession
         self.timeoutInterval = timeoutInterval
+        self.limits = limits
     }
 
     func search(
@@ -68,7 +71,7 @@ struct SearXNGClient: SearXNGSearching {
         let data: Data
         let response: URLResponse
         do {
-            (data, response) = try await urlSession.data(for: request)
+            (data, response) = try await urlSession.boundedData(for: request, limits: limits)
         } catch let error as URLError where error.code == .timedOut {
             throw SearXNGClientError.timeout
         } catch let error as URLError where error.indicatesNoConnection {
@@ -76,6 +79,9 @@ struct SearXNGClient: SearXNGSearching {
             // la chaîne de repli. `URLError` neuve : l'originale porte l'URL, donc la question.
             // Côté fiabilité, `InstanceFailureReason.classify` la range en `.network`, comme avant.
             throw URLError(error.code)
+        } catch is ResponseTooLargeError {
+            // Imputé à l'instance : `.transportError` se lirait « appareil hors ligne » et ne la mettrait jamais de côté.
+            throw SearXNGClientError.decodingFailed
         } catch {
             throw SearXNGClientError.transportError
         }
@@ -88,7 +94,12 @@ struct SearXNGClient: SearXNGSearching {
         }
 
         do {
-            return try JSONDecoder().decode(SearXNGSearchResponse.self, from: data)
+            let decoded = try JSONDecoder().decode(SearXNGSearchResponse.self, from: data)
+            return SearXNGSearchResponse(
+                results: decoded.results.compactMap(\.bounded),
+                suggestions: decoded.suggestions,
+                unresponsiveEngines: decoded.unresponsiveEngines
+            )
         } catch {
             // Certaines instances renvoient une page HTML (challenge anti-bot,
             // rate-limit) avec un statut 200 : on traite ça comme un échec

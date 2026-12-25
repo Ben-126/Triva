@@ -69,7 +69,7 @@ nonisolated struct OpenAlexSearchProvider: WebSearchProviding {
     init(
         contactEmail: String? = nil,
         apiKey: String? = nil,
-        requester: any HTTPDataRequesting = URLSessionDataRequester()
+        requester: any HTTPDataRequesting = URLSessionDataRequester.search
     ) {
         self.contactEmail = Self.cleanedEmail(contactEmail)
         let secret = apiKey.map(SearchSecret.init)

@@ -80,7 +80,7 @@ nonisolated protocol HTTPDataRequesting: Sendable {
 nonisolated struct URLSessionDataRequester: HTTPDataRequesting {
     /// Session SANS AUCUN cache, parce que ces requêtes portent des clés API en en-tête
     /// (`Authorization`, `x-api-key`, `x-goog-api-key`, `X-Subscription-Token`). Avec
-    /// `URLSession.shared`, `URLCache` écrit chaque GET cachable dans
+    /// `URLSession.shared`, `URLCache` écrit les réponses cachables, GET et POST (mesuré), dans
     /// `Library/Caches/<bundle>/Cache.db`, EN-TÊTES DE LA REQUÊTE COMPRIS : la clé se retrouvait en
     /// clair dans le bac à sable, hors du Keychain (constaté sur `GET /v1/models`, mission Q2).
     /// `.ephemeral` n'écrit rien sur disque ; `urlCache = nil` retire aussi le cache mémoire. Le
@@ -93,14 +93,20 @@ nonisolated struct URLSessionDataRequester: HTTPDataRequesting {
         return URLSession(configuration: configuration)
     }()
 
-    private let urlSession: URLSession
+    let urlSession: URLSession
+    /// `nil` : sans plafond, réservé aux fournisseurs d'IA cloud. Partout ailleurs : `.search`, `.directory`, `.feed`,
+    /// `.image` (voir `ResponseLimits`).
+    let limits: ResponseLimits?
 
-    init(urlSession: URLSession = URLSessionDataRequester.uncachedSession) {
+    init(urlSession: URLSession = URLSessionDataRequester.uncachedSession, limits: ResponseLimits? = nil) {
         self.urlSession = urlSession
+        self.limits = limits
     }
 
+    /// Lève `ResponseTooLargeError` au-delà du plafond.
     func data(for request: URLRequest) async throws -> (Data, URLResponse) {
-        try await urlSession.data(for: request)
+        guard let limits else { return try await urlSession.guardedData(for: request) }
+        return try await urlSession.boundedData(for: request, limits: limits)
     }
 }
 
@@ -265,6 +271,9 @@ nonisolated struct CloudModelListService: Sendable {
             case .timedOut: throw CloudModelListError.timeout
             default: throw CloudModelListError.network
             }
+        } catch is RefusedRedirectError {
+            // Réessayer n'y changerait rien : l'écran propose la saisie manuelle, comme pour une page HTML reçue.
+            throw CloudModelListError.listUnavailable
         } catch {
             throw CloudModelListError.network
         }

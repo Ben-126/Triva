@@ -24,7 +24,7 @@ struct AddCustomProviderView: View {
 
     private var isValid: Bool {
         !displayName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && URL(string: baseURLText)?.scheme == "https"
+            && URL(string: baseURLText.trimmingCharacters(in: .whitespacesAndNewlines))?.scheme == "https"
             && !model.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
@@ -83,20 +83,18 @@ struct AddCustomProviderView: View {
     }
 
     private func save() {
-        guard let url = URL(string: baseURLText), url.scheme == "https" else {
-            errorMessage = String(
-                localized: "URL invalide. Utilisez une adresse https://.",
-                comment: "Erreur du formulaire d'ajout d'un fournisseur : l'adresse saisie n'est pas une URL https. « https:// » ne se traduit pas."
+        do {
+            try customStore.add(
+                displayName: displayName.trimmingCharacters(in: .whitespacesAndNewlines),
+                baseURL: CustomProviderStore.validatedBaseURL(from: baseURLText),
+                model: model.trimmingCharacters(in: .whitespacesAndNewlines)
             )
-            announce(error: errorMessage!)
-            return
+            dismiss()
+        } catch {
+            let message = ((error as? CustomProviderStoreError) ?? .invalidAddress).userFacingMessage
+            errorMessage = message
+            announce(error: message)
         }
-        customStore.add(
-            displayName: displayName.trimmingCharacters(in: .whitespacesAndNewlines),
-            baseURL: url,
-            model: model.trimmingCharacters(in: .whitespacesAndNewlines)
-        )
-        dismiss()
     }
 
     /// Poste une annonce VoiceOver proactive : sans ça, un utilisateur en

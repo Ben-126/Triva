@@ -57,7 +57,7 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
         var enclosure: String?
         /// Adresse brute de la première image du corps HTML, résolue en fin d'article avec son lien.
         var bodyImage: String?
-        /// Auteurs dans l'ordre du flux (`dc:creator`, Atom `<author><name>`, RSS `author`), sans doublon.
+        /// Auteurs dans l'ordre du flux (`dc:creator`, Atom `<author><name>`, RSS `author`) ; doublons retirés à la fin.
         var creators: [String] = []
         var atomNames: [String] = []
         var rssAuthors: [String] = []
@@ -78,6 +78,9 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
     static func items(
         from data: Data, bodyImage: Bool = false, summaryLimit: Int? = nil
     ) throws(FeedParseError) -> [FeedItem] {
+        // Avant l'analyse : `XMLParser` n'a ni délai ni annulation (voir `XMLAttributeGuard`).
+        var attributeGuard = XMLAttributeGuard.feed
+        guard attributeGuard.accepts(data) else { throw .unreadable }
         let delegate = FeedParser(bodyImage: bodyImage, summaryLimit: summaryLimit)
         let parser = XMLParser(data: data)
         parser.shouldResolveExternalEntities = false
@@ -115,6 +118,12 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
         case "enclosure": readEnclosure(attributeDict)
         default: break
         }
+    }
+
+    /// Arrêt à la première erreur : sinon l'analyseur continue de découper la suite (sans plus rien rendre), et
+    /// `XMLAttributeGuard`, qui suppose un XML bien formé, ne voit plus les mêmes balises que lui (mesuré).
+    func parser(_ parser: XMLParser, parseErrorOccurred parseError: any Error) {
+        parser.abortParsing()
     }
 
     func parser(_ parser: XMLParser, foundCharacters string: String) {
@@ -211,7 +220,7 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
     }
 
     private static func append(_ name: String, to names: inout [String]) {
-        guard !name.isEmpty, !names.contains(name) else { return }
+        guard !name.isEmpty else { return }
         names.append(name)
     }
 
@@ -227,8 +236,12 @@ nonisolated final class FeedParser: NSObject, XMLParserDelegate {
 
     /// `dc:creator` d'abord (le plus fiable), puis Atom `<author><name>`, puis RSS `<author>`.
     private static func author(of partial: PartialItem) -> String? {
-        let names = [partial.creators, partial.atomNames, partial.rssAuthors].first { !$0.isEmpty }
-        return names?.joined(separator: ", ")
+        guard let names = [partial.creators, partial.atomNames, partial.rssAuthors].first(where: { !$0.isEmpty }) else {
+            return nil
+        }
+        // Une seule passe : chercher chaque nom dans la liste coûtait 86 s pour 60 000 auteurs (mesuré, Debug).
+        var seen = Set<String>()
+        return names.filter { seen.insert($0).inserted }.joined(separator: ", ")
     }
 
     /// Un article sans titre ou sans adresse n'est pas affichable : il est écarté ici.

@@ -9,11 +9,11 @@ import Testing
 import Foundation
 @testable import Triva
 
-/// `URLProtocol` qui répond 200 « cachable » (`Cache-Control: max-age`) à tout,
-/// avec la politique de stockage `.allowed` : si une requête PEUT atterrir dans
-/// le `URLCache`, elle y atterrira. Sans ça, un test « rien n'est en cache »
-/// passerait pour la mauvaise raison (réponse non cachable).
+/// Répond 200 « cachable par l'appareil » (`Cache-Control: private`) à toute requête, sans réseau. Mesuré : une session
+/// range ces réponses comme celles d'un vrai serveur local, corps de la requête POST compris.
 private final class CacheableStubProtocol: URLProtocol, @unchecked Sendable {
+    static let answer = "reponse-de-test"
+
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
 
@@ -23,103 +23,106 @@ private final class CacheableStubProtocol: URLProtocol, @unchecked Sendable {
                 url: url,
                 statusCode: 200,
                 httpVersion: "HTTP/1.1",
-                headerFields: ["Cache-Control": "max-age=3600", "Content-Type": "application/json"]
+                headerFields: ["Cache-Control": "private", "Content-Type": "application/json"]
               ) else { return }
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .allowed)
-        client?.urlProtocol(self, didLoad: Data(#"{"choices":[{"message":{"content":"ok"}}]}"#.utf8))
+        client?.urlProtocol(self, didLoad: Data(#"{"choices":[{"message":{"content":"\#(Self.answer)"}}]}"#.utf8))
         client?.urlProtocolDidFinishLoading(self)
     }
 
     override func stopLoading() {}
 }
 
-/// Session configurée COMME `URLSession.shared` (configuration `.default`, donc
-/// cache disque actif) mais sur un `URLCache` jetable et sans réseau réel. Les
-/// clients testés (`OpenAICompatibleClient`, `PerplexityAgentClient`) utilisent
-/// `.shared` par défaut : ce banc reproduit son comportement de cache.
-private func makeSharedLikeSession(cache: URLCache) -> URLSession {
-    let configuration = URLSessionConfiguration.default
-    configuration.urlCache = cache
-    configuration.requestCachePolicy = .useProtocolCachePolicy
-    configuration.protocolClasses = [CacheableStubProtocol.self]
-    return URLSession(configuration: configuration)
-}
-
-/// Tout le contenu des fichiers du dossier du cache, pour y chercher la clé en
-/// clair (elle s'était retrouvée dans la table `cfurl_cache_blob_data`).
-private func cacheFilesContain(_ needle: String, in directory: URL) -> Bool {
-    let needleData = Data(needle.utf8)
-    guard let enumerator = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: nil) else {
-        return false
-    }
-    for case let file as URL in enumerator {
-        if let data = try? Data(contentsOf: file), data.range(of: needleData) != nil {
-            return true
-        }
-    }
-    return false
-}
-
 @MainActor
 @Suite("Clés API jamais écrites dans le cache HTTP", .serialized)
 struct APIKeyNotCachedTests {
-    private static let secret = "sk-test-CLE-SECRETE-A-NE-JAMAIS-VOIR-SUR-DISQUE"
+    private static let key = "cle-de-test"
+    private static let question = "question-de-test"
+    /// Capacité où `URLSession` écrit vraiment sur le disque. Avec 2 ou 5 Mo, elle ne garde ces réponses qu'en
+    /// mémoire (mesuré) : l'ancienne version de ces tests, à 2 Mo, concluait à tort que rien n'était écrit.
+    private static let ordinaryDiskCapacity = 50_000_000
 
-    private func makeCache() -> (URLCache, URL) {
+    // MARK: Réglages réels de l'app
+
+    @Test("OpenAICompatibleClient : la session par défaut n'a pas de URLCache")
+    func openAICompatibleClientDefaultSessionIsUncached() {
+        #expect(OpenAICompatibleClient().urlSession.configuration.urlCache == nil)
+    }
+
+    @Test("PerplexityAgentClient : la session par défaut n'a pas de URLCache")
+    func perplexityClientDefaultSessionIsUncached() {
+        #expect(PerplexityAgentClient().urlSession.configuration.urlCache == nil)
+    }
+
+    /// Les tests tournent DANS l'app : `TrivaApp.init` a déjà été exécuté, c'est donc le vrai branchement qui est
+    /// vérifié. `.default` est la configuration du paquet ClaudeForFoundationModels, que Triva ne peut pas remplacer.
+    @Test("TrivaApp.init a installé un cache nul, y compris pour les sessions .shared et .default")
+    func appInstallsANullSharedCache() throws {
+        let caches = [
+            URLCache.shared,
+            try #require(URLSession.shared.configuration.urlCache),
+            try #require(URLSessionConfiguration.default.urlCache),
+        ]
+        for cache in caches {
+            #expect(cache.memoryCapacity == 0)
+            #expect(cache.diskCapacity == 0)
+        }
+    }
+
+    // MARK: Ce qui arrive vraiment sur le disque
+
+    /// Session `.default` sans réseau, sur un cache jetable : jamais le vrai `Cache.db`.
+    private func makeSession(diskCapacity: Int) -> (session: URLSession, directory: URL) {
         let directory = FileManager.default.temporaryDirectory.appending(path: "triva-key-cache-\(UUID().uuidString)")
-        return (URLCache(memoryCapacity: 2_000_000, diskCapacity: 2_000_000, directory: directory), directory)
+        let configuration = URLSessionConfiguration.default
+        configuration.urlCache = URLCache(memoryCapacity: diskCapacity, diskCapacity: diskCapacity, directory: directory)
+        configuration.protocolClasses = [CacheableStubProtocol.self]
+        return (URLSession(configuration: configuration), directory)
     }
 
-    @Test("Témoin : le banc détecte bien un GET qui entre dans le cache")
-    func controlGetIsCached() async throws {
-        let (cache, _) = makeCache()
-        let session = makeSharedLikeSession(cache: cache)
-        let url = try #require(URL(string: "https://api.openai.com/v1/models"))
-        var request = URLRequest(url: url)
-        request.setValue("Bearer \(Self.secret)", forHTTPHeaderField: "Authorization")
-
-        _ = try await session.data(for: request)
-
-        #expect(cache.cachedResponse(for: request) != nil)
+    /// Textes de test présents en clair dans les fichiers du dossier (`Cache.db`, son journal, `fsCachedData`).
+    private func traces(in directory: URL) -> Set<String> {
+        let files = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: nil)?.compactMap { $0 as? URL } ?? []
+        let contents = files.compactMap { try? Data(contentsOf: $0) }
+        return Set([Self.key, Self.question, CacheableStubProtocol.answer].filter { text in
+            contents.contains { $0.range(of: Data(text.utf8)) != nil }
+        })
     }
 
-    @Test("OpenAICompatibleClient : ni réponse ni clé dans le cache après une requête")
-    func openAICompatibleClientLeavesNoKeyInCache() async throws {
-        let (cache, directory) = makeCache()
-        let client = OpenAICompatibleClient(urlSession: makeSharedLikeSession(cache: cache))
-        let baseURL = try #require(URL(string: "https://api.groq.com/openai/v1"))
+    nonisolated enum ClientKind: CaseIterable, Sendable { case openAICompatible, perplexity }
 
-        _ = try await client.generate(baseURL: baseURL, apiKey: Self.secret, model: "m", prompt: "Bonjour")
-
-        let request = try OpenAICompatibleClient.buildRequest(
-            url: CloudProviderCatalog.chatCompletionsURL(baseURL: baseURL),
-            apiKey: Self.secret, model: "m", prompt: "Bonjour", timeoutInterval: 30
-        )
-        #expect(cache.cachedResponse(for: request) == nil)
-        #expect(cache.currentDiskUsage == 0)
-        #expect(!cacheFilesContain(Self.secret, in: directory))
+    private func makeClient(_ kind: ClientKind, session: URLSession) -> any OpenAICompatibleRequesting {
+        switch kind {
+        case .openAICompatible: OpenAICompatibleClient(urlSession: session)
+        case .perplexity: PerplexityAgentClient(urlSession: session)
+        }
     }
 
-    @Test("PerplexityAgentClient : ni réponse ni clé dans le cache (requête simple et flux)")
-    func perplexityClientLeavesNoKeyInCache() async throws {
-        let (cache, directory) = makeCache()
-        let client = PerplexityAgentClient(urlSession: makeSharedLikeSession(cache: cache))
-        let baseURL = try #require(URL(string: "https://api.perplexity.ai"))
+    /// Le cache nul est celui que `TrivaApp.init` installe : seule protection du paquet ClaudeForFoundationModels.
+    @Test("Un POST laisse clé, question et réponse dans un cache ordinaire, et rien dans un cache nul", arguments: ClientKind.allCases)
+    func nullCacheKeepsNothing(kind: ClientKind) async throws {
+        let ordinary = makeSession(diskCapacity: Self.ordinaryDiskCapacity)
+        let null = makeSession(diskCapacity: 0)
+        defer {
+            try? FileManager.default.removeItem(at: ordinary.directory)
+            try? FileManager.default.removeItem(at: null.directory)
+        }
+        let baseURL = try #require(URL(string: "https://api.exemple.test/v1"))
 
-        // Le corps renvoyé par le banc n'est pas au format Perplexity : l'appel
-        // peut échouer au décodage, ce qui n'importe pas ici — la requête, elle,
-        // est bien partie avec la clé.
-        _ = try? await client.generate(baseURL: baseURL, apiKey: Self.secret, model: "fast", prompt: "Bonjour")
-        do {
-            for try await _ in client.stream(baseURL: baseURL, apiKey: Self.secret, model: "fast", prompt: "Bonjour") {}
-        } catch {}
+        // Le cache nul d'abord : quand le témoin est écrit, il a eu au moins autant de temps pour l'être.
+        for session in [null.session, ordinary.session] {
+            // La réponse n'est pas au format Perplexity : l'échec au décodage n'importe pas, la requête est partie.
+            _ = try? await makeClient(kind, session: session)
+                .generate(baseURL: baseURL, apiKey: Self.key, model: "fast", prompt: Self.question)
+        }
 
-        let request = try PerplexityAgentClient.buildRequest(
-            baseURL: baseURL, apiKey: Self.secret, model: "fast", prompt: "Bonjour",
-            stream: false, timeoutInterval: 90
-        )
-        #expect(cache.cachedResponse(for: request) == nil)
-        #expect(cache.currentDiskUsage == 0)
-        #expect(!cacheFilesContain(Self.secret, in: directory))
+        // Témoin : l'écriture sur le disque est différée, on l'attend. Sans lui, « rien » ne prouverait rien.
+        let everything: Set = [Self.key, Self.question, CacheableStubProtocol.answer]
+        let deadline = ContinuousClock.now + .seconds(20)
+        while traces(in: ordinary.directory) != everything, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        #expect(traces(in: ordinary.directory) == everything)
+        #expect(traces(in: null.directory).isEmpty)
     }
 }

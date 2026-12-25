@@ -121,6 +121,10 @@ struct LocalDataEraseSection: View {
         let failedHistory = failedSteps.contains(.history)
         // Textes à valider par Ben (2026-11-24 et 2026-11-25) : ce qui n'a pas pu être effacé HORS de la base.
         var outside: [String] = []
+        // Les phrases qui suivent ne citent pas les sites autorisés : dire d'abord que tout n'est pas parti.
+        let prefix = failedSteps.contains(.trustedSites)
+            ? [String(localized: "Triva n'a pas pu tout effacer.", comment: "Début d'un message d'effacement incomplet quand aucune étape précise n'est connue.")]
+            : []
         if failedSteps.contains(.browser) {
             outside.append(String(localized: "Les données du navigateur intégré n'ont pas pu être effacées : Safari n'a pas répondu.", comment: "Phrase d'un effacement incomplet : le navigateur intégré à l'app (basé sur Safari) n'a pas répondu, ses données restent."))
         }
@@ -139,17 +143,18 @@ struct LocalDataEraseSection: View {
             return ([head] + outside + [retry]).joined(separator: " ")
         case (true, false):
             let head = String(localized: "Tes conversations n'ont pas pu être effacées ; tes favoris et les caches de recherche l'ont été.", comment: "Début d'un message d'effacement incomplet : les conversations restent, les favoris et les caches ont été effacés.")
-            return ([head] + outside + [retry]).joined(separator: " ")
+            return (prefix + [head] + outside + [retry]).joined(separator: " ")
         case (false, true):
             let head = String(localized: "Tes favoris n'ont pas pu être effacés ; tes conversations et les caches de recherche l'ont été.", comment: "Début d'un message d'effacement incomplet : les favoris restent, les conversations et les caches ont été effacés.")
-            return ([head] + outside + [retry]).joined(separator: " ")
+            return (prefix + [head] + outside + [retry]).joined(separator: " ")
         case (false, false):
-            if !outside.isEmpty {
+            // Sites autorisés restés en base : « Le reste a été effacé » serait faux.
+            if !outside.isEmpty, !failedSteps.contains(.trustedSites) {
                 let rest = String(localized: "Le reste a été effacé.", comment: "Phrase d'un effacement incomplet, après la liste de ce qui n'a pas pu être effacé : tout le reste l'a été.")
                 return (outside + [rest, retry]).joined(separator: " ")
             }
             let failure = String(localized: "Triva n'a pas pu tout effacer.", comment: "Début d'un message d'effacement incomplet quand aucune étape précise n'est connue.")
-            return [failure, retry].joined(separator: " ")
+            return ([failure] + outside + [retry]).joined(separator: " ")
         }
     }
 

@@ -65,6 +65,8 @@ struct TrivaSharedStores {
     let discoverCache: any DiscoverContentCaching
     let chatHistory: ChatHistoryStore
     let favorites: FavoritesStore
+    /// Sites ouverts sans nouvelle confirmation depuis une réponse (lot cyber C7), sur le même stockage.
+    let trustedSites: TrustedSitesStore
     /// Trousseau des clés BYOK : le même pour les fournisseurs personnalisés
     /// (suppression de clé) et pour la résolution du provider cloud à l'envoi
     /// (`SearchSession`) — les tests y substituent un faux trousseau d'un bout
@@ -156,6 +158,7 @@ struct TrivaSharedStores {
         self.discoverCache = discoverCache
         self.chatHistory = ChatHistoryStore(storage: storage)
         self.favorites = FavoritesStore(storage: storage)
+        self.trustedSites = TrustedSitesStore(storage: storage)
         self.keyStore = keyStore
         self.cloudConsent = CloudAIConsentStore(userDefaults: userDefaults)
         self.storage = storage
@@ -164,8 +167,9 @@ struct TrivaSharedStores {
     /// Action « Tout effacer » des Réglages, branchée sur les MÊMES stores que
     /// le reste de l'app (historique et favoris partagés, cache Découvrir).
     ///
-    /// `urlCache` : le cache HTTP partagé de l'app ; les tests passent un cache
-    /// jetable, pour ne jamais vider le vrai.
+    /// `urlCache` : l'ancien cache HTTP partagé, le seul qui puisse contenir
+    /// quelque chose (`URLCache.shared` est un cache nul) ; les tests passent un
+    /// cache jetable, pour ne jamais vider le vrai.
     ///
     /// `beforeErase` : l'app y arrête la génération du chat et attend sa fin
     /// avant l'effacement (voir `LocalDataEraser`).
@@ -176,11 +180,14 @@ struct TrivaSharedStores {
     /// `systemIntegrations` : ce que l'app a publié hors d'elle (widget, boîte de partage, Spotlight, activités en
     /// direct), vidé en dernier. L'app passe `SystemIntegrations.shared` ; les tests, rien ou un faux (jamais le vrai
     /// App Group du Mac).
+    ///
+    /// `cookieStorage` : l'app passe `HTTPCookieStorage.shared` ; les tests, rien ou un stockage en mémoire.
     func makeLocalDataEraser(
-        urlCache: URLCache = .shared,
+        urlCache: URLCache = SharedURLCacheReplacement.legacyCache,
         beforeErase: (@MainActor () async -> Void)? = nil,
         attachmentVaultRoot: URL? = nil,
-        systemIntegrations: (any SystemIntegrationsErasing)? = nil
+        systemIntegrations: (any SystemIntegrationsErasing)? = nil,
+        cookieStorage: HTTPCookieStorage? = nil
     ) -> LocalDataEraser {
         LocalDataEraser(
             chatHistory: chatHistory,
@@ -190,7 +197,9 @@ struct TrivaSharedStores {
             storage: storage,
             beforeErase: beforeErase,
             attachmentVaultRoot: attachmentVaultRoot,
-            systemIntegrations: systemIntegrations
+            systemIntegrations: systemIntegrations,
+            trustedSites: trustedSites,
+            cookieStorage: cookieStorage
         )
     }
 
@@ -332,7 +341,7 @@ extension TrivaSharedStores {
     /// - Parameters: `requester` et `prober` : réseau réel par défaut, faux
     ///   dans les tests (aucun appel réseau depuis un test).
     func makeSearXNGMaintenance(
-        requester: any HTTPDataRequesting = URLSessionDataRequester(),
+        requester: any HTTPDataRequesting = URLSessionDataRequester.directory,
         prober: any InstanceProbing = SearXNGInstanceHealthProbe(),
         isOffline: @escaping @MainActor () -> Bool = { ConnectivityMonitor.shared.isOffline },
         isAutoUpdateEnabled: @escaping @MainActor () -> Bool = { InstanceAutoUpdatePolicy.isEnabled() }
@@ -387,12 +396,16 @@ struct TrivaApp: App {
     /// doit être branché sur les MÊMES stores que les fenêtres, et une valeur
     /// par défaut de propriété ne peut pas en lire une autre.
     init() {
+        // En premier, avant toute session réseau. Aussi sous les tests : ne touche pas au contenu de l'ancien cache.
+        SharedURLCacheReplacement.install()
+        // Jamais sous les tests : la règle est écrite sur le disque, dans le vrai stockage de la machine.
+        if !TrivaTestHost.isHostingUnitTests() { SharedCookieBlock.install(on: .shared) }
         let stores = TrivaSharedStores.live()
         _stores = State(initialValue: stores)
         _searXNGMaintenance = State(initialValue: stores.makeSearXNGMaintenance())
         // Avant la première scène : le modèle local ne touche au GPU que quand le système le permet (mission M).
         LocalGPUAccessMonitor.shared.start()
-        Self.purgeLegacyURLCacheOnce()
+        Self.purgeLegacyURLCache()
         Self.purgeAttachmentCopies()
         Self.registerSystemIntegrations(stores: stores)
     }
@@ -419,14 +432,14 @@ struct TrivaApp: App {
         AttachmentFileVault.purgeAll()
     }
 
-    /// Purge UNIQUE du cache HTTP hérité (voir `URLCachePurger`), en tâche de
-    /// fond : le lancement n'attend pas le disque. Jamais sous les tests
-    /// unitaires, qui tournent dans l'app et toucheraient le vrai cache et les
-    /// vraies préférences de la machine.
-    private static func purgeLegacyURLCacheOnce() {
+    /// Purge du cache HTTP hérité à chaque lancement (voir `URLCachePurger`), en
+    /// tâche de fond : le lancement n'attend pas le disque. Jamais sous les tests
+    /// unitaires, qui tournent dans l'app et toucheraient le vrai cache de la
+    /// machine.
+    private static func purgeLegacyURLCache() {
         guard !TrivaTestHost.isHostingUnitTests() else { return }
         Task(priority: .utility) {
-            await URLCachePurger().purgeIfNeeded()
+            await URLCachePurger().purge()
         }
     }
 
@@ -554,7 +567,8 @@ private struct TrivaSettingsWindow: View {
             instanceStore: stores.searchInstances,
             localDataEraser: stores.makeLocalDataEraser(
                 attachmentVaultRoot: AttachmentFileVault.defaultRootDirectory,
-                systemIntegrations: SystemIntegrations.shared
+                systemIntegrations: SystemIntegrations.shared,
+                cookieStorage: .shared
             )
         )
         // Taille minimale : en dessous, les écrans poussés depuis les Réglages

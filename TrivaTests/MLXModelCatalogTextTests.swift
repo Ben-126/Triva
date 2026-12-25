@@ -55,7 +55,7 @@ struct MLXModelCatalogTextTests {
     @Test("Identifiant inconnu : aucun texte, et l'entrée reste telle quelle")
     func unknownIDKeepsTheJSONTexts() throws {
         let json = #"""
-        {"models": [{"id": "inconnu", "displayName": "Inconnu", "huggingFaceRepo": "x/y", "registryKey": null,
+        {"models": [{"id": "inconnu", "displayName": "Inconnu", "huggingFaceRepo": "x/y", "revision": "main", "registryKey": null,
           "license": "MIT", "downloadSizeBytes": 1, "recommendedGPUWorkingSetBytes": 2, "capabilityScore": 1,
           "supportsThinkingMode": false, "isMixtureOfExperts": false, "isAdvancedOnly": false,
           "summary": "Texte du JSON", "strengths": ["a"], "tradeoffs": ["b"]}]}

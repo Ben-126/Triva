@@ -70,9 +70,11 @@ nonisolated enum CitationDetailPresentationStyle: Sendable, Equatable {
 ///
 /// ## Liens de la réponse
 /// Les liens Markdown ordinaires passent par l'`openURL` de l'environnement
-/// parent (pas `.systemAction`) : un futur navigateur intégré installé à la
-/// racine de l'app les recevra sans changer cette vue. Seuls http, https et
-/// mailto s'ouvrent (voir `CitationPresentation.isAllowedExternalLink`).
+/// parent (pas `.systemAction`) : le navigateur intégré installé à la racine
+/// de l'app les reçoit sans changer cette vue. Seuls http, https et mailto
+/// s'ouvrent, et jamais sans que la destination soit connue : l'adresse d'une
+/// source affichée, un site déjà autorisé, ou l'accord donné dans
+/// `LinkConfirmationSheet` (`ExternalLinkDecision`), qui retient alors le site.
 struct CitationView: View {
     let text: String
     let sources: [SearXNGSearchResult]
@@ -92,9 +94,13 @@ struct CitationView: View {
     /// `nil` à chaque fermeture : une position périmée ancrerait la bulle
     /// suivante au mauvais endroit, l'ancre sur tout le texte est préférable.
     @State private var lastTapLocation: CGPoint?
+    /// Lien hors sources en attente d'accord, puis adresse acceptée à ouvrir une fois la feuille fermée.
+    @State private var linkToConfirm: ExternalLinkConfirmation?
+    @State private var confirmedLink: URL?
     /// L'action d'ouverture du PARENT : `.environment(\.openURL, …)` plus bas
     /// ne s'applique qu'au `Text`, pas à cette propriété.
     @Environment(\.openURL) private var openURL
+    @Environment(\.trustedSites) private var trustedSites
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
     /// Une seule analyse Markdown par rendu : le texte lu par VoiceOver est
@@ -131,6 +137,12 @@ struct CitationView: View {
                 }
                 .presentationDetents([.medium, .large])
                 .presentationDragIndicator(.visible)
+            }
+            .sheet(item: $linkToConfirm, onDismiss: openConfirmedLink) { confirmation in
+                LinkConfirmationSheet(confirmation: confirmation) {
+                    confirmedLink = confirmation.url
+                    if let host = confirmation.rememberableHost { trustedSites?.trust(host) }
+                }
             }
     }
 
@@ -176,16 +188,30 @@ struct CitationView: View {
     // MARK: Actions
 
     /// Badge touché : on présente au tour suivant du main actor (voir la
-    /// doc du type). Tout autre lien autorisé part vers l'`openURL` parent ;
-    /// les autres sont ignorés (`.discarded`), jamais confiés au système.
+    /// doc du type). Tout autre lien passe par `ExternalLinkDecision` : source
+    /// affichée ou site autorisé ouverts par l'`openURL` parent, sinon confirmation ; les
+    /// schémas refusés sont ignorés (`.discarded`), jamais confiés au système.
     private func handleOpenURL(_ url: URL) -> OpenURLAction.Result {
         if let index = CitationPresentation.citationIndex(from: url) {
             Task { presentCitation(index: index) }
             return .handled
         }
-        guard CitationPresentation.isAllowedExternalLink(url) else { return .discarded }
-        openURL(url)
+        switch ExternalLinkDecision.decide(for: url, sources: sources, trustedHosts: trustedSites?.trustedHosts ?? []) {
+        case .open(let sourceURL):
+            openURL(sourceURL)
+        case .confirm(let confirmation):
+            Task { linkToConfirm = confirmation }
+        case .discard:
+            return .discarded
+        }
         return .handled
+    }
+
+    /// Annuler ou faire glisser la feuille n'ouvre rien et ne retient rien : seule « Ouvrir » renseigne `confirmedLink`.
+    private func openConfirmedLink() {
+        guard let url = confirmedLink else { return }
+        confirmedLink = nil
+        openURL(url)
     }
 
     /// L'indice repasse par `CitationParser.source` : un lien interne forgé

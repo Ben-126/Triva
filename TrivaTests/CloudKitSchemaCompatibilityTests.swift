@@ -102,11 +102,12 @@ struct CloudKitSchemaCompatibilityTests {
         return try #require(NSManagedObjectModel.makeManagedObjectModel(for: schema))
     }
 
-    @Test("Les cinq modèles de l'app sont tous dans le modèle examiné")
+    @Test("Les six modèles de l'app sont tous dans le modèle examiné")
     func inspectsEveryEntity() throws {
         let names = Set(try coreDataModel().entities.compactMap(\.name))
         #expect(names == [
             "StoredConversation", "StoredMessage", "StoredSource", "StoredFavorite", "StoredFavoriteSource",
+            "StoredTrustedSite",
         ])
     }
 

@@ -68,9 +68,16 @@ nonisolated struct SharedInbox: Sendable {
     // MARK: - Écriture (extension de partage)
 
     /// Ajoute une entrée : une question, un fichier, ou les deux. La source n'est ni déplacée ni modifiée.
-    /// - Parameter displayName: nom d'origine du fichier (assaini ici).
+    /// - Parameters:
+    ///   - displayName: nom d'origine du fichier (assaini ici).
+    ///   - textWasAlreadyTruncated: le texte reçu a déjà été coupé avant d'arriver ici (préremplissage de la feuille).
     @discardableResult
-    func add(text: String?, fileAt source: URL?, displayName: String?) throws -> SharedInboxEntry {
+    func add(
+        text: String?,
+        fileAt source: URL?,
+        displayName: String?,
+        textWasAlreadyTruncated: Bool = false
+    ) throws -> SharedInboxEntry {
         let sanitized = ExternalQuerySanitizer.sanitizeReportingTruncation(text)
         let cleanText = sanitized?.text
         guard cleanText != nil || source != nil else { throw Failure.emptyContent }
@@ -89,7 +96,7 @@ nonisolated struct SharedInbox: Sendable {
             id: id,
             createdAt: now(),
             text: cleanText,
-            textWasTruncated: sanitized?.wasTruncated == true ? true : nil,
+            textWasTruncated: textWasAlreadyTruncated || sanitized?.wasTruncated == true ? true : nil,
             file: file
         )
         do {

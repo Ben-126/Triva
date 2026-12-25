@@ -45,7 +45,7 @@ nonisolated struct OpenSourceSearchChain: Sendable {
     ///   - arXivSpacer: espaceur partagé par défaut, de sorte que toutes les recherches de
     ///     l'app respectent ensemble la pause de 3 s demandée par arXiv.
     init(
-        requester: any HTTPDataRequesting = URLSessionDataRequester(),
+        requester: any HTTPDataRequesting = URLSessionDataRequester.search,
         openAlexContactEmail: String? = nil,
         arXivSpacer: ArXivRequestSpacer = .shared
     ) {

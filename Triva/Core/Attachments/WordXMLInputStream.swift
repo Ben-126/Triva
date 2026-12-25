@@ -11,6 +11,9 @@
 //  contient jamais ; c'est là que vivent les entités externes (lecture de fichiers locaux) et récursives (« milliard
 //  de rires »). Les 8 derniers octets d'un bloc sont gardés pour repérer un marqueur coupé entre deux blocs.
 //
+//  `XMLAttributeGuard` refuse en plus les balises à très nombreux attributs, que l'analyseur traite en temps quadratique
+//  sans rappeler `read` (le délai ne jouait pas).
+//
 
 import Foundation
 
@@ -30,11 +33,19 @@ nonisolated final class WordXMLInputStream: InputStream {
     /// Taille d'un bloc rendu à l'analyseur : celle des blocs compressés, pour borner le travail entre deux contrôles.
     private static let chunkByteCount = 64 * 1_024
     private static let doctypeMarker = Array("<!DOCTYPE".utf8)
+    /// Une vraie balise Word en porte au plus quelques dizaines.
+    private static let maxAttributesPerTag = 10_000
+    /// Les images et graphiques redéclarent chacun leurs espaces de noms : large.
+    private static let maxNamespaceDeclarations = 20_000
 
     private let entryReader: ZipEntryReader
     private let deadline: ContinuousClock.Instant
     private var status: Stream.Status = .notOpen
     private var carried: [UInt8] = []
+    private var attributeGuard = XMLAttributeGuard(
+        maxAttributesPerTag: WordXMLInputStream.maxAttributesPerTag,
+        maxNamespaceDeclarations: WordXMLInputStream.maxNamespaceDeclarations
+    )
     private var stopRequested = false
 
     /// Premier motif d'échec ; `nil` tant que tout va bien.
@@ -85,7 +96,8 @@ nonisolated final class WordXMLInputStream: InputStream {
             status = .atEnd
             return 0
         }
-        guard !containsDoctype(buffer, count: produced) else { return fail(.hostile) }
+        guard !containsDoctype(buffer, count: produced),
+              attributeGuard.accepts(UnsafeBufferPointer(start: buffer, count: produced)) else { return fail(.hostile) }
         return produced
     }
 

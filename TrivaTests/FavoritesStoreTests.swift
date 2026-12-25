@@ -125,7 +125,8 @@ struct FavoritesSchemaTests {
         #expect(noms.contains("StoredConversation"))
         #expect(noms.contains("StoredMessage"))
         #expect(noms.contains("StoredSource"))
-        #expect(noms.count == 5)
+        #expect(noms.contains("StoredTrustedSite"))
+        #expect(noms.count == 6)
     }
 
     @Test("Un conteneur neuf ne contient aucun favori")

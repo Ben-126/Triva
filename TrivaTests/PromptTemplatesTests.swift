@@ -589,6 +589,7 @@ struct SearchPipelineConfigurationTests {
             id: "modele-\(capabilityScore)",
             displayName: "Modèle \(capabilityScore)",
             huggingFaceRepo: "mlx-community/modele-\(capabilityScore)",
+            revision: "main",
             registryKey: nil,
             license: "apache-2.0",
             downloadSizeBytes: 1,
