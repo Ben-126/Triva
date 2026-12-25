@@ -357,11 +357,10 @@ nonisolated enum CitationPresentation {
         return displayHost(for: source) ?? untitledSourceTitle
     }
 
-    /// « lemonde.fr » : hôte en minuscules, sans `www.`. Délègue à
-    /// `SourceRanker.normalizedHost(of:)` pour ne pas dupliquer une règle
-    /// qui doit rester la même partout (même rendu que la version web d'origine).
+    /// « lemonde.fr » : hôte en minuscules, sans `www.`, en punycode s'il est
+    /// internationalisé. Règle commune à tous les domaines affichés.
     static func displayHost(for source: SearXNGSearchResult) -> String? {
-        SourceRanker.normalizedHost(of: source.url)
+        URL.displayedHost(of: source.url)
     }
 
     /// Extrait lisible du résumé SearXNG (`content`) : blancs ramenés à une

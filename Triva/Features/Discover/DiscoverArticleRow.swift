@@ -149,12 +149,12 @@ nonisolated enum DiscoverArticlePresentation {
     }
 
     /// Domaine de la source (« lemonde.fr ») : délègue à
-    /// `SourceRanker.normalizedHost(of:)` (minuscules, sans `www.`), la règle
-    /// déjà utilisée par le classement des sources et par les résultats
+    /// `URL.displayedHost(of:)` (minuscules, sans `www.`), la règle
+    /// déjà utilisée par les sources et par les résultats
     /// médias. Deux normalisations censées produire le même domaine finissent
     /// toujours par diverger.
     static func sourceDomain(of rawURL: String) -> String? {
-        SourceRanker.normalizedHost(of: rawURL)
+        URL.displayedHost(of: rawURL)
     }
 }
 

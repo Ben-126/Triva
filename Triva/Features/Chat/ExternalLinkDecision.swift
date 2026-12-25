@@ -56,18 +56,31 @@ nonisolated enum ExternalLinkDecision: Equatable, Sendable {
 
     /// Hôte EXACT à retenir quand l'utilisateur ouvre `url`, et la même règle pour s'en servir ensuite. `nil`, donc
     /// confirmation à chaque fois : autre chose que https, identifiant dans l'adresse (même vide), port non standard,
-    /// hôte écrit avec des « % ». Un sous-domaine ou un point final font un autre hôte.
+    /// hôte écrit avec des « % », adresse du réseau local (elle désigne un autre appareil sur un autre réseau) ou
+    /// raccourcisseur (il mène n'importe où) : choix de Ben, 2026-12-25. Un sous-domaine ou un point final font un autre hôte.
     static func rememberableHost(of url: URL) -> String? {
         guard let components = URLComponents(url: url.absoluteURL, resolvingAgainstBaseURL: true),
               components.scheme?.lowercased() == "https",
               components.percentEncodedUser == nil, components.percentEncodedPassword == nil,
               components.port == nil || components.port == standardHTTPSPort,
-              let host = url.normalizedHost, !host.contains("%")
+              let host = url.normalizedHost,
+              SearXNGInstanceAddress.isPublicHost(url: url), !isLinkShortener(host)
         else { return nil }
         return host
     }
 
     private static let standardHTTPSPort = 443
+
+    /// Raccourcisseurs courants. Liste forcément incomplète : un inconnu est traité comme un site ordinaire.
+    private static let linkShorteners: Set<String> = [
+        "bit.ly", "bl.ink", "buff.ly", "cutt.ly", "dub.sh", "goo.gl", "is.gd", "lnkd.in", "ow.ly", "rb.gy", "rebrand.ly",
+        "s.id", "short.io", "shorturl.at", "t.co", "t.ly", "tiny.cc", "tinyurl.com", "urlz.fr", "v.gd",
+    ]
+
+    private static func isLinkShortener(_ host: String) -> Bool {
+        let name = host.trimmingCharacters(in: ["."])
+        return linkShorteners.contains { name == $0 || name.hasSuffix("." + $0) }
+    }
 
     /// Courriel : une seule adresse, sans sujet, corps ni destinataire ajouté. Un « ? » écrit `%3F` est
     /// coupé lui aussi.

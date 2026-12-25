@@ -390,6 +390,12 @@ struct CitationPresentationTests {
 
     @Test("Hôte : minuscules, sans www.")
     func displayHostIsNormalized() {
+        // Sosies : « а » cyrillique, écrit tel quel ou en « % ». Le vrai nom technique est montré.
+        #expect(CitationPresentation.displayHost(for: makeSource(1, url: "https://\u{0430}pple.com/")) == "xn--pple-43d.com")
+        #expect(CitationPresentation.displayHost(for: makeSource(1, url: "https://xn--pple-43d.com/")) == "xn--pple-43d.com")
+        #expect(CitationPresentation.displayHost(for: makeSource(1, url: "https://www.%D0%B0pple.com/")) == "%d0%b0pple.com")
+        #expect(CitationPresentation.displayHost(for: makeSource(1, url: " https://www.münchen.de/a ")) == "xn--mnchen-3ya.de")
+        #expect(CitationPresentation.displayHost(for: makeSource(1, url: "pas une url")) == nil)
         #expect(CitationPresentation.displayHost(for: makeSource(1, url: "https://WWW.LeMonde.fr/a")) == "lemonde.fr")
         #expect(CitationPresentation.displayHost(for: makeSource(1, url: "https://fr.wikipedia.org/wiki/Chat")) == "fr.wikipedia.org")
     }

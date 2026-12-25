@@ -70,6 +70,28 @@ struct TrustedSiteDecisionTests {
         #expect(ExternalLinkDecision.rememberableHost(of: try #require(URL(string: link))) == nil)
     }
 
+    @Test(
+        "Adresse locale ou raccourcisseur : jamais retenu, confirmé même si la mémoire le contenait (choix de Ben, 2026-12-25)",
+        arguments: [
+            "https://192.168.1.1/", "https://nas.local/", "https://box/", "https://[::1]/", "https://127.1/",
+            "https://bit.ly/abc", "https://BIT.LY/abc", "https://www.bit.ly/abc", "https://bit.ly./abc", "https://t.co/abc", "https://tinyurl.com/abc",
+        ]
+    )
+    func localAndShortenersAlwaysAsk(link: String) throws {
+        let url = try #require(URL(string: link))
+        #expect(ExternalLinkDecision.rememberableHost(of: url) == nil)
+        let host = try #require(url.normalizedHost)
+        guard case .confirm = try Self.decision(link, trusted: [host]) else {
+            Issue.record("attendu : confirmation pour \(link)")
+            return
+        }
+    }
+
+    @Test("Un nom qui ressemble à un raccourcisseur reste mémorisable", arguments: ["https://habit.ly/", "https://bit.ly.exemple.fr/", "https://not.com/"])
+    func lookalikesOfShortenersAreRemembered(link: String) throws {
+        #expect(ExternalLinkDecision.rememberableHost(of: try #require(URL(string: link))) != nil)
+    }
+
     @Test("Un hôte en « % » reste ignoré, même si la mémoire le contenait")
     func percentHostStaysDiscarded() throws {
         #expect(try Self.decision("https://%D0%B0pple.com/", trusted: ["%d0%b0pple.com", "\u{0430}pple.com", "apple.com"]) == .discard)

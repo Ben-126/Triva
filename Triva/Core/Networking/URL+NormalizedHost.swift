@@ -18,4 +18,12 @@ nonisolated extension URL {
               !host.isEmpty else { return nil }
         return host
     }
+
+    /// Domaine à MONTRER pour une adresse venue du web (sources, articles, images) : `normalizedHost` sans « www. ». Une
+    /// lettre sosie se voit donc (« xn--pple-43d.com »), au prix d'un nom moins lisible pour les vrais sites accentués
+    /// (choix de Ben, 2026-12-25). Le classement des sources garde `SourceRanker.normalizedHost(of:)`.
+    static func displayedHost(of rawURL: String) -> String? {
+        guard let host = URL(string: rawURL.trimmingCharacters(in: .whitespacesAndNewlines))?.normalizedHost else { return nil }
+        return host.hasPrefix("www.") ? String(host.dropFirst("www.".count)) : host
+    }
 }

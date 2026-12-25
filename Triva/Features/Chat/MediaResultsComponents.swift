@@ -120,7 +120,7 @@ nonisolated enum MediaResultsPresentation {
 
     /// Domaine affiché sous chaque résultat (« lemonde.fr ») : c'est lui qui
     /// fait de cette grille une liste de SOURCES, pas une galerie. Délègue à
-    /// `SourceRanker.normalizedHost(of:)` (minuscules, sans `www.`) plutôt que
+    /// `URL.displayedHost(of:)` (minuscules, sans `www.`) plutôt que
     /// de réécrire la même normalisation : deux règles censées produire le
     /// même domaine finissent toujours par diverger.
     ///
@@ -128,7 +128,7 @@ nonisolated enum MediaResultsPresentation {
     /// vérifie que le schéma : `https:chemin` n'a pas d'hôte. La vue n'affiche
     /// alors rien plutôt qu'un domaine inventé.
     static func sourceDomain(of url: URL) -> String? {
-        SourceRanker.normalizedHost(of: url.absoluteString)
+        URL.displayedHost(of: url.absoluteString)
     }
 
     /// Garde la première occurrence de chaque clé, dans l'ordre reçu.
