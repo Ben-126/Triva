@@ -1023,8 +1023,8 @@
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/anthropics/ClaudeForFoundationModels";
 			requirement = {
-				kind = revision;
-				revision = fd965bfb9f2d871e4345ecd65557d01f51588ccf;
+				kind = exactVersion;
+				version = 0.2.4;
 			};
 		};
 		E0E86AE23040E08B001915D6 /* XCRemoteSwiftPackageReference "mlx-swift-lm" */ = {

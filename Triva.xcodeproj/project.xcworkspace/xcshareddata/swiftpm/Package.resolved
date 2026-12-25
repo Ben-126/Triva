@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/anthropics/ClaudeForFoundationModels",
       "state" : {
-        "branch" : "main",
-        "revision" : "fd965bfb9f2d871e4345ecd65557d01f51588ccf"
+        "revision" : "7c4dfda7a6aaa53c4ebe55a8751fdcb208f75684",
+        "version" : "0.2.4"
       }
     },
     {
@@ -33,7 +33,6 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ml-explore/mlx-swift-lm",
       "state" : {
-        "branch" : "main",
         "revision" : "37688d2cf7d3906e08c74479c9d9949ce6b81136"
       }
     },

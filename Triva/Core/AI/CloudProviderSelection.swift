@@ -34,6 +34,14 @@ enum CloudProviderSelectionResolver {
     /// constantes statiques, pas un `CaseIterable`, cette liste est donc
     /// maintenue à la main ici.
     static let knownClaudeModels: [ClaudeModel] = [
+        .fable5_2,
+        .fable5_1,
+        .fable5,
+        .opus5_6,
+        .sonnet5_6,
+        .opus5_5,
+        .sonnet5_5,
+        .haiku5_5,
         .opus5,
         .sonnet5,
         .opus4_8,
