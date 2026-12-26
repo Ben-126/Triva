@@ -11,7 +11,7 @@ le code de référence, le code de référence fait foi (il est vérifié par co
 ce fichier).
 
 Skills à respecter en complément : `swiftui-design-principles` (restraint, grille
-d'espacement, couleurs sémantiques) et `liquid-glass-design` (usage du verre iOS 26).
+d'espacement, couleurs sémantiques) et `liquid-glass` (usage du verre, OS 27).
 
 ---
 
@@ -93,14 +93,17 @@ versionné) ont été supprimées le 2026-11-26 avec l'accord de Ben.
 
 ## Espacement
 
-Grille stricte : `4, 8, 12, 16, 20, 24, 32, 40`. Aucune valeur arbitraire.
+Grille : `4, 8, 12, 16, 20, 24, 32, 40`. Aucune valeur arbitraire.
+
+Exception (validée par Ben le 2026-12-25) : `6`, `10` et `14` sont permis **à l'intérieur des petits composants**
+(badge, barre de saisie, puce), jamais entre deux sections.
 
 - Padding horizontal du contenu : 20
 - Entre sections majeures (accroche / recherche / suggestions) : 32
 - À l'intérieur d'un groupe (champ + badge, badge + légende) : 12 / 6
 - Chips / boutons : 8 entre eux
 
-## Liquid Glass (iOS 26)
+## Liquid Glass (OS 27)
 
 - Barre de recherche : `.glassEffect(.regular.interactive(), in: .rect(cornerRadius: 20))`
 - Badges / chips : `.glassEffect(.regular.tint(.accentColor.opacity(0.15)), in: .capsule)`
@@ -194,9 +197,10 @@ Tous implémentés dans `Triva/DesignSystem/TrivaHomeReferenceView.swift` :
 ## Comment vérifier une nouvelle vue avant de la committer
 
 1. Couleurs : sémantiques ou `.accentColor` uniquement — aucun hex/`.blue` en dur.
-2. Espacement : uniquement des valeurs de la grille (4/8/12/16/20/24/32/40).
+2. Espacement : uniquement des valeurs de la grille (4/8/12/16/20/24/32/40), plus 6/10/14 à l'intérieur
+   des petits composants.
 3. Badge moteur IA (si présent) : correspond-il au vrai `AIEngineOption` sélectionné et
    au tableau ci-dessus ?
 4. Verre : utilisé avec parcimonie, dans un `GlassEffectContainer` si plusieurs éléments,
    `.interactive()` seulement sur l'interactif.
-5. Checklist des skills `swiftui-design-principles` et `liquid-glass-design` respectée.
+5. Checklist des skills `swiftui-design-principles` et `liquid-glass` respectée.
