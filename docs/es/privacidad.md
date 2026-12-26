@@ -2,7 +2,7 @@
 
 # Política de privacidad de Triva
 
-*Última actualización: 9 de diciembre de 2026*
+*Última actualización: 26 de diciembre de 2026*
 
 *Esta es una traducción. En caso de diferencia, la [versión francesa](../confidentialite.md) prevalece.*
 
@@ -38,13 +38,14 @@ Estos datos se guardan **solo en tu dispositivo**. El editor no tiene acceso a e
 | Ajustes (motor de IA elegido, proveedor, modelo, tus instancias de búsqueda, tus consentimientos para las IA en la nube…) | Ajustes de la app (`UserDefaults`) | Hasta que los cambies o elimines la app |
 | Tus claves API (IA en la nube, Brave, Tavily) | Llavero del dispositivo (el almacén de contraseñas de Apple) | Hasta que las elimines en Ajustes > Claves API o Claves de búsqueda |
 | Lista de instancias de búsqueda públicas y su fiabilidad medida | Almacenamiento interno de la app | Actualización a medida que lo vas usando |
-| Cachés (páginas y respuestas recientes de la red, contenido de la pestaña «Descubrir») | Almacenamiento interno de la app | Se renuevan automáticamente; se vacían con «Borrar todo» |
+| Caché de la pestaña «Descubrir» (artículos recientes). Las respuestas de las IA, de los motores de búsqueda y de las páginas leídas **no** se guardan en una caché en el disco | Almacenamiento interno de la app | Se renueva automáticamente; se vacía con «Borrar todo» |
+| Sitios web que has aceptado abrir desde una respuesta (mira 3.5): solo su **nombre de dominio**, ni la dirección completa ni la fecha | Base de datos local de la app | Hasta que pulses «Borrar todo» |
 | Modelos de IA locales (MLX) que te has descargado | Almacenamiento interno de la app | Hasta que los elimines en Ajustes > Modelos MLX |
 | Archivos que adjuntas a una pregunta (seleccionados en «Archivos», pegados, arrastrados y soltados, tomados de la galería de fotos o recibidos a través de la función de compartir) | El archivo no se envía a ningún otro sitio: su texto se lee en tu dispositivo. Para la vista previa y la función de arrastrar y soltar, Triva guarda una copia temporal del archivo, solo en tu dispositivo. Se borra cuando eliminas el archivo, empiezas una nueva conversación, cierras la ventana o usas «Borrar todo», y, a más tardar, la próxima vez que abras Triva. No se hace copia de más de 200 MB (en ese caso, no habrá vista previa). En el caso de una **imagen**, el texto se lee en tu dispositivo (Vision) y, si Apple Intelligence está activado, la imagen también se describe en tu dispositivo con Apple Intelligence: la imagen en sí nunca se envía, y tanto el texto reconocido como la descripción siguen la misma regla que el texto de un PDF. El **nombre del archivo** y los **fragmentos** que han servido de fuente para la respuesta se guardan junto con ella en el historial (y en los favoritos si la añades allí). | La copia: mira la regla de la izquierda. El nombre y los fragmentos: hasta que borres la conversación o el favorito, o pulses «Borrar todo». |
 | Páginas que has hecho que se lean con «Leer esta página» | **Solo en memoria** | Hasta que cierres Triva o pulses «Borrar todo» |
 | Datos de las páginas web abiertas en el **navegador integrado** (cookies, datos de las páginas web) | iPhone y iPad: almacenamiento del navegador integrado (Safari), específico de Triva. Mac: **no se guarda nada** | iPhone y iPad: hasta que la web los borre, utilices «Borrar todo» (que también los elimina) o elimines la app |
 
-**Seguridad.** Triva no añade ningún cifrado propio: tus datos están protegidos por la seguridad de tu dispositivo (código o contraseña, cifrado integrado del iPhone y el iPad, FileVault en Mac si está activado). Se incluyen en las **copias de seguridad** de tu dispositivo (iCloud u ordenador), igual que los datos de otras apps. Una excepción: la carpeta que Triva comparte con su widget y su extensión para compartir (véase 2.1) es solo un punto de paso; Triva le pide al sistema que no la incluya en las copias de seguridad.
+**Seguridad.** Triva no añade ningún cifrado propio: tus datos están protegidos por la seguridad de tu dispositivo (código o contraseña, cifrado integrado del iPhone y el iPad, FileVault en Mac si está activado). Se incluyen en las **copias de seguridad** de tu dispositivo (iCloud u ordenador), igual que los datos de otras apps. Tres excepciones: la carpeta que Triva comparte con su widget y su extensión para compartir (véase 2.1), que es solo un punto de paso, y los modelos de IA locales, que puedes volver a descargar: Triva le pide al sistema que no los incluya en las copias de seguridad; y la caché de la pestaña «Descubrir», que el sistema no incluye.
 
 ### 2.1 Widget, Spotlight, actividad en directo, compartir, Handoff
 
@@ -115,6 +116,7 @@ Tú mismo eliges el motor en Ajustes.
 - Los **PDF protegidos contra copia** solo se leen si permiten extraer su texto por motivos de accesibilidad. Si no es así, Triva no los lee en absoluto (ni en tu dispositivo ni en la nube) y te avisa.
 - Algunos proveedores (OpenAI, Claude, Perplexity) también pueden **buscar en la web** a partir de tu pregunta, si activas este modo; esto se te cobrará en tu cuenta con ellos.
 - Para mostrar la lista de modelos o comprobar tu clave, Triva también se pone en contacto con este proveedor con tu clave.
+- Triva rechaza y borra las **cookies** que estos proveedores pudieran instalar.
 
 ### 3.4 Cuando descargas un modelo local
 
@@ -123,6 +125,8 @@ El modelo se descarga desde **Hugging Face**, que recibe el nombre del modelo so
 ### 3.5 Cuando abres un enlace
 
 Los enlaces se abren en el **navegador integrado** de Triva (Safari integrado en iPhone y iPad, una ventana web en Mac). La web que se abre recibe lo mismo que recibiría desde cualquier navegador (dirección IP, solicitud de la página) y puede instalar cookies. Triva no ve ni guarda lo que haces en esas páginas. Se aplican las normas de la página. En el iPhone y el iPad, «Borrar todo» también elimina las cookies y los datos de esas páginas.
+
+Si un enlace escrito en una respuesta no procede de sus fuentes, Triva te muestra primero el sitio y la dirección, y te pide que confirmes. Si lo abres, Triva suele recordar el nombre de dominio de ese sitio, en tu dispositivo, para no volver a preguntarte. Nunca recuerda los acortadores de enlaces que conoce, las direcciones de tu red local ni las direcciones de correo electrónico.
 
 ### 3.6 Cuando abres la pestaña «Descubrir»
 
@@ -196,7 +200,7 @@ En el caso de los envíos que decidas hacer tú mismo con tu propia clave o tu p
 
 ## 7. Borrar tus datos
 
-- **Borrar todo** (Ajustes, sección «Datos») elimina de un tirón, en este dispositivo: tu historial (conversaciones, mensajes, fuentes), tus favoritos, la caché de red, la caché de la pestaña «Descubrir», las copias temporales de archivos adjuntos, lo que Triva ha publicado en el widget, en Spotlight y en la actividad en directo, los contenidos compartidos pendientes (iPhone y iPad) y, en iPhone y iPad, las cookies y los datos de las páginas web abiertas en el navegador integrado. Normalmente, la base de datos se vacía por completo y no queda ningún rastro. Si eso no es posible, Triva elimina los elementos uno por uno (dejando los mismos rastros temporales que una conversación eliminada por separado, ver más abajo) y te avisa si no se ha podido borrar alguna parte.
+- **Borrar todo** (Ajustes, sección «Datos») elimina de un tirón, en este dispositivo: tu historial (conversaciones, mensajes, fuentes), tus favoritos, los sitios web que has aceptado abrir desde una respuesta, la caché de la pestaña «Descubrir», lo que pudiera quedar de la caché de red y de las cookies de versiones anteriores, las copias temporales de archivos adjuntos, lo que Triva ha publicado en el widget, en Spotlight y en la actividad en directo, los contenidos compartidos pendientes (iPhone y iPad) y, en iPhone y iPad, las cookies y los datos de las páginas web abiertas en el navegador integrado. Normalmente, la base de datos se vacía por completo y no queda ningún rastro. Si eso no es posible, Triva elimina los elementos uno por uno (dejando los mismos rastros temporales que una conversación eliminada por separado, ver más abajo) y te avisa si no se ha podido borrar alguna parte.
 - «Borrar todo» **no elimina**: tus claves API, el motor, el proveedor y el modelo elegidos, tus consentimientos para las IA en la nube, tus instancias de búsqueda, el resto de ajustes (incluidos los de «Integraciones») ni los modelos locales descargados. Para eliminarlos: Ajustes > Claves API (o Claves de búsqueda), y Ajustes > Modelos MLX.
 - **Desactivar** «Última pregunta en el widget» o «Historial en Spotlight» borra al instante lo que Triva había publicado; desactivar «Actividad en directo» detiene la que está en curso, y desactivar «Mostrar la pregunta» elimina la pregunta de la actividad en curso y de las que están a la espera de desaparecer; desactivar «Continuar en mis otros dispositivos» deja de ofrecer tu pregunta y tu conversación a tus otros dispositivos de inmediato (lo que ya haya recibido otro dispositivo ya no depende de Triva). Si el sistema rechaza una eliminación, Triva lo vuelve a intentar varias veces, y «Borrar todo» te avisa cuando algo no se ha podido borrar.
 - Una **conversación eliminada por separado** desaparece inmediatamente de la aplicación (y de Spotlight; su actividad en directo terminada se elimina). Puede permanecer un tiempo en el archivo interno de la base, siempre protegido por el cifrado de tu dispositivo, hasta la limpieza automática de este archivo.
@@ -240,3 +244,4 @@ Si Triva cambia la forma en que trata tus datos, esta página se actualizará y 
 | 1.2 | 26 de noviembre de 2026 | Se ha añadido Handoff, incluyendo el envío de toda la conversación al dispositivo que la retoma (secciones «En resumen», 2.1, 3.8 y 7). |
 | 1.3 | 2 de diciembre de 2026 | Se han añadido el dictado (micrófono) y la lectura en voz alta (secciones «En resumen», 2.2, 3.9 y 10). |
 | 1.4 | 9 de diciembre de 2026 | Imágenes adjuntas descritas en el dispositivo por Apple Intelligence (parte 2) y lo que de ellas se envía a una IA en la nube (parte 3.3); el título de una conversación, que muestran el widget y Spotlight, suele resumir tu primera pregunta (si no, es el comienzo de tu pregunta) y lo escribe Apple Intelligence o, si no la tienes, el motor de IA que hayas elegido, lo que envía los 500 primeros caracteres de tu primera pregunta al proveedor en la nube elegido si ya has dado tu consentimiento (partes 2.1 y 3.3); la nube privada de Apple, que Triva no usa hoy (parte 3.3). |
+| 1.5 | 26 de diciembre de 2026 | Ya no hay caché de red en el disco; sitios aceptados recordados en el dispositivo (solo el nombre de dominio) y confirmación de los enlaces que no proceden de las fuentes; cookies de los proveedores de IA rechazadas; modelos locales fuera de las copias de seguridad (partes 2, 3.3, 3.5 y 7). |

@@ -2,7 +2,7 @@
 
 # Triva Privacy Policy
 
-*Last updated: 9 December 2026*
+*Last updated: 26 December 2026*
 
 *This is a translation. The [French version](../confidentialite.md) is the authoritative one. Triva's screens are in French, English and Spanish: the names of screens and buttons are given in English, followed by the French label in brackets the first time.*
 
@@ -38,13 +38,14 @@ This data is stored **only on your device**. The publisher has no access to it.
 | Settings (chosen AI engine, provider, model, your search instances, your permissions for cloud AIs…) | App settings (`UserDefaults`) | Until you change them or delete the app |
 | Your API keys (cloud AI, Brave, Tavily) | The device Keychain (Apple's password vault) | Until you delete them in Settings > API Keys (« Clés API ») or Search Keys (« Clés de recherche ») |
 | List of public search instances and their measured reliability | The app's internal storage | Updated as you use the app |
-| Caches (recent pages and network responses, content of the Discover tab) | The app's internal storage | Renewed automatically; emptied by "Erase All" |
+| Discover tab cache (recent articles). Responses from AIs, search engines and pages read are **not** kept in a cache on disk | The app's internal storage | Renewed automatically; emptied by "Erase All" |
+| Websites you agreed to open from an answer (see 3.5): only their **domain name**, neither the full address nor the date | The app's local database | Until "Erase All" |
 | Local AI models (MLX) you downloaded | The app's internal storage | Until you delete them in Settings > MLX Models (« Modèles MLX ») |
 | Files you attach to a question (picked in Files, pasted, dragged and dropped, taken from the photo library or received through sharing) | The file is not sent anywhere else: its text is read on your device. For the preview and drag and drop, Triva keeps a temporary copy of the file, only on your device. It is erased when you remove the file, start a new conversation, close the window or use “Erase All”, and at the latest the next time Triva launches. No copy is kept above 200 MB (so no preview then). For an **image**, the text is read on your device (Vision) and, if Apple Intelligence is turned on, the image is also described on your device by Apple Intelligence: the image itself is never sent, and both the recognized text and the description follow the same rule as the text of a PDF. The **file name** and the **excerpts** used as sources of the answer are saved with it in the history (and in favorites if you add it there) | The copy: see the rule on the left. The name and excerpts: until you delete the conversation or the favorite, or "Erase All" |
 | Pages you had read with "Read this page" (« Lire cette page ») | **In memory only** | Until Triva is closed or "Erase All" |
 | Data of websites opened in the **built-in browser** (cookies, website data) | iPhone and iPad: storage of the built-in browser (Safari), separate for Triva. Mac: **nothing is kept** | iPhone and iPad: until the website deletes it, you use "Erase All" (which deletes it too) or you delete the app |
 
-**Protection.** Triva adds no encryption of its own: your data is protected by your device's protection (passcode or password, built-in encryption on iPhone and iPad, FileVault on Mac if turned on). It is included in your device's **backups** (iCloud or computer), like other apps' data. One exception: the folder Triva shares with its widget and its share extension (see 2.1) is only a relay; Triva asks the system not to include it in backups.
+**Protection.** Triva adds no encryption of its own: your data is protected by your device's protection (passcode or password, built-in encryption on iPhone and iPad, FileVault on Mac if turned on). It is included in your device's **backups** (iCloud or computer), like other apps' data. Three exceptions: the folder Triva shares with its widget and its share extension (see 2.1), which is only a relay, and the local AI models, which you can download again: Triva asks the system not to include them in backups; and the Discover tab cache, which the system leaves out.
 
 ### 2.1 Widget, Spotlight, Live Activity, sharing, Handoff
 
@@ -115,6 +116,7 @@ You choose the engine yourself in Settings.
 - **Copy-protected PDFs** are read only if they allow text extraction for accessibility. Otherwise, Triva does not read them at all (neither on your device nor in the cloud) and tells you so.
 - Some providers (OpenAI, Claude, Perplexity) can also **search the web** from your question, if you turn this mode on; it is billed to your account with them.
 - To show the list of models or check your key, Triva also contacts that provider with your key.
+- Triva refuses and erases any **cookies** these providers might set.
 
 ### 3.4 When you download a local model
 
@@ -123,6 +125,8 @@ The model is downloaded from **Hugging Face**, which receives the name of the re
 ### 3.5 When you open a link
 
 Links open in Triva's **built-in browser** (built-in Safari on iPhone and iPad, a web window on Mac). The website receives what it receives from any browser (IP address, request for the page) and may set cookies. Triva doesn't see or keep what you do on these websites. The website's own rules apply. On iPhone and iPad, "Erase All" also deletes the cookies and data of these websites.
+
+If a link written in an answer does not come from its sources, Triva first shows you the website and the address, and asks you to confirm. If you open it, Triva usually remembers that website's domain name, on your device, so as not to ask again. It never remembers the link shorteners it knows, addresses on your local network or email addresses.
 
 ### 3.6 When you open the Discover tab (« Découvrir »)
 
@@ -196,7 +200,7 @@ For what you decide to send yourself, with your own key or your own service, eac
 
 ## 7. Erasing your data
 
-- **Erase All** (« Tout effacer », Settings, "Data" section, « Données ») deletes at once, on this device: your history (conversations, messages, sources), your favorites, the network cache, the Discover tab cache, the temporary copies of attached files, what Triva published in the widget, in Spotlight and in the Live Activity, pending shares (iPhone and iPad) and, on iPhone and iPad, the cookies and data of websites opened in the built-in browser. Normally, the database is emptied completely and no trace of it remains. If that isn't possible, Triva deletes items one by one (leaving the same temporary traces as a single deleted conversation, see below) and tells you if part of it could not be erased.
+- **Erase All** (« Tout effacer », Settings, "Data" section, « Données ») deletes at once, on this device: your history (conversations, messages, sources), your favorites, the websites you agreed to open from an answer, the Discover tab cache, anything left of the network cache and cookies from earlier versions, the temporary copies of attached files, what Triva published in the widget, in Spotlight and in the Live Activity, pending shares (iPhone and iPad) and, on iPhone and iPad, the cookies and data of websites opened in the built-in browser. Normally, the database is emptied completely and no trace of it remains. If that isn't possible, Triva deletes items one by one (leaving the same temporary traces as a single deleted conversation, see below) and tells you if part of it could not be erased.
 - "Erase All" **does not delete**: your API keys, the chosen engine, provider and model, your permissions for cloud AIs, your search instances, your other settings (including those under "Integrations"), the downloaded local models. To delete them: Settings > API Keys (or Search Keys), and Settings > MLX Models.
 - **Turning off** "Last question in the widget" or "History in Spotlight" (« Historique dans Spotlight ») removes what Triva had published right away; turning off "Live Activity" stops the one in progress, and turning off "Show the question" removes the question from the one in progress and from those waiting to disappear; turning off "Continue on my other devices" stops offering your question and your conversation to your other devices right away (what another device has already received no longer depends on Triva). If the system refuses a removal, Triva tries again a few times, and "Erase All" warns you when something could not be erased.
 - A **single conversation you delete** disappears from the app right away (and from Spotlight; its finished Live Activity is removed). It may stay for a while in the database's internal file, still protected by your device's encryption, until that file is cleaned up automatically.
@@ -240,3 +244,4 @@ If Triva changes the way it handles your data, this page will be updated and its
 | 1.2 | 26 November 2026 | Added Handoff, including sending the whole conversation to the device that picks up (sections In short, 2.1, 3.8 and 7). |
 | 1.3 | 2 December 2026 | Added dictation (microphone) and reading aloud (sections In short, 2.2, 3.9 and 10). |
 | 1.4 | 9 December 2026 | Attached images described on the device by Apple Intelligence (section 2) and what is sent from them to a cloud AI (section 3.3); the title of a conversation, shown by the widget and Spotlight, usually summarizes your first question (otherwise it is the beginning of your question) and is written by Apple Intelligence or, without it, by the AI engine you chose, which sends the first 500 characters of your first question to the chosen cloud provider if you have already given your permission (sections 2.1 and 3.3); Apple's private cloud, which Triva does not use today (section 3.3). |
+| 1.5 | 26 December 2026 | No more network cache on disk; accepted websites remembered on the device (domain name only) and confirmation of links that are not from the sources; cookies from AI providers refused; local models left out of backups (sections 2, 3.3, 3.5 and 7). |
