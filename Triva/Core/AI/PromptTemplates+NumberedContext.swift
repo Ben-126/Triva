@@ -114,7 +114,7 @@ extension PromptTemplates {
     /// Blancs et attributs BORNÉS (cyber M1-2) : des répétitions sans borne devenaient quadratiques sur
     /// quelques milliers d'espaces. (Une `Regex` n'est pas `Sendable` : construite à l'usage, pas stockée.)
     private nonisolated static var promptStructureTags: Regex<(Substring, Substring, Substring, Substring)> {
-        #/(?i)<\s{0,8}(/?)\s{0,8}(contexte|historique_conversation|donnees_widgets|conversation_history|user_query|conversation|follow_up)(?![\p{L}\p{N}_])([^>]{0,100})>/#
+        #/(?i)<\s{0,8}(/?)\s{0,8}(contexte|texte|historique_conversation|donnees_widgets|conversation_history|user_query|conversation|follow_up)(?![\p{L}\p{N}_])([^>]{0,100})>/#
     }
 
     /// Le contexte numéroté est de la DONNÉE : titre, extrait et contenu de page viennent du web, et une

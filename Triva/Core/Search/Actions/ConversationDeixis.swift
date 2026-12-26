@@ -44,6 +44,17 @@ nonisolated enum ConversationDeixis {
             && AttachmentDeixis.normalizedWords(message).contains(where: transformingVerbs.contains)
     }
 
+    /// Demande de transformer la DERNIÈRE réponse seulement (« Traduis ta réponse », « Résume-le ») : le rédacteur
+    /// n'a besoin que d'elle. « Résume notre conversation » ou « ta première réponse » demandent tout l'historique.
+    static func asksToTransformLastAnswer(_ message: String) -> Bool {
+        let words = AttachmentDeixis.normalizedWords(message)
+        return asksToTransform(message) && !words.contains(where: widerScopeWords.contains)
+    }
+
+    static func asksToTranslate(_ message: String) -> Bool {
+        AttachmentDeixis.normalizedWords(message).contains(where: translatingVerbs.contains)
+    }
+
     private static func contains(anyOf names: [String], in words: [String]) -> Bool {
         let text = " " + words.joined(separator: " ") + " "
         return names.contains { text.contains(" \($0) ") }
@@ -70,12 +81,18 @@ nonisolated enum ConversationDeixis {
     repete repeter repetes redis redire recopie recopier recopies copie copier repeat copy repite repetir copia
     """)
 
-    private static let transformingVerbs = words("""
-    reecris reecrire reecrives traduis traduire traduises resume resumer resumes \
-    reformule reformuler reformules raccourcis raccourcir simplifie simplifier \
-    rewrite translate summarize summarise rephrase shorten simplify \
-    reescribe traduce traducir traducelo resumelo resumir reformula acorta simplifica
+    private static let widerScopeWords = words("""
+    discussion conversation conversacion reponses answers respuestas premiere first primera
     """)
+
+    private static let translatingVerbs = words("traduis traduire traduises translate traduce traducir traducelo")
+
+    private static let transformingVerbs = translatingVerbs.union(words("""
+    reecris reecrire reecrives resume resumer resumes \
+    reformule reformuler reformules raccourcis raccourcir simplifie simplifier \
+    rewrite summarize summarise rephrase shorten simplify \
+    reescribe resumelo resumir reformula acorta simplifica
+    """))
 
     private static let rewritingVerbs = repeatingVerbs.union(transformingVerbs).union(words("""
     ecris ecrire ecrives redige rediger rediges transcris retranscris transcrire write escribe escribeme escribir

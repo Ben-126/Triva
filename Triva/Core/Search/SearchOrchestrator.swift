@@ -447,6 +447,14 @@ nonisolated struct SearchOrchestrator: Sendable {
         // Modèles sur l'appareil seulement : le défaut n'a été vu que là, et un second appel cloud serait payant.
         let repeatGuard = writerComplexity == .concise
             ? RepeatedAnswerGuard(query: request.query, chatHistory: writerHistory) : nil
+        let transformationPrompt = { (answer: String) in
+            PromptTemplates.transformationPrompt(
+                query: request.query, answer: answer, maxCharacters: maxScrapedContextCharacters
+            )
+        }
+        let answerToTransform = writerComplexity == .concise && !research.searchPerformed
+            && ConversationDeixis.asksToTransformLastAnswer(request.query)
+            ? writerHistory.last(where: { $0.role == .assistant })?.content : nil
         let citableCount = research.searchPerformed
             ? PromptTemplates.citableDocumentCount(sources: research.sources, scrapedPages: research.scrapedPages)
             : 0
@@ -477,14 +485,10 @@ nonisolated struct SearchOrchestrator: Sendable {
             researchPath: research.researchPath
         )
         return PreparedAnswer(
-            prompt: makePrompt(writerHistory),
+            prompt: answerToTransform.map(transformationPrompt) ?? makePrompt(writerHistory),
             artifacts: artifacts.markedOffline(isOffline, weatherSkipped: research.offlineWeatherSkipped),
             repeatGuard: repeatGuard.map { check in
-                let retryPrompt = check.textToTransform.map {
-                    PromptTemplates.transformationPrompt(
-                        query: request.query, text: String($0.prefix(maxScrapedContextCharacters))
-                    )
-                }
+                let retryPrompt = check.textToTransform.map(transformationPrompt)
                 return (check, retryPrompt ?? makePrompt(check.historyWithoutRepeatedAnswer(writerHistory)))
             }
         )

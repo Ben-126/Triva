@@ -105,15 +105,30 @@ extension PromptTemplates {
         """
     }
 
-    /// Second essai de `RepeatedAnswerGuard` quand il fallait TRANSFORMER la réponse précédente (« Traduis ta réponse en
-    /// anglais ») et que le modèle l'a rendue telle quelle : le texte seul, sans historique à recopier.
-    nonisolated static func transformationPrompt(query: String, text: String) -> String {
-        """
-        Texte :
-        \(untrustedText(text))
+    /// Pour TRANSFORMER la réponse précédente (« Traduis ta réponse en anglais ») : la demande et le texte seuls.
+    /// Avec les règles et l'historique du prompt court, Apple Intelligence rendait le texte français 6 fois sur 6 ;
+    /// ainsi, il traduit 6 fois sur 6 (mesuré le 26/12/2026).
+    nonisolated static func transformationPrompt(query: String, answer: String, maxCharacters: Int) -> String {
+        let text = untrustedText(String(AnswerPlainText.withoutCitationMarks(answer).prefix(maxCharacters)))
+        // Traduction : consigne AVANT le texte, sinon le modèle la traduit aussi (« It is written in English. » en
+        // fin de réponse). Résumé ou reformulation : consigne APRÈS, sinon il ne garde que la première phrase.
+        guard !ConversationDeixis.asksToTranslate(query) else {
+            return """
+            Demande : \(query)
+            Elle porte sur le texte entre <texte> et </texte>. Écris seulement le résultat, une seule fois, sans commentaire.
 
-        Applique cette demande au texte ci-dessus : \(query)
-        Réponds uniquement par le nouveau texte.
+            <texte>
+            \(text)
+            </texte>
+            """
+        }
+        return """
+        Demande : \(query)
+
+        Texte sur lequel porte la demande :
+        \(text)
+
+        Écris seulement le résultat, une seule fois, sans titre ni commentaire.
         """
     }
 

@@ -43,6 +43,11 @@ nonisolated enum AnswerPlainText {
         return tidied(joined)
     }
 
+    /// Le texte sans marques de source, mise en forme et lignes gardées : à retravailler sans ses sources.
+    static func withoutCitationMarks(_ text: String) -> String {
+        [".", ","].reduce(removingCitationMarks(from: text)) { $0.replacing(" " + $1, with: $1) }
+    }
+
     private static func removingCitationMarks(from text: String) -> String {
         let parsed = CitationParser.parse(text, sourceCount: largestSourceNumber)
         return parsed.segments.filter { $0.citationIndex == nil }.map(\.text).joined() + parsed.pendingSuffix
