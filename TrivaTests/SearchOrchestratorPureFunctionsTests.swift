@@ -80,7 +80,10 @@ extension SearchOrchestratorTests {
         )
 
         let block = try #require(prompt.range(of: "<donnees_widgets>"))
-        let dateLine = try #require(prompt.range(of: "(UTC", options: .backwards))
+        let dateLine = try #require(prompt.range(
+            // Le prompt court sans recherche donne la date en toutes lettres, en tête.
+            of: !searchPerformed && complexity == .concise ? "Nous sommes le " : "(UTC", options: .backwards
+        ))
         let reformulation = try #require(prompt.range(of: "Question reformulée d'après la conversation", options: .backwards))
         #expect(dateLine.upperBound < block.lowerBound)
         #expect(block.upperBound < reformulation.lowerBound)
