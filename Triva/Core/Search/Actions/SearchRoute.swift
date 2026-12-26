@@ -145,11 +145,13 @@ nonisolated enum SearchRoute: Sendable, Equatable {
     ///   - mode: mode de réponse du tour (`.quick` par défaut : comportement historique).
     ///   - query: question BRUTE de l'utilisateur, pour reconnaître une salutation
     ///     (jamais la reformulation autonome, qui n'en est plus une).
+    ///   - hasHistory: la conversation a déjà au moins un échange.
     static func resolve(
         for classification: QueryClassification,
         hasAttachments: Bool,
         mode: ResponseMode = .quick,
-        query: String = ""
+        query: String = "",
+        hasHistory: Bool = false
     ) -> SearchRoute {
         // Règle 0 (bug iPhone du 09/12) : avec des fichiers joints, une question qui les désigne sans nommer de
         // sujet (« Qu'est-ce que c'est ? », « What is this? ») porte sur EUX. Le classifieur, qui ne les voit pas,
@@ -159,6 +161,11 @@ nonisolated enum SearchRoute: Sendable, Equatable {
         }
         if classification.personalSearch, hasAttachments {
             return .attachments
+        }
+        // Demande de réécriture de la conversation (« Écris-moi ça du coup ») : rien à chercher, dans tous les modes.
+        // Avant les avis du classifieur, qui les envoyait en recherche web (`ConversationDeixis`).
+        if hasHistory, ConversationDeixis.asksToRewriteConversation(query) {
+            return .none
         }
         if classification.showStockWidget {
             return .web(.general)

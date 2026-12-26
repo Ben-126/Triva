@@ -83,11 +83,13 @@ extension PromptTemplates {
 
     /// La date est donnée en tête et en toutes lettres : juste avant la question, au format ISO 8601, Qwen3 1.7B
     /// la recopiait en réponse à « Test » (vu sur l'iPhone de Ben, 26/12/2026).
+    /// Sans date quand il s'agit de réécrire la conversation : Apple Intelligence la recopiait dans le texte rendu.
     private nonisolated static func conciseConversationPrompt(_ parts: PromptParts) -> String {
-        """
+        let dateLine = ConversationDeixis.asksToRewriteConversation(parts.query)
+            ? "" : "Nous sommes le \(spokenDate(parts.currentDate)).\n"
+        return """
         Tu es Triva. Aucune recherche n'a été faite pour ce message : réponds à partir de l'historique ci-dessous et de tes connaissances générales.
-        Nous sommes le \(spokenDate(parts.currentDate)).
-
+        \(dateLine)
         Règles :
         - Langue : réponds dans la langue de la question, sauf si elle demande explicitement une autre langue.
         - Pas de citation [n] : aucune source n'accompagne cette réponse.
@@ -100,6 +102,18 @@ extension PromptTemplates {
         </historique_conversation>
 
         \(parts.reformulation)Question : \(parts.query)
+        """
+    }
+
+    /// Second essai de `RepeatedAnswerGuard` quand il fallait TRANSFORMER la réponse précédente (« Traduis ta réponse en
+    /// anglais ») et que le modèle l'a rendue telle quelle : le texte seul, sans historique à recopier.
+    nonisolated static func transformationPrompt(query: String, text: String) -> String {
+        """
+        Texte :
+        \(untrustedText(text))
+
+        Applique cette demande au texte ci-dessus : \(query)
+        Réponds uniquement par le nouveau texte.
         """
     }
 

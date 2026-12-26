@@ -276,7 +276,11 @@ nonisolated struct SearchOrchestrator: Sendable {
         guard !prepared.artifacts.lacksReliableSources, !prepared.artifacts.withholdsAnswerOffline else {
             return SearchOrchestratorResult(answer: "", artifacts: prepared.artifacts)
         }
-        let answerText = try await aiProvider.generate(prompt: prepared.prompt)
+        let answerText = if let (check, retryPrompt) = prepared.repeatGuard {
+            try await check.generate(prompt: prepared.prompt, retryPrompt: retryPrompt, with: aiProvider)
+        } else {
+            try await aiProvider.generate(prompt: prepared.prompt)
+        }
         // Mission A1 : même contrôle de fin de réponse que `ChatViewModel` en
         // streaming. Une réponse vide signifie ici « rien de fiable à montrer »,
         // avant génération (ci-dessus) comme après (refus exact, aucune page lue
@@ -322,7 +326,11 @@ nonisolated struct SearchOrchestrator: Sendable {
             // Aucune requête au moteur : flux vide déjà terminé.
             return StreamingAnswer(artifacts: prepared.artifacts, textStream: AsyncThrowingStream { $0.finish() })
         }
-        let textStream = await aiProvider.streamGenerate(prompt: prepared.prompt)
+        let textStream = if let (check, retryPrompt) = prepared.repeatGuard {
+            check.stream(prompt: prepared.prompt, retryPrompt: retryPrompt, with: aiProvider)
+        } else {
+            await aiProvider.streamGenerate(prompt: prepared.prompt)
+        }
         return StreamingAnswer(artifacts: prepared.artifacts, textStream: textStream)
     }
 
@@ -368,6 +376,8 @@ nonisolated struct SearchOrchestrator: Sendable {
     private nonisolated struct PreparedAnswer: Sendable {
         let prompt: String
         let artifacts: SearchArtifacts
+        /// Filet contre une réponse recopiée et prompt du second essai (`RepeatedAnswerGuard`).
+        var repeatGuard: (check: RepeatedAnswerGuard, retryPrompt: String)?
     }
 
     /// Ce que la recherche transmet au prompt final. `searchPerformed`
@@ -417,12 +427,12 @@ nonisolated struct SearchOrchestrator: Sendable {
         // « Qu'est-ce que c'est ? » + photo : la reformulation du classifieur, qui ne voit pas la photo, ne
         // parle que de l'expression (« Signification de… ») ; elle est retirée et une consigne la remplace.
         let targetsAttachments = research.questionTargetsAttachments && research.attachmentSourceCount > 0
-        let prompt = Self.buildPrompt(
+        let makePrompt = { (chatHistory: [ClassifierChatMessage]) in Self.buildPrompt(
             query: request.query,
             standaloneQuery: bareSalutation || targetsAttachments ? nil : research.searchQuery,
             sources: research.sources,
             scrapedPages: research.scrapedPages,
-            chatHistory: bareSalutation ? [] : request.chatHistory,
+            chatHistory: chatHistory,
             mode: responseMode,
             complexity: writerComplexity,
             searchPerformed: research.searchPerformed,
@@ -432,7 +442,11 @@ nonisolated struct SearchOrchestrator: Sendable {
             widgetContext: research.widgets.combinedLLMContext,
             sourcesMatchQuestion: research.webSearchReport.matchesQuestion,
             questionTargetsAttachments: targetsAttachments
-        )
+        ) }
+        let writerHistory = bareSalutation ? [] : request.chatHistory
+        // Modèles sur l'appareil seulement : le défaut n'a été vu que là, et un second appel cloud serait payant.
+        let repeatGuard = writerComplexity == .concise
+            ? RepeatedAnswerGuard(query: request.query, chatHistory: writerHistory) : nil
         let citableCount = research.searchPerformed
             ? PromptTemplates.citableDocumentCount(sources: research.sources, scrapedPages: research.scrapedPages)
             : 0
@@ -463,8 +477,16 @@ nonisolated struct SearchOrchestrator: Sendable {
             researchPath: research.researchPath
         )
         return PreparedAnswer(
-            prompt: prompt,
-            artifacts: artifacts.markedOffline(isOffline, weatherSkipped: research.offlineWeatherSkipped)
+            prompt: makePrompt(writerHistory),
+            artifacts: artifacts.markedOffline(isOffline, weatherSkipped: research.offlineWeatherSkipped),
+            repeatGuard: repeatGuard.map { check in
+                let retryPrompt = check.textToTransform.map {
+                    PromptTemplates.transformationPrompt(
+                        query: request.query, text: String($0.prefix(maxScrapedContextCharacters))
+                    )
+                }
+                return (check, retryPrompt ?? makePrompt(check.historyWithoutRepeatedAnswer(writerHistory)))
+            }
         )
     }
 
@@ -492,7 +514,8 @@ nonisolated struct SearchOrchestrator: Sendable {
                     for: classification,
                     hasAttachments: request.hasAttachments,
                     mode: responseMode,
-                    query: request.query
+                    query: request.query,
+                    hasHistory: !request.chatHistory.isEmpty
                 ),
                 isOffline: isOffline,
                 hasAttachments: request.hasAttachments

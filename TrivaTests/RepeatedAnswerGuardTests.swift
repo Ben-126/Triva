@@ -1,0 +1,120 @@
+//
+//  RepeatedAnswerGuardTests.swift
+//  TrivaTests
+//
+//  Created by ben podrojsky on 26/12/2026.
+//
+
+import Foundation
+import Testing
+@testable import Triva
+
+@Suite("Réponse recopiée : un second essai, une seule fois")
+@MainActor
+struct RepeatedAnswerGuardTests {
+    private static let old = "Un texte contenant 'test1' est un lien vers la page que tu demandes [2]."
+    private static let history = [
+        ClassifierChatMessage(role: .user, content: "Je veux un lien"),
+        ClassifierChatMessage(role: .assistant, content: old),
+    ]
+
+    /// Rend des instantanés fixes en flux, et `retry` à `generate` (le second essai).
+    private final class Provider: AIGenerating {
+        private(set) var prompts: [String] = []
+        let snapshots: [String]
+        let retry: String?
+
+        init(snapshots: [String], retry: String?) {
+            self.snapshots = snapshots
+            self.retry = retry
+        }
+
+        func generate(prompt: String) async throws -> String {
+            prompts.append(prompt)
+            guard let retry else { throw PipelineMockError.generationFailed }
+            return retry
+        }
+
+        func streamGenerate(prompt: String) -> AsyncThrowingStream<String, Error> {
+            prompts.append(prompt)
+            return AsyncThrowingStream { continuation in
+                snapshots.forEach { continuation.yield($0) }
+                continuation.finish()
+            }
+        }
+    }
+
+    private func shown(_ provider: Provider, query: String = "Non, un autre") async throws -> [String] {
+        let check = try #require(RepeatedAnswerGuard(query: query, chatHistory: Self.history))
+        var shown: [String] = []
+        for try await text in check.stream(prompt: "P1", retryPrompt: "P2", with: provider) { shown.append(text) }
+        return shown
+    }
+
+    @Test("Réponse identique, même avec d'autres numéros de source : jamais montrée, remplacée par le second essai")
+    func replacesARepeat() async throws {
+        let copy = Self.old.replacing("[2]", with: "[1]")
+        let provider = Provider(snapshots: [String(copy.prefix(12)), String(copy.prefix(40)), copy], retry: "Voici autre chose.")
+        #expect(try await shown(provider) == ["Voici autre chose."])
+        #expect(provider.prompts == ["P1", "P2"])
+    }
+
+    @Test("Réponse différente : le flux passe dès qu'il s'écarte, sans second essai")
+    func letsOtherAnswersThrough() async throws {
+        let provider = Provider(snapshots: ["Un texte", "Un texte neuf", "Un texte neuf et long"], retry: nil)
+        #expect(try await shown(provider) == ["Un texte neuf", "Un texte neuf et long"])
+        #expect(provider.prompts == ["P1"])
+    }
+
+    @Test("Réponse qui n'est que le début de la précédente : montrée telle quelle")
+    func shorterAnswerIsShown() async throws {
+        let provider = Provider(snapshots: ["Un texte"], retry: nil)
+        #expect(try await shown(provider) == ["Un texte"])
+        #expect(provider.prompts == ["P1"])
+    }
+
+    @Test("Second essai en échec ou vide : la première réponse est gardée", arguments: [nil, "  \n"])
+    func keepsTheFirstAnswer(retry: String?) async throws {
+        #expect(try await shown(Provider(snapshots: [Self.old], retry: retry)) == [Self.old])
+    }
+
+    @Test("Aucun filet quand répéter est normal : même question, demande de répéter, refus, réponse courte, premier message")
+    func legitimateRepeats() {
+        #expect(RepeatedAnswerGuard(query: "je veux un lien !", chatHistory: Self.history) == nil)
+        #expect(RepeatedAnswerGuard(query: "Répète", chatHistory: Self.history) == nil)
+        #expect(RepeatedAnswerGuard(query: "Et là ?", chatHistory: [ClassifierChatMessage(role: .assistant, content: "Oui.")]) == nil)
+        #expect(RepeatedAnswerGuard(query: "Et là ?", chatHistory: []) == nil)
+        let refusal = ClassifierChatMessage(role: .assistant, content: PromptTemplates.noRelevantInformationAnswer)
+        #expect(RepeatedAnswerGuard(query: "Et là ?", chatHistory: [refusal]) == nil)
+    }
+
+    @Test("Pipeline : une traduction recopiée est relancée avec le texte seul, sans historique ni date")
+    func pipelineRetriesATransformation() async throws {
+        let provider = PipelineMockAIGenerating(finalAnswerResponse: Self.old)
+        let orchestrator = SearchOrchestrator(
+            failoverManager: FailoverManager(client: PipelineMockSearXNGClient(), instances: [SearchOrchestratorTests.instance]),
+            aiProvider: provider, configuration: .appleIntelligence, scrapeService: PipelineMockScrapeService(succeeded: true), widgets: []
+        )
+        let result = try await orchestrator.answer(query: "Traduis ta réponse en anglais", chatHistory: Self.history)
+        #expect(!result.artifacts.searchPerformed)
+        let prompts = provider.receivedPrompts
+        #expect(prompts.count == 3)
+        #expect(prompts.dropFirst().first?.contains("Nous sommes le") == false)
+        #expect(prompts.last == PromptTemplates.transformationPrompt(query: "Traduis ta réponse en anglais", text: Self.old))
+    }
+
+    @Test("Pipeline : le second prompt ne contient plus la réponse recopiée ; jamais de second essai en cloud",
+          arguments: [(SearchPipelineConfiguration.appleIntelligence, 2), (.cloud, 1)])
+    func pipelineRetriesWithoutTheRepeatedAnswer(configuration: SearchPipelineConfiguration, writes: Int) async throws {
+        let provider = PipelineMockAIGenerating(finalAnswerResponse: Self.old)
+        let orchestrator = SearchOrchestrator(
+            failoverManager: FailoverManager(client: PipelineMockSearXNGClient(), instances: [SearchOrchestratorTests.instance]),
+            aiProvider: provider, configuration: configuration, scrapeService: PipelineMockScrapeService(succeeded: true), widgets: []
+        )
+        _ = try await orchestrator.answer(query: "Je parlais du second", chatHistory: Self.history)
+        let final = provider.receivedPrompts.filter { !$0.contains("<user_query>") && !$0.contains("<planner_context>") }
+        #expect(final.count == writes)
+        #expect(final.first?.contains("est un lien vers la page") == true)
+        if writes == 2 { #expect(final.last?.contains("est un lien vers la page") == false) }
+    }
+}
