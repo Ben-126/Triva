@@ -652,6 +652,16 @@ enum PromptTemplates {
         return formatter.string(from: date)
     }
 
+    /// « samedi 26 décembre 2026, 16:10 », pour les petits modèles sur l'appareil : ils recopiaient l'horodatage
+    /// ISO 8601. Heure de l'appareil, et toujours en français, comme les consignes.
+    nonisolated static func spokenDate(_ date: Date, timeZone: TimeZone = .current) -> String {
+        let locale = Locale(identifier: "fr_FR")
+        let calendar = Calendar(identifier: .gregorian)
+        let day = Date.FormatStyle(date: .complete, time: .omitted, locale: locale, calendar: calendar, timeZone: timeZone)
+        let time = Date.FormatStyle(date: .omitted, time: .shortened, locale: locale, calendar: calendar, timeZone: timeZone)
+        return "\(date.formatted(day)), \(date.formatted(time))"
+    }
+
     nonisolated static func quotedList(_ phrases: [String]) -> String {
         phrases.map { "« \($0) »" }.joined(separator: ", ")
     }

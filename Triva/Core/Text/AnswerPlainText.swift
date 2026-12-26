@@ -53,7 +53,7 @@ nonisolated enum AnswerPlainText {
         var line = raw.trimmingCharacters(in: .whitespaces)
         guard !isRule(line) else { return nil }
         line = strippingLinePrefix(line)
-        line = replacingLinks(in: line)
+        line = replacingLinks(in: MarkdownLinkRepair.repaired(line))
         for marker in ["**", "__", "`"] {
             line = line.replacingOccurrences(of: marker, with: "")
         }

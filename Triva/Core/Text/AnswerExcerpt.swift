@@ -195,7 +195,7 @@ nonisolated enum AnswerExcerpt {
     private static func inlinePlainText(_ markdown: String) -> String {
         guard markdown.contains(where: { inlineSyntaxCharacters.contains($0) }) else { return markdown }
         let options = AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
-        guard let parsed = try? AttributedString(markdown: markdown, options: options) else { return markdown }
+        guard let parsed = try? AttributedString(markdown: MarkdownLinkRepair.repaired(markdown), options: options) else { return markdown }
         return String(parsed.characters)
     }
 

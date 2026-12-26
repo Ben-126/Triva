@@ -464,7 +464,10 @@ struct PromptTemplatesTests {
                 #expect(!prompt.contains("sources numérotées"), "\(label)")
                 #expect(!prompt.contains("<contexte>"), "\(label)")
                 #expect(!prompt.contains(PromptTemplates.noRelevantInformationAnswer), "\(label)")
-                #expect(prompt.contains("1970-01-01T00:00:00Z"), "\(label)")
+                // Prompt court : date en toutes lettres (`ConversationPromptDateTests`).
+                let expectedDate = complexity == .concise
+                    ? PromptTemplates.spokenDate(Self.fixedDate) : "1970-01-01T00:00:00Z"
+                #expect(prompt.contains(expectedDate), "\(label)")
                 #expect(prompt.hasSuffix(": Traduis ta réponse en anglais"), "\(label)")
                 let emoji = prompt.unicodeScalars.filter { $0.properties.isEmoji && $0.value > 0x238C }
                 #expect(emoji.isEmpty, "\(label) : emoji trouvé")

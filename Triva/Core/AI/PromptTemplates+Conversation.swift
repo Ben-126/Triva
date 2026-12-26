@@ -81,9 +81,12 @@ extension PromptTemplates {
         """
     }
 
+    /// La date est donnée en tête et en toutes lettres : juste avant la question, au format ISO 8601, Qwen3 1.7B
+    /// la recopiait en réponse à « Test » (vu sur l'iPhone de Ben, 26/12/2026).
     private nonisolated static func conciseConversationPrompt(_ parts: PromptParts) -> String {
         """
         Tu es Triva. Aucune recherche n'a été faite pour ce message : réponds à partir de l'historique ci-dessous et de tes connaissances générales.
+        Nous sommes le \(spokenDate(parts.currentDate)).
 
         Règles :
         - Langue : réponds dans la langue de la question, sauf si elle demande explicitement une autre langue.
@@ -95,8 +98,6 @@ extension PromptTemplates {
         <historique_conversation>
         \(parts.history)
         </historique_conversation>
-
-        Date du jour (UTC, ISO 8601) : \(formattedDate(parts.currentDate)).
 
         \(parts.reformulation)Question : \(parts.query)
         """

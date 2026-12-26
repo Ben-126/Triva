@@ -192,7 +192,7 @@ nonisolated enum CitationPresentation {
     /// texte tel quel est la seule réponse utile.
     static func markdown(_ text: String) -> AttributedString {
         (try? AttributedString(
-            markdown: text,
+            markdown: MarkdownLinkRepair.repaired(text),
             options: AttributedString.MarkdownParsingOptions(interpretedSyntax: .inlineOnlyPreservingWhitespace)
         )) ?? AttributedString(text)
     }
