@@ -2,7 +2,7 @@
 
 # Conditions d'utilisation de Triva
 
-*Dernière mise à jour : 9 décembre 2026*
+*Dernière mise à jour : 27 décembre 2026*
 
 Ces règles expliquent comment utiliser Triva. Elles sont courtes et écrites simplement. En utilisant Triva, tu les acceptes. Si tu as moins de 15 ans, lis-les avec un de tes parents.
 
@@ -20,7 +20,7 @@ Triva n'a pas de serveur : l'éditeur ne reçoit pas tes questions ni tes répon
 
 ## 3. Les services que tu choisis avec ta propre clé
 
-Tu peux brancher dans Triva des services extérieurs avec **ta propre clé** : une IA cloud (OpenAI, Claude, Gemini, Mistral…) ou un service de recherche (Brave, Tavily).
+Tu peux brancher dans Triva des services extérieurs avec **ta propre clé** : une IA cloud (OpenAI, Claude, Gemini, Mistral…) ou un service de recherche (Brave, Tavily, Linkup).
 
 - C'est **toi** qui as un compte chez ce service. Tu es son client, pas celui de Triva.
 - Tu dois **respecter ses conditions**, y compris l'**âge minimum** qu'il demande. Par exemple, Tavily est réservé aux personnes de **18 ans ou plus**. Vérifie l'âge minimum dans les conditions de chaque service avant de créer une clé.
@@ -99,3 +99,4 @@ Pour toute question : **benpodro@gmail.com**. Voir aussi la page [Assistance](as
 |---|---|---|
 | 1.0 | 18 novembre 2026 | Première version. |
 | 1.1 | 9 décembre 2026 | Nom de l'éditeur ; partie 8 : articles de l'onglet Découvrir. |
+| 1.2 | 27 décembre 2026 | Partie 3 : ajout de Linkup. |

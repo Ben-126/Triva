@@ -2,7 +2,7 @@
 
 # Asistencia de Triva
 
-*Última actualización: 9 de diciembre de 2026*
+*Última actualización: 27 de diciembre de 2026*
 
 *Esta es una traducción. En caso de diferencia, la [versión francesa](../assistance.md) prevalece.*
 
@@ -26,13 +26,13 @@ Como Triva no tiene servidor, el editor no ve tus conversaciones: no puede recup
 
 ### ¿Triva es de verdad gratis?
 
-Sí: sin precios, sin publicidad, sin compras integradas, sin cuenta. Los únicos gastos posibles provienen de los servicios que **tú** conectas con tu propia clave (una IA en la nube, Brave, Tavily): ellos te cobran directamente.
+Sí: sin precios, sin publicidad, sin compras integradas, sin cuenta. Los únicos gastos posibles provienen de los servicios que **tú** conectas con tu propia clave (una IA en la nube, Brave, Tavily, Linkup): ellos te cobran directamente.
 
 ### ¿Se necesita una clave API?
 
 No. Sin ninguna clave, Triva funciona con **Apple Intelligence** (en dispositivos compatibles) o con un **modelo local (MLX)** que te descargues, y con motores de búsqueda gratuitos.
 
-Una clave solo te sirve si quieres usar una IA en la nube (motor «Clave API personal», pantalla «Claves API») o un servicio de búsqueda de pago (pantalla «Claves de búsqueda»: Brave, Tavily). Tú mismo creas la clave en la web del proveedor y cumples con sus condiciones, **incluida la edad mínima** (Tavily: 18 años).
+Una clave solo te sirve si quieres usar una IA en la nube (motor «Clave API personal», pantalla «Claves API») o un servicio de búsqueda de pago (pantalla «Claves de búsqueda»: Brave, Tavily, Linkup). Tú mismo creas la clave en la web del proveedor y cumples con sus condiciones, **incluida la edad mínima** (Tavily: 18 años).
 
 ### ¿Dónde se guarda mi clave? ¿Quién la ve?
 
@@ -66,7 +66,7 @@ Para mantener la lista actualizada, Triva descarga de vez en cuando el directori
 
 ### La búsqueda no funciona o va lenta
 
-Las instancias públicas a veces están saturadas o bloquean las aplicaciones. Inténtalo de nuevo un poco más tarde, añade otra instancia o utiliza una clave Brave o Tavily (Ajustes > «Claves de búsqueda») para una búsqueda más fiable.
+Las instancias públicas a veces están saturadas o bloquean las aplicaciones. Inténtalo de nuevo un poco más tarde, añade otra instancia o utiliza una clave Brave, Tavily o Linkup (Ajustes > «Claves de búsqueda») para una búsqueda más fiable.
 
 ### ¿Por qué Triva no lee algunas páginas web?
 

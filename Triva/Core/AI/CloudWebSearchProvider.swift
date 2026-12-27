@@ -90,7 +90,7 @@ nonisolated enum CloudWebSearchService: String, Sendable, Equatable, CaseIterabl
 /// - GEMINI : volontairement ABSENT (décision de Ben, 2026-11-13). Google impose d'afficher ses
 ///   « Search Suggestions » sans les modifier dès qu'on utilise sa recherche intégrée (outil
 ///   `google_search`, sources `vertexaisearch`), ce que Triva ne fait pas. Gemini reste un moteur de
-///   RÉPONSE comme OpenAI ou Claude, alimenté par la recherche de Triva (SearXNG, Brave, Tavily).
+///   RÉPONSE comme OpenAI ou Claude, alimenté par la recherche de Triva (SearXNG, Brave, Tavily, Linkup).
 ///
 /// CLÉ JAMAIS DIVULGUÉE : la clé n'existe qu'en en-tête (`Authorization`, `x-api-key`), jamais dans une URL ; elle est portée par `SearchSecret` (affichage masqué).
 /// Seul un `WebSearchError` à message fixe sort d'ici : ni corps de réponse ni message du

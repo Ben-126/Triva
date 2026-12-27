@@ -18,6 +18,9 @@ import Foundation
 /// - Tavily : `safe_search` booléen (pas de niveau) — « non pris en charge pour les profondeurs
 ///   `fast` et `ultra-fast` » ; Triva n'utilise que `basic` et `advanced`
 ///   https://docs.tavily.com/documentation/api-reference/endpoint/search ;
+/// - Linkup : AUCUN paramètre. Son index restreint de lui-même le contenu pour adultes, que le réglage
+///   soit activé ou non (consulté le 2026-12-27)
+///   https://docs.linkup.so/pages/security-and-privacy/content-safety-index-controls ;
 /// - Marginalia : `nsfw` = 0 (aucun filtre) ou 1 (« réduction expérimentale des résultats
 ///   extrêmes ») — 1 est le niveau le plus élevé offert
 ///   https://about.marginalia-search.com/article/api/ .

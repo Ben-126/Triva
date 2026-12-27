@@ -611,7 +611,7 @@ final class TrivaUITests: XCTestCase {
         }
         step("Clés de recherche : l'écran, sans rien saisir") {
             openSettingsRow("settings.searchKeys", title: "Clés de recherche")
-            for source in ["brave", "tavily"] {
+            for source in ["brave", "tavily", "linkup"] {
                 let field = element("searchKeys.field.\(source)")
                 scrollTo(field)
                 XCTAssertTrue(field.exists, "Champ \(source) absent (ou une clé est déjà enregistrée).")

@@ -2,7 +2,7 @@
 
 # Triva Support
 
-*Last updated: 9 December 2026*
+*Last updated: 27 December 2026*
 
 *This is a translation. The [French version](../assistance.md) is the authoritative one. Triva's screens are in French, English and Spanish: the names of screens and buttons are given in English, followed by the French label in brackets.*
 
@@ -26,13 +26,13 @@ Because Triva has no server, the publisher cannot see your conversations: it can
 
 ### Is Triva really free?
 
-Yes: no price, no ads, no in-app purchases, no account. The only possible costs come from services that **you** connect with your own key (a cloud AI, Brave, Tavily): they bill you directly.
+Yes: no price, no ads, no in-app purchases, no account. The only possible costs come from services that **you** connect with your own key (a cloud AI, Brave, Tavily, Linkup): they bill you directly.
 
 ### Do I need an API key?
 
 No. Without any key, Triva works with **Apple Intelligence** (on compatible devices) or a **Local Model (MLX)** (« Modèle local (MLX) ») that you download, and with free search engines.
 
-A key is only needed if you want to use a cloud AI ("Personal API Key" engine, « Clé API personnelle », screen « Clés API ») or a paid search service (screen « Clés de recherche »: Brave, Tavily). You create the key yourself on the provider's website, and you follow its terms, **including its minimum age** (Tavily: 18).
+A key is only needed if you want to use a cloud AI ("Personal API Key" engine, « Clé API personnelle », screen « Clés API ») or a paid search service (screen « Clés de recherche »: Brave, Tavily, Linkup). You create the key yourself on the provider's website, and you follow its terms, **including its minimum age** (Tavily: 18).
 
 ### Where is my key stored? Who sees it?
 
@@ -66,7 +66,7 @@ To keep the list up to date, Triva sometimes downloads the public directory sear
 
 ### Search doesn't work or is slow
 
-Public instances are sometimes overloaded or block apps. Try again a bit later, add another instance, or use a Brave or Tavily key (« Clés de recherche ») for more reliable search.
+Public instances are sometimes overloaded or block apps. Try again a bit later, add another instance, or use a Brave, Tavily or Linkup key (« Clés de recherche ») for more reliable search.
 
 ### Why doesn't Triva read some websites?
 

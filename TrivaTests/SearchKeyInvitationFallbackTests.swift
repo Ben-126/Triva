@@ -72,7 +72,7 @@ struct SearchKeyInvitationAfterFallbackTests {
     }
 
     @Test("Réponse retenue d'une clé personnelle : en ajouter une n'y changerait rien", arguments: [
-        WebSearchSourceKind.braveSearch, .tavily,
+        WebSearchSourceKind.braveSearch, .tavily, .linkup,
     ])
     func keyAnswerDoesNotInvite(retained: WebSearchSourceKind) {
         #expect(invitation([setAside(.searxng)], retained: retained) == nil)

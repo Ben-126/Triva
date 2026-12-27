@@ -8,7 +8,7 @@
 import Foundation
 import Observation
 
-/// « L'utilisateur a-t-il une clé de recherche (Brave / Tavily) ? », sous forme observable pour
+/// « L'utilisateur a-t-il une clé de recherche (Brave / Tavily / Linkup) ? », sous forme observable pour
 /// l'écran vide du chat (`ChatEmptyStateView`, exemples qui dépendent de la réponse).
 ///
 /// Le trousseau est lu UNE fois, à la première demande, puis la valeur est gardée. Elle est

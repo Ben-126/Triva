@@ -2,7 +2,7 @@
 
 # Assistance Triva
 
-*Dernière mise à jour : 9 décembre 2026*
+*Dernière mise à jour : 27 décembre 2026*
 
 ## Nous contacter
 
@@ -24,13 +24,13 @@ Comme Triva n'a pas de serveur, l'éditeur ne voit pas tes conversations : il ne
 
 ### Est-ce que Triva est vraiment gratuite ?
 
-Oui : pas de prix, pas de publicité, pas d'achat intégré, pas de compte. Les seuls frais possibles viennent des services que **tu** branches avec ta propre clé (une IA cloud, Brave, Tavily) : ils te facturent directement.
+Oui : pas de prix, pas de publicité, pas d'achat intégré, pas de compte. Les seuls frais possibles viennent des services que **tu** branches avec ta propre clé (une IA cloud, Brave, Tavily, Linkup) : ils te facturent directement.
 
 ### Faut-il une clé API ?
 
 Non. Sans aucune clé, Triva marche avec **Apple Intelligence** (sur les appareils compatibles) ou un **Modèle local (MLX)** que tu télécharges, et avec des moteurs de recherche gratuits.
 
-Une clé sert seulement si tu veux utiliser une IA cloud (moteur « Clé API personnelle », écran « Clés API ») ou un service de recherche payant (écran « Clés de recherche » : Brave, Tavily). Tu crées la clé toi-même sur le site du fournisseur, et tu respectes ses conditions, **y compris son âge minimum** (Tavily : 18 ans).
+Une clé sert seulement si tu veux utiliser une IA cloud (moteur « Clé API personnelle », écran « Clés API ») ou un service de recherche payant (écran « Clés de recherche » : Brave, Tavily, Linkup). Tu crées la clé toi-même sur le site du fournisseur, et tu respectes ses conditions, **y compris son âge minimum** (Tavily : 18 ans).
 
 ### Où est gardée ma clé ? Qui la voit ?
 
@@ -64,7 +64,7 @@ Pour garder une liste à jour, Triva télécharge de temps en temps l'annuaire p
 
 ### La recherche ne marche pas ou est lente
 
-Les instances publiques sont parfois saturées ou bloquent les apps. Réessaie un peu plus tard, ajoute une autre instance, ou utilise une clé Brave ou Tavily (Réglages > « Clés de recherche ») pour une recherche plus fiable.
+Les instances publiques sont parfois saturées ou bloquent les apps. Réessaie un peu plus tard, ajoute une autre instance, ou utilise une clé Brave, Tavily ou Linkup (Réglages > « Clés de recherche ») pour une recherche plus fiable.
 
 ### Pourquoi Triva ne lit pas certains sites ?
 

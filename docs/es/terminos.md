@@ -2,7 +2,7 @@
 
 # Condiciones de uso de Triva
 
-*Última actualización: 9 de diciembre de 2026*
+*Última actualización: 27 de diciembre de 2026*
 
 *Esta es una traducción. En caso de diferencia, la [versión francesa](../conditions.md) prevalece.*
 
@@ -22,7 +22,7 @@ Triva no tiene servidor: el editor no recibe ni tus preguntas ni tus respuestas.
 
 ## 3. Los servicios que elijas con tu propia clave
 
-Puedes conectar en Triva servicios externos con **tu propia clave**: una IA en la nube (OpenAI, Claude, Gemini, Mistral…) o un servicio de búsqueda (Brave, Tavily).
+Puedes conectar en Triva servicios externos con **tu propia clave**: una IA en la nube (OpenAI, Claude, Gemini, Mistral…) o un servicio de búsqueda (Brave, Tavily, Linkup).
 
 - Eres **tú** quien tiene una cuenta en este servicio. Eres cliente suyo, no de Triva.
 - Tienes que **cumplir sus condiciones**, incluida la **edad mínima** que exige. Por ejemplo, Tavily es solo para personas de **18 años o más**. Comprueba la edad mínima en las condiciones de cada servicio antes de crear una clave.
@@ -101,3 +101,4 @@ Si tienes alguna duda: **benpodro@gmail.com**. Echa también un vistazo a la pá
 |---|---|---|
 | 1.0 | 18 de noviembre de 2026 | Primera versión. |
 | 1.1 | 9 de diciembre de 2026 | Nombre del editor; apartado 8: artículos de la pestaña Descubrir. |
+| 1.2 | 27 de diciembre de 2026 | Apartado 3: se ha añadido Linkup. |

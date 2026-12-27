@@ -10,9 +10,9 @@ import OSLog
 
 // MARK: - Sources à clé personnelle
 
-/// Les deux sources de recherche qui exigent une clé de l'utilisateur (BYOK recherche).
+/// Les trois sources de recherche qui exigent une clé de l'utilisateur (BYOK recherche).
 ///
-/// Une troisième source, l'API de recherche programmable à deux valeurs (clé + identifiant de
+/// Une autre source, l'API de recherche programmable à deux valeurs (clé + identifiant de
 /// moteur), a été retirée le 2026-10-28 (décision de Ben) : fermée aux nouveaux clients, arrêt
 /// annoncé pour le 2027-01-01. Aucune clé n'a jamais pu en être enregistrée (aucun écran ne
 /// branchait encore `SearchKeyStore`) : rien à nettoyer dans le trousseau.
@@ -21,20 +21,23 @@ import OSLog
 nonisolated enum BYOKSearchSource: String, Sendable, Equatable, CaseIterable {
     case brave
     case tavily
+    case linkup
 
-    /// ORDRE DE PRÉFÉRENCE quand les deux clés existent : Brave, puis Tavily.
+    /// ORDRE DE PRÉFÉRENCE quand plusieurs clés existent : Brave, Tavily, puis Linkup.
     ///
     /// Pourquoi cet ordre :
     /// - Brave : index web indépendant, quota gratuit mensuel, extraits bruts de la page ;
     /// - Tavily : conçu pour alimenter un LLM (extraits déjà nettoyés), mais l'offre gratuite
-    ///   est plus restreinte et un résultat y est un « extrait recomposé », pas un snippet brut.
-    static let preferenceOrder: [BYOKSearchSource] = [.brave, .tavily]
+    ///   est plus restreinte et un résultat y est un « extrait recomposé », pas un snippet brut ;
+    /// - Linkup : ajouté le 2026-12-27, en dernier pour ne rien changer aux clés déjà en place.
+    static let preferenceOrder: [BYOKSearchSource] = [.brave, .tavily, .linkup]
 
     /// Le `WebSearchSourceKind` correspondant, pour dire honnêtement d'où viennent les résultats.
     var kind: WebSearchSourceKind {
         switch self {
         case .brave: .braveSearch
         case .tavily: .tavily
+        case .linkup: .linkup
         }
     }
 
@@ -114,6 +117,8 @@ nonisolated struct SearchKeyCredentials: Sendable, Equatable, CustomStringConver
             BraveSearchProvider(apiKey: apiKey.value, requester: requester)
         case .tavily:
             TavilySearchProvider(apiKey: apiKey.value, requester: requester)
+        case .linkup:
+            LinkupSearchProvider(apiKey: apiKey.value, requester: requester)
         }
     }
 }
@@ -252,7 +257,7 @@ struct SearchKeyStore {
 
 // MARK: - Socle HTTP commun aux sources de recherche
 
-/// Fonctions partagées par les sources de recherche : Brave et Tavily (clé personnelle), mais
+/// Fonctions partagées par les sources de recherche : Brave, Tavily et Linkup (clé personnelle), mais
 /// aussi les sources ouvertes (`OpenSourceSearchChain`) et la recherche des fournisseurs IA
 /// (`CloudWebSearchProvider`). Réunies ici (et non dans un fichier à part) parce que la mission
 /// R1 était bornée à quatre fichiers sources ; rien n'empêche de les déplacer dans leur propre
@@ -314,7 +319,7 @@ nonisolated enum BYOKSearchHTTP {
     }
 
     /// Correspondance statut HTTP -> erreur, valable pour toutes les sources. Chaque provider
-    /// l'affine avec ses codes propres (422 Brave, 432/433 Tavily).
+    /// l'affine avec ses codes propres (422 Brave, 432/433 Tavily, 402 Linkup).
     static func defaultError(forStatus status: Int) -> WebSearchError {
         switch status {
         case 401, 403: .unauthorized

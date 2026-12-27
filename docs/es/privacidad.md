@@ -2,7 +2,7 @@
 
 # Política de privacidad de Triva
 
-*Última actualización: 26 de diciembre de 2026*
+*Última actualización: 27 de diciembre de 2026*
 
 *Esta es una traducción. En caso de diferencia, la [versión francesa](../confidentialite.md) prevalece.*
 
@@ -36,7 +36,7 @@ Estos datos se guardan **solo en tu dispositivo**. El editor no tiene acceso a e
 | Historial: tus preguntas, las respuestas y las fuentes encontradas | Base de datos local de la app | Hasta que la borres |
 | Favoritos | Base de datos local de la app | Hasta que los borres |
 | Ajustes (motor de IA elegido, proveedor, modelo, tus instancias de búsqueda, tus consentimientos para las IA en la nube…) | Ajustes de la app (`UserDefaults`) | Hasta que los cambies o elimines la app |
-| Tus claves API (IA en la nube, Brave, Tavily) | Llavero del dispositivo (el almacén de contraseñas de Apple) | Hasta que las elimines en Ajustes > Claves API o Claves de búsqueda |
+| Tus claves API (IA en la nube, Brave, Tavily, Linkup) | Llavero del dispositivo (el almacén de contraseñas de Apple) | Hasta que las elimines en Ajustes > Claves API o Claves de búsqueda |
 | Lista de instancias de búsqueda públicas y su fiabilidad medida | Almacenamiento interno de la app | Actualización a medida que lo vas usando |
 | Caché de la pestaña «Descubrir» (artículos recientes). Las respuestas de las IA, de los motores de búsqueda y de las páginas leídas **no** se guardan en una caché en el disco | Almacenamiento interno de la app | Se renueva automáticamente; se vacía con «Borrar todo» |
 | Sitios web que has aceptado abrir desde una respuesta (mira 3.5): solo su **nombre de dominio**, ni la dirección completa ni la fecha | Base de datos local de la app | Hasta que pulses «Borrar todo» |
@@ -99,12 +99,12 @@ Puedes desactivar estas comprobaciones con la opción **«Actualizar la lista au
 |---|---|---|
 | **Instancias de SearXNG** (públicas o las que hayas añadido) | Cada vez que busques algo | Tu pregunta (a veces reformulada), el idioma, el tipo de búsqueda, la página de resultados, el periodo; filtro para adultos «moderado» por defecto, que se puede desactivar en Ajustes > Avanzado |
 | **Fuentes abiertas**: Wikipedia, OpenAlex, arXiv, Marginalia Search | Búsqueda, cuando son útiles | Las palabras de tu búsqueda |
-| **Brave Search** o **Tavily** | Solo si has introducido tu propia clave | Las palabras de tu búsqueda y tu clave |
+| **Brave Search**, **Tavily** o **Linkup** | Solo si has introducido tu propia clave | Las palabras de tu búsqueda y tu clave |
 | **Las páginas web encontradas** (cualquier sitio web) | Para leer las fuentes de la respuesta | Una solicitud de la página, con un nombre que identifica a Triva. Para esta lectura automática, Triva respeta los sitios que la rechazan (archivo `robots.txt`, o señales «noai» y «tdm-reservation» enviadas por la página). Si pulsas **«Leer esta página»** en una fuente rechazada, Triva la lee por ti, como un navegador, sin aplicar ese rechazo. |
 | **Open-Meteo** (el tiempo) | Cuando tu pregunta sea sobre el tiempo | El nombre de la ciudad que has escrito y, a continuación, sus coordenadas |
 | **Servidores de imágenes y miniaturas, YouTube** | Cuando aparecen resultados de imágenes o vídeos | La solicitud de la imagen (como en un navegador) |
 
-Triva solo guarda en tu historial el **título y el enlace** de los resultados de Brave, tal y como exigen las condiciones de Brave.
+Triva solo guarda en tu historial el **título y el enlace** de los resultados de Brave y Linkup, debido a las condiciones de estos dos servicios.
 
 ### 3.3 El motor de IA que escribe la respuesta
 
@@ -146,9 +146,9 @@ Si el modelo de reconocimiento de voz de tu idioma aún no está en tu dispositi
 
 ## 4. Los servicios externos siguen sus propias reglas
 
-Los servicios de la parte 3 no están controlados por el editor de Triva. Cada uno decide qué guarda, durante cuánto tiempo y en qué país, según su propia política. Algunos están ubicados **fuera de la Unión Europea**, por ejemplo, en Estados Unidos; **DeepSeek indica que almacena los datos en China**. Algunos establecen una **edad mínima**: por ejemplo, Tavily es solo para mayores de 18 años.
+Los servicios de la parte 3 no están controlados por el editor de Triva. Cada uno decide qué guarda, durante cuánto tiempo y en qué país, según su propia política. Algunos están ubicados **fuera de la Unión Europea**, por ejemplo, en Estados Unidos; **DeepSeek indica que almacena los datos en China**. **Linkup indica que puede reutilizar las solicitudes, incluso para entrenar y mejorar su servicio**. Algunos establecen una **edad mínima**: por ejemplo, Tavily es solo para mayores de 18 años.
 
-En cuanto a los servicios que elijas con **tu propia clave** (IA en la nube, Brave, Tavily), eres tú quien tiene una cuenta con ellos: sus condiciones se aplican directamente a ti.
+En cuanto a los servicios que elijas con **tu propia clave** (IA en la nube, Brave, Tavily, Linkup), eres tú quien tiene una cuenta con ellos: sus condiciones se aplican directamente a ti.
 
 Políticas de privacidad (direcciones comprobadas el 14 de noviembre de 2026):
 
@@ -168,6 +168,7 @@ Políticas de privacidad (direcciones comprobadas el 14 de noviembre de 2026):
 | Cerebras | https://www.cerebras.ai/privacy-policy |
 | Brave Search | https://api-dashboard.search.brave.com/privacy-policy |
 | Tavily | https://www.tavily.com/privacy |
+| Linkup | https://www.linkup.so/privacy-policy (dirección comprobada el 27 de diciembre de 2026) |
 | Apple | https://www.apple.com/legal/privacy/ |
 | Hugging Face | https://huggingface.co/privacy |
 | Open-Meteo | https://open-meteo.com/en/terms |
@@ -245,3 +246,4 @@ Si Triva cambia la forma en que trata tus datos, esta página se actualizará y 
 | 1.3 | 2 de diciembre de 2026 | Se han añadido el dictado (micrófono) y la lectura en voz alta (secciones «En resumen», 2.2, 3.9 y 10). |
 | 1.4 | 9 de diciembre de 2026 | Imágenes adjuntas descritas en el dispositivo por Apple Intelligence (parte 2) y lo que de ellas se envía a una IA en la nube (parte 3.3); el título de una conversación, que muestran el widget y Spotlight, suele resumir tu primera pregunta (si no, es el comienzo de tu pregunta) y lo escribe Apple Intelligence o, si no la tienes, el motor de IA que hayas elegido, lo que envía los 500 primeros caracteres de tu primera pregunta al proveedor en la nube elegido si ya has dado tu consentimiento (partes 2.1 y 3.3); la nube privada de Apple, que Triva no usa hoy (parte 3.3). |
 | 1.5 | 26 de diciembre de 2026 | Ya no hay caché de red en el disco; sitios aceptados recordados en el dispositivo (solo el nombre de dominio) y confirmación de los enlaces que no proceden de las fuentes; cookies de los proveedores de IA rechazadas; modelos locales fuera de las copias de seguridad (partes 2, 3.3, 3.5 y 7). |
+| 1.6 | 27 de diciembre de 2026 | Se ha añadido Linkup, un servicio de búsqueda opcional con tu propia clave (partes 2, 3.2 y 4). |

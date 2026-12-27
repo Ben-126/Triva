@@ -234,7 +234,7 @@ nonisolated enum LexiconChecker {
 /// ouvrant disparu (`No favorites match %@.”`), des mots français restés dans la traduction (`de`, `du`, `pour`…).
 nonisolated enum ProperNounChecker {
     /// Noms propres et sigles qui ne se traduisent jamais.
-    static let names = ["Apple Intelligence", "SearXNG", "Brave", "Tavily", "MLX", "BYOK", "Triva"]
+    static let names = ["Apple Intelligence", "SearXNG", "Brave", "Tavily", "Linkup", "MLX", "BYOK", "Triva"]
     /// Mots français qui n'existent pas dans la langue cible (les mots communs aux deux langues, « de » en espagnol, en sont exclus).
     static let frenchLeftovers: [String: Set<String>] = [
         "en": ["de", "du", "des", "le", "la", "les", "un", "une", "et", "pour", "avec", "sur", "dans", "est", "sont",

@@ -15,10 +15,12 @@ nonisolated extension BYOKSearchSource {
     ///
     /// Vérifiées le 2026-11-04. Brave demande d'abord de se connecter ou de créer un compte, puis
     /// redirige vers les clés. Tavily : l'adresse donnée par son démarrage rapide.
+    /// Linkup : l'adresse donnée par sa documentation (vérifiée le 2026-12-27).
     var keyPageURL: URL? {
         switch self {
         case .brave: URL(string: "https://api-dashboard.search.brave.com/app/keys")
         case .tavily: URL(string: "https://app.tavily.com")
+        case .linkup: URL(string: "https://app.linkup.so")
         }
     }
 }
@@ -28,12 +30,16 @@ nonisolated extension BYOKSearchSource {
     /// Tavily : réservé aux 18 ans et plus, et peut réutiliser les requêtes envoyées. Source :
     /// Tavily Platform Terms (mise à jour du 2026-05-04), citée dans l'audit légal.
     /// Brave n'a pas de mention ici (ses conditions sont traitées par la non-conservation des extraits).
-    // Validé par Ben le 2026-11-18 (texte légal)
+    /// Linkup : conditions d'août 2025, article 6.5 (requêtes réutilisées, entraînement compris) et
+    /// préambule (il faut pouvoir s'engager par contrat, d'où le parent pour un mineur).
+    // Validés par Ben (textes légaux) : Tavily le 2026-11-18, Linkup le 2026-12-27.
     var legalNote: String? {
         switch self {
         case .brave: nil
         case .tavily:
             String(localized: "Tavily est réservé aux personnes de 18 ans et plus. Tavily peut réutiliser les requêtes que tu lui envoies.", comment: "LÉGAL — Mention sous la section Tavily de l'écran des clés de recherche : limite d'âge du service et réutilisation possible des requêtes envoyées. Tavily est un nom propre.")
+        case .linkup:
+            String(localized: "Linkup peut réutiliser les requêtes que tu lui envoies, y compris pour entraîner et améliorer son service. Si tu as moins de 18 ans, crée ton compte avec un de tes parents.", comment: "LÉGAL — Mention sous la section Linkup de l'écran des clés de recherche : réutilisation possible des requêtes envoyées, et compte à créer avec un parent pour un mineur. Linkup est un nom propre.")
         }
     }
 }

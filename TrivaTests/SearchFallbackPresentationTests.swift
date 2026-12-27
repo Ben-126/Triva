@@ -34,7 +34,7 @@ struct SearchKeyInvitationTests {
     }
 
     @Test("Une clé dans les échecs : on nomme le service, et on n'invite pas à « ajouter »", arguments: [
-        (WebSearchSourceKind.braveSearch, "Brave Search"), (.tavily, "Tavily"),
+        (WebSearchSourceKind.braveSearch, "Brave Search"), (.tavily, "Tavily"), (.linkup, "Linkup"),
     ])
     func oneKeyInTheFailures(kind: WebSearchSourceKind, name: String) throws {
         let error = WebSearchChainError.allSourcesFailed([failure(kind, .unauthorized), failure(.searxng)])
@@ -379,7 +379,7 @@ struct ChatViewModelSearchFallbackTests {
     // MARK: Source des résultats
 
     @Test("La source de la chaîne arrive sur le message, avec ses sources", arguments: [
-        WebSearchSourceKind.searxng, .braveSearch, .tavily, .cloudProviderWebSearch, .wikipedia, .openAlex, .arXiv, .marginalia,
+        WebSearchSourceKind.searxng, .braveSearch, .tavily, .linkup, .cloudProviderWebSearch, .wikipedia, .openAlex, .arXiv, .marginalia,
     ])
     func theSourceReachesTheMessage(kind: WebSearchSourceKind) async throws {
         let viewModel = F.makeViewModel(resolveChain: { _ in F.chain(Provider(kind: kind, outcome: .results(F.found))) })

@@ -176,10 +176,11 @@ enum ChainFixtures {
 
     /// Clés de recherche personnelles en mémoire (`SearchKeyStore` sur un faux trousseau).
     @MainActor
-    static func searchKeys(brave: String? = nil, tavily: String? = nil, failOnRead: Bool = false) -> SearchKeyStore {
+    static func searchKeys(brave: String? = nil, tavily: String? = nil, linkup: String? = nil, failOnRead: Bool = false) -> SearchKeyStore {
         let keychain = ChainKeyStore()
         if let brave { keychain.items[BYOKSearchSource.brave.keyAccount] = brave }
         if let tavily { keychain.items[BYOKSearchSource.tavily.keyAccount] = tavily }
+        if let linkup { keychain.items[BYOKSearchSource.linkup.keyAccount] = linkup }
         keychain.failOnRead = failOnRead
         return SearchKeyStore(keyStore: keychain, requester: ChainOfflineRequester())
     }

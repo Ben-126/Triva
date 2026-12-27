@@ -12,7 +12,7 @@ import Foundation
 /// instances SearXNG publiques, dont la plupart bloquent désormais les clients sans JavaScript).
 ///
 /// Chaîne de repli (`WebSearchChain`, assemblée à chaque envoi par `SearchSession`) :
-/// 1. clé de recherche personnelle (Brave / Tavily) si présente ;
+/// 1. clé de recherche personnelle (Brave / Tavily / Linkup) si présente ;
 /// 2. SearXNG (instances testées et classées par fiabilité) ;
 /// 3. recherche web intégrée du fournisseur IA cloud, si l'utilisateur en a une clé ;
 /// 4. sources ouvertes sans clé (Wikipédia, OpenAlex, arXiv, Marginalia).
@@ -38,6 +38,7 @@ nonisolated protocol WebSearchProviding: Sendable {
 nonisolated enum WebSearchSourceKind: String, Sendable, Equatable, CaseIterable, Codable {
     case braveSearch
     case tavily
+    case linkup
     case searxng
     case cloudProviderWebSearch
     case wikipedia
@@ -50,6 +51,7 @@ nonisolated enum WebSearchSourceKind: String, Sendable, Equatable, CaseIterable,
         switch self {
         case .braveSearch: "Brave Search"
         case .tavily: "Tavily"
+        case .linkup: "Linkup"
         case .searxng: "SearXNG"
         case .cloudProviderWebSearch: String(localized: "Recherche du fournisseur IA", comment: "Nom de la source de recherche web proposée par le fournisseur d'IA en ligne de l'utilisateur (affiché comme origine des sources).")
         case .wikipedia: String(localized: "Wikipédia", comment: "Nom de la source Wikipédia (encyclopédie en ligne), dans la langue de l'interface.")

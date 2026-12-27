@@ -2,7 +2,7 @@
 
 # Triva Terms of Use
 
-*Last updated: 9 December 2026*
+*Last updated: 27 December 2026*
 
 *This is a translation. The [French version](../conditions.md) is the authoritative one. Triva's screens are in French, English and Spanish: the names of screens and buttons are given in English, followed by the French label in brackets the first time.*
 
@@ -22,7 +22,7 @@ Triva has no server: the publisher does not receive your questions or your answe
 
 ## 3. Services you choose with your own key
 
-You can connect outside services to Triva with **your own key**: a cloud AI (OpenAI, Claude, Gemini, Mistral…) or a search service (Brave, Tavily).
+You can connect outside services to Triva with **your own key**: a cloud AI (OpenAI, Claude, Gemini, Mistral…) or a search service (Brave, Tavily, Linkup).
 
 - **You** have the account with that service. You are its customer, not Triva's.
 - You must **follow its terms**, including the **minimum age** it requires. For example, Tavily is only for people **18 or older**. Check the minimum age in each service's terms before creating a key.
@@ -101,3 +101,4 @@ For any question: **benpodro@gmail.com**. See also the [Support](support.md) pag
 |---|---|---|
 | 1.0 | 18 November 2026 | First version. |
 | 1.1 | 9 December 2026 | Publisher's name; section 8: articles in the Discover tab. |
+| 1.2 | 27 December 2026 | Section 3: added Linkup. |

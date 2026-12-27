@@ -28,7 +28,7 @@ Quand tu poses une question, Triva :
 
 1. **analyse ta question** pour décider quel type de recherche elle demande (web, académique, discussions), ou si elle n'a besoin d'aucune recherche ;
 2. **cherche des sources**, en passant à la suivante tant qu'il n'y a ni réponse ni résultat :
-   1. ta **clé de recherche personnelle**, si tu en as ajouté une : Brave Search, puis Tavily ;
+   1. ta **clé de recherche personnelle**, si tu en as ajouté une : Brave Search, Tavily, puis Linkup ;
    2. des **instances SearXNG publiques** — un moteur de recherche open source qui ne t'espionne pas — avec bascule automatique si une instance ne répond pas ;
    3. la **recherche web de ton fournisseur IA**, seulement avec le moteur « Clé API personnelle », si ton fournisseur en propose une (il te la facture) ;
    4. des **sources ouvertes, sans clé** : Wikipédia, OpenAlex, arXiv et Marginalia, selon le type de question ;
@@ -39,7 +39,7 @@ Tout ce travail d'analyse et de lecture tourne dans l'app elle-même. Quand les 
 
 **Sans Internet**, Apple Intelligence et les modèles locaux répondent quand même, avec la mention « Hors connexion, sans source ». L'historique, les favoris et la calculatrice restent utilisables.
 
-**Clé Brave ou Tavily (facultatif).** Une clé personnelle donne des résultats plus fiables que les instances publiques, quel que soit ton moteur IA. Tes recherches partent alors d'abord chez ce service, directement. Tu l'ajoutes dans Réglages > Recherche > Clés de recherche : Triva la teste avant de l'enregistrer dans le Trousseau de ton appareil, et chaque test consomme une requête de ton quota.
+**Clé Brave, Tavily ou Linkup (facultatif).** Une clé personnelle donne des résultats plus fiables que les instances publiques, quel que soit ton moteur IA. Tes recherches partent alors d'abord chez ce service, directement. Tu l'ajoutes dans Réglages > Recherche > Clés de recherche : Triva la teste avant de l'enregistrer dans le Trousseau de ton appareil, et chaque test consomme une requête de ton quota.
 
 ## Où en est le projet
 
@@ -49,7 +49,7 @@ Triva se construit par versions. La **V0** (la fondation), la **V1** (un vrai pr
 - Le choix du moteur IA (Apple Intelligence, MLX local, clé API perso), avec catalogue MLX, téléchargement et essai
 - La configuration BYOK multi-fournisseurs, fournisseurs personnalisés compris
 - La recherche de bout en bout : analyse de la question, recherche multi-étapes, tri fin des sources (une langue à la fois), lecture des pages, réponse en streaming
-- La recherche avec ta propre clé Brave ou Tavily, et des sources de secours (recherche de ton fournisseur IA, Wikipédia, OpenAlex, arXiv, Marginalia) quand les instances SearXNG publiques ne répondent pas
+- La recherche avec ta propre clé Brave, Tavily ou Linkup, et des sources de secours (recherche de ton fournisseur IA, Wikipédia, OpenAlex, arXiv, Marginalia) quand les instances SearXNG publiques ne répondent pas
 - Des réponses structurées avec citations numérotées cliquables, et le suivi de conversation
 - Trois modes de réponse : Rapide, Approfondie, Fiable (sources de référence uniquement — sinon Triva le dit et propose de relancer en Rapide)
 - Les widgets météo et calculatrice

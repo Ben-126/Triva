@@ -163,21 +163,22 @@ struct SearchKeyStoreTests {
     }
 
     /// Verrou du retrait de l'API de recherche programmable (décision de Ben, 2026-10-28) :
-    /// seules Brave et Tavily demandent une clé, et aucune autre source ne doit réapparaître
+    /// seules Brave, Tavily et Linkup demandent une clé, et aucune autre source ne doit réapparaître
     /// sans décision explicite.
-    @Test("sources à clé : exactement Brave et Tavily, chacune avec le bon WebSearchSourceKind")
+    @Test("sources à clé : exactement Brave, Tavily et Linkup, chacune avec le bon WebSearchSourceKind")
     func kinds() {
-        #expect(BYOKSearchSource.allCases == [.brave, .tavily])
+        #expect(BYOKSearchSource.allCases == [.brave, .tavily, .linkup])
         #expect(BYOKSearchSource.brave.kind == .braveSearch)
         #expect(BYOKSearchSource.tavily.kind == .tavily)
-        #expect(BYOKSearchSource.preferenceOrder == [.brave, .tavily])
+        #expect(BYOKSearchSource.linkup.kind == .linkup)
+        #expect(BYOKSearchSource.preferenceOrder == [.brave, .tavily, .linkup])
         #expect(Set(BYOKSearchSource.preferenceOrder) == Set(BYOKSearchSource.allCases))
     }
 
     @Test("sources de résultats : la liste complète, sans source retirée")
     func sourceKindsAreExactlyTheSupportedOnes() {
         #expect(WebSearchSourceKind.allCases == [
-            .braveSearch, .tavily, .searxng, .cloudProviderWebSearch,
+            .braveSearch, .tavily, .linkup, .searxng, .cloudProviderWebSearch,
             .wikipedia, .openAlex, .arXiv, .marginalia,
         ])
     }

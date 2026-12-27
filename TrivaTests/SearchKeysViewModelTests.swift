@@ -306,7 +306,7 @@ struct SearchKeysViewModelTests {
     // MARK: Avec les vrais providers
 
     /// Le test bout en bout de la couture : `SearchKeyCredentials.makeProvider` sur un faux
-    /// transport, statuts réels de Brave et Tavily.
+    /// transport, statuts réels de Brave, Tavily et Linkup.
     @Test("Vrai provider : 401 refuse, 429 prouve que la clé est reconnue, 200 l'accepte", arguments: [
         (BYOKSearchSource.brave, 401, SearchKeyFeedback.draftRejected(.unauthorized), false),
         (.tavily, 401, .draftRejected(.unauthorized), false),
@@ -315,6 +315,9 @@ struct SearchKeysViewModelTests {
         (.brave, 500, .draftRejected(.unavailable), false),
         (.brave, 200, .valid, true),
         (.tavily, 200, .valid, true),
+        (.linkup, 401, .draftRejected(.unauthorized), false),
+        (.linkup, 429, .validQuotaReached, true),
+        (.linkup, 200, .valid, true),
     ])
     func realProviders(source: BYOKSearchSource, status: Int, expected: SearchKeyFeedback, isSaved: Bool) async {
         let requester = BYOKTestRequester(status: status, body: #"{"web":{"results":[]},"results":[]}"#)
@@ -524,6 +527,7 @@ struct SearchKeysViewModelTests {
         #expect(brave.host()?.hasSuffix("search.brave.com") == true)
         #expect(tavily.scheme == "https")
         #expect(tavily.host() == "app.tavily.com")
+        #expect(BYOKSearchSource.linkup.keyPageURL?.absoluteString == "https://app.linkup.so")
         for source in BYOKSearchSource.allCases {
             #expect(source.keyPageURL != nil)
         }

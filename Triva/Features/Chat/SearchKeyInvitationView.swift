@@ -34,7 +34,7 @@ import SwiftUI
 ///
 /// `nonisolated` : donnée pure, construite et testée hors de toute vue.
 nonisolated struct SearchKeyInvitation: Sendable, Equatable {
-    static let addKeyTitle = String(localized: "Ajouter une clé de recherche", comment: "Bouton sous un bandeau d'erreur de recherche : ouvre l'écran où l'utilisateur enregistre sa clé personnelle d'un service de recherche web (Brave ou Tavily).")
+    static let addKeyTitle = String(localized: "Ajouter une clé de recherche", comment: "Bouton sous un bandeau d'erreur de recherche : ouvre l'écran où l'utilisateur enregistre sa clé personnelle d'un service de recherche web (Brave, Tavily ou Linkup).")
     static let checkKeysTitle = String(localized: "Vérifier les clés de recherche", comment: "Bouton sous un bandeau d'erreur de recherche : ouvre l'écran des clés de recherche (clés personnelles de services web) pour tester celles qui ont échoué.")
     static let addKeyExplanation = String(localized: "Une clé de recherche personnelle rend les résultats plus fiables.", comment: "Phrase sous un bandeau d'erreur de recherche : conseille d'ajouter sa propre clé de service de recherche web (clé API, pas un mot de passe).")
 
@@ -114,7 +114,7 @@ nonisolated struct SearchKeyInvitation: Sendable, Equatable {
     private static func failedKeysExplanation(_ sources: [BYOKSearchSource]) -> String {
         let names = sources.map(\.displayName).formatted(.list(type: .and))
         return sources.count > 1
-            ? String(localized: "Tes clés \(names) n'ont pas fonctionné.", comment: "Phrase sous un bandeau d'erreur de recherche, au pluriel : %@ = noms des services dont la clé personnelle a échoué (par exemple « Brave et Tavily »). Tutoiement.")
+            ? String(localized: "Tes clés \(names) n'ont pas fonctionné.", comment: "Phrase sous un bandeau d'erreur de recherche, au pluriel : %@ = noms des services dont la clé personnelle a échoué (par exemple « Brave, Tavily et Linkup »). Tutoiement.")
             : String(localized: "Ta clé \(names) n'a pas fonctionné.", comment: "Phrase sous un bandeau d'erreur de recherche, au singulier : %@ = nom du service dont la clé personnelle a échoué (par exemple « Brave »). Tutoiement.")
     }
 }

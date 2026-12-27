@@ -406,7 +406,7 @@
       "shouldTranslate" : false
     },
     "%@, Erreur : %@" : {
-      "comment" : "Annonce VoiceOver du résultat d'un test de clé API qui a échoué ; le premier %@ = nom du service de recherche (Brave ou Tavily), le second = message d'erreur déjà traduit.",
+      "comment" : "Annonce VoiceOver du résultat d'un test de clé API qui a échoué ; le premier %@ = nom du service de recherche (Brave, Tavily ou Linkup), le second = message d'erreur déjà traduit.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1799,7 +1799,7 @@
       }
     },
     "Ajouter une clé" : {
-      "comment" : "Bouton du premier lancement qui ouvre l'écran où l'on enregistre une clé API de recherche (Brave ou Tavily). « Clé » = clé API.",
+      "comment" : "Bouton du premier lancement qui ouvre l'écran où l'on enregistre une clé API de recherche (Brave, Tavily ou Linkup). « Clé » = clé API.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -1845,7 +1845,7 @@
       }
     },
     "Ajouter une clé de recherche" : {
-      "comment" : "Bouton sous un bandeau d'erreur de recherche : ouvre l'écran où l'utilisateur enregistre sa clé personnelle d'un service de recherche web (Brave ou Tavily).",
+      "comment" : "Bouton sous un bandeau d'erreur de recherche : ouvre l'écran où l'utilisateur enregistre sa clé personnelle d'un service de recherche web (Brave, Tavily ou Linkup).",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5249,7 +5249,7 @@
       }
     },
     "Clé %@" : {
-      "comment" : "Libellé VoiceOver du champ de saisie de la clé API d'un service de recherche ; %@ = nom du service (Brave ou Tavily).",
+      "comment" : "Libellé VoiceOver du champ de saisie de la clé API d'un service de recherche ; %@ = nom du service (Brave, Tavily ou Linkup).",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5503,7 +5503,7 @@
       }
     },
     "Clés de recherche" : {
-      "comment" : "Clés API des services de recherche web (Brave, Tavily). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. « Clé » = clé API.",
+      "comment" : "Clés API des services de recherche web (Brave, Tavily, Linkup). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. « Clé » = clé API.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -11032,6 +11032,29 @@
         }
       }
     },
+    "Linkup peut réutiliser les requêtes que tu lui envoies, y compris pour entraîner et améliorer son service. Si tu as moins de 18 ans, crée ton compte avec un de tes parents." : {
+      "comment" : "LÉGAL — Mention sous la section Linkup de l'écran des clés de recherche : réutilisation possible des requêtes envoyées, et compte à créer avec un parent pour un mineur. Linkup est un nom propre.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linkup may reuse the requests you send to it, including to train and improve its service. If you are under 18, create your account with one of your parents."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linkup puede reutilizar las solicitudes que le envías, incluso para entrenar y mejorar su servicio. Si tienes menos de 18 años, crea tu cuenta con uno de tus padres."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Linkup peut réutiliser les requêtes que tu lui envoies, y compris pour entraîner et améliorer son service. Si tu as moins de 18 ans, crée ton compte avec un de tes parents."
+          }
+        }
+      }
+    },
     "Lire cette page" : {
       "comment" : "LÉGAL — Bouton qui permet à l'utilisateur de demander lui-même la lecture d'une page que le site a refusé de laisser lire automatiquement.",
       "localizations" : {
@@ -12237,7 +12260,7 @@
       }
     },
     "Obtenir une clé %@" : {
-      "comment" : "Lien qui ouvre le site du service de recherche pour y créer une clé API ; %@ = nom du service (Brave ou Tavily).",
+      "comment" : "Lien qui ouvre le site du service de recherche pour y créer une clé API ; %@ = nom du service (Brave, Tavily ou Linkup).",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -16103,25 +16126,25 @@
         }
       }
     },
-    "Sans clé, Triva cherche sur des instances SearXNG publiques, parfois lentes ou en panne. Avec une clé Brave ou Tavily, tes recherches passent d'abord par ce service : les résultats sont plus fiables." : {
-      "comment" : "Explication de l'étape facultative « clé de recherche » du premier lancement : sans clé, la recherche web passe par des instances SearXNG publiques, parfois lentes ; avec une clé Brave ou Tavily, ces services sont utilisés en premier. SearXNG, Brave et Tavily sont des noms propres.",
+    "Sans clé, Triva cherche sur des instances SearXNG publiques, parfois lentes ou en panne. Avec une clé Brave, Tavily ou Linkup, tes recherches passent d'abord par ce service : les résultats sont plus fiables." : {
+      "comment" : "Explication de l'étape facultative « clé de recherche » du premier lancement : sans clé, la recherche web passe par des instances SearXNG publiques, parfois lentes ; avec une clé Brave, Tavily ou Linkup, ces services sont utilisés en premier. SearXNG, Brave, Tavily et Linkup sont des noms propres.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Without a key, Triva searches public SearXNG instances, which can sometimes be slow or down. With a Brave or Tavily key, your searches go through that service first: the results are more reliable."
+            "value" : "Without a key, Triva searches public SearXNG instances, which can sometimes be slow or down. With a Brave, Tavily, or Linkup key, your searches go through that service first: the results are more reliable."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin clave, Triva busca en instancias públicas de SearXNG, que a veces son lentas o están caídas. Con una clave de Brave o Tavily, tus búsquedas pasan primero por ese servicio: los resultados son más fiables."
+            "value" : "Sin clave, Triva busca en instancias públicas de SearXNG, que a veces son lentas o están caídas. Con una clave de Brave, Tavily o Linkup, tus búsquedas pasan primero por ese servicio: los resultados son más fiables."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sans clé, Triva cherche sur des instances SearXNG publiques, parfois lentes ou en panne. Avec une clé Brave ou Tavily, tes recherches passent d'abord par ce service : les résultats sont plus fiables."
+            "value" : "Sans clé, Triva cherche sur des instances SearXNG publiques, parfois lentes ou en panne. Avec une clé Brave, Tavily ou Linkup, tes recherches passent d'abord par ce service : les résultats sont plus fiables."
           }
         }
       }
@@ -17189,7 +17212,7 @@
       }
     },
     "Supprimer la clé %@ ?" : {
-      "comment" : "Titre de la confirmation de suppression d'une clé API de service de recherche ; %@ = nom du service (Brave ou Tavily).",
+      "comment" : "Titre de la confirmation de suppression d'une clé API de service de recherche ; %@ = nom du service (Brave, Tavily ou Linkup).",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -17465,7 +17488,7 @@
       }
     },
     "Tes clés %@ n'ont pas fonctionné." : {
-      "comment" : "Phrase sous un bandeau d'erreur de recherche, au pluriel : %@ = noms des services dont la clé personnelle a échoué (par exemple « Brave et Tavily »). Tutoiement.",
+      "comment" : "Phrase sous un bandeau d'erreur de recherche, au pluriel : %@ = noms des services dont la clé personnelle a échoué (par exemple « Brave, Tavily et Linkup »). Tutoiement.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -19144,31 +19167,31 @@
         }
       }
     },
-    "Une clé Brave ou Tavily fait passer tes recherches d'abord par ce service : des résultats plus fiables que les instances publiques, quel que soit ton moteur IA." : {
-      "comment" : "Explication en tête de l'écran des clés de recherche. Brave et Tavily sont des services de recherche web (noms propres). « Clé » = clé API ; « instances publiques » = serveurs de recherche SearXNG ouverts à tous ; « moteur IA » = moteur d'IA.",
+    "Une clé Brave, Tavily ou Linkup fait passer tes recherches d'abord par ce service : des résultats plus fiables que les instances publiques, quel que soit ton moteur IA." : {
+      "comment" : "Explication en tête de l'écran des clés de recherche. Brave, Tavily et Linkup sont des services de recherche web (noms propres). « Clé » = clé API ; « instances publiques » = serveurs de recherche SearXNG ouverts à tous ; « moteur IA » = moteur d'IA.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Brave or Tavily key routes your searches through that service first: this provides more reliable results than public instances, regardless of your AI engine."
+            "value" : "A Brave, Tavily, or Linkup key routes your searches through that service first: this provides more reliable results than public instances, regardless of your AI engine."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Una clave de Brave o Tavily hace que tus búsquedas pasen primero por ese servicio: resultados más fiables que los de las instancias públicas, sea cual sea tu motor de IA."
+            "value" : "Una clave de Brave, Tavily o Linkup hace que tus búsquedas pasen primero por ese servicio: resultados más fiables que los de las instancias públicas, sea cual sea tu motor de IA."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Une clé Brave ou Tavily fait passer tes recherches d'abord par ce service : des résultats plus fiables que les instances publiques, quel que soit ton moteur IA."
+            "value" : "Une clé Brave, Tavily ou Linkup fait passer tes recherches d'abord par ce service : des résultats plus fiables que les instances publiques, quel que soit ton moteur IA."
           }
         }
       }
     },
     "Une clé de recherche ?" : {
-      "comment" : "Titre de l'étape facultative du premier lancement qui propose d'ajouter une clé API de recherche web (Brave ou Tavily). « Clé » = clé API.",
+      "comment" : "Titre de l'étape facultative du premier lancement qui propose d'ajouter une clé API de recherche web (Brave, Tavily ou Linkup). « Clé » = clé API.",
       "localizations" : {
         "en" : {
           "stringUnit" : {

@@ -411,11 +411,11 @@ struct WebSearchChainAssemblyTests {
         #expect(CloudWebSearchService(providerID: "gemini") == nil)
     }
 
-    @Test("Clés de recherche : Brave puis Tavily en tête ; une seule clé, une seule source")
+    @Test("Clés de recherche : Brave, Tavily puis Linkup en tête ; une seule clé, une seule source")
     func searchKeysComeFirstInPreferenceOrder() {
-        let both = assemble(engine: .appleIntelligence, searchKeys: ChainFixtures.searchKeys(brave: "b", tavily: "t"))
+        let all = assemble(engine: .appleIntelligence, searchKeys: ChainFixtures.searchKeys(brave: "b", tavily: "t", linkup: "l"))
         let tavilyOnly = assemble(engine: .appleIntelligence, searchKeys: ChainFixtures.searchKeys(tavily: "t"))
-        #expect(both.kinds(for: .general) == [.braveSearch, .tavily, .searxng, .wikipedia, .marginalia])
+        #expect(all.kinds(for: .general) == [.braveSearch, .tavily, .linkup, .searxng, .wikipedia, .marginalia])
         #expect(tavilyOnly.kinds(for: .general) == [.tavily, .searxng, .wikipedia, .marginalia])
     }
 
@@ -471,11 +471,12 @@ struct WebSearchChainAssemblyTests {
             try await chain.search(query: "q", options: WebSearchOptions())
         }
         guard case .allSourcesFailed(let failures)? = error else { return }
-        #expect(Array(failures.prefix(2)) == [
+        #expect(Array(failures.prefix(3)) == [
             WebSearchSourceFailure(source: .braveSearch, reason: .keychainUnreadable),
             WebSearchSourceFailure(source: .tavily, reason: .keychainUnreadable),
+            WebSearchSourceFailure(source: .linkup, reason: .keychainUnreadable),
         ])
-        #expect(failures.dropFirst(2).map(\.source) == [.searxng, .wikipedia, .marginalia])
+        #expect(failures.dropFirst(3).map(\.source) == [.searxng, .wikipedia, .marginalia])
     }
 
     @Test("Trousseau des clés IA illisible (moteur cloud) : recherche cloud sautée et rapportée")

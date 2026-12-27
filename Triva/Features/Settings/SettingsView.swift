@@ -236,7 +236,7 @@ struct SettingsView: View {
     /// le dit, source par source.
     private var searchSection: some View {
         Section(String(localized: "Recherche", comment: "Nom commun, pas un verbe. Trois usages : destination où l'on pose des questions à Triva (barre latérale, onglets, menu Aller), paramètre de l'action « Chercher dans l'historique » (le texte à chercher), titre de section des Réglages (où partent les recherches web : clés de recherche, instances).")) {
-            NavigationLink(String(localized: "Clés de recherche", comment: "Clés API des services de recherche web (Brave, Tavily). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. « Clé » = clé API."), value: SettingsRoute.searchKeys)
+            NavigationLink(String(localized: "Clés de recherche", comment: "Clés API des services de recherche web (Brave, Tavily, Linkup). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. « Clé » = clé API."), value: SettingsRoute.searchKeys)
                 .accessibilityIdentifier("settings.searchKeys")
             NavigationLink(String(localized: "Avancé", comment: "Réglages avancés de la recherche (instances SearXNG, filtre pour adultes). Sert de ligne des Réglages qui ouvre la page, et de titre de cette page. « Réglages » = les Réglages de Triva."), value: SettingsRoute.advanced)
                 .accessibilityIdentifier("settings.advanced")

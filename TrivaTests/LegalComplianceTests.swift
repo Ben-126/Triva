@@ -192,4 +192,12 @@ struct TavilyLegalNoteTests {
         #expect(note.contains("réutiliser"))
         #expect(BYOKSearchSource.brave.legalNote == nil)
     }
+
+    @Test("Linkup affiche la réutilisation des requêtes et le compte à créer avec un parent")
+    func linkupNote() {
+        let note = BYOKSearchSource.linkup.legalNote ?? ""
+        #expect(note.contains("réutiliser"))
+        #expect(note.contains("entraîner"))
+        #expect(note.contains("parents"))
+    }
 }

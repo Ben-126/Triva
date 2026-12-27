@@ -283,7 +283,7 @@ struct RedirectGuardTests {
     /// Tous les appels qui portent une clé. Une source oubliée par la règle suivrait la redirection : test rouge.
     nonisolated enum KeyedCall: CaseIterable, Sendable {
         case anthropicModels, geminiModels, openAIModels
-        case brave, tavily, openAlex
+        case brave, tavily, linkup, openAlex
         case perplexitySearch, openAISearch, anthropicSearch
         case openAIChat, perplexityChat, perplexityStream
     }
@@ -302,6 +302,7 @@ struct RedirectGuardTests {
         case .openAIModels: _ = try await models.models(providerID: "x", source: .openAICompatible(baseURL: chatBase), apiKey: Self.key)
         case .brave: _ = try await BraveSearchProvider(apiKey: Self.key, requester: searchRequester).search(query: "test", options: options)
         case .tavily: _ = try await TavilySearchProvider(apiKey: Self.key, requester: searchRequester).search(query: "test", options: options)
+        case .linkup: _ = try await LinkupSearchProvider(apiKey: Self.key, requester: searchRequester).search(query: "test", options: options)
         case .openAlex: _ = try await OpenAlexSearchProvider(apiKey: Self.key, requester: searchRequester).search(query: "test", options: academic)
         case .perplexitySearch: _ = try await CloudWebSearchProvider(service: .perplexity, apiKey: Self.key, requester: requester).search(query: "test", options: options)
         case .openAISearch: _ = try await CloudWebSearchProvider(service: .openAI, apiKey: Self.key, requester: requester).search(query: "test", options: options)
@@ -332,7 +333,7 @@ struct RedirectGuardTests {
             let listError = try #require(error as? CloudModelListError)
             #expect(listError == .listUnavailable)
             #expect(listError.meansListUnavailable)
-        case .brave, .tavily, .openAlex, .perplexitySearch, .openAISearch, .anthropicSearch: #expect(error as? WebSearchError == .unavailable)
+        case .brave, .tavily, .linkup, .openAlex, .perplexitySearch, .openAISearch, .anthropicSearch: #expect(error as? WebSearchError == .unavailable)
         case .openAIChat: #expect(error as? OpenAICompatibleClientError == .requestFailed(statusCode: 307))
         case .perplexityChat, .perplexityStream: #expect(error as? PerplexityAgentError == .serverError)
         }

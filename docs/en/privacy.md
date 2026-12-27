@@ -2,7 +2,7 @@
 
 # Triva Privacy Policy
 
-*Last updated: 26 December 2026*
+*Last updated: 27 December 2026*
 
 *This is a translation. The [French version](../confidentialite.md) is the authoritative one. Triva's screens are in French, English and Spanish: the names of screens and buttons are given in English, followed by the French label in brackets the first time.*
 
@@ -36,7 +36,7 @@ This data is stored **only on your device**. The publisher has no access to it.
 | History: your questions, the answers, the sources found | The app's local database | Until you delete it |
 | Favorites | The app's local database | Until you delete them |
 | Settings (chosen AI engine, provider, model, your search instances, your permissions for cloud AIs…) | App settings (`UserDefaults`) | Until you change them or delete the app |
-| Your API keys (cloud AI, Brave, Tavily) | The device Keychain (Apple's password vault) | Until you delete them in Settings > API Keys (« Clés API ») or Search Keys (« Clés de recherche ») |
+| Your API keys (cloud AI, Brave, Tavily, Linkup) | The device Keychain (Apple's password vault) | Until you delete them in Settings > API Keys (« Clés API ») or Search Keys (« Clés de recherche ») |
 | List of public search instances and their measured reliability | The app's internal storage | Updated as you use the app |
 | Discover tab cache (recent articles). Responses from AIs, search engines and pages read are **not** kept in a cache on disk | The app's internal storage | Renewed automatically; emptied by "Erase All" |
 | Websites you agreed to open from an answer (see 3.5): only their **domain name**, neither the full address nor the date | The app's local database | Until "Erase All" |
@@ -99,12 +99,12 @@ You can turn these checks off with the **"Update the list automatically"** setti
 |---|---|---|
 | **SearXNG instances** (public ones, or the ones you added) | With each search | Your question (sometimes rephrased), the language, the type of search, the results page, the time range; "moderate" adult-content filter by default, which you can turn off in Settings > Advanced |
 | **Open sources**: Wikipedia, OpenAlex, arXiv, Marginalia Search | Search, when useful | The words of your search |
-| **Brave Search** or **Tavily** | Only if you entered your own key | The words of your search and your key |
+| **Brave Search**, **Tavily** or **Linkup** | Only if you entered your own key | The words of your search and your key |
 | **The web pages found** (any website) | To read the sources of the answer | A request for the page, with a name that identifies Triva. For this automatic reading, Triva respects websites that refuse it (`robots.txt` file, or "noai" and "tdm-reservation" signals sent by the page). If you tap **"Read this page"** (« Lire cette page ») on a refused source, Triva reads it for you, like a browser, without applying that refusal. |
 | **Open-Meteo** (weather) | When your question is about the weather | The name of the city you typed, then its coordinates |
 | **Hosts of images and thumbnails, YouTube** | When image or video results are shown | The request for the image (as in a web browser) |
 
-In your history, Triva only keeps the **title and link** of Brave results, as Brave's terms require.
+In your history, Triva only keeps the **title and link** of Brave and Linkup results, because of the terms of these two services.
 
 ### 3.3 The AI engine that writes the answer
 
@@ -146,9 +146,9 @@ If the speech recognition model for your language is not on your device yet, App
 
 ## 4. Outside services follow their own rules
 
-The services in section 3 are not controlled by Triva's publisher. Each decides what it keeps, for how long and in which country, under its own policy. Some are located **outside the European Union**, for example in the United States; **DeepSeek states that it stores data in China**. Some set a **minimum age**: for example, Tavily is for people aged 18 or over.
+The services in section 3 are not controlled by Triva's publisher. Each decides what it keeps, for how long and in which country, under its own policy. Some are located **outside the European Union**, for example in the United States; **DeepSeek states that it stores data in China**. **Linkup states that it may reuse requests, including to train and improve its service**. Some set a **minimum age**: for example, Tavily is for people aged 18 or over.
 
-For the services you choose with **your own key** (cloud AI, Brave, Tavily), you are the one with an account there: their terms apply to you directly.
+For the services you choose with **your own key** (cloud AI, Brave, Tavily, Linkup), you are the one with an account there: their terms apply to you directly.
 
 Privacy policies (addresses checked on November 14, 2026):
 
@@ -168,6 +168,7 @@ Privacy policies (addresses checked on November 14, 2026):
 | Cerebras | https://www.cerebras.ai/privacy-policy |
 | Brave Search | https://api-dashboard.search.brave.com/privacy-policy |
 | Tavily | https://www.tavily.com/privacy |
+| Linkup | https://www.linkup.so/privacy-policy (address checked on 27 December 2026) |
 | Apple | https://www.apple.com/legal/privacy/ |
 | Hugging Face | https://huggingface.co/privacy |
 | Open-Meteo | https://open-meteo.com/en/terms |
@@ -245,3 +246,4 @@ If Triva changes the way it handles your data, this page will be updated and its
 | 1.3 | 2 December 2026 | Added dictation (microphone) and reading aloud (sections In short, 2.2, 3.9 and 10). |
 | 1.4 | 9 December 2026 | Attached images described on the device by Apple Intelligence (section 2) and what is sent from them to a cloud AI (section 3.3); the title of a conversation, shown by the widget and Spotlight, usually summarizes your first question (otherwise it is the beginning of your question) and is written by Apple Intelligence or, without it, by the AI engine you chose, which sends the first 500 characters of your first question to the chosen cloud provider if you have already given your permission (sections 2.1 and 3.3); Apple's private cloud, which Triva does not use today (section 3.3). |
 | 1.5 | 26 December 2026 | No more network cache on disk; accepted websites remembered on the device (domain name only) and confirmation of links that are not from the sources; cookies from AI providers refused; local models left out of backups (sections 2, 3.3, 3.5 and 7). |
+| 1.6 | 27 December 2026 | Added Linkup, an optional search service with your own key (sections 2, 3.2 and 4). |

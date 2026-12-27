@@ -255,7 +255,8 @@ struct ResponseLimitsTests {
     func defaultWiring() throws {
         let searches: [Any] = [
             WikipediaSearchProvider(), MarginaliaSearchProvider(), ArXivSearchProvider(), OpenAlexSearchProvider(),
-            BraveSearchProvider(apiKey: "cle-de-test"), TavilySearchProvider(apiKey: "cle-de-test"), OpenSourceSearchChain(),
+            BraveSearchProvider(apiKey: "cle-de-test"), TavilySearchProvider(apiKey: "cle-de-test"),
+            LinkupSearchProvider(apiKey: "cle-de-test"), OpenSourceSearchChain(),
         ]
         for service in searches {
             #expect(try defaultRequester(of: service).limits == .search, "\(type(of: service))")

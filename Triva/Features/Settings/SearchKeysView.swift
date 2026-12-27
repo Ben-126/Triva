@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-/// Écran « Clés de recherche » (mission RI2, Réglages > Recherche) : les clés personnelles Brave et
-/// Tavily, facultatives, qui passent avant les instances SearXNG publiques (`WebSearchChain`). On
+/// Écran « Clés de recherche » (mission RI2, Réglages > Recherche) : les clés personnelles Brave,
+/// Tavily et Linkup, facultatives, qui passent avant les instances SearXNG publiques (`WebSearchChain`). On
 /// y arrive aussi depuis le chat, quand toutes les sources ont échoué (`SearchKeyInvitationView`).
 ///
 /// Toute la logique vit dans `SearchKeysViewModel` ; cette vue ne fait qu'afficher et relayer.
@@ -30,7 +30,7 @@ struct SearchKeysView: View {
     var body: some View {
         Form {
             Section {
-                Text("Une clé Brave ou Tavily fait passer tes recherches d'abord par ce service : des résultats plus fiables que les instances publiques, quel que soit ton moteur IA.", comment: "Explication en tête de l'écran des clés de recherche. Brave et Tavily sont des services de recherche web (noms propres). « Clé » = clé API ; « instances publiques » = serveurs de recherche SearXNG ouverts à tous ; « moteur IA » = moteur d'IA.")
+                Text("Une clé Brave, Tavily ou Linkup fait passer tes recherches d'abord par ce service : des résultats plus fiables que les instances publiques, quel que soit ton moteur IA.", comment: "Explication en tête de l'écran des clés de recherche. Brave, Tavily et Linkup sont des services de recherche web (noms propres). « Clé » = clé API ; « instances publiques » = serveurs de recherche SearXNG ouverts à tous ; « moteur IA » = moteur d'IA.")
             } footer: {
                 Text("Facultatif. Ta clé reste dans le Trousseau de cet appareil et ne part que vers ce service. Chaque test consomme une requête de ton quota.", comment: "Pied de l'écran des clés de recherche. « Trousseau » = le Trousseau d'accès d'Apple (Keychain), à traduire par le nom officiel d'Apple dans la langue. « Clé » = clé API.")
             }
@@ -45,7 +45,7 @@ struct SearchKeysView: View {
             }
         }
         .formStyle(.grouped)
-        .navigationTitle(Text("Clés de recherche", comment: "Clés API des services de recherche web (Brave, Tavily). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. « Clé » = clé API."))
+        .navigationTitle(Text("Clés de recherche", comment: "Clés API des services de recherche web (Brave, Tavily, Linkup). Sert de ligne des Réglages qui ouvre l'écran et de titre de cet écran. « Clé » = clé API."))
         #if os(iOS)
         .navigationBarTitleDisplayMode(.inline)
         #endif
@@ -99,7 +99,7 @@ private struct SearchKeySection: View {
     @ViewBuilder
     private func draftRows(_ entry: SearchKeyEntry) -> some View {
         SecureField(text: $draft, prompt: Text("Colle ta clé", comment: "Texte indicatif du champ où l'utilisateur colle sa clé API d'un service de recherche web.")) {
-            Text("Clé \(source.displayName)", comment: "Libellé VoiceOver du champ de saisie de la clé API d'un service de recherche ; %@ = nom du service (Brave ou Tavily).")
+            Text("Clé \(source.displayName)", comment: "Libellé VoiceOver du champ de saisie de la clé API d'un service de recherche ; %@ = nom du service (Brave, Tavily ou Linkup).")
         }
             .autocorrectionDisabled()
             #if os(iOS)
@@ -121,7 +121,7 @@ private struct SearchKeySection: View {
         if let keyPageURL = source.keyPageURL {
             Link(destination: keyPageURL) {
                 // Retrait suspendu à AX3 (finding 36).
-                HangingLabel(String(localized: "Obtenir une clé \(source.displayName)", comment: "Lien qui ouvre le site du service de recherche pour y créer une clé API ; %@ = nom du service (Brave ou Tavily)."), systemImage: "arrow.up.forward.square")
+                HangingLabel(String(localized: "Obtenir une clé \(source.displayName)", comment: "Lien qui ouvre le site du service de recherche pour y créer une clé API ; %@ = nom du service (Brave, Tavily ou Linkup)."), systemImage: "arrow.up.forward.square")
             }
             .accessibilityIdentifier("searchKeys.link.\(source.rawValue)")
         }
@@ -152,7 +152,7 @@ private struct SearchKeySection: View {
         }
         .disabled(entry.isTesting)
         .confirmationDialog(
-            Text("Supprimer la clé \(source.displayName)\u{00A0}?", comment: "Titre de la confirmation de suppression d'une clé API de service de recherche ; %@ = nom du service (Brave ou Tavily)."),
+            Text("Supprimer la clé \(source.displayName)\u{00A0}?", comment: "Titre de la confirmation de suppression d'une clé API de service de recherche ; %@ = nom du service (Brave, Tavily ou Linkup)."),
             isPresented: $isConfirmingDeletion,
             titleVisibility: .visible
         ) {
@@ -191,7 +191,7 @@ private struct SearchKeySection: View {
         // Échec : une seule chaîne localisée (l'ordre des mots peut changer d'une langue à l'autre).
         let announcement = feedback.isPositive
             ? "\(source.displayName), \(feedback.message)"
-            : String(localized: "\(source.displayName), Erreur : \(feedback.message)", comment: "Annonce VoiceOver du résultat d'un test de clé API qui a échoué ; le premier %@ = nom du service de recherche (Brave ou Tavily), le second = message d'erreur déjà traduit.")
+            : String(localized: "\(source.displayName), Erreur : \(feedback.message)", comment: "Annonce VoiceOver du résultat d'un test de clé API qui a échoué ; le premier %@ = nom du service de recherche (Brave, Tavily ou Linkup), le second = message d'erreur déjà traduit.")
         AccessibilityNotification.Announcement(announcement).post()
     }
 }

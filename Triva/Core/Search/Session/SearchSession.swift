@@ -77,7 +77,7 @@ final class SearchSession {
     /// dans `EngineStatusView`, qui est remplacée au pliage ou au dépliage de l'iPhone Duo.
     var isChoosingMLXModel = false
 
-    /// Clés de recherche personnelles (Brave, Tavily), lues à chaque envoi par
+    /// Clés de recherche personnelles (Brave, Tavily, Linkup), lues à chaque envoi par
     /// `resolveWebSearchChain(failoverManager:)`. Service Keychain SÉPARÉ de
     /// `stores.keyStore` (clés IA, `SearchKeyStore.keychainService`).
     let searchKeyStore: SearchKeyStore

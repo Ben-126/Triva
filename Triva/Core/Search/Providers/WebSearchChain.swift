@@ -14,7 +14,7 @@ import OSLog
 /// désormais les clients sans JavaScript : une question restait souvent sans AUCUNE source.
 ///
 /// ORDRE D'ESSAI (le même pour les trois catégories, seule la dernière maille en dépend) :
-/// 1. clés de recherche personnelles, Brave puis Tavily (`BYOKSearchSource.preferenceOrder`) ;
+/// 1. clés de recherche personnelles, Brave, Tavily puis Linkup (`BYOKSearchSource.preferenceOrder`) ;
 /// 2. SearXNG, sur le `FailoverManager` de la session (instances classées par fiabilité) ;
 /// 3. recherche web du fournisseur IA cloud ACTIF — présente seulement quand le moteur de la
 ///    session est le cloud et qu'une clé existe (`assemble`), puisque chaque appel est payant ;
@@ -39,7 +39,7 @@ import OSLog
 /// relance la recherche web générale sur SearXNG : c'est le repli du bug 5, déplacé dans la
 /// chaîne quand elle est branchée (`SearXNGWithWebFallbackStep`). Le placer DANS l'étape SearXNG, plutôt qu'en relançant toute la
 /// chaîne en général à la fin, fait passer la recherche générale, gratuite, AVANT la recherche
-/// cloud, payante, et n'use pas deux fois le quota d'une clé personnelle. Brave, Tavily et le
+/// cloud, payante, et n'use pas deux fois le quota d'une clé personnelle. Brave, Tavily, Linkup et le
 /// cloud ignorent la catégorie (moteurs généralistes) ; les sources ouvertes ont leur ordre propre.
 ///
 /// LANGUE : `language == nil` (le cas de l'app) ne convient pas à toutes les sources. Wikipédia
@@ -111,7 +111,7 @@ nonisolated struct WebSearchChain: Sendable {
     /// parité avec le chemin historique, qui donnait la page ENTIÈRE à `SourceRanker` : un vivier
     /// tronqué à 10 (défaut de `WebSearchOptions`) ferait choisir les sources parmi 2 à 3 fois
     /// moins de candidats, et le mode Fiable, qui filtre les domaines AVANT le score, répondrait
-    /// bien plus souvent « Aucune source fiable ». Chaque source borne elle-même (Brave, Tavily,
+    /// bien plus souvent « Aucune source fiable ». Chaque source borne elle-même (Brave, Tavily, Linkup,
     /// Wikipédia, Perplexity : 20 ; arXiv : 50 ; OpenAlex, Marginalia : 100) : jamais de requête
     /// refusée pour un plafond trop haut.
     static let maxResultsPerSource = 50
@@ -358,7 +358,7 @@ nonisolated struct WebSearchChain: Sendable {
     /// une nouvelle source devra choisir.
     private static func usesDetectedLanguage(_ kind: WebSearchSourceKind) -> Bool {
         switch kind {
-        case .braveSearch, .tavily, .wikipedia, .openAlex, .arXiv, .marginalia: true
+        case .braveSearch, .tavily, .linkup, .wikipedia, .openAlex, .arXiv, .marginalia: true
         case .searxng, .cloudProviderWebSearch: false
         }
     }
