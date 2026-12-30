@@ -2,6 +2,8 @@
 
 Triva est un moteur de recherche IA **privé et natif** pour iPhone, iPad et Mac. Pas de compte, pas de serveur : tout tourne sur ton appareil ou passe directement par les fournisseurs que **toi** tu choisis.
 
+**[Découvre Triva en film : trivaweb.vercel.app](https://trivaweb.vercel.app/)** (site en cours de construction)
+
 > ⚠️ **Projet en développement actif.** Triva n'est pas encore disponible sur l'App Store. Les versions V0, V1 et V2 sont terminées : poser une question et obtenir une réponse sourcée, l'historique, les favoris, les pièces jointes, la voix et l'intégration à l'iPhone, à l'iPad et au Mac fonctionnent.
 
 ## Pourquoi Triva

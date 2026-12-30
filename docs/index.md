@@ -4,6 +4,8 @@ Triva cherche sur le web et te répond avec des sources, sur iPhone, iPad et Mac
 
 *Triva searches the web and answers with sources, on iPhone, iPad and Mac. Free, no ads, no account, no server: what you do in Triva stays on your device, except what has to be sent over the Internet to answer. English pages below.*
 
+**[Découvrir Triva en film](https://trivaweb.vercel.app/)** · *[Discover Triva (website in French)](https://trivaweb.vercel.app/)*
+
 ## En français
 
 - [Assistance et questions fréquentes](assistance.md)

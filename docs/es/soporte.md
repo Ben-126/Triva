@@ -92,4 +92,5 @@ Puede pasar: una IA puede equivocarse. Verifica siempre las fuentes citadas y se
 - [Condiciones de uso](terminos.md)
 - [Aviso legal](aviso-legal.md)
 - [Licencias y atribuciones](licencias.md)
+- Sitio web de Triva (en francés): [trivaweb.vercel.app](https://trivaweb.vercel.app/)
 - Código fuente de Triva: [github.com/Ben-126/Triva](https://github.com/Ben-126/Triva)

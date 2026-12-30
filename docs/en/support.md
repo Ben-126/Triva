@@ -92,4 +92,5 @@ It can happen: an AI can be wrong. Always check the cited sources, and report th
 - [Terms of Use](terms.md)
 - [Legal Notice](legal-notice.md)
 - [Licenses & Attributions](licenses.md)
+- Triva website (in French): [trivaweb.vercel.app](https://trivaweb.vercel.app/)
 - Triva source code: [github.com/Ben-126/Triva](https://github.com/Ben-126/Triva)
