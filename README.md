@@ -1,4 +1,9 @@
-# Triva
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="triva_logos/triva-lockup-sombre.png" />
+    <img src="triva_logos/triva-lockup-clair.png" alt="Triva" width="344" />
+  </picture>
+</p>
 
 Triva est un moteur de recherche IA **privé et natif** pour iPhone, iPad et Mac. Pas de compte, pas de serveur : tout tourne sur ton appareil ou passe directement par les fournisseurs que **toi** tu choisis.
 
