@@ -560,8 +560,7 @@ enum PromptTemplates {
     nonisolated static func questionLanguageCode(for query: String, interfaceLanguage: LegalLanguage = .current) -> String? {
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
-        let interface = interfaceNLLanguage(interfaceLanguage)
-        return (detectedLanguage(of: text) ?? supportedLanguage(of: text, favoring: interface))?.rawValue
+        return recognizedLanguage(of: text, favoring: interfaceNLLanguage(interfaceLanguage))?.rawValue
     }
 
     /// Langue de la réponse (W30, « Salut, ça va » répondu en catalan sur iPhone) :
@@ -578,13 +577,24 @@ enum PromptTemplates {
         let text = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return nil }
         let interface = interfaceNLLanguage(interfaceLanguage)
-        let detected = detectedLanguage(of: text) ?? supportedLanguage(of: text, favoring: interface)
-        if let detected {
+        if let detected = recognizedLanguage(of: text, favoring: interface) {
             guard detected != .french else { return nil }
             return (frenchName(ofLanguageCode: detected.rawValue), false)
         }
         guard interface != .french else { return nil }
         return (frenchName(ofLanguageCode: interface.rawValue), true)
+    }
+
+    /// Les deux passages : libre, puis limité au français, à l'anglais et à l'espagnol.
+    private nonisolated static func recognizedLanguage(of text: String, favoring interface: NLLanguage) -> NLLanguage? {
+        let text = restoringCedilla(in: text)
+        return detectedLanguage(of: text) ?? supportedLanguage(of: text, favoring: interface)
+    }
+
+    /// « ca va » tapé sans cédille devient « ça va », pour la détection seulement. Mesuré : « Salut, ca va ? » sort
+    /// en roumain à 0,98, donc au-dessus de tous les seuils.
+    private nonisolated static func restoringCedilla(in text: String) -> String {
+        text.replacingOccurrences(of: #"\bca va\b"#, with: "ça va", options: [.regularExpression, .caseInsensitive])
     }
 
     /// Passage libre (toutes les langues) : la langue reconnue si elle est assez sûre, sinon `nil`.
@@ -618,7 +628,7 @@ enum PromptTemplates {
         return tokenizer.tokens(for: text.startIndex..<text.endIndex).count
     }
 
-    private nonisolated static func interfaceNLLanguage(_ language: LegalLanguage) -> NLLanguage {
+    nonisolated static func interfaceNLLanguage(_ language: LegalLanguage) -> NLLanguage {
         switch language {
         case .french: .french
         case .english: .english

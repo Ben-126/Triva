@@ -109,7 +109,11 @@ struct PromptLanguageDirectiveTests {
     // MARK: - Question courte ou ambiguë : jamais une langue voisine improbable (W30, iPhone)
 
     /// Constat sur l'iPhone de Ben : « Salut, ça va » → réponse en catalan (`NLLanguageRecognizer` : catalan à 0,82).
-    nonisolated private static let shortFrenchGreetings = ["Salut, ça va", "Salut", "ça va ?", "Salut ça va ?"]
+    nonisolated private static let shortFrenchGreetings = [
+        "Salut, ça va", "Salut", "ça va ?", "Salut ça va ?",
+        // Sans cédille, `NLLanguageRecognizer` lit du roumain à 0,98.
+        "Salut, ca va ?", "ca va ?", "Coucou ca va", "Bonjour, ca va ?",
+    ]
 
     @Test("Salutation française courte, interface française : réponse en français (aucune consigne)",
           arguments: shortFrenchGreetings)
@@ -117,11 +121,12 @@ struct PromptLanguageDirectiveTests {
         #expect(PromptTemplates.languageDirective(for: text, interfaceLanguage: .french) == "")
     }
 
-    @Test("Salutation française courte : jamais le catalan, quelle que soit l'interface",
+    @Test("Salutation française courte : jamais le catalan ni le roumain, quelle que soit l'interface",
           arguments: shortFrenchGreetings, LegalLanguage.allCases)
     func shortFrenchGreetingIsNeverCatalan(text: String, interface: LegalLanguage) {
         let line = PromptTemplates.languageDirective(for: text, interfaceLanguage: interface)
         #expect(!line.contains("catalan"))
+        #expect(!line.contains("roumain"))
     }
 
     @Test("« Salut, ça va » est reconnu français même dans une interface anglaise ou espagnole",
@@ -154,6 +159,7 @@ struct PromptLanguageDirectiveTests {
         ("Wie wird das Wetter morgen in Berlin und was kann man mit Kindern unternehmen?", "allemand"),
         ("Che tempo farà domani a Roma e cosa si può fare con i bambini?", "italien"),
         ("Hallo, wie geht's?", "allemand"),
+        ("Salut, ce faci?", "roumain"),
         ("東京の天気はどうですか?", "japonais"),
     ])
     func clearOtherLanguageIsKept(text: String, languageName: String) {

@@ -11,7 +11,7 @@ import Foundation
 /// Ben du 09/12/2026). Derrière un protocole : `ChatViewModel` et les tests ne connaissent pas
 /// les moteurs.
 ///
-/// Contrat : `nil` quand rien n'a marché (erreur, délai dépassé, sortie vide ou absurde) ; le
+/// Contrat : `nil` quand rien n'a marché (erreur, délai dépassé, sortie vide, absurde ou dans une autre langue) ; le
 /// titre provisoire (début de la question) reste alors en place. Ne lève jamais.
 nonisolated protocol ConversationTitleGenerating: Sendable {
     func generateTitle(for question: String) async -> String?
@@ -84,21 +84,26 @@ nonisolated struct ConversationTitleWriter: ConversationTitleGenerating {
     let appleProvider: @Sendable () async -> (any AIGenerating)?
     let chosenProvider: @Sendable () async -> (any AIGenerating)?
     let timeout: Duration
+    /// Langue de l'app, pour une question trop courte ou ambiguë.
+    let interfaceLanguage: LegalLanguage
 
     init(
         appleProvider: @escaping @Sendable () async -> (any AIGenerating)?,
         chosenProvider: @escaping @Sendable () async -> (any AIGenerating)?,
-        timeout: Duration = ConversationTitleWriter.defaultTimeout
+        timeout: Duration = ConversationTitleWriter.defaultTimeout,
+        interfaceLanguage: LegalLanguage = .current
     ) {
         self.appleProvider = appleProvider
         self.chosenProvider = chosenProvider
         self.timeout = timeout
+        self.interfaceLanguage = interfaceLanguage
     }
 
     func generateTitle(for question: String) async -> String? {
         let trimmed = question.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
-        let prompt = Self.prompt(for: trimmed)
+        let languageCode = ConversationTitleLanguage.expectedCode(for: trimmed, interfaceLanguage: interfaceLanguage)
+        let prompt = Self.prompt(for: trimmed, languageCode: languageCode)
         let appleProvider = appleProvider
         let chosenProvider = chosenProvider
         let timeout = timeout
@@ -118,7 +123,12 @@ nonisolated struct ConversationTitleWriter: ConversationTitleGenerating {
                 gate.finish(nil)
                 return
             }
-            gate.finish(Task.isCancelled ? nil : ConversationTitleCleaner.clean(raw))
+            guard !Task.isCancelled, let title = ConversationTitleCleaner.clean(raw),
+                  ConversationTitleLanguage.accepts(title, question: trimmed, expectedCode: languageCode) else {
+                gate.finish(nil)
+                return
+            }
+            gate.finish(title)
         }
         let timer = Task.detached(priority: .utility) {
             try? await Task.sleep(for: timeout)
@@ -136,13 +146,15 @@ nonisolated struct ConversationTitleWriter: ConversationTitleGenerating {
         }
     }
 
-    /// Consigne en anglais (les petits modèles la suivent mieux) ; la langue du titre est celle de la question.
-    static func prompt(for question: String) -> String {
+    /// Consigne en anglais (les petits modèles la suivent mieux) ; la langue du titre y est nommée, sinon une
+    /// question courte (« Salut ») recevait un titre en anglais.
+    static func prompt(for question: String, languageCode: String) -> String {
         let shortened = String(question.prefix(maxQuestionCharacters))
         return """
         Write a short title (3 to 8 words) that says what the following question is about, \
         in the same language as the question. Answer with the title only: one line, \
-        no quotation marks, no final period. Do not answer the question.
+        no quotation marks, no final period. Do not answer the question. \
+        The title must be written in \(ConversationTitleLanguage.englishName(ofCode: languageCode)).
 
         Question: \(shortened)
         """
