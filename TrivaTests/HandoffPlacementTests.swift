@@ -83,6 +83,68 @@ struct HandoffPlacementTests {
         #expect(!placement.placeInForegroundEmptyWindow(routes))
     }
 
+    @Test("Démarrage : la fenêtre apparaît puis devient active après l'activité, elle est attendue et prise")
+    func launchingWindowIsAwaited() async {
+        let placement = HandoffWindowPlacement()
+        let window = Window(foreground: false, empty: true)
+        let launch = Task {
+            try? await Task.sleep(for: .milliseconds(100))
+            _ = register(window, in: placement)
+            try? await Task.sleep(for: .milliseconds(100))
+            window.foreground = true
+        }
+        await placement.waitForForegroundWindow(timeout: .seconds(10), poll: .milliseconds(10))
+        await launch.value
+        #expect(placement.placeInForegroundEmptyWindow(routes))
+        #expect(window.applied == [routes])
+    }
+
+    @Test("Fenêtres toutes fermées par l'utilisateur : aucune attente")
+    func closedWindowsAreNotAwaited() async {
+        let placement = HandoffWindowPlacement()
+        placement.unregister(window: register(Window(foreground: true, empty: true), in: placement))
+        let start = ContinuousClock.now
+        await placement.waitForForegroundWindow(timeout: .seconds(10), poll: .milliseconds(10))
+        #expect(ContinuousClock.now - start < .seconds(5))
+    }
+
+    @Test("Aucune fenêtre n'arrive : l'attente est bornée")
+    func waitIsBounded() async {
+        let placement = HandoffWindowPlacement()
+        await placement.waitForForegroundWindow(timeout: .milliseconds(100), poll: .milliseconds(10))
+        #expect(!placement.placeInForegroundEmptyWindow(routes))
+    }
+
+    @Test("Une seule fenêtre, vide, pas encore devant : elle est prise et ramenée devant, sans seconde fenêtre")
+    func onlyEmptyWindowIsReused() {
+        let placement = HandoffWindowPlacement()
+        var applied: [[SystemRoute]] = []
+        var broughtToFront = 0
+        placement.register(
+            window: UUID(), isForeground: { false }, isEmpty: { true },
+            apply: { applied.append($0) }, bringToFront: { broughtToFront += 1 }
+        )
+        #expect(placement.placeInOnlyEmptyWindow(routes))
+        #expect(applied == [routes])
+        #expect(broughtToFront == 1)
+    }
+
+    @Test("Fenêtre seule mais occupée, ou plusieurs fenêtres : rien n'est remplacé")
+    func otherWindowsAreLeftAlone() {
+        let busy = HandoffWindowPlacement()
+        let busyWindow = Window(foreground: false, empty: false)
+        _ = register(busyWindow, in: busy)
+        #expect(!busy.placeInOnlyEmptyWindow(routes))
+
+        let several = HandoffWindowPlacement()
+        let first = Window(foreground: false, empty: true)
+        let second = Window(foreground: false, empty: true)
+        _ = register(first, in: several)
+        _ = register(second, in: several)
+        #expect(!several.placeInOnlyEmptyWindow(routes))
+        #expect(busyWindow.applied.isEmpty && first.applied.isEmpty && second.applied.isEmpty)
+    }
+
     @Test("Aucune fenêtre connue : rien n'est pris, l'appelant ouvre une nouvelle fenêtre")
     func noWindow() {
         #expect(!HandoffWindowPlacement().placeInForegroundEmptyWindow(routes))

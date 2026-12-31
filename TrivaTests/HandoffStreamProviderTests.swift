@@ -69,16 +69,25 @@ struct HandoffStreamProviderTests {
         #expect(activity.supportsContinuationStreams)
     }
 
-    @Test("Désinstallé (réglage éteint) : les flux ne sont plus proposés et le délégué d'origine revient")
-    func uninstallRestores() {
-        let original = RecordingDelegate()
-        let activity = activity(conversationID: HandoffFixtures.conversationID)
-        activity.delegate = original
+    @Test("De la frappe à l'envoi, puis à une nouvelle recherche : l'en-tête suit, les flux ne basculent jamais")
+    func fillingFollowsTheDisplayedState() throws {
+        let activity = NSUserActivity(activityType: HandoffPayload.activityType)
         let provider = HandoffStreamProvider { _ in nil }
-        provider.install(on: activity)
-        provider.uninstall(from: activity)
-        #expect(!activity.supportsContinuationStreams)
-        #expect(activity.delegate === original)
+        let id = HandoffFixtures.conversationID
+
+        HandoffActivityFilling.fill(activity, payload: try #require(HandoffPayload(draft: "Ma quest")), provider: provider)
+        #expect(activity.supportsContinuationStreams)
+        #expect(HandoffPayload(userInfo: activity.userInfo)?.conversationID == nil)
+
+        let sent = try #require(HandoffPayload(draft: "Ma question", conversationID: id, draftIsTyped: false))
+        HandoffActivityFilling.fill(activity, payload: sent, provider: provider)
+        #expect(activity.supportsContinuationStreams)
+        #expect(HandoffPayload(userInfo: activity.userInfo) == sent)
+
+        let fresh = try #require(HandoffPayload(draft: "Autre"))
+        HandoffActivityFilling.fill(activity, payload: fresh, provider: provider)
+        #expect(activity.supportsContinuationStreams)
+        #expect(HandoffPayload(userInfo: activity.userInfo) == fresh)
     }
 
     @Test("Les flux reçus servent la conversation ANNONCÉE par l'activité, pas celle qui s'affiche maintenant")

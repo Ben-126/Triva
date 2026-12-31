@@ -70,37 +70,45 @@ struct HandoffAdvertiser: View {
     }
 }
 
+/// Remplit l'activité annoncée avec l'état affiché. SwiftUI le rappelle à chaque enregistrement demandé par le système.
+@MainActor
+enum HandoffActivityFilling {
+    static func fill(_ activity: NSUserActivity, payload: HandoffPayload, provider: HandoffStreamProvider) {
+        activity.isEligibleForHandoff = true
+        // Ni l'index de recherche, ni Siri : la question ne doit apparaître nulle part ailleurs.
+        activity.isEligibleForSearch = false
+        activity.isEligibleForPublicIndexing = false
+        #if os(iOS)
+        // N'existe pas sur macOS (erreur de compilation constatée par l'essai de la mission S23).
+        activity.isEligibleForPrediction = false
+        #endif
+        // Aucun titre : le texte ne doit pas s'afficher ailleurs que dans l'app qui reprend la main.
+        activity.title = nil
+        activity.addUserInfoEntries(from: payload.userInfo)
+        // SwiftUI réutilise l'activité : une clé d'un état précédent ne doit pas rester.
+        if payload.conversationID == nil {
+            activity.userInfo?[HandoffPayload.Key.conversationID] = nil
+        }
+        if payload.draftIsTyped {
+            activity.userInfo?[HandoffPayload.Key.draftIsTyped] = nil
+        }
+        // TOUJOURS, même sans discussion : changer `supportsContinuationStreams` pendant que le système enregistre
+        // l'activité fait échouer l'encodage (constaté le 31/12, iOS et macOS 27.3). L'autre appareil garde alors
+        // sans doute l'ancien en-tête, sans la discussion. Sans identifiant annoncé, le relais refuse les flux.
+        provider.install(on: activity)
+        HandoffLog.logger.notice("Annonce : en-tête rempli (\(payload.encodedByteCount, privacy: .public) octets, discussion proposée=\(payload.conversationID != nil, privacy: .public))")
+    }
+}
+
 extension View {
     /// Annonce l'activité Handoff de la fenêtre. `nil` : rien n'est annoncé (réglage éteint, rien à dire).
     ///
-    /// L'en-tête ne porte jamais les réponses. Avec un identifiant de conversation, l'activité propose aussi les flux de
-    /// continuation (`provider`), par lesquels l'autre appareil peut demander la discussion entière.
+    /// L'en-tête ne porte jamais les réponses. L'activité propose toujours les flux de continuation (`provider`) ;
+    /// l'autre appareil ne les demande que si l'en-tête annonce un identifiant de conversation.
     func advertisesHandoff(_ payload: HandoffPayload?, provider: HandoffStreamProvider) -> some View {
         userActivity(HandoffPayload.activityType, isActive: payload != nil) { activity in
             guard let payload else { return }
-            activity.isEligibleForHandoff = true
-            // Ni l'index de recherche, ni Siri : la question ne doit apparaître nulle part ailleurs.
-            activity.isEligibleForSearch = false
-            activity.isEligibleForPublicIndexing = false
-            #if os(iOS)
-            // N'existe pas sur macOS (erreur de compilation constatée par l'essai de la mission S23).
-            activity.isEligibleForPrediction = false
-            #endif
-            // Aucun titre : le texte ne doit pas s'afficher ailleurs que dans l'app qui reprend la main.
-            activity.title = nil
-            activity.addUserInfoEntries(from: payload.userInfo)
-            // SwiftUI réutilise l'activité : une clé d'un état précédent ne doit pas rester.
-            if payload.conversationID == nil {
-                activity.userInfo?[HandoffPayload.Key.conversationID] = nil
-            }
-            if payload.draftIsTyped {
-                activity.userInfo?[HandoffPayload.Key.draftIsTyped] = nil
-            }
-            if payload.conversationID == nil {
-                provider.uninstall(from: activity)
-            } else {
-                provider.install(on: activity)
-            }
+            HandoffActivityFilling.fill(activity, payload: payload, provider: provider)
         }
     }
 

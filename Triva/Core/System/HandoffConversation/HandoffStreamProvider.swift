@@ -51,13 +51,6 @@ nonisolated final class HandoffStreamProvider: NSObject, NSUserActivityDelegate,
         }
     }
 
-    /// Ne propose plus les flux et rend le délégué d'origine.
-    func uninstall(from activity: NSUserActivity) {
-        activity.supportsContinuationStreams = false
-        let restored = lock.withLock { original }
-        if activity.delegate === self { activity.delegate = restored }
-    }
-
     // MARK: NSUserActivityDelegate
 
     func userActivityWillSave(_ userActivity: NSUserActivity) {

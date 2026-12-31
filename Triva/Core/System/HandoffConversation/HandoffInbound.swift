@@ -2,7 +2,9 @@
 //  HandoffInbound.swift
 //  Triva
 //
-//  Chantier 2.3 (mission H2) : le point d'entrée d'une activité Handoff reçue (appelé par `continuesHandoff`).
+//  Chantier 2.3 (mission H2) : le point d'entrée d'une activité Handoff reçue. Deux portes : `continuesHandoff` (iPhone,
+//  iPad) et le délégué AppKit du Mac (`TrivaMacAppDelegate`), parce que sous macOS 27.3 SwiftUI ne remet plus l'activité
+//  aux vues (constaté le 31/12, voir `HandoffSystemDeliveryTests`). Si les deux portes livrent, une seule est traitée.
 //  Entrée EXTERNE. Il lit l'en-tête (version, texte, identifiant), demande la discussion par les flux quand elle est
 //  annoncée, puis pose le résultat : Mac = fenêtre au premier plan si elle est vide, sinon nouvelle fenêtre ; iPhone et
 //  iPad = la file des routes du système. Rien n'est jamais envoyé.
@@ -20,10 +22,33 @@ final class HandoffInbound {
 
     private var duplicateGuard = HandoffDuplicateGuard(window: 3)
     private var currentTask: Task<Void, Never>?
+    /// Activités remises à l'app depuis son lancement, acceptées ou non : preuve, dans les tests, que le système livre bien.
+    private(set) var receivedCount = 0
+    /// Historique où enregistrer une discussion reçue par le délégué de l'app, qui n'a pas d'environnement SwiftUI.
+    private var boundStore: ChatHistoryStore?
 
     init() {}
 
+    /// Branché une fois au lancement (`TrivaApp`), avant toute fenêtre : une activité peut arriver dès l'ouverture de l'app.
+    func bind(store: ChatHistoryStore) {
+        boundStore = store
+    }
+
+    /// Activité remise par le délégué de l'app.
+    /// - Returns: `false` si ce n'est pas une activité Handoff de Triva, ou si l'historique n'est pas branché : rien n'est fait.
+    func receiveFromAppDelegate(_ activity: NSUserActivity) -> Bool {
+        guard activity.activityType == HandoffPayload.activityType else { return false }
+        guard let boundStore else {
+            HandoffLog.logger.error("Receveur : activité remise au délégué, mais historique non branché")
+            return false
+        }
+        HandoffLog.logger.notice("Receveur : activité remise par le délégué de l'app")
+        receive(activity, store: boundStore)
+        return true
+    }
+
     func receive(_ activity: NSUserActivity, store: ChatHistoryStore) {
+        receivedCount += 1
         HandoffLog.logger.notice("Receveur : activité reçue (type reconnu=\(activity.activityType == HandoffPayload.activityType, privacy: .public), \(activity.userInfo?.count ?? 0, privacy: .public) clés)")
         guard let payload = HandoffRoute.payload(forActivityType: activity.activityType, userInfo: activity.userInfo) else {
             HandoffLog.logger.error("Receveur : en-tête refusé (version, type ou texte illisible)")
@@ -55,8 +80,13 @@ final class HandoffInbound {
         HandoffLog.logger.notice("Receveur : résultat \(Self.describe(result), privacy: .public), \(routes.count, privacy: .public) route(s)")
         guard !routes.isEmpty else { return }
         #if os(macOS)
+        await HandoffWindowPlacement.shared.waitForForegroundWindow()
+        // Une autre activité est arrivée pendant l'attente : c'est elle qui s'affichera.
+        guard !Task.isCancelled else { return }
         if HandoffWindowPlacement.shared.placeInForegroundEmptyWindow(routes) {
             HandoffLog.logger.notice("Receveur Mac : posé dans la fenêtre au premier plan (vide)")
+        } else if HandoffWindowPlacement.shared.placeInOnlyEmptyWindow(routes) {
+            HandoffLog.logger.notice("Receveur Mac : posé dans la seule fenêtre (vide), ramenée devant")
         } else {
             HandoffLog.logger.notice("Receveur Mac : aucune fenêtre au premier plan vide, nouvelle fenêtre demandée")
             HandoffReceiver.routesForNewWindow(routes).forEach { SystemRouteCenter.shared.submit($0) }

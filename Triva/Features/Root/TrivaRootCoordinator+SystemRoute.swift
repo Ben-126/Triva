@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import os
 
 /// Ce que la fenêtre a fait d'une route (pour les tests et le journal).
 nonisolated enum SystemRouteOutcome: Equatable, Sendable {
@@ -81,6 +82,9 @@ extension TrivaRootCoordinator {
     ) -> Int {
         guard session.chatViewModel?.pendingConsent == nil else { return 0 }
         let routes = center.drain()
+        if !routes.isEmpty {
+            HandoffLog.logger.notice("File du système : \(routes.count, privacy: .public) route(s) prise(s) par une fenêtre")
+        }
         // Des fichiers qui se suivent (plusieurs partages repris d'un coup) sont joints D'UN BLOC : un dépôt remplace les
         // informations déjà affichées, et la limite de fichiers doit citer tous les refusés, pas seulement le dernier.
         var attachments: [URL] = []

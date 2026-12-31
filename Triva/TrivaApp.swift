@@ -417,6 +417,8 @@ struct TrivaApp: App {
     /// `SystemIntegrations` (widget, partage, Spotlight, activité en direct) n'ont pas à ajouter la leur.
     private static func registerSystemIntegrations(stores: TrivaSharedStores) {
         SystemRouteDispatcher.shared.install { SystemRouteCenter.shared.submit($0) }
+        // Mac : une activité Handoff arrive par le délégué de l'app, qui n'a pas les stores.
+        HandoffInbound.shared.bind(store: stores.chatHistory)
         let services = TrivaAppServices(stores: stores)
         AppDependencyManager.shared.add(dependency: services)
         guard !TrivaTestHost.isHostingUnitTests() else { return }

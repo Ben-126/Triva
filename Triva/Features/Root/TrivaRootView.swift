@@ -523,7 +523,8 @@ private struct TrivaRootShell: View {
                         coordinator.windowRegistry.focusHolder(of: id, excluding: nil)
                     }
                 }
-            }
+            },
+            bringToFront: { focusHandle.bringToFront() }
         )
         #endif
     }
