@@ -68,7 +68,7 @@ Triva se construit par versions. La **V0** (la fondation), la **V1** (un vrai pr
 - Les pièces jointes : poser une question sur un PDF, un document Word (.docx) ou un fichier texte. Avec Apple Intelligence ou un modèle local, tout reste sur ton appareil ; avec ta propre clé API (IA en ligne), le nom du fichier et le texte qu'il contient partent chez le fournisseur que tu as choisi
 - L'affichage du raisonnement du modèle, quand il en produit un
 - iPhone, iPad (barre latérale, plusieurs fenêtres) et Mac
-- Un usage honnête de l'IA et du web : un écran explique dès le premier lancement que les réponses sont écrites par une IA, chaque réponse porte un avertissement, et le texte copié ou partagé reste marqué « généré par IA ». Triva se présente sous son nom aux sites qu'elle lit et respecte ceux qui refusent la lecture automatique (`robots.txt`)
+- Un usage honnête de l'IA et du web : un écran explique dès le premier lancement que les réponses sont écrites par une IA, chaque réponse écrite par une IA porte un avertissement, et le texte copié ou partagé reste marqué « généré par IA ». Triva se présente sous son nom aux sites qu'elle lit et respecte ceux qui refusent la lecture automatique (`robots.txt`)
 - Avant le premier envoi à une IA en ligne, une feuille dit exactement ce qui part et chez qui, et Triva demande ton accord
 - Dans les Réglages : la confidentialité, les conditions d'utilisation, les mentions légales, les licences de tous les logiciels, modèles et sources utilisés, et un bouton « Signaler un problème »
 
@@ -86,7 +86,8 @@ Triva se construit par versions. La **V0** (la fondation), la **V1** (un vrai pr
 - La voix : dicte ta question (la dictée se fait sur ton appareil) et écoute les réponses à voix haute
 - Les images jointes : Apple Intelligence les décrit sur ton appareil et le texte qu'elles contiennent y est lu aussi. L'image elle-même n'est jamais envoyée ; sa description et son texte suivent le moteur que tu as choisi
 - L'app en français, en anglais et en espagnol ; les réponses suivent la langue de ta question
-- Le titre de chaque conversation, écrit par Apple Intelligence ou, sans elle, par le moteur que tu as choisi (une IA en ligne seulement si tu lui as déjà donné ton accord)
+- « Pourquoi Triva existe ? » : pose-lui la question en français, et c'est le texte de Ben qui s'affiche, signé « Écrit par Ben, pas par une IA. », sans recherche ni IA
+- Le titre de chaque conversation, dans la langue de ta question, écrit par Apple Intelligence ou, sans elle, par le moteur que tu as choisi (une IA en ligne seulement si tu lui as déjà donné ton accord)
 - Avec le moteur Apple Intelligence, en mode Fiable, c'est le modèle qui mène lui-même la recherche
 - Prête, mais désactivée pour l'instant : la synchronisation de l'historique et des favoris par ton propre iCloud (elle demande un compte Apple Developer payant)
 
