@@ -10,7 +10,7 @@ Triva is built with open-source software, AI models and open data by other autho
 
 ## 1. Triva
 
-Triva's code is published under the **MIT license** (`LICENSE` file in the repository: https://github.com/Ben-126/Triva), “Copyright (c) 2026 Ben Podrojsky”.
+Triva's code is published under the **MIT license** (`LICENSE` file in the repository: https://github.com/Ben-126/Triva), “Copyright (c) 2026-2027 Ben Podrojsky”.
 
 ## 2. Data sources
 

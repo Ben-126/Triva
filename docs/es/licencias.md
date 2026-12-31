@@ -10,7 +10,7 @@ Triva está desarrollada con software libre, modelos de IA y datos abiertos de o
 
 ## 1. Triva
 
-El código de Triva se publica bajo **licencia MIT** (archivo `LICENSE` del repositorio: https://github.com/Ben-126/Triva), «Copyright (c) 2026 Ben Podrojsky».
+El código de Triva se publica bajo **licencia MIT** (archivo `LICENSE` del repositorio: https://github.com/Ben-126/Triva), «Copyright (c) 2026-2027 Ben Podrojsky».
 
 ## 2. Fuentes de datos
 

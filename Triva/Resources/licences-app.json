@@ -8,7 +8,7 @@
   "app": {
     "name": "Triva",
     "license": "MIT",
-    "copyright": "Copyright (c) 2026 Ben Podrojsky",
+    "copyright": "Copyright (c) 2026-2027 Ben Podrojsky",
     "note": "Fichier LICENSE du dépôt ; titulaire validé par Ben le 2026-11-18 (le même que dans LICENSE).",
     "licenseFile": "LICENSE (racine du dépôt Triva)"
   },
