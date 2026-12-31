@@ -21,17 +21,20 @@ enum AnswerPasteboard {
         #if os(iOS)
         // Un seul élément à deux représentations : le texte marqué (principal) et la métadonnée
         // « généré par IA » lisible par une machine (AI Act art. 50(2)).
-        UIPasteboard.general.setItems([[
-            UTType.utf8PlainText.identifier: text,
-            AIProvenanceMetadata.pasteboardType: AIProvenanceMetadata.jsonData(),
-        ]])
+        var item: [String: Any] = [UTType.utf8PlainText.identifier: text]
+        if AIProvenanceMetadata.applies(to: text) {
+            item[AIProvenanceMetadata.pasteboardType] = AIProvenanceMetadata.jsonData()
+        }
+        UIPasteboard.general.setItems([item])
         #else
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
-        NSPasteboard.general.setData(
-            AIProvenanceMetadata.jsonData(),
-            forType: NSPasteboard.PasteboardType(AIProvenanceMetadata.pasteboardType)
-        )
+        if AIProvenanceMetadata.applies(to: text) {
+            NSPasteboard.general.setData(
+                AIProvenanceMetadata.jsonData(),
+                forType: NSPasteboard.PasteboardType(AIProvenanceMetadata.pasteboardType)
+            )
+        }
         #endif
     }
 }

@@ -164,7 +164,8 @@ final class HeadlessQuestionRunner {
         }
         let cleaned = sanitized.text
         // Garde du consentement cloud : AVANT tout, rien n'est écrit ni envoyé sans l'accord.
-        if let request = chatViewModel.consentRequestBeforeSending() {
+        // Le texte de `TrivaStory` ne part à aucune IA : rien à consentir.
+        if !chatViewModel.answersWithStory(cleaned), let request = chatViewModel.consentRequestBeforeSending() {
             return .consentRequired(providerName: request.titleName)
         }
         chatViewModel.startSend(query: cleaned)
@@ -228,6 +229,18 @@ final class HeadlessQuestionRunner {
 
     private func completedOutcome(for answer: ChatViewModel.Message, question: String, wasTruncated: Bool) -> HeadlessQuestionOutcome {
         let visible = ChatViewModel.visibleText(of: answer.segments)
+        // Le texte de Ben est rendu et lu en entier, mise en paragraphes gardée, signé.
+        if TrivaStory.isAnswer(visible) {
+            return .answered(HeadlessAnswer(
+                question: question,
+                text: TrivaStory.signedAnswer,
+                spoken: TrivaStory.signedAnswer,
+                sourceTitles: [],
+                sourceLinks: [],
+                conversationID: chatViewModel.currentConversationID,
+                questionWasTruncated: wasTruncated
+            ))
+        }
         let text = AnswerPlainText.plain(from: visible)
         guard !text.isEmpty else {
             return .failed(message: chatViewModel.errorDescription ?? HeadlessQuestionOutcome.unknownFailureMessage)

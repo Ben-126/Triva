@@ -55,7 +55,7 @@ struct AskTrivaIntent: LongRunningIntent, CancellableIntent {
         // `progress` n'est lisible que dans `perform()` (la doc d'Apple : « l'utiliser ailleurs plante ») : on le lit
         // ICI, une seule fois, et c'est cet objet que la suite reçoit. Jamais relu dans une fermeture ni plus loin.
         let progress = progress
-        let setup = services.prepareHeadlessQuestion(responseMode: mode?.mode)
+        let setup = services.prepareHeadlessQuestion(responseMode: mode?.mode, question: question)
         guard case .run(let execution) = setup.decision, let runner = setup.runner else {
             throw try await stopBeforeSending(for: setup.decision)
         }

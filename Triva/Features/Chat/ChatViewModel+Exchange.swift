@@ -16,6 +16,11 @@ extension ChatViewModel {
     func perform(_ exchange: Exchange, exchangeID: UUID) async {
         var answer = AnswerDraft()
         defer { persistAnswer(answer, exchange: exchange) }
+        // Avant tout le reste : ni moteur, ni recherche, ni réseau, connecté ou non.
+        if TrivaStory.isQuestion(exchange.question, hasAttachments: exchange.attachments != nil) {
+            await tellStory(exchange, into: &answer)
+            return
+        }
         // Hors connexion (tâche 1.16) : lu AVANT toute résolution. Un moteur cloud ne tente rien, et le
         // `prepare()` de MLX, qui téléchargerait un modèle absent, n'est jamais lancé dans le vide.
         let offlinePlan = resolveOfflinePlan()

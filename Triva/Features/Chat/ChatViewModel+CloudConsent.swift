@@ -33,7 +33,8 @@ extension ChatViewModel {
     /// attend « Autoriser » ; `false` : rien à demander, l'appelant envoie tout de suite. Rien n'est parti,
     /// et la saisie reste intacte, tant que l'utilisateur n'a pas autorisé.
     func requestConsent(resuming action: PendingSendAction) -> Bool {
-        guard let request = consentRequestBeforeSending() else { return false }
+        // Rien ne part à une IA pour le texte de `TrivaStory` : aucune feuille d'accord.
+        guard !answersWithStory(action), let request = consentRequestBeforeSending() else { return false }
         setPendingConsent(PendingCloudConsent(request: request, action: action))
         return true
     }

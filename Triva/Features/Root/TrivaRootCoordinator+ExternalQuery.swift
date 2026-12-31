@@ -64,7 +64,8 @@ extension TrivaRootCoordinator {
     /// plutôt que de partir vers un chat invisible.
     private func sendTypedQuery(_ text: String) -> ExternalQueryOutcome {
         session.refreshAppleIntelligenceAvailabilityIfNeeded()
-        guard session.setupRequirement == nil else { return .draftPlaced }
+        // Sauf pour `TrivaStory`, qui n'a besoin d'aucun moteur : le fil s'affiche dès qu'il a un message.
+        guard session.setupRequirement == nil || TrivaStory.isQuestion(text) else { return .draftPlaced }
         session.ensureChatViewModel()
         guard let chat = session.chatViewModel, !chat.isGenerating else { return .draftPlaced }
         let action = PendingSendAction.send(query: text)

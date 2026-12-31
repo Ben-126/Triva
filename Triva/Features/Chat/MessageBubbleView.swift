@@ -248,7 +248,7 @@ private struct AnswerBubble: View {
 
             // Avertissement permanent « généré par IA » (mission C3, audit légal constat 9).
             if AIDisclaimerPolicy.shows(state: answer.state, hasText: !bodyText.isEmpty) {
-                AIDisclaimerLine()
+                AIDisclaimerLine(answerText: segments.body)
             }
 
             // Duo déplié : la liste vit dans le volet de droite (`SearchSourcesPane`), pas dans la bulle.

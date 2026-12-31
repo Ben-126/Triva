@@ -20,15 +20,25 @@ import SwiftUI
 /// contraste mesuré), ni icône ni verre ni couleur d'alerte. Version courte aux grandes tailles de
 /// texte, où la phrase longue prendrait la moitié de l'écran.
 struct AIDisclaimerLine: View {
+    /// Texte de la réponse : celui de Ben (`TrivaStory`) porte sa signature à la place de l'avertissement.
+    let answerText: String
+
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
+    private var isStory: Bool { TrivaStory.isAnswer(answerText) }
+
+    private var line: String {
+        // Signature : texte de Ben (31/12). Avertissement : validé par Ben le 2026-11-18 (texte légal).
+        if isStory { return TrivaStory.signature }
+        return dynamicTypeSize.isAccessibilitySize ? AIUseNoticeText.footerShort : AIUseNoticeText.footer
+    }
+
     var body: some View {
-        // Validé par Ben le 2026-11-18 (texte légal)
-        Text(dynamicTypeSize.isAccessibilitySize ? AIUseNoticeText.footerShort : AIUseNoticeText.footer)
+        Text(line)
             .font(.caption)
             .foregroundStyle(MessageBubbleView.legendStyle)
             .fixedSize(horizontal: false, vertical: true)
-            .accessibilityIdentifier("chat.aiDisclaimer")
+            .accessibilityIdentifier(isStory ? "chat.storySignature" : "chat.aiDisclaimer")
     }
 }
 

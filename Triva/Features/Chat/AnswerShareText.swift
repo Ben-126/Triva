@@ -61,6 +61,11 @@ nonisolated enum AIProvenanceMetadata {
     /// Vocabulaire IPTC « Digital Source Type » : contenu entièrement généré par un modèle.
     static let digitalSourceType = "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia"
 
+    /// Pas de métadonnée « généré par un modèle » sur le texte écrit par Ben (`TrivaStory`).
+    static func applies(to text: String) -> Bool {
+        !TrivaStory.isAnswer(text)
+    }
+
     /// `{"digitalSourceType":"…","generator":"Triva"}` (clés triées : sortie stable).
     static func jsonData() -> Data {
         let object = ["generator": "Triva", "digitalSourceType": digitalSourceType]

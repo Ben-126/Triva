@@ -30,7 +30,8 @@ nonisolated enum AnswerDragPayload {
     /// sans marquage (`AIGeneratedMarking`), même si un appelant se trompait de chaîne.
     static func text(fromShareText shareText: String) -> String? {
         let trimmed = shareText.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard trimmed.hasSuffix(AIGeneratedMarking.footer) else { return nil }
+        // Seule exception : le texte de Ben, qui part signé (`TrivaStory`).
+        guard trimmed.hasSuffix(AIGeneratedMarking.footer) || trimmed == TrivaStory.signedAnswer else { return nil }
         return shareText
     }
 

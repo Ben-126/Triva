@@ -21,8 +21,16 @@ struct HeadlessQuestionSetup {
         stores: TrivaSharedStores,
         responseMode: ResponseMode?,
         noticeAcknowledged: Bool = AIUseNoticeStore.isAcknowledged(),
-        platform: HeadlessPlatform = .current
+        platform: HeadlessPlatform = .current,
+        question: String? = nil
     ) -> HeadlessQuestionSetup {
+        // `TrivaStory` : ni IA ni réseau, donc ni moteur prêt, ni accord, ni information sur l'IA à exiger.
+        // La question est assainie comme le lanceur le fera : les deux jugent le même texte.
+        if let question, let cleaned = ExternalQuerySanitizer.sanitizeReportingTruncation(question)?.text,
+           TrivaStory.isQuestion(cleaned) {
+            let session = SearchSession(engine: stores.engineSettings.selectedOption ?? .appleIntelligence, stores: stores)
+            return ready(.run(.standard), session: session, responseMode: responseMode)
+        }
         guard noticeAcknowledged else {
             // Avant l'information sur l'IA, aucune session n'est même construite.
             let context = HeadlessQuestionContext(
@@ -37,14 +45,23 @@ struct HeadlessQuestionSetup {
             return HeadlessQuestionSetup(decision: HeadlessQuestionPolicy.decide(context), session: nil, runner: nil)
         }
         let session = SearchSession(engine: engine, stores: stores)
-        session.responseModeOverride = responseMode
-        session.generatesSuggestions = false
         session.loadMLXCatalogIfNeeded()
         let decision = HeadlessQuestionPolicy.decide(context(for: session, stores: stores, platform: platform))
         guard case .run = decision else {
             // Rien ne part : la session (et son enregistrement auprès du pool MLX) est relâchée tout de suite.
             return HeadlessQuestionSetup(decision: decision, session: nil, runner: nil)
         }
+        return ready(decision, session: session, responseMode: responseMode)
+    }
+
+    /// La session autorisée à envoyer, avec son lanceur.
+    private static func ready(
+        _ decision: HeadlessDecision,
+        session: SearchSession,
+        responseMode: ResponseMode?
+    ) -> HeadlessQuestionSetup {
+        session.responseModeOverride = responseMode
+        session.generatesSuggestions = false
         // Le système affiche déjà la progression de l'action : jamais d'activité en direct en doublon.
         session.progressObserver = nil
         session.ensureChatViewModel()
@@ -93,8 +110,11 @@ extension TrivaAppServices {
     /// Fabrique de la session sans fenêtre des intents (spec 2.1, §2).
     func prepareHeadlessQuestion(
         responseMode: ResponseMode?,
-        noticeAcknowledged: Bool = AIUseNoticeStore.isAcknowledged()
+        noticeAcknowledged: Bool = AIUseNoticeStore.isAcknowledged(),
+        question: String? = nil
     ) -> HeadlessQuestionSetup {
-        HeadlessQuestionSetup.prepare(stores: stores, responseMode: responseMode, noticeAcknowledged: noticeAcknowledged)
+        HeadlessQuestionSetup.prepare(
+            stores: stores, responseMode: responseMode, noticeAcknowledged: noticeAcknowledged, question: question
+        )
     }
 }

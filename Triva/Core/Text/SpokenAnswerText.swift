@@ -63,7 +63,9 @@ nonisolated enum SpokenAnswerText {
     /// - Parameter language: langue de la réponse, pour les mots de remplacement (voir `placeholder`) ; `nil` : celle de l'app.
     static func utterances(tldr: String?, body: String, language: String? = nil) -> [String] {
         let replacements = Replacements.spoken(language: language)
-        return [tldr ?? "", body].flatMap { utterances(in: $0, replacements: replacements) }
+        let spoken = [tldr ?? "", body].flatMap { utterances(in: $0, replacements: replacements) }
+        // Le texte de Ben se termine par sa signature, à la voix aussi (`TrivaStory`).
+        return TrivaStory.isAnswer(body) ? spoken + [TrivaStory.signature] : spoken
     }
 
     /// Le texte de la réponse qui sert à DÉTECTER sa langue : les énoncés sans bloc de code ni adresse (ni les mots

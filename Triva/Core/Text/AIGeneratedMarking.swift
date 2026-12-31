@@ -21,6 +21,8 @@ nonisolated enum AIGeneratedMarking {
     static func marked(_ text: String) -> String {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return text }
+        // Le texte de `TrivaStory` est écrit par Ben : sa signature remplace la mention.
+        guard !TrivaStory.isAnswer(trimmed) else { return TrivaStory.signedAnswer }
         guard !trimmed.hasSuffix(footer) else { return trimmed }
         return trimmed + "\n\n" + footer
     }

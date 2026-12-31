@@ -168,6 +168,9 @@ final class ChatViewModel {
     /// Écrit le titre IA d'une nouvelle conversation (mission T1) ; `nil` : le titre reste le début de la question.
     let titleGenerator: (any ConversationTitleGenerating)?
 
+    /// Rythme d'apparition du texte de `TrivaStory`, mot par mot (`ChatViewModel+Story`).
+    @ObservationIgnored var storyRevealStep: Duration = .milliseconds(20)
+
     @ObservationIgnored var activeExchangeID: UUID?
     /// Générations passées en arrière-plan (« Nouvelle conversation », ouverture d'une autre conversation), par
     /// conversation : plusieurs peuvent tourner à la fois (`ChatViewModel+Background`).
@@ -322,7 +325,8 @@ final class ChatViewModel {
         persistenceErrorDescription = nil
         let startsConversation = currentConversationID == nil
         let conversationID = persistQuestion(trimmedQuery)
-        if startsConversation, let conversationID {
+        // Pas de titre écrit par une IA pour la question de `TrivaStory` : la question elle-même.
+        if startsConversation, let conversationID, !answersWithStory(trimmedQuery) {
             titleRequest = TitleRequest(question: trimmedQuery, conversationID: conversationID)
         }
 
@@ -374,7 +378,10 @@ final class ChatViewModel {
         isGenerating = true
         ActiveExchangeRegistry.shared.begin(exchange.conversationID, by: self)
         defer { ActiveExchangeRegistry.shared.end(exchange.conversationID, by: self) }
-        emitProgress(.started(question: exchange.question, conversationID: exchange.conversationID), answerID: exchange.answerID)
+        // Sans recherche, pas d'activité en direct : sans « started », les autres événements sont ignorés.
+        if !TrivaStory.isQuestion(exchange.question, hasAttachments: exchange.attachments != nil) {
+            emitProgress(.started(question: exchange.question, conversationID: exchange.conversationID), answerID: exchange.answerID)
+        }
         errorDescription = nil
         searchKeyInvitation = nil
         offlineNotice = nil
