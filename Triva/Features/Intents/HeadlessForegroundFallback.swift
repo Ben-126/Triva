@@ -10,12 +10,12 @@
 import Foundation
 
 nonisolated enum HeadlessForegroundFallback {
-    /// Dit au moment de passer au premier plan (à valider par Ben).
+    /// Dit au moment de passer au premier plan (validé par Ben le 2027-01-01).
     static let dialog = String(
         localized: "Triva s'ouvre pour utiliser le modèle de ton appareil.",
         comment: "Phrase lue par Siri quand Triva passe au premier plan pour faire tourner le modèle d'IA local de l'appareil. Tutoiement."
     )
-    /// Quand le modèle local ne peut tourner ni en arrière-plan ni au premier plan (à valider par Ben).
+    /// Quand le modèle local ne peut tourner ni en arrière-plan ni au premier plan (validé par Ben le 2027-01-01).
     static let refusedMessage = String(
         localized: "Le modèle de ton appareil ne peut pas tourner en arrière-plan. Ouvre Triva et réessaie.",
         comment: "Message d'erreur (Siri, Raccourcis, discussion) : le modèle d'IA local ne peut pas démarrer en arrière-plan. Tutoiement."

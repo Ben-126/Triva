@@ -10,7 +10,7 @@
 //  (index Spotlight vidé, instantané du widget effacé). Valeurs par défaut décidées par Ben le 2026-11-24 :
 //  Spotlight allumé, activité en direct allumée, dernière question dans le widget ÉTEINTE.
 //
-//  Tous les textes de cette section sont « à valider par Ben ».
+//  Tous les textes de cette section sont validés par Ben le 2027-01-01.
 //
 
 import AppIntents
@@ -31,7 +31,7 @@ nonisolated enum SystemIntegrationsText {
     static let questionTitle = String(localized: "Afficher la question", comment: "Interrupteur des Réglages : montre le texte de la question dans l'activité en direct (Live Activity) de la recherche.")
     static let questionDetail = String(localized: "Allumé, ta question se lit dans l'activité sans déverrouiller l'appareil. Éteint, seule l'étape de la recherche s'affiche : aucune trace de ta question.", comment: "Explication sous l'interrupteur « Afficher la question ». « Allumé » / « Éteint » = interrupteur activé / désactivé ; « l'activité » = l'activité en direct (Live Activity).")
 
-    // Chantier 2.3 (H1) : textes de la spec §4, « à valider par Ben ».
+    // Chantier 2.3 (H1) : textes de la spec §4, validés par Ben le 2027-01-01.
     static let handoffTitle = String(localized: "Continuer sur mes autres appareils", comment: "Interrupteur des Réglages : active Handoff (continuité d'Apple) pour reprendre la conversation sur un autre appareil de l'utilisateur.")
     static let handoffDetail = String(localized: "Ta conversation en cours (questions, réponses et sources) peut être reprise sur ton Mac, ton iPhone ou ton iPad connectés au même compte iCloud (Handoff), ainsi que le texte que tu tapes. Rien n'est envoyé à Triva.", comment: "Explication sous l'interrupteur Handoff. Mac, iPhone, iPad, iCloud et Handoff sont des noms d'Apple ; Triva n'a aucun serveur.")
 

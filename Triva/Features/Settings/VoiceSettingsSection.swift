@@ -9,7 +9,7 @@
 //  Composants système (`Form`, `Toggle`), pas de verre, comme le reste de l'écran. Le réglage est le même que
 //  `VoicePreferences` (même clé, même défaut) : `AutoReadPolicy` le lit par là.
 //
-//  Tous les textes sont « à valider par Ben ».
+//  Tous les textes sont validés par Ben le 2027-01-01.
 //
 
 import SwiftUI

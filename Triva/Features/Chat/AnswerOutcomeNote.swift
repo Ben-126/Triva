@@ -50,7 +50,7 @@ nonisolated enum AnswerOutcomeNote: Sendable, Equatable {
         }
     }
 
-    /// À valider par Ben.
+    /// Validé par Ben le 2027-01-01.
     static let failedAnswerMessage = String(localized: "Réponse incomplète",
                                             comment: "Note sobre sous une réponse de l'IA coupée par une erreur (réseau, moteur d'IA) : le début déjà écrit reste affiché, la suite manque. Visible dans la conversation, rouverte depuis la Bibliothèque ou dans le détail d'un favori.")
 }

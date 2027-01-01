@@ -82,7 +82,7 @@ nonisolated enum TrivaShortcutCatalog {
         TrivaShortcut(id: id, title: title, key: key, modifiers: modifiers, platforms: platforms, context: context, source: source)
     }
 
-    /// Titres : textes visibles (menus), à valider par Ben.
+    /// Titres : textes visibles (menus), validés par Ben le 2027-01-01.
     static let all: [TrivaShortcut] = [
         entry("file.newSearch",
               String(localized: "Nouvelle recherche", comment: "Ouvre une barre de saisie vide pour une nouvelle recherche. Usages : menu Fichier (Mac, iPad), entrée du menu du Dock (Mac), titre d'une fenêtre sans conversation, raccourci Siri et Raccourcis. Une seule traduction pour tous."),

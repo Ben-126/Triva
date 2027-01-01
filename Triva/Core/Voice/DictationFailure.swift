@@ -2,7 +2,7 @@
 //  DictationFailure.swift
 //  Triva
 //
-//  Spec 2.7 (voix), §4.2 : les erreurs de la dictée et leurs textes (tous « à valider par Ben »).
+//  Spec 2.7 (voix), §4.2 : les erreurs de la dictée et leurs textes (tous validés par Ben le 2027-01-01).
 //  Données pures : aucune dépendance à l'interface.
 //
 

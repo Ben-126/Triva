@@ -24,7 +24,7 @@ nonisolated struct HeadlessAnswer: Sendable, Equatable {
     /// La question a été coupée aux 2 000 premiers caractères avant d'être posée : Siri le dit avant la réponse.
     var questionWasTruncated: Bool = false
 
-    /// Texte « à valider par Ben ».
+    /// Texte validé par Ben le 2027-01-01.
     static let truncationNotice = String(
         localized: "Ta question a été coupée aux 2 000 premiers caractères.",
         comment: "Phrase lue par Siri avant la réponse : la question dépassait la limite et a été raccourcie. Tutoiement."
@@ -39,17 +39,17 @@ nonisolated enum HeadlessQuestionOutcome: Sendable, Equatable {
     case noReliableSources
     case interrupted
 
-    /// Texte quand la recherche s'arrête avant sa fin sans cause plus précise (à valider par Ben).
+    /// Texte quand la recherche s'arrête avant sa fin sans cause plus précise (validé par Ben le 2027-01-01).
     static let interruptedMessage = String(
         localized: "La recherche a été interrompue.",
         comment: "Message d'erreur de Siri et Raccourcis : la recherche s'est arrêtée avant la fin."
     )
-    /// Texte quand la question est vide ou illisible (à valider par Ben).
+    /// Texte quand la question est vide ou illisible (validé par Ben le 2027-01-01).
     static let unreadableQuestionMessage = String(
         localized: "Triva n'a pas compris ta question. Réessaie.",
         comment: "Message d'erreur de Siri et Raccourcis : la question est vide ou illisible. Tutoiement."
     )
-    /// Texte quand l'échec n'a laissé aucun message (à valider par Ben).
+    /// Texte quand l'échec n'a laissé aucun message (validé par Ben le 2027-01-01).
     static let unknownFailureMessage = String(
         localized: "La recherche n'a pas abouti. Réessaie.",
         comment: "Message d'erreur de Siri et Raccourcis : la recherche a échoué sans cause précise. Tutoiement."

@@ -3,7 +3,7 @@
 //  Triva
 //
 //  Chantier 2.7 (mission D) : ce que montrent les boutons de lecture sous une réponse, en logique pure.
-//  Tous les libellés sont « à valider par Ben » (spec 2.7 §4.3). Ils servent d'étiquettes VoiceOver et
+//  Tous les libellés sont validés par Ben le 2027-01-01 (spec 2.7 §4.3). Ils servent d'étiquettes VoiceOver et
 //  d'infobulles Mac : le bouton principal CHANGE de libellé selon l'état (pas d'annonce VoiceOver au démarrage,
 //  elle serait dite par-dessus la lecture).
 //
@@ -42,7 +42,7 @@ enum SpeakAnswerPresentation {
         case togglePause
     }
 
-    // Textes « à valider par Ben ».
+    // Textes validés par Ben le 2027-01-01.
     static let speakTitle = String(localized: "Écouter la réponse", comment: "Bouton sous la réponse de l'IA : lit la réponse à voix haute.")
     static let pauseTitle = String(localized: "Mettre en pause", comment: "Bouton sous la réponse de l'IA : met en pause la lecture à voix haute.")
     static let resumeTitle = String(localized: "Reprendre", comment: "Verbe à l'infinitif. Deux usages : bouton du widget moyen qui rouvre la dernière conversation, et bouton sous la réponse de l'IA qui reprend la lecture à voix haute mise en pause.")

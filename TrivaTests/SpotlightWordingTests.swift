@@ -4,7 +4,7 @@
 //
 //  Chantier 2.1 (mission I, décision de Ben du 25/11) : « Historique dans la recherche de l'appareil » devient
 //  « Historique dans Spotlight », et le même mot « Spotlight » remplace « la recherche de l'appareil » partout où
-//  l'app en parle (les pages de confidentialité sont vérifiées par grep : l'app de test est dans un bac à sable). Nouveaux textes de l'activité en direct (« à valider par Ben »).
+//  l'app en parle (les pages de confidentialité sont vérifiées par grep : l'app de test est dans un bac à sable). Nouveaux textes de l'activité en direct (validés par Ben le 2027-01-01).
 //
 
 import Foundation

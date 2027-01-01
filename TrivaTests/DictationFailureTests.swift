@@ -20,7 +20,7 @@ struct DictationFailureTests {
         var testDescription: String { "\(failure)" }
     }
 
-    /// Textes du §4.2 de la spec, mot pour mot (à valider par Ben).
+    /// Textes du §4.2 de la spec, mot pour mot (validés par Ben le 2027-01-01).
     static let messageCases: [MessageCase] = [
         .init(failure: .microphoneDenied, message: "Triva n'a pas accès au micro. Tu peux l'autoriser dans Réglages."),
         .init(failure: .microphoneRestricted, message: "Le micro est bloqué sur cet appareil."),

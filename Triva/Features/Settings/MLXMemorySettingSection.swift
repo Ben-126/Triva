@@ -16,9 +16,9 @@ import SwiftUI
 struct MLXMemorySettingSection: View {
     @Bindable var store: MLXModelSelectionStore
 
-    /// Textes exposés pour les tests. À valider par Ben.
+    /// Textes exposés pour les tests. Validés par Ben le 2027-01-01.
     static let title = String(localized: "Autoriser plusieurs modèles en mémoire", comment: "Interrupteur de l'écran Modèles MLX : permet de garder plusieurs modèles d'IA locaux chargés en mémoire en même temps. « Mémoire » = mémoire vive de l'appareil.")
-    static let footer = String(localized: "Éteint, Triva ne garde qu'un modèle en mémoire à la fois : en essayer un autre libère celui qui répond d'habitude, rechargé à ta question suivante. Allumé, les deux restent en mémoire pendant l'essai, ce qui peut ralentir ton appareil si la mémoire est juste.", comment: "Pied de l'interrupteur « Autoriser plusieurs modèles en mémoire ». « Éteint » / « Allumé » = interrupteur désactivé / activé. « Celui qui répond d'habitude » = le modèle d'IA local utilisé par défaut.")
+    static let footer = String(localized: "Éteint, Triva garde un seul modèle en mémoire : en essayer un autre décharge celui que tu utilises, puis le recharge à ta prochaine question. Allumé, les deux restent en mémoire, ce qui peut ralentir ton appareil.", comment: "Pied de l'interrupteur « Autoriser plusieurs modèles en mémoire ». « Éteint » / « Allumé » = interrupteur désactivé / activé. « Celui que tu utilises » = le modèle d'IA local choisi pour répondre.")
 
     var body: some View {
         Section {

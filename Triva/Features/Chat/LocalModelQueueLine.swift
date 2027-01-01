@@ -12,7 +12,7 @@ import SwiftUI
 /// Sans elle, la fenêtre semblait figée. Même forme que `OfflineStatusLine` (DESIGN.md : SF Symbol,
 /// couleur sémantique, texte en `.primary` car c'est l'information principale de la ligne).
 struct LocalModelQueueLine: View {
-    /// Texte neutre (X2, à valider par Ben) : le modèle peut aussi être occupé par Siri ou Raccourcis, sans aucune
+    /// Texte neutre (X2, validé par Ben le 2027-01-01) : le modèle peut aussi être occupé par Siri ou Raccourcis, sans aucune
     /// autre fenêtre.
     static let text = String(localized: "Le modèle local est déjà utilisé. Ta question part juste après.", comment: "Ligne d'état sous le champ de question : le modèle d'IA local (MLX) est occupé par une autre fenêtre, Siri ou Raccourcis ; la question est mise en file et part ensuite.")
 

@@ -2,7 +2,7 @@
 //  ImageRecognitionPreparationPresentation.swift
 //  Triva
 //
-//  W4-V : le texte de la capsule d'une image jointe pendant la préparation de la lecture (TEXTES À VALIDER PAR BEN).
+//  W4-V : le texte de la capsule d'une image jointe pendant la préparation de la lecture (textes validés par Ben le 2027-01-01).
 //
 
 import Foundation

@@ -21,7 +21,7 @@ nonisolated enum DictationStatusContent: Equatable, Sendable {
 }
 
 nonisolated enum DictationPresentation {
-    /// Textes visibles : « à valider par Ben ».
+    /// Textes visibles : validés par Ben le 2027-01-01.
     static let preparingText = String(localized: "Préparation de la dictée…", comment: "Ligne d'état sous la barre de saisie pendant la préparation de la reconnaissance vocale (téléchargement éventuel du modèle de langue).")
     static let listeningPlaceholder = String(localized: "Je t'écoute…", comment: "Texte indicatif du champ de saisie pendant que l'app écoute la dictée ; tutoiement voulu.")
     static let idlePlaceholder = String(localized: "Pose ta question…", comment: "Texte indicatif du champ de saisie vide, avant d'écrire ou de dicter la question ; tutoiement voulu.")

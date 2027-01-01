@@ -57,7 +57,7 @@ struct SearchHistoryIntent: AppIntent {
     }
 }
 
-/// Phrase lue par Siri après une recherche dans l'historique (textes « à valider par Ben »). Logique pure.
+/// Phrase lue par Siri après une recherche dans l'historique (textes validés par Ben le 2027-01-01). Logique pure.
 nonisolated enum SearchHistoryDialog {
     static func text(count: Int, limit: Int) -> String {
         switch count {

@@ -13,7 +13,7 @@
 import Foundation
 
 extension ChatViewModel {
-    /// Textes « à valider par Ben ».
+    /// Textes validés par Ben le 2027-01-01.
     static let interruptedAnswerMessage = String(localized: "Réponse interrompue",
                                                  comment: "Note affichée à la place d'une réponse que l'IA n'a pas pu terminer (app fermée ou question restée sans réponse).")
     static let retryInterruptedTitle = String(localized: "Réessayer",

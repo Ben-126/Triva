@@ -20763,25 +20763,25 @@
         }
       }
     },
-    "Éteint, Triva ne garde qu'un modèle en mémoire à la fois : en essayer un autre libère celui qui répond d'habitude, rechargé à ta question suivante. Allumé, les deux restent en mémoire pendant l'essai, ce qui peut ralentir ton appareil si la mémoire est juste." : {
-      "comment" : "Pied de l'interrupteur « Autoriser plusieurs modèles en mémoire ». « Éteint » / « Allumé » = interrupteur désactivé / activé. « Celui qui répond d'habitude » = le modèle d'IA local utilisé par défaut.",
+    "Éteint, Triva garde un seul modèle en mémoire : en essayer un autre décharge celui que tu utilises, puis le recharge à ta prochaine question. Allumé, les deux restent en mémoire, ce qui peut ralentir ton appareil." : {
+      "comment" : "Pied de l'interrupteur « Autoriser plusieurs modèles en mémoire ». « Éteint » / « Allumé » = interrupteur désactivé / activé. « Celui que tu utilises » = le modèle d'IA local choisi pour répondre.",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When off, Triva keeps only one model in memory at a time: trying another one frees up the one that usually responds, which is reloaded for your next question. When on, both remain in memory during the trial, which may slow down your device if memory is tight."
+            "value" : "When off, Triva keeps only one model in memory: trying another one unloads the one you use, then reloads it for your next question. When on, both stay in memory, which may slow down your device."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si está desactivado, Triva solo guarda un modelo en memoria a la vez: probar otro libera al que suele responder, que se recarga para tu siguiente pregunta. Si está activado, los dos permanecen en memoria durante la prueba, lo que puede ralentizar tu dispositivo si la memoria es escasa."
+            "value" : "Si está desactivado, Triva guarda un solo modelo en memoria: probar otro descarga de la memoria el que usas y lo vuelve a cargar para tu próxima pregunta. Si está activado, los dos permanecen en memoria, lo que puede ralentizar tu dispositivo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Éteint, Triva ne garde qu'un modèle en mémoire à la fois : en essayer un autre libère celui qui répond d'habitude, rechargé à ta question suivante. Allumé, les deux restent en mémoire pendant l'essai, ce qui peut ralentir ton appareil si la mémoire est juste."
+            "value" : "Éteint, Triva garde un seul modèle en mémoire : en essayer un autre décharge celui que tu utilises, puis le recharge à ta prochaine question. Allumé, les deux restent en mémoire, ce qui peut ralentir ton appareil."
           }
         }
       }

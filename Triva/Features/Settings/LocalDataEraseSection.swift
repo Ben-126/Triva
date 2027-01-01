@@ -119,7 +119,7 @@ struct LocalDataEraseSection: View {
         let retry = String(localized: "Réessaie ; si cela se reproduit, redémarre l'app.", comment: "Fin du message d'un effacement incomplet : invite à réessayer, puis à redémarrer l'app.")
         let failedFavorites = failedSteps.contains(.favorites)
         let failedHistory = failedSteps.contains(.history)
-        // Textes à valider par Ben (2026-11-24 et 2026-11-25) : ce qui n'a pas pu être effacé HORS de la base.
+        // Textes du 2026-11-24 et du 2026-11-25, validés par Ben le 2027-01-01 : ce qui n'a pas pu être effacé HORS de la base.
         var outside: [String] = []
         // Les phrases qui suivent ne citent pas les sites autorisés : dire d'abord que tout n'est pas parti.
         let prefix = failedSteps.contains(.trustedSites)

@@ -18,7 +18,7 @@
 import Foundation
 
 nonisolated enum AnswerDragPayload {
-    // À valider par Ben : libellé VoiceOver / infobulle de la poignée.
+    // Validé par Ben le 2027-01-01 : libellé VoiceOver / infobulle de la poignée.
     static let handleTitle = String(localized: "Glisser la réponse vers une autre app",
                                     comment: "Libellé VoiceOver et infobulle de la poignée qui permet de glisser la réponse de l'IA vers une autre app (iPad et Mac).")
     static let handleSystemImage = "hand.draw"

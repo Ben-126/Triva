@@ -119,12 +119,12 @@ nonisolated enum AttachmentExtractionError: Error, Sendable, Equatable {
                 comment: "Message d'erreur quand une image jointe dépasse la taille maximale. L'espace réservé est la taille maximale en mégaoctets (nombre entier)."
             )
         case .imageDimensionsTooLarge:
-            // À valider par Ben.
+            // Validé par Ben le 2027-01-01.
             return String(
                 localized: "Cette image est trop grande (en pixels). Réduis-la, puis joins-la à nouveau.",
                 comment: "Message d'erreur quand les dimensions en pixels d'une image jointe dépassent la limite. Tutoiement voulu."
             )
-        // W31 : à valider par Ben.
+        // W31 : validé par Ben le 2027-01-01.
         case .noTextInImage:
             return String(
                 localized: "Triva lit le texte des images, et celle-ci n'en contient pas.",
@@ -145,7 +145,7 @@ nonisolated enum AttachmentExtractionError: Error, Sendable, Equatable {
                 localized: "Triva n'a pas réussi à décrire cette image, et elle ne contient aucun texte. Essaie avec une autre image.",
                 comment: "Message d'erreur : Apple Intelligence n'a pas pu décrire une image jointe (refus, délai dépassé) et l'image ne contient aucun texte. Tutoiement voulu."
             )
-        // Textes de la mission W : à valider par Ben.
+        // Textes de la mission W : validés par Ben le 2027-01-01.
         case .invalidDocx:
             return String(localized: "Ce document Word est illisible ou endommagé.", comment: "Message d'erreur quand un document Word (.docx) joint est corrompu.")
         case .protectedOrLegacyWord:

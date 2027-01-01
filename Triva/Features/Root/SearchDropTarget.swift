@@ -15,7 +15,7 @@ extension View {
 }
 
 nonisolated enum SearchDropPresentation {
-    /// Texte du survol (à valider par Ben).
+    /// Texte du survol (validé par Ben le 2027-01-01).
     static let hint = String(
         localized: "Dépose pour ajouter à ta question",
         comment: "Étiquette affichée au-dessus de la fenêtre pendant qu'on glisse un fichier, une image ou un lien dessus. Tutoiement."

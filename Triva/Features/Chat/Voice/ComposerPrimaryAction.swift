@@ -39,7 +39,7 @@ nonisolated enum ComposerPrimaryAction: Equatable, CaseIterable, Sendable {
         }
     }
 
-    /// Textes visibles : « à valider par Ben ».
+    /// Textes visibles : validés par Ben le 2027-01-01.
     var accessibilityLabel: String {
         switch self {
         case .send: String(localized: "Envoyer", comment: "Libellé VoiceOver du bouton principal de la barre de saisie : envoie la question. Verbe.")

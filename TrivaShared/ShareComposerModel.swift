@@ -11,7 +11,7 @@
 import Foundation
 import Observation
 
-/// Les textes de la feuille (à valider par Ben). Le premier et le dernier de la confirmation viennent de la spec 2.1 §4.6.
+/// Les textes de la feuille (validés par Ben le 2027-01-01). Le premier et le dernier de la confirmation viennent de la spec 2.1 §4.6.
 nonisolated enum ShareMessages {
     /// Le bouton de la feuille. « Ajouter » et non « Envoyer » : rien ne part, la question et le fichier attendent dans
     /// Triva (décision de Ben, 25/11).

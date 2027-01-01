@@ -3,7 +3,7 @@
 //  Triva
 //
 //  Chantier 2.1 (mission A) : raccourcis proposés sans configuration (Raccourcis, Siri, Spotlight). Les phrases
-//  sont à valider par Ben. Une phrase ne peut pas contenir de texte libre : seulement le nom de l'app.
+//  ont été validées par Ben le 2027-01-01. Une phrase ne peut pas contenir de texte libre : seulement le nom de l'app.
 //
 //  Chantier 2.6 (traduction). Notes pour les traducteurs, car une phrase Siri ne porte pas de `comment:` :
 //  - `\(.applicationName)` devient `${applicationName}` dans le catalogue (`AppShortcuts.xcstrings`) et doit rester

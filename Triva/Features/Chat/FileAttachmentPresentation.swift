@@ -33,16 +33,16 @@ nonisolated enum FileAttachmentPresentation {
     static let unexpectedFailureMessage = String(localized: "Impossible de lire ce fichier.", comment: "Message d'erreur quand un fichier joint, déposé ou collé ne peut pas être lu.")
     static let alreadyAttachedMessage = String(localized: "Déjà joint à cette conversation.", comment: "Message affiché quand le même fichier est déjà joint à la conversation.")
     static let untitledFileName = String(localized: "Document sans nom", comment: "Nom affiché pour un fichier joint dont le nom est vide.")
-    /// Menu du trombone (iPhone, iPad, iPhone Duo) : une entrée par provenance (textes à valider par Ben).
+    /// Menu du trombone (iPhone, iPad, iPhone Duo) : une entrée par provenance (textes validés par Ben le 2027-01-01).
     static let attachMenuFilesTitle = String(localized: "Fichiers…", comment: "Entrée du menu trombone (iPhone, iPad) : choisir un fichier dans l'app Fichiers.")
     static let attachMenuPhotosTitle = String(localized: "Photothèque…", comment: "Entrée du menu trombone (iPhone, iPad) : choisir une photo dans la photothèque (app Photos).")
     static let attachMenuPasteTitle = String(localized: "Coller", comment: "Entrée du menu trombone (iPhone, iPad) : coller le contenu du presse-papiers comme pièce jointe. Verbe.")
     static let attachMenuAccessibilityLabel = String(localized: "Joindre", comment: "Verbe. Bouton de confirmation du panneau d'ouverture de fichiers (Mac) et libellé VoiceOver du menu trombone : joindre un fichier, une photo ou un contenu copié à la question.")
     static let attachMenuAccessibilityHint = String(localized: "Fichiers, photos ou contenu copié.", comment: "Indication VoiceOver du menu trombone : ce qu'on peut joindre.")
     static let photosAccessibilityHint = String(localized: "Le texte de l'image est lu sur l'appareil ; l'image n'est jamais envoyée.", comment: "Indication VoiceOver de l'entrée Photothèque : la reconnaissance du texte de l'image se fait localement sur l'appareil et l'image n'est jamais envoyée.")
-    /// Presse-papiers vide ou sans rien que Triva sache lire (à valider par Ben).
+    /// Presse-papiers vide ou sans rien que Triva sache lire (validé par Ben le 2027-01-01).
     static let nothingToPasteMessage = String(localized: "Rien à coller : le presse-papiers est vide.", comment: "Message affiché quand on colle alors que le presse-papiers est vide ou ne contient rien que Triva sache lire.")
-    /// Texte externe (Services, dépôt) coupé à la limite : information discrète (à valider par Ben).
+    /// Texte externe (Services, dépôt) coupé à la limite : information discrète (validé par Ben le 2027-01-01).
     static func truncatedTextMessage(limit: Int) -> String {
         // `String(limit)` et non `limit` : un entier interpolé dans une chaîne localisée reçoit le séparateur de
         // milliers de la langue (« 2 000 » en français), alors que le message a toujours écrit « 2000 ».

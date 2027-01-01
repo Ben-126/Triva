@@ -74,7 +74,7 @@ nonisolated enum HeadlessQuestionPolicy {
         localized: "Ouvre Triva pour choisir ton moteur d'IA.",
         comment: "Phrase lue par Siri : aucun moteur d'IA n'est choisi. « Moteur » = moteur d'IA (Apple Intelligence, modèle local ou fournisseur cloud). Tutoiement."
     )
-    /// Texte « à valider par Ben ».
+    /// Texte validé par Ben le 2027-01-01.
     static let aiNoticeDialog = String(
         localized: "Ouvre Triva pour lire l'information sur l'IA, avant ta première question.",
         comment: "Phrase lue par Siri : l'écran d'information « Triva répond avec une IA » n'a pas encore été lu. Tutoiement."
