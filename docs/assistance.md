@@ -2,11 +2,11 @@
 
 # Assistance Triva
 
-*Dernière mise à jour : 27 décembre 2026*
+*Dernière mise à jour : 1er janvier 2027*
 
 ## Nous contacter
 
-Écris à **benpodro@gmail.com**. On répond dès que possible, en général sous quelques jours. Triva est faite par une petite équipe familiale, sans service client.
+Écris à **benpodro@gmail.com**. Je réponds dès que possible, en général sous quelques jours. Triva est faite par une seule personne, sans service client.
 
 Dans ton message, indique si possible ton appareil (iPhone, iPad ou Mac), sa version du système, et la version de Triva (Réglages, tout en bas).
 

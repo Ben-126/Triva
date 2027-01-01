@@ -2,7 +2,7 @@
 
 # Licences et attributions
 
-*Dernière mise à jour : 9 décembre 2026*
+*Dernière mise à jour : 1er janvier 2027*
 
 Triva est construite avec des logiciels libres, des modèles d'IA et des données ouvertes d'autres auteurs. Merci à eux. Cette page indique leurs licences, comme elles le demandent.
 
@@ -45,7 +45,7 @@ Apple Intelligence est un service d'Apple, soumis aux conditions d'Apple.
 
 | Composant | Version | Licence | Copyright |
 |---|---|---|---|
-| [ClaudeForFoundationModels](https://github.com/anthropics/ClaudeForFoundationModels) | révision fd965bf (branche, pas de version) | Apache-2.0 | Copyright 2026 Anthropic PBC |
+| [ClaudeForFoundationModels](https://github.com/anthropics/ClaudeForFoundationModels) | 0.2.4 | Apache-2.0 | Copyright 2026 Anthropic PBC |
 | [EventSource](https://github.com/mattt/EventSource) | 1.5.1 | MIT | Copyright 2025 Mattt (https://mat.tt) |
 | [MLX Swift](https://github.com/ml-explore/mlx-swift) | 0.31.6 | MIT | Copyright (c) 2023 ml-explore |
 | [MLX (embarqué dans Cmlx)](https://github.com/ml-explore/mlx) | version embarquée par mlx-swift 0.31.6 | MIT | Copyright © 2023 Apple Inc. |

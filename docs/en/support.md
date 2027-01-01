@@ -2,13 +2,13 @@
 
 # Triva Support
 
-*Last updated: 27 December 2026*
+*Last updated: 1 January 2027*
 
 *This is a translation. The [French version](../assistance.md) is the authoritative one. Triva's screens are in French, English and Spanish: the names of screens and buttons are given in English, followed by the French label in brackets.*
 
 ## Contact us
 
-Write to **benpodro@gmail.com**. We answer as soon as we can, usually within a few days. Triva is made by a small family team, with no customer service department.
+Write to **benpodro@gmail.com**. I answer as soon as I can, usually within a few days. Triva is made by one person, with no customer service department.
 
 If you can, mention your device (iPhone, iPad or Mac), its system version, and the Triva version (at the bottom of Settings).
 

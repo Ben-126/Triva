@@ -36,6 +36,20 @@ struct PrivacyManifestTests {
         #expect(reasons.contains("CA92.1"))
     }
 
+    @Test(
+        "Le manifeste déclare les dates de fichiers (App Group) et l'espace disque (MLX) avec leur raison",
+        arguments: [
+            ("NSPrivacyAccessedAPICategoryFileTimestamp", "C617.1"),
+            ("NSPrivacyAccessedAPICategoryDiskSpace", "E174.1"),
+        ]
+    )
+    func declaresRequiredReason(category: String, reason: String) throws {
+        let apis = try #require(try manifest()["NSPrivacyAccessedAPITypes"] as? [[String: Any]])
+        let entry = try #require(apis.first { $0["NSPrivacyAccessedAPIType"] as? String == category })
+        let reasons = try #require(entry["NSPrivacyAccessedAPITypeReasons"] as? [String])
+        #expect(reasons.contains(reason))
+    }
+
     @Test("Aucun suivi, aucun domaine de suivi, aucune donnée collectée")
     func declaresNoTrackingNoCollection() throws {
         let manifest = try manifest()

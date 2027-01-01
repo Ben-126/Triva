@@ -2,7 +2,7 @@
 
 # Licencias y atribuciones
 
-*Última actualización: 9 de diciembre de 2026*
+*Última actualización: 1 de enero de 2027*
 
 *Esta es una traducción. En caso de diferencia, la [versión francesa](../licences.md) prevalece.*
 
@@ -47,7 +47,7 @@ Apple Intelligence es un servicio de Apple, sujeto a las condiciones de Apple.
 
 | Componente | Versión | Licencia | Copyright |
 |---|---|---|---|
-| [ClaudeForFoundationModels](https://github.com/anthropics/ClaudeForFoundationModels) | revisión fd965bf (rama, sin versión) | Apache-2.0 | Copyright 2026 Anthropic PBC |
+| [ClaudeForFoundationModels](https://github.com/anthropics/ClaudeForFoundationModels) | 0.2.4 | Apache-2.0 | Copyright 2026 Anthropic PBC |
 | [EventSource](https://github.com/mattt/EventSource) | 1.5.1 | MIT | Copyright 2025 Mattt (https://mat.tt) |
 | [MLX Swift](https://github.com/ml-explore/mlx-swift) | 0.31.6 | MIT | Copyright (c) 2023 ml-explore |
 | [MLX (integrado en Cmlx)](https://github.com/ml-explore/mlx) | versión integrada por mlx-swift 0.31.6 | MIT | Copyright © 2023 Apple Inc. |

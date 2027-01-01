@@ -2,7 +2,7 @@
 
 # Condiciones de uso de Triva
 
-*Última actualización: 27 de diciembre de 2026*
+*Última actualización: 1 de enero de 2027*
 
 *Esta es una traducción. En caso de diferencia, la [versión francesa](../conditions.md) prevalece.*
 
@@ -75,7 +75,7 @@ Si te has descargado Triva de la App Store, también se aplica el [contrato de l
 
 ## 10. Lo que el editor puede garantizar y lo que no
 
-Triva está hecha con cuidado, de forma gratuita, por un pequeño equipo familiar. El editor hace todo lo posible por que funcione bien, pero:
+Triva está hecha con cuidado, de forma gratuita, por una sola persona. El editor hace todo lo posible por que funcione bien, pero:
 
 - Triva se ofrece **tal cual**. Puede tener errores, no estar disponible o dejar de funcionar si algún servicio externo cambia o cierra.
 - El editor no se hace responsable de los **servicios externos** (IA en la nube, motores de búsqueda, sitios web) ni de lo que hagan con tus datos.

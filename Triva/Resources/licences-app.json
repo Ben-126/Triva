@@ -16,7 +16,7 @@
     {
       "id": "claude-for-foundation-models",
       "name": "ClaudeForFoundationModels",
-      "version": "révision fd965bf (branche, pas de version)",
+      "version": "0.2.4",
       "license": "Apache-2.0",
       "copyright": "Copyright 2026 Anthropic PBC (en-têtes des sources)",
       "url": "https://github.com/anthropics/ClaudeForFoundationModels",

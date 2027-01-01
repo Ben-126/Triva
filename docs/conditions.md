@@ -2,7 +2,7 @@
 
 # Conditions d'utilisation de Triva
 
-*Dernière mise à jour : 27 décembre 2026*
+*Dernière mise à jour : 1er janvier 2027*
 
 Ces règles expliquent comment utiliser Triva. Elles sont courtes et écrites simplement. En utilisant Triva, tu les acceptes. Si tu as moins de 15 ans, lis-les avec un de tes parents.
 
@@ -73,7 +73,7 @@ Si tu as téléchargé Triva sur l'App Store, le [contrat de licence standard d'
 
 ## 10. Ce que l'éditeur peut garantir, et ce qu'il ne peut pas
 
-Triva est faite avec soin, gratuitement, par une petite équipe familiale. L'éditeur fait de son mieux pour qu'elle fonctionne bien, mais :
+Triva est faite avec soin, gratuitement, par une seule personne. L'éditeur fait de son mieux pour qu'elle fonctionne bien, mais :
 
 - Triva est fournie **telle quelle**. Elle peut avoir des bugs, être indisponible, ou cesser de fonctionner si un service extérieur change ou ferme.
 - L'éditeur n'est pas responsable des **services extérieurs** (IA cloud, moteurs de recherche, sites web) ni de ce qu'ils font de tes données.

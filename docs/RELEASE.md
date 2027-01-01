@@ -34,8 +34,15 @@ deviendrait responsable des recherches reçues (RGPD, art. 4(7) : audit légal, 
 
    Le script doit afficher `OK`. Sur un échec (code de sortie 1), ne PAS envoyer l'archive.
 
-5. `Product > Archive > Generate Privacy Report` : vérifier qu'aucune API à raison obligatoire
-   n'apparaît en plus de `UserDefaults` (CA92.1) dans `Triva/PrivacyInfo.xcprivacy`.
+5. Générer le rapport de confidentialité de l'archive (Organizer) et vérifier les API à raison obligatoire :
+   - app (`Triva/PrivacyInfo.xcprivacy`) : `UserDefaults` (CA92.1), dates de fichiers (C617.1),
+     espace disque (E174.1, lu par `mlx-swift-lm`) ;
+   - extension de partage (`TrivaShare/PrivacyInfo.xcprivacy`) : dates de fichiers (C617.1) ;
+   - widget : aucune, donc pas de manifeste.
+
+   Le nom `systemUptime` apparaît dans le binaire à cause de metal-cpp (embarqué par MLX), sans appel
+   trouvé dans les sources (archive du 2027-01-01) : il n'est pas déclaré. Si Apple le signale à l'envoi
+   (ITMS-91053), refaire la recherche avant de déclarer une raison.
 
 ## Ce que contrôle le script
 

@@ -2,13 +2,13 @@
 
 # Asistencia de Triva
 
-*Última actualización: 27 de diciembre de 2026*
+*Última actualización: 1 de enero de 2027*
 
 *Esta es una traducción. En caso de diferencia, la [versión francesa](../assistance.md) prevalece.*
 
 ## Contáctanos
 
-Escríbenos a **benpodro@gmail.com**. Te responderemos lo antes posible, normalmente en unos días. Triva la hace un pequeño equipo familiar, sin servicio de atención al cliente.
+Escríbenos a **benpodro@gmail.com**. Te responderé lo antes posible, normalmente en unos días. Triva la hace una sola persona, sin servicio de atención al cliente.
 
 En tu mensaje, indica si puedes qué dispositivo usas (iPhone, iPad o Mac), la versión del sistema y la versión de Triva (Ajustes, justo al final).
 

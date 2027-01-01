@@ -2,7 +2,7 @@
 
 # Triva Terms of Use
 
-*Last updated: 27 December 2026*
+*Last updated: 1 January 2027*
 
 *This is a translation. The [French version](../conditions.md) is the authoritative one. Triva's screens are in French, English and Spanish: the names of screens and buttons are given in English, followed by the French label in brackets the first time.*
 
@@ -75,7 +75,7 @@ If you downloaded Triva from the App Store, [Apple's standard license agreement]
 
 ## 10. What the publisher can and cannot promise
 
-Triva is made with care, for free, by a small family team. The publisher does its best for it to work well, but:
+Triva is made with care, for free, by one person. The publisher does its best for it to work well, but:
 
 - Triva is provided **as is**. It may have bugs, be unavailable, or stop working if an outside service changes or shuts down.
 - The publisher is not responsible for **outside services** (cloud AIs, search engines, websites) or for what they do with your data.
